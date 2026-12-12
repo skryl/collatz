@@ -29,11 +29,11 @@ Can we search fewer starts? With $A_X\to A>0$ finite and $h<1$, the [best choice
 
 ## What remains to be shown?
 
-Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficiently small fixed $p>0$, $M_X(\lfloor X^p\rfloor)=X^{-o(1)}$. Thus **any** fixed power saving on a subsequence would suffice. [Lean](CollatzQuadratic.md) proves sufficiency for $X^{-p/100}$. The [upper bound](CollatzOutlierRate.md) saves every fixed power of $\log X$. For $A_X\to\infty$ with $A_X\le b_h\log x$, [on paper](CollatzReplicas.md) $-\log M_X(D)\sim c_h A_X$ for some $b_h,c_h>0$.
+Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficiently small fixed $p>0$, $M_X(\lfloor X^p\rfloor)=X^{-o(1)}$. Thus **any** fixed power saving on a subsequence would suffice. [Lean](CollatzQuadratic.md) proves sufficiency for $X^{-p/100}$. The [paper upper bound](CollatzShorter.md) beats $(\log X)^{-C}$ for every fixed $C$, even at $A_X=(\ln x)^{20}$. For $A_X\to\infty$ with $A_X\le b_h\log x$, [the rate](CollatzReplicas.md) is $-\log M_X(D)\sim c_h A_X$ for some $b_h,c_h>0$.
 
 ## Eight ways to test the open step
 
-A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices. For $L=m^3$, [a short list](CollatzLogProbes.md) of $O(\log m)$ powers saves a power of $m$ on paper. [Lean](CollatzPowerCost.md) gives tests with a target below $2^{-m}$.
+A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices. For $L=m^3$, [power lists](CollatzShorter.md) beat $m^{-A}$ for every fixed $A$ on paper. [Lean](CollatzPowerCost.md) gives tests with a target below $2^{-m}$.
 
 The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.928814^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.964407$ by the [tail bound](../formal/Collatz/FactorTightMass.lean). [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
 
@@ -435,3 +435,11 @@ The new argument considers two points chosen independently from an exceptional s
 ## Densities in every interval
 
 For fixed targets the visiting density and all three first-visit clocks have the [same limits on every sufficiently long interval](CollatzLogIntervals.md) of length $N$ beginning at $M$, for $1\le M/N\le(\log N)^B$. The theorem includes the fraction of starts of blocks of length $\exp(o(\sqrt{\log N}))$ with equal finite first visits. The first proof allows every fixed $B$. The [growing range](CollatzGrowing.md) and [its extension](CollatzGrowingPowers.md) use grouped replacements and [a complex parameter in the sparse approximation](CollatzSparseDeformation.md). A [second moment estimate on consecutive groups](CollatzTandem.md) permits $B=\exp(.155\sqrt{\log\log\log N})$. The latter exponent, using $X$ instead of $N$, also works for the fast visits and runs above.
+
+## Rare errors across shorter lists
+
+The [angular estimate](CollatzPolyheight.md) works for lists of $J\ge a\sqrt y(\log y)^{20}$ consecutive rotations at height $y$ for each fixed $a>0$. It bounds the accumulated products of parity signs between separated paths, controls the number of unsuccessful mergers and compares two translates from the same proposed exceptional set. This avoids assuming lower labels are independent of the leading digits.
+
+As a result the [growing exponent](CollatzOutlierRate.md) applies already as soon as $\log_2 D\ge a\sqrt x(\log x)^{20}$, where $x=\log_2 X$. The [paper proof](CollatzShorter.md) also gives a missed fraction below $m^{-A}$ for every fixed $A$ and all large $m$ in the cubic list test with $2^{m^3}$ anchors. It uses only $O(m^{3/2}(\log m)^{20})$ initial indices and permits a common finite deadline. The missing estimate is below $2^{-m}$ for arbitrarily large $m$.
+
+[Lean](CollatzModeProof.md) now covers the finite identities (2)–(5) in [Count spectra](CollatzCountSpectra.md), including arbitrary restrictions on the prefix count, total mass one and the explicit difference bound for high frequencies. The angular transfer and the coverage rate remain paper arguments.

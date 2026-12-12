@@ -169,6 +169,10 @@ The [deadline proof](Collatz/Deadline.lean) converts 128 shortcut steps per samp
 
 For two summands the [proof guide](../notes/CollatzTwoTerms.md) covers the [weighted equation](Collatz/AdditivePairForm.lean), [finite cover](Collatz/AdditivePacking.lean), [moving parameters](Collatz/AdditivePairDiagonal.lean) and [mean error estimate](Collatz/AdditivePairMean.lean). [Almost every sum](Collatz/AdditivePairBasis.lean) is a sum of two early starts. The [mixed count](Collatz/AdditivePairDeadline.lean) gives a [finite test](Collatz/AdditivePairCompare.lean) for which positive upper density at every tolerance suffices. The [pointwise two-term result](../notes/CollatzClockPairs.md) remains a paper proof.
 
+## Parity count spectra
+
+The [guide to the formal statements](../notes/CollatzModeProof.md) matches the complex unit convention in Lean to [Count spectra](../notes/CollatzCountSpectra.md) equations (2)–(5). [ModeLift](Collatz/ModeLift.lean) and [ModeSplit](Collatz/ModeSplit.lean) supply a unique intermediate frequency and the exact decomposition across any cut. [ModeMass](Collatz/ModeMass.lean) and [ModeGrid](Collatz/ModeGrid.lean) prove Parseval on the twisted grid, total mass one and the restricted identity on arbitrary sets of prefix counts. [ModeDiff](Collatz/ModeDiff.lean) bounds the squared mass with $|1-x|\ge1/2$ using eight times the loss at neighboring inputs. The loss weights sum to twice the fair pair survival probability. The exponential tail still requires further estimates.
+
 ## Gaussian first-visit clocks
 
 The [formal proof guide](../notes/CollatzGaussianClocks.md) gives the constants and compares the [paper argument](../notes/CollatzDensityClocks.md). All three clocks include visits at time zero.

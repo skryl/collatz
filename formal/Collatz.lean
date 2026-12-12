@@ -62,6 +62,7 @@ import Collatz.StrongEmpiricalTerminal
 import Collatz.StrongTransferMoment
 import Collatz.PhaseTrioTest
 import Collatz.PhasePredCorrection
+import Collatz.ModeDiff
 
 /-!
 # Collatz research

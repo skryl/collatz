@@ -2,6 +2,8 @@
 
 Use the shortcut map $T(2a)=a,\ T(2a+1)=3a+2$, and write $Q_n(a)$ for the number of odd inputs in the first $n$ moves. Write $e(v)=\exp(2\pi i v)$, with all frequencies in $\mathbb R/\mathbb Z$. We use only the adjacent balanced merger estimate from [Fair Pair §3](CollatzFairPairProof.md), or Leen as cited there.
 
+The [Lean proof guide](CollatzModeProof.md) covers the frequency equations, the mass normalization and the estimates (2)–(5). It states the high-frequency condition using chord length. The tail estimate (1) remains a paper argument.
+
 ## 1. A twisted family and its sparse lists
 
 For $0\le p\le n,\ t\in\mathbb R/\mathbb Z$, take the $2^n$ frequencies $\xi$ satisfying $2^n\xi=3^pt$ and put

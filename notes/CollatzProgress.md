@@ -29,7 +29,7 @@ Can we search fewer starts? With $A_X\to A>0$ finite and $h<1$, the [best choice
 
 ## What remains to be shown?
 
-Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficiently small fixed $p>0$, $M_X(\lfloor X^p\rfloor)=X^{-o(1)}$. Thus **any** fixed power saving on a subsequence would suffice. [Lean](CollatzQuadratic.md) proves sufficiency for $X^{-p/100}$. The [upper bound](CollatzOutlierRate.md) saves every fixed power of $\log X$. For $A_X\to\infty$ with $A_X\le b_h\log x$, [on paper](CollatzReplicas.md) $-\log M_X(D)\sim c_h A_X$ for some $b_h,c_h>0$.
+Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficiently small fixed $p>0$, $M_X(\lfloor X^p\rfloor)=X^{-o(1)}$. Thus **any** fixed power saving on a subsequence would suffice. [Lean](CollatzQuadratic.md) proves sufficiency for $X^{-p/100}$. The [paper upper bound](CollatzShorter.md) beats $(\log X)^{-C}$ for every fixed $C$, even at $A_X=(\ln x)^{20}$. For $A_X\to\infty$ with $A_X\le b_h\log x$, [the rate](CollatzReplicas.md) is $-\log M_X(D)\sim c_h A_X$ for some $b_h,c_h>0$.
 
 The [Lean audit](../formal/Audit.lean) checks formal statements and dependencies. The critical profile and rate remain paper results. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
@@ -37,7 +37,7 @@ The [Lean audit](../formal/Audit.lean) checks formal statements and dependencies
 
 ## Eight ways to test the open step
 
-A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices. For $L=m^3$, [a short list](CollatzLogProbes.md) of $O(\log m)$ powers saves a power of $m$ on paper. [Lean](CollatzPowerCost.md) gives tests with a target below $2^{-m}$.
+A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices. For $L=m^3$, [power lists](CollatzShorter.md) beat $m^{-A}$ for every fixed $A$ on paper. [Lean](CollatzPowerCost.md) gives tests with a target below $2^{-m}$.
 
 The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.928814^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.964407$ by the [tail bound](../formal/Collatz/FactorTightMass.lean). [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
 

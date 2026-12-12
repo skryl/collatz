@@ -1662,6 +1662,17 @@ example :
 #print axioms Collatz.PowerList.cutoff_iff
 #print axioms Collatz.PowerList.some_cutoff
 
+#print axioms Collatz.Mode.compatible
+#print axioms Collatz.Mode.cut_id
+#print axioms Collatz.Mode.split
+#print axioms Collatz.Mode.mem_grid
+#print axioms Collatz.Mode.prob
+#print axioms Collatz.Mode.restricted_grid
+#print axioms Collatz.Mode.loss_nonneg
+#print axioms Collatz.Mode.loss_sum
+#print axioms Collatz.Mode.loss_limit
+#print axioms Collatz.Mode.restricted_high
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

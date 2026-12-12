@@ -109,3 +109,5 @@ The [integer check](../checks/verify_power_cubic.cpp) finds the first common ord
 The computation tries all probes at every anchor. Below $2^{23}$ it tabulates first arrivals by ordinary steps down to a smaller input. Above that threshold it uses blocks of twelve shortcut steps with the odd steps counted twice. No such block can pass through 1 because each shortcut step leaves at least half the previous value. A sample of the arrivals is checked again by individual ordinary steps.
 
 At $m=3$ it takes 608 ordinary steps to remove the last miss. See the [full output](../checks/results/power_cubic.txt). These finite observations give no bound for growing $m$.
+
+The [later paper estimate](CollatzShorter.md) beats every fixed negative power of $m$ using only the first $O(m^{3/2}(\log m)^{20})$ indices. This still leaves the upper estimate in §5 open.
