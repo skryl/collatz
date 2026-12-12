@@ -1,6 +1,6 @@
 # Collatz Conjecture
 
-This repository collects research on how quickly consecutive Collatz trajectories can merge and how often an interval contains a starting value that reaches 1. The latest research update is dated **12 December 2026**. The conjecture remains open. [Lean verifies the reduction to one window estimate](notes/CollatzFormalReduction.md).
+This repository collects research on how quickly consecutive Collatz trajectories can merge and how often an interval contains a starting value that reaches 1. The latest research update is dated **12 December 2026**. The conjecture remains open. Lean verifies two equivalent criteria using [critical windows](notes/CollatzFormalReduction.md) and [finite inverse tests](notes/CollatzFiniteTraces.md).
 
 [Two-page summary](reports/CollatzProgress.pdf) · [Collected proofs](reports/CollatzCollectedProofs.pdf) · [Summary as Markdown](notes/CollatzProgress.md) · [Cited sources](SOURCES.md)
 
@@ -22,6 +22,7 @@ A **balanced merger** occurs when all trajectories reach the same integer after 
 | Which rate at polynomial widths would suffice? | $M_X(\lfloor X^\lambda\rfloor)=O(X^{-\lambda/100})$ along an unbounded sequence for one fixed $0<\lambda\le 0.0000157$ would imply Collatz. This rate is open. | [Progression estimates, §5](notes/CollatzProgressions.md) |
 | How soon can a block of $D$ consecutive starts merge? | For sufficiently large $D$, the minimum lies between $8.63768\log_2 D$ and $\lceil62\ln D\rceil$ shortcut steps. | [Lower bound](notes/CollatzStrideBound.md) and [construction](notes/CollatzDirectedMerger.md) |
 | How long can a block be if every member uses exactly $r$ odd inputs to merge? | For sufficiently large $r$, the maximum lies between $\lfloor e^{r/33}\rfloor$ and $2^{(1-\frac12\log_2 3+o(1))r}$. | [Construction](notes/CollatzDirectedMerger.md) and [upper bound](notes/CollatzStrideBound.md) |
+| Which maxima need inverse tests? | At most $12(1.932)^k$ possible targets in $[2^k,2^{k+1})$. Two open bounds on a finite recurrence at those targets, plus a verified finite base, are equivalent to Collatz. | [Recurrence and proof](notes/CollatzFiniteTraces.md) and [checked theorem](formal/Collatz/TraceApplication.lean) |
 | What would imply convergence for every starting value? | For one fixed $A>0$, it suffices that the fraction of windows of length $\lfloor e^{A\sqrt{\ln X}}\rfloor$ containing a start that eventually reaches 1 tends to one along an unbounded sequence of $X$. The anchor is chosen uniformly from $1,\ldots,\lfloor X\rfloor$. Proving this coverage estimate is open. | [Checked equivalence](formal/Collatz/Coverage.lean) |
 
 The asymptotic bounds are research manuscripts. The notes identify which arguments use preprints, which finite inequalities have computational certificates, and which lemmas have Lean proofs. The literature comparison is preliminary. [Research record](notes/CollatzResearchRecord.md)

@@ -4,6 +4,8 @@ import Collatz.BlockTail
 import Collatz.PairPositive
 import Collatz.DecideBudget
 import Collatz.Gains
+import Collatz.TraceApplication
+import Collatz.TraceCounterexample
 
 /-!
 # Collatz research

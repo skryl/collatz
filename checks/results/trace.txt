@@ -1,0 +1,11 @@
+Periodic laws agree through depth 5 over every residue, mean 1.
+M=1, cap=6, 1 edge inequalities, positive floor.
+M=5, cap=8, 10 edge inequalities, positive floor.
+M=7, cap=8, 14 edge inequalities, positive floor.
+M=11, cap=9, 33 edge inequalities, positive floor.
+M=13, cap=9, 52 edge inequalities, positive floor.
+Candidate counts through octave 8 before the unit filter: [1, 2, 3, 3, 8, 7, 10, 32, 37]
+31 -> 3077 -> 1 in 30+9 odd steps, peak exceeds start squared.
+1980976057694848447 -> 21341555774064377843388625764754912673 -> 1 in 291+256 odd steps, peak exceeds start squared.
+Optimal recurrence and forward maximum agree at 3077.
+q_3077(3077) = 4445566500712539/108262312917336064

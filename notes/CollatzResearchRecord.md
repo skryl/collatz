@@ -2,7 +2,7 @@
 
 *Research update, 12 December 2026*
 
-**Lean verifies that one fixed window estimate is equivalent to Collatz.** A separate paper argument proves coverage for almost every anchor at slightly larger widths. Whether every positive integer reaches 1 remains open.
+**Lean verifies two routes to Collatz through window coverage and finite inverse tests.** A separate paper argument proves coverage for almost every anchor at slightly larger widths. Whether every positive integer reaches 1 remains open.
 
 ## How wide must a window be?
 
@@ -42,9 +42,13 @@ $$
 $$
 See the [stride bound](CollatzStrideBound.md) and [directed construction](CollatzDirectedMerger.md). Separately, [polynomial-length runs](CollatzPolynomialRuns.md) reach 1 by $1.1\log_2 X$ in every sufficiently large interval of length $CX/(\log X)^{0.296}$ at location $X$. That much earlier deadline is too restrictive for the new short-window result.
 
+## A second route through possible maxima
+
+A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible odd maximum $M$. Lean proves that two upper bounds on these ratios, with a verified finite base, are equivalent to Collatz. At most $12(1.932)^k$ targets in $[2^k,2^{k+1})$ need testing. The upper bounds are open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test for bases as large as $2^{68}$.
+
 ## What has been verified
 
-The [Lean project](../formal/README.md) integrates AxiomMath's endpoint theorem and proves the density implication, prefix transfer, critical merger probability and [coverage equivalence](../formal/Collatz/Coverage.lean). The [audit](../formal/Audit.lean) restates the map and both sides of the equivalence explicitly. The rotation estimate, arrival-time results and numerical constants for minimum merger times are paper arguments. [Pair checks](../checks/results/fair.txt) · [Gap checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)
+The [Lean project](../formal/README.md) integrates AxiomMath's endpoint theorem. The [audit](../formal/Audit.lean) restates both equivalences and checks their axioms. The rotation, arrival-time and minimum-time estimates are paper arguments. [Pair checks](../checks/results/fair.txt) · [Gap checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)
 
 ## Formal milestones
 
@@ -53,6 +57,8 @@ The [Lean project](../formal/README.md) now checks both the positive predecessor
 The exact gap identity, odd-budget recurrences, parity lifting, prefix-class counting and conditional moment inequality have Lean proofs. The [finite checker](../checks/verify_coverage.py) independently checks arbitrary hit sets and dyadic budget rows. Its [recorded output](../checks/results/coverage.txt) reports 395 budgeted misses for 262,144 anchors, width 16 and budget 54. These counts refer only to the specified budgets.
 
 The [upper tail](../formal/Collatz/BlockTail.lean) and [matching lower bound](../formal/Collatz/BlockTailLower.lean) give order $\min(1,(\log D)/\sqrt N)$ for the chance of failing to merge at time $N$ when $D\ge2$. A separate exponential upper bound on merger holds above the critical scale. These results formalize arguments about the fair binary model. See [the probability bounds and credits](../formal/README.md).
+
+The [finite inverse test](CollatzFiniteTraces.md) gives an independent equivalence through an optimal recurrence. A [second version](../formal/Collatz/TraceCycles.lean) removes the finite base by detecting cycles with a depth comparison. The audit checked 14,935 declarations in 1,104 modules. The [finite checks](../checks/results/trace.txt) compare inverse sums and forward paths. At the peak 3,077 on the orbit of 31, the minimum ratio is $4445566500712539/108262312917336064$, larger than $1/\sqrt{3077}$ but less than $3/64$. An [excursion above $2^{68}$](../formal/Collatz/TraceCounterexample.lean) proves the square-root obstruction also occurs far above that cutoff. The constant comparison and the small-ratio intervals remain open.
 
 ## Guide to the files
 

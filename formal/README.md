@@ -48,6 +48,17 @@ $$
 
 See [BlockTailLower](Collatz/BlockTailLower.lean) for the comparison with a pair whose initial counts differ by $k$, following Weaver. Each estimate concerns synchronized paths. The event does not specify which integer they reach.
 
+## Finite inverse tests
+
+[TraceApplication](Collatz/TraceApplication.lean) proves a second equivalence, `optimal_candidate_criterion_iff`. The [proof and statement](../notes/CollatzFiniteTraces.md) give the recurrence in §9 and both comparisons in §11. Those comparisons remain unproved. The [audit](Audit.lean) restates the ordinary and shortcut maps, the base, the candidate filter and the quantifiers explicitly.
+
+* [Trace](Collatz/Trace.lean) defines the local inequalities. [Paths](Collatz/TracePath.lean), [propagation](Collatz/TraceFlow.lean) and [the criterion](Collatz/TraceCriterion.lean) turn the two comparisons into universal convergence. A [checked excursion](Collatz/TraceCounterexample.lean) shows why the single stronger square test can fail.
+* [Capped sums](Collatz/TraceCapped.lean) and [periodic grouping](Collatz/TracePeriodic.lean) supply examples satisfying the local inequalities. Their upper comparisons would suffice.
+* [Chains](Collatz/TraceChain.lean), [dyadic packing](Collatz/TracePacking.lean) and [reciprocal sums](Collatz/TraceSum.lean) bound the [maximum chain sum](Collatz/TraceEnvelope.lean). This proves [necessity for general tests](Collatz/TraceEquivalence.lean).
+* [Candidates](Collatz/TraceCandidates.lean) limits both tests to a sparse set of possible peaks. [Optimality](Collatz/TraceOptimal.lean) eliminates the choice of functions. The recurrence uses real-valued finite maxima in Lean. The [numerical cross-check](../checks/verify_trace.py) implements the same operations with rational numbers.
+
+The [cycle test](Collatz/TraceCycles.lean) gives a quantitative gap when the recurrence depth doubles. The theorem `optimal_stability_iff` combines stability with small ratios on sparse intervals and removes the need for a verified base. Both conditions remain open.
+
 ## Reproduce
 
 With Git and [Elan](https://github.com/leanprover/elan) installed, run from the repository root. The Mathlib cache is optional. The first build compiles over a thousand files from the density project and can take significant time and disk space.

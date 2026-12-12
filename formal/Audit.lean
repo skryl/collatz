@@ -41,6 +41,19 @@ example {A : ℝ} (hA : 0 < A) :
     rw [Finset.mem_filter, Collatz.mem_anchors, Finset.mem_Icc, and_assoc]
     rfl
 
+example :
+    let C := fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1
+    let T := fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2
+    let unit := fun M : ℕ => 0 < M ∧ M % 2 = 1 ∧ M % 3 ≠ 0
+    let candidate := fun M : ℕ => ∃ x : ℕ, 0 < x ∧ x ≤ 2 * M ∧ T^[M.log2] x = M
+    let q := fun M : ℕ => Collatz.Trace.optimalRatio M M M
+    (∃ B : ℕ, (∀ n : ℕ, 0 < n → n ≤ B → ∃ k : ℕ, C^[k] n = 1) ∧
+      (∀ M > B, unit M → candidate M → q M < 3 / 64) ∧
+      (∀ d : ℕ, 0 < d → ∃ R : ℕ, B < R ∧ d ≤ R ∧
+        ∀ M : ℕ, R ≤ M → 2 * M ≤ 3 * R → unit M → candidate M → q M < 1 / d)) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ, C^[k] n = 1) :=
+  Collatz.Trace.optimal_candidate_criterion_iff
+
 #print axioms positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd
 #print axioms Collatz.failure_positive_density
 #print axioms Collatz.Pair.tailBound
@@ -52,6 +65,15 @@ example {A : ℝ} (hA : 0 < A) :
 #print axioms Collatz.counterexample_forces_critical_misses
 #print axioms Collatz.conjecture_of_critical_windows
 #print axioms Collatz.critical_coverage_iff
+#print axioms Collatz.Trace.trace_criterion_iff
+#print axioms Collatz.Trace.peakCandidate_card
+#print axioms Collatz.Trace.optimal_candidate_criterion_iff
+#print axioms Collatz.Trace.cycle_threshold_iff
+#print axioms Collatz.Trace.optimal_stability_iff
+#print axioms Collatz.Trace.conjecture_of_periodic_bounds
+#print axioms Collatz.Trace.conjecture_of_capped_bounds
+#print axioms Collatz.Trace.excursionPeak_not_pass
+#print axioms Collatz.Trace.excursionStart_reaches
 
 run_cmd do
   let env ← getEnv
