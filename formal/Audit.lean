@@ -77,6 +77,38 @@ example (x R : ℕ) :
   rw [he]
   exact Collatz.Descent.missed_card x R
 
+open scoped Classical in
+example :
+    ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ,
+      (((Finset.Icc 1 X).filter (fun n =>
+        ∀ t ≤ 256 * (X.log2 + 1), B <
+          (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t] n)).card : ℝ) *
+        (B:ℝ)^(9/200:ℝ) ≤ K * X :=
+  Collatz.Passage.ordinary_nine_two_hundredths
+
+open scoped Classical in
+example (c : ℝ) (hc : 1 < c) :
+    let T := fun m : ℕ => if m % 2 = 0 then m / 2 else (3*m+1)/2
+    ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 8, ∀ X ≥ 2^R, ∀ A : Finset ℕ,
+      (((Finset.Icc 1 X).filter (fun n =>
+        ∀ i ≤ 128*(X.log2+1), T^[i] n ≤ 2^R ∧ (∀ j < i, 2^R < T^[j] n) →
+          T^[i] n ∈ A)).card : ℝ) ≤
+        K * X * c^R * ((969/1000:ℝ)^R + A.card / (2:ℝ)^R) :=
+  by
+    intro T
+    obtain ⟨K,hK,h⟩ := Collatz.Passage.uniform_landing c hc
+    refine ⟨K,hK,?_⟩
+    intro R hR X hX A
+    have he : ((Finset.Icc 1 X).filter (fun n =>
+        ∀ i ≤ 128*(X.log2+1), T^[i] n ≤ 2^R ∧ (∀ j < i, 2^R < T^[j] n) →
+          T^[i] n ∈ A)) =
+        (Finset.Icc 1 X).filter (Collatz.Descent.Rejected R A (128*(X.log2+1))) := by
+      ext
+      rw [Finset.mem_filter, Finset.mem_filter]
+      rfl
+    rw [he]
+    exact h R hR X hX A
+
 #print axioms positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd
 #print axioms Collatz.failure_positive_density
 #print axioms Collatz.Pair.tailBound
@@ -103,6 +135,18 @@ example (x R : ℕ) :
 #print axioms Collatz.Descent.count_fails_le
 #print axioms Collatz.Descent.ordinaryMiss_card
 #print axioms Collatz.Descent.ordinaryMiss_zero_density
+
+#print axioms Collatz.Digit.total_power
+#print axioms Collatz.Digit.sample_eq_projection
+#print axioms Collatz.Digit.sample_transfer
+#print axioms Collatz.Passage.uniform_power
+#print axioms Collatz.Passage.uniform_landing
+#print axioms Collatz.Passage.uniform_avoidance
+#print axioms Collatz.Passage.ordinary_power
+#print axioms Collatz.Passage.ordinary_nine_two_hundredths
+#print axioms Collatz.Passage.all_endpoints
+#print axioms Collatz.Passage.growing
+#print axioms Collatz.Passage.forward
 
 run_cmd do
   let env ← getEnv

@@ -13,6 +13,7 @@ This guide follows the citations in the December 2026 Collatz notes. It identifi
 | [Lean equivalence at the critical width](notes/CollatzFormalReduction.md) | AxiomMath’s pinned implementation supplies the density input. The finite proofs of prefix transfer and block merger use the ideas of the pair and block manuscripts above. All needed estimates for the equivalence have local Lean proofs or checked library dependencies. |
 | [Finite inverse tests](notes/CollatzFiniteTraces.md) | The Lean recurrence equivalences use finite inequalities, parity cylinders and reciprocal sums. The paper refinements use Valbuena, rStation 10, 28 and 176 as specified below. |
 | Coverage criteria | Mazur’s predecessor theorem supplies the consequence of a hypothetical counterexample. The original polynomial-width criterion uses the modular routing theorem in paper 48. The [explicit range through $0.0000157$](notes/CollatzProgressions.md) uses the Subspace Theorem instead. Both criteria require a rate stronger than the available upper bound. |
+| [Uniform power bound](notes/CollatzUniformPassage.md) | The two-scale method of Nashida, Leen's ternary digit estimates and the joint law in rStation 48 v2 are relevant precedents. The finite proof is local to the Lean project. |
 | [Finite descent and first landings](notes/CollatzFiniteDescent.md) | The local proofs use the first-passage method of Shaik. Nashida gives an important comparison for fixed thresholds. Neither Lean development is imported. |
 | Earliest descent in a sliding window | Weaver’s paper 191 supplies the individual passage estimate. The positive-density statements for first visits to 1 also use Leen and Mazur. |
 
@@ -36,6 +37,7 @@ See the [window literature review](notes/CollatzWindowLiterature.md) for compari
 
 ### David Leen’s Zenodo preprints
 
+- [*Tilted 3-adic Syracuse laws*](https://doi.org/10.5281/zenodo.23268832), §§2–4. Background for the finite digit estimates and entropy arguments.
 - [*Exact rates in Collatz synchronization*](https://doi.org/10.5281/zenodo.23268751), 9 October 2026. Proposition 2.1 gives the two-path update rule. Lemmas 2.4 and 2.10 and Theorem 2.11 bound holding times and remaining time to merge. The separate stationary-measure argument in [CollatzCriticalLaw.md](notes/CollatzCriticalLaw.md) uses Theorem 3.9.
 - [*Late synchronization and the geometry of Collatz families*](https://doi.org/10.5281/zenodo.23268753), 9 October 2026. Theorem 5.1 relates the late-merger coefficient for a fixed family to drift in the range of odd counts.
 - [*A Gaussian law for Collatz total stopping times*](https://doi.org/10.5281/zenodo.23046896), 29 September 2026. Proposition 3.3, §4 and Theorem 5.3 are the starting points for the rotation and first-passage arguments in [CollatzLocalClock.md](notes/CollatzLocalClock.md) and the earlier short-interval density note.

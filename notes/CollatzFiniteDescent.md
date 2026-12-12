@@ -13,7 +13,7 @@ $$
 $$
 In particular, take $A$ to be all failures of Collatz through $2^R$. Every failure through $2^x$ belongs to this enlarged exceptional set. The same implication works for any property preserved by a forward step.
 
-At a fixed threshold the bound grows with $x$. Even a small exceptional fraction could contain a counterexample. These estimates quantify descent to an intermediate level.
+At a fixed threshold the bound grows with $x$. The [uniform passage theorem](CollatzUniformPassage.md) removes this loss. Even a small exceptional fraction could contain a counterexample. These estimates quantify descent to an intermediate level.
 
 ## 1. A single crossing
 

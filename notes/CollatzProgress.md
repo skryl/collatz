@@ -50,4 +50,4 @@ A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible o
 
 ## What has been verified
 
-Lean also proves [descent to at most $\lfloor\log_2 X\rfloor^{23}$](CollatzFiniteDescent.md) in logarithmic time for all but $o(X)$ starts through $X$. The [audit](../formal/Audit.lean) restates both equivalences and checks their axioms. The rotation, arrival-time and minimum-time estimates are paper arguments. [Pair checks](../checks/results/fair.txt) · [Gap checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)
+[Lean proves](CollatzUniformPassage.md) that at most $KXB^{-0.045}$ starts through $X$ miss $[1,B]$ by $256(\lfloor\log_2 X\rfloor+1)$ ordinary steps. The same $K$ works for all $B,X\ge1$. The [audit](../formal/Audit.lean) restates both equivalences and checks their axioms. The rotation, arrival-time and minimum-time estimates are paper arguments. [Pair checks](../checks/results/fair.txt) · [Gap checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)

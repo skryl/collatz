@@ -48,7 +48,7 @@ A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible o
 
 ## What has been verified
 
-Lean also proves [descent to at most $\lfloor\log_2 X\rfloor^{23}$](CollatzFiniteDescent.md) in logarithmic time for all but $o(X)$ starts through $X$. The [audit](../formal/Audit.lean) restates both equivalences and checks their axioms. The rotation, arrival-time and minimum-time estimates are paper arguments. [Pair checks](../checks/results/fair.txt) · [Gap checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)
+[Lean proves](CollatzUniformPassage.md) that at most $KXB^{-0.045}$ starts through $X$ miss $[1,B]$ by $256(\lfloor\log_2 X\rfloor+1)$ ordinary steps. The same $K$ works for all $B,X\ge1$. The [audit](../formal/Audit.lean) restates both equivalences and checks their axioms. The rotation, arrival-time and minimum-time estimates are paper arguments. [Pair checks](../checks/results/fair.txt) · [Gap checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)
 
 ## Formal milestones
 
@@ -60,7 +60,9 @@ The [upper tail](../formal/Collatz/BlockTail.lean) and [matching lower bound](..
 
 The [finite inverse test](CollatzFiniteTraces.md) gives an independent equivalence through an optimal recurrence. A [second version](../formal/Collatz/TraceCycles.lean) removes the finite base by detecting cycles with a depth comparison. The audit checked 14,935 declarations in 1,104 modules. The [finite checks](../checks/results/trace.txt) compare inverse sums and forward paths. At the peak 3,077 on the orbit of 31, the minimum ratio is $4445566500712539/108262312917336064$, larger than $1/\sqrt{3077}$ but less than $3/64$. An [excursion above $2^{68}$](../formal/Collatz/TraceCounterexample.lean) proves the square-root obstruction also occurs far above that cutoff. The constant comparison and the small-ratio intervals remain open.
 
-The [finite descent proof](CollatzFiniteDescent.md) controls both the first crossing and any prescribed set of landings. Its decay factor is $0.969^R$ for the threshold $2^R$, with an explicit loss linear in the bit length of the sample. [Plan 006](../plans/006-binary-blocks-and-uniform-descent.md) targets that loss. The audit reached 15,054 declarations in 1,113 modules. See [the independent enumeration](../checks/results/descent.txt).
+The [finite descent proof](CollatzFiniteDescent.md) controls both the first crossing and any prescribed set of landings. Its decay factor is $0.969^R$ for the threshold $2^R$, with an explicit loss linear in the bit length of the sample. [Plan 006](../plans/006-binary-blocks-and-uniform-descent.md) addresses that loss. The audit reached 15,054 declarations in 1,113 modules. See [the independent enumeration](../checks/results/descent.txt).
+
+The [uniform estimate](CollatzUniformPassage.md) removes the bit-length loss. In Lean, $K X B^{-\eta}$ bounds the number still above $B$ after checking all ordinary iterates through $256(\lfloor\log_2 X\rfloor+1)$ for every $\eta>0$ with $2^\eta(969/1000)<1$. The [first-landing estimate](../formal/Collatz/PassageUniform.lean) holds uniformly for all sets of exceptional landing sites. It uses a [finite ternary digit estimate](../formal/Collatz/DigitIteration.lean). The [independent checks](../checks/results/digits.txt) include 194,400 exact progression rows. The audit checked 15,422 declarations in 1,144 modules.
 
 ## Guide to the files
 

@@ -29,6 +29,7 @@ PAPERS = [
     ("Progress", "Results and the open question"),
     ("FormalReduction", "The critical window equivalence in Lean"),
     ("FiniteTraces", "Finite inverse tests for cycles and divergence"),
+    ("UniformPassage", "Uniform descent and the first landing distribution"),
     ("FiniteDescent", "Counting late first passages in Lean"),
     ("Rotation", "Finding convergent starts in almost every window"),
     ("Progressions", "Invariant averages on arithmetic progressions"),
@@ -78,7 +79,7 @@ def render(key, work):
     source = f"Collatz{key}.md"
     margin = "0.90" if key in {"CriticalLaw", "FastWindowBarrier"} else "0.89"
     size = "10pt" if key in {"CriticalLaw", "FastCountRefinement", "FourPaths",
-                             "Rotation", "Progressions", "RotationClock"} else "11pt"
+                             "Rotation", "Progressions", "RotationClock", "UniformPassage"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

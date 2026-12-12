@@ -1,0 +1,16 @@
+Complete periods through 15 bits, 65535 words.
+Affine identities, parity permutations, count moments, all splits and fixed-count injection passed.
+Centered discrepancy numerators at n=0, denominator 1, offsets 0..2: [1, 1, 1]
+Centered discrepancy numerators at n=5, denominator 32, offsets 0..2: [19, 32, 32]
+Centered discrepancy numerators at n=10, denominator 1024, offsets 0..2: [380, 852, 979]
+Centered discrepancy numerators at n=15, denominator 32768, offsets 0..2: [9849, 21753, 27179]
+At split 4+6 and count 5, deleting the offset shift would require 81 <= 80.
+4488 count-resolved product bounds (2083 strict), 11628 spacer bounds.
+Separate block counts through 10 bits and exact spacer mass identities through 64 bits passed.
+Numerator tail at n=16 and L=21: 1/65536.
+Square-root means through 16 bits bounded above by 1703587827/1073741824.
+72 truncated second-moment checks at L=3, 3187 words removed overall.
+3212 progression samples, 2412 nonempty, 194400 exact row checks.
+135 nontrivial transfer bounds at strides greater than one.
+t=11, g=1, M=16, maximum TV 17989/98304, one-term bound 34851/98304.
+t=13, g=1, M=8, maximum TV 32565/196608, one-term bound 63891/196608.
