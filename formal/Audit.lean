@@ -1424,6 +1424,54 @@ example : ∀ᶠ D : ℕ in Filter.atTop, ∀ n : ℕ,
 #print axioms Collatz.Carry.Forced.deletions
 #print axioms Collatz.Carry.Forced.Contains.propagate
 
+example {κ c : ℝ} (hk : 1 < κ) (he : Collatz.Carry.entropy κ = Real.log 3) :
+    (∃ j t : ℕ, 0 < j ∧ ∀ᶠ y : ℕ in Filter.atTop, y%3 ≠ 0 →
+      ∃ x : ℕ, x%3 ≠ 0 ∧ Collatz.shortcut^[t] x = y ∧ Collatz.oddInputs t x = j ∧
+        2^t * Collatz.shortcut^[t] x - 3^(Collatz.oddInputs t x)*x < 2^⌊c*j⌋₊) ↔ κ < c :=
+  Collatz.Carry.Forced.threshold hk he
+
+example {κ c : ℝ} (hk : 1 < κ) (he : Collatz.Carry.entropy κ = Real.log 3) (hc : κ < c) :
+    ∀ᶠ j : ℕ in Filter.atTop, ∀ t m : ℕ, ⌊c*j⌋₊ ≤ min t m → ∀ y : ℕ, y%3 ≠ 0 →
+      ∃ x : ℕ, x%3 ≠ 0 ∧ Collatz.shortcut^[t] x = y ∧ Collatz.oddInputs t x = j ∧
+        2^t * Collatz.shortcut^[t] x - 3^(Collatz.oddInputs t x)*x < 2^m :=
+  Collatz.Carry.Forced.sufficient hk he hc
+
+example (j m : ℕ) :
+    Collatz.Carry.Forced.check j m = true ↔
+    ∃ t : ℕ, ∀ᶠ y : ℕ in Filter.atTop, y%3 ≠ 0 →
+      ∃ x : ℕ, x%3 ≠ 0 ∧ Collatz.shortcut^[t] x = y ∧ Collatz.oddInputs t x = j ∧
+        2^t * Collatz.shortcut^[t] x - 3^(Collatz.oddInputs t x)*x < 2^m :=
+  (Collatz.Carry.Forced.check_iff j m).trans (Collatz.Carry.Forced.bits_iff_some_time j m)
+
+#print axioms Collatz.Carry.Forced.from_orbit
+#print axioms Collatz.Carry.Forced.within_iff
+#print axioms Collatz.Carry.Forced.necessary
+#print axioms Collatz.Carry.Forced.table_bound
+#print axioms Collatz.Carry.Forced.sufficient
+#print axioms Collatz.Carry.Forced.threshold
+#print axioms Collatz.Carry.Forced.Test.later
+#print axioms Collatz.Carry.Forced.test_iff_tail
+#print axioms Collatz.Carry.Forced.worst_le_bits
+#print axioms Collatz.Carry.Forced.bits_limit
+#print axioms Collatz.Carry.Forced.bits_iff_some_time
+#print axioms Collatz.Carry.Forced.check_iff
+#print axioms Collatz.Carry.Forced.Near.locate
+#print axioms Collatz.Carry.Forced.propagate
+#print axioms Collatz.Carry.Forced.propagate_checked
+
+open Finset Collatz.Carry Collatz.Carry.Forced in
+open scoped Classical in
+example {N : ℕ} (h : 0 < N) :
+    N < 554 * ((range N).filter fun i => bitsNeeded (i+1) ≤ worst (i+1)+6).card :=
+  six_bits h
+
+#print axioms Collatz.Carry.Forced.first_gap
+#print axioms Collatz.Carry.Forced.cost_step
+#print axioms Collatz.Carry.Forced.controlled
+#print axioms Collatz.Carry.Forced.bits_of_allowance
+#print axioms Collatz.Carry.Forced.six_of_small
+#print axioms Collatz.Carry.Forced.six_bits
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

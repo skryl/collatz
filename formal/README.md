@@ -82,6 +82,10 @@ The [cycle test](Collatz/TraceCycles.lean) gives a quantitative gap when the rec
 
 [Padding](Collatz/ForcedBlocks.lean) gives exact inverse lengths at every target coprime to three. The [scale argument](Collatz/ForcedScale.lean) keeps the lengths independent of the position of the window. [Two inputs](Collatz/ForcedTimes.lean) in every sufficiently long window stay apart through $41.677647\ln D$ shortcut steps and $67.063075\ln D$ ordinary steps. A balanced merger requires more than $25.385428\ln D$ odd inputs. [The deletion lemma](Collatz/ForcedDelete.lean) allows an arbitrary discarded set with a corresponding change in the constants. [Proof guide](../notes/CollatzForcedPaths.md)
 
+## Finite tests of inverse error
+
+[Cutting an orbit](Collatz/ForcedCut.lean) shows that $2^t y-3^j x<2^m$ precludes odd inputs at all positions $i\ge m$. The [upper bound](Collatz/ForcedApprox.lean) works at every sufficiently large odd count $j$ with $m=\lfloor cj\rfloor$ for $c>\kappa$ and all $t\ge m$. The [finite test](Collatz/ForcedTable.lean) checks only $t=m$ and a complete set of unit targets modulo $3^{j+1}$. It is equivalent to existence at some common time on all sufficiently large targets coprime to three. The [remainder calculation](Collatz/ForcedRemainder.lean) and [two successive depths](Collatz/ForcedSix.lean) prove the six-bit bound. [Failure propagates](Collatz/ForcedInterior.lean) onto every unit in an explicit interval for each pair of costs. See the [mathematical statements](../notes/CollatzInverseError.md).
+
 ## Prescribed inverse paths and long stopping times
 
 [CarryTypical](Collatz/CarryTypical.lean) bounds the lower tail of the optimum by counting. [CarryAlmost](Collatz/CarryAlmost.lean) gives almost sure convergence for random starting units with marginals dominated by a constant times uniform. No sampling assumption enters the remaining construction.

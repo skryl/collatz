@@ -10,7 +10,7 @@ namespace Collatz.Carry.Forced
 open Finset Function Filter Topology
 open scoped Classical
 
-private theorem doubles (s x : ℕ) :
+theorem doubles (s x : ℕ) :
     shortcut^[s] (2^s*x) = x ∧ oddInputs s (2^s*x) = 0 := by
   induction s with
   | zero => simp [oddInputs]
@@ -19,7 +19,7 @@ private theorem doubles (s x : ℕ) :
     simpa only [show shortcut (2*(2^s*x)) = 2^s*x by simp [shortcut],
       Nat.mul_mod_right, Nat.add_zero] using ih
 
-private theorem one_odd {x y e : ℕ} (he : 0 < e) (h : 2^e*x = 3*y+1) :
+theorem one_odd {x y e : ℕ} (he : 0 < e) (h : 2^e*x = 3*y+1) :
     shortcut^[e] y = x ∧ oddInputs e y = 1 := by
   cases e with
   | zero => omega
@@ -32,19 +32,21 @@ private theorem one_odd {x y e : ℕ} (he : 0 < e) (h : 2^e*x = 3*y+1) :
     rw [iterate_succ_apply, oddInputs, hs, ho, (doubles e x).1, (doubles e x).2]
     exact ⟨rfl,rfl⟩
 
+theorem unit_double {y : ℕ} (s : ℕ) (hy : y%3 ≠ 0) : (2^s*y)%3 ≠ 0 := by
+  intro he
+  have hp : Nat.Prime 3 := by decide
+  rcases hp.dvd_mul.mp (Nat.dvd_of_mod_eq_zero he) with hd|hd
+  · exact (by decide : ¬ 3 ∣ (2:ℕ)) (hp.dvd_of_dvd_pow hd)
+  · exact hy (Nat.mod_eq_zero_of_dvd hd)
+
 /-- Unused time in an inverse word is filled by inverse doublings.
 These keep the new starting value coprime to three. -/
 theorem padded {r s y : ℕ} (h : Within r s y) :
     ∃ x : ℕ, x%3 ≠ 0 ∧ shortcut^[s] x = y ∧ oddInputs s x = r := by
   induction r generalizing s y with
   | zero =>
-    refine ⟨2^s*y, ?_, doubles s y⟩
-    have hu : y%3 ≠ 0 := h
-    intro he
-    have hp : Nat.Prime 3 := by decide
-    rcases hp.dvd_mul.mp (Nat.dvd_of_mod_eq_zero he) with hd|hd
-    · exact (by decide : ¬ 3 ∣ (2:ℕ)) (hp.dvd_of_dvd_pow hd)
-    · exact hu (Nat.mod_eq_zero_of_dvd hd)
+    exact ⟨2^s*y, unit_double s h, doubles s y⟩
+
   | succ r ih =>
     obtain ⟨e,z,he,hs,hz,ht⟩ := h
     obtain ⟨x,hx,h₁,h₂⟩ := ih ht

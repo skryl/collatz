@@ -44,6 +44,9 @@ check:
 	$(PYTHON) checks/verify_clock_pairs.py
 	$(PYTHON) checks/verify_records.py
 	$(PYTHON) checks/verify_carries.py
+	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \
+	  $(CXX) -std=c++17 -O2 checks/verify_inverse_error.cpp -o "$$binary"; \
+	  "$$binary" 12
 	$(PYTHON) checks/verify_finite_slope.py
 	$(PYTHON) checks/verify_carry_return.py
 	$(PYTHON) checks/verify_long_clocks.py
@@ -66,6 +69,13 @@ check:
 	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \
 	  $(CXX) -std=c++17 -O2 checks/verify_capacity_lower.cpp -o "$$binary"; \
 	  "$$binary"
+
+.PHONY: check-inverse-error
+check-inverse-error:
+	@set -eu; binary=$$(mktemp); report=$$(mktemp); trap 'rm -f "$$binary" "$$report"' EXIT; \
+	  $(CXX) -std=c++17 -O3 checks/verify_inverse_error.cpp -o "$$binary"; \
+	  "$$binary" 18 > "$$report"; \
+	  diff -u checks/results/inverse_error.txt "$$report"; cat "$$report"
 
 .PHONY: check-passage
 check-passage:
