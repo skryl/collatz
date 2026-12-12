@@ -1,0 +1,29 @@
+Checking ClockLift
+Checking ParityInterceptMean
+Checking ThresholdProjection
+24-step sum of minima: 137770404
+14-step minimum of max sums: 167584
+Powers of 3 checked: 4096
+First minimizing stride: 6675
+Additive improvement: 8458903/4194304
+chained stages: 47
+constructed long passages: 4
+helper outside ordinary window: 657
+helper trials: 8303
+landed exactly at threshold: 432
+largest anchor bit length: 1027
+largest endpoint excess: 54
+longest elapsed time: 1814
+maximal nonzero floor remainder: 10168
+ordinary trials: 61827
+strictly positive endpoint excess: 63778
+zero elapsed steps: 1608
+zero initial floor remainder: 13146
+Maximum two-step weight: 82.827065795 at residue 2 mod 27
+Certified exponent < 17989/100000 < 1799/10000
+k=10  ratio=77/76  gap=(19/16, 77/64)  mesh=3176  refinements=0  tree_calls=62  forward_checks=16383
+k=20  ratio=213597/212992  gap=(1040/729, 1465/1024)  mesh=26358  refinements=0  tree_calls=846  forward_checks=4249
+k=30  ratio=4814474416803/4810363371520  gap=(587202560/387420489, 12427/8192)  mesh=73232  refinements=0  tree_calls=10101  forward_checks=1358
+k=40  ratio=9480321/9478144  gap=(1157/648, 117041/65536)  mesh=136737  refinements=10  tree_calls=108406  forward_checks=430
+k=50  ratio=3093552604665/3093450194944  gap=(755236864/387420489, 7985/4096)  mesh=214484  refinements=74  tree_calls=3351939  forward_checks=67
+Elapsed: 4.76 s

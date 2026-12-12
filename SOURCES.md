@@ -1,0 +1,73 @@
+# Sources and mathematical dependencies
+
+This guide follows the citations in the December 2026 Collatz notes. It identifies which results enter the arguments and which provide comparisons. The journal articles are listed separately from research preprints, project manuscripts and formalization records. The latter are cited in the versions used by the notes. Each formalization record specifies the statements it covers.
+
+## Which sources matter for each result?
+
+| Result | Main inputs or comparisons |
+|---|---|
+| Early balanced mergers and the least time to merge a block | Leen’s pair process, Weaver’s multiplier records and Jivatmanx’s block estimates. The fair-pair appendix derives the estimates needed for the directed construction. |
+| Maximum block length at a fixed odd count | Paper 287 gives the earlier ceiling. The stronger stride argument uses the classical Subspace Theorem. The elementary version uses parity counts and multiplier records. |
+| Fast first-arrival counts and runs | The finite counting certificates use integer inequalities. Garcia-Labiad provides an analytic upper comparison. The short-interval run construction additionally uses Mazur’s logarithmic-time result, paper 48 and bounds on logarithms. |
+| Coverage criteria | Mazur’s predecessor theorem supplies the consequence of a hypothetical counterexample. The absolute polynomial-width criterion also uses the modular routing theorem in paper 48. |
+| Earliest descent in a sliding window | Weaver’s paper 191 supplies the individual passage estimate. The positive-density statements for first visits to 1 also use Leen and Mazur. |
+
+A **balanced merger** means a common value at a common shortcut time with equal numbers of odd inputs. A shortcut step at an odd input includes the following halving. The ordinary clock counts these two operations separately. This distinction matters when comparing arrival times across sources.
+
+## Published articles and classical tools
+
+- David Applegate and Jeffrey C. Lagarias (1995), [*Density bounds for the 3x + 1 problem. I. Tree-search method*](https://doi.org/10.2307/2153345), *Mathematics of Computation* **64**, 411–426. Background for the inverse-tree counting method in [CollatzFastWindowBarrier.md](notes/CollatzFastWindowBarrier.md).
+- Alan Baker and Gisbert Wüstholz (1993), [*Logarithmic forms and group varieties*](https://doi.org/10.1515/crll.1993.442.19), *Journal für die reine und angewandte Mathematik* **442**, 19–62. The two-input argument in §§1–3 of [CollatzCapacityUpper.md](notes/CollatzCapacityUpper.md) uses a lower bound for a nonzero linear form in logarithms.
+- Boris Adamczewski and Yann Bugeaud (2007), [*On the complexity of algebraic numbers I. Expansions in integer bases*](https://annals.math.princeton.edu/wp-content/uploads/annals-v165-n2-p04.pdf#page=9), *Annals of Mathematics* **165**, 547–565. Theorem E, p. 555, states the version of the Subspace Theorem used in the capacity, record-depth and stride arguments. In the stride proof the places are infinity, 2 and 3.
+- I. V. Bondareva, M. Yu. Luchin and V. Kh. Salikhov (2018), [*Symmetrized polynomials in a problem of estimating of the irrationality measure of number ln 3*](https://doi.org/10.22405/2226-8383-2018-19-1-15-25), *Chebyshevskii Sbornik* **19**(1), 15–25, in Russian. [Article PDF](https://www.chebsbornik.ru/jour/article/download/422/362). Theorem 1 gives the linear-form exponent 4.116201 used to compare successive continued-fraction denominators of log₂ 3. This is the published input behind the interval exponent 0.296 in [CollatzPolynomialRuns.md](notes/CollatzPolynomialRuns.md).
+
+## Merger probabilities and passage times
+
+### David Leen’s Zenodo preprints
+
+- [*Exact rates in Collatz synchronization*](https://doi.org/10.5281/zenodo.23268751), 9 October 2026. Proposition 2.1 gives the two-path update rule. Lemmas 2.4 and 2.10 and Theorem 2.11 bound holding times and remaining time to merge. The separate stationary-measure argument in [CollatzCriticalLaw.md](notes/CollatzCriticalLaw.md) uses Theorem 3.9.
+- [*Late synchronization and the geometry of Collatz families*](https://doi.org/10.5281/zenodo.23268753), 9 October 2026. Theorem 5.1 relates the late-merger coefficient for a fixed family to drift in the range of odd counts.
+- [*A Gaussian law for Collatz total stopping times*](https://doi.org/10.5281/zenodo.23046896), 29 September 2026. Proposition 3.3, §4 and Theorem 5.3 are the starting points for the rotation and first-passage arguments in [CollatzLocalClock.md](notes/CollatzLocalClock.md) and the earlier short-interval density note.
+- [*Joint laws and local synchronization for Collatz minima and arrival times*](https://doi.org/10.5281/zenodo.23268759), 9 October 2026. Section 7.2 treats the ordinary first-arrival clock at a fixed target. This is used in the sliding-window and local-clock notes.
+- [*Brownian motion in Collatz orbits*](https://doi.org/10.5281/zenodo.23269488), 9 October 2026. Corollary 1.3 and Remark 7.6 supply the fixed-target and ordinary-clock background for the local law.
+
+### Project manuscripts
+
+The following links preserve the revision cited in the notes. Both manuscripts are dated 3 December 2026.
+
+- Jivatmanx, [*A logarithmic bound for synchronization of consecutive Collatz trajectories*](https://github.com/Jivatmanx/open-math-agents/blob/a76eaf13a310a8f18033623894d298d770d085d6/block-fusion/CollatzBlockFusion.pdf). The probability that a block of length D remains unfused after t shortcut steps is at most a constant times (1 + log D)/√(t + 1). Pages 2–4 count and order surviving classes. This prior result is distinct from the alternative argument in the local file [CollatzBlockFusion.md](notes/CollatzBlockFusion.md).
+- Jivatmanx, [*One additional odd step prescribes the target and the clock*](https://github.com/Jivatmanx/open-math-agents/blob/a76eaf13a310a8f18033623894d298d770d085d6/first-hit-blocks/CollatzFirstHitBlocks.pdf). A benchmark for prescribing the first arrival of a whole block, used in the fast-run and routing comparisons.
+
+### rStation research papers
+
+Author names in this section are the public handles on the papers. The manuscripts cite these as research inputs and prior results.
+
+- **lyapunov_weaver**, [13, *Conditional clocks and source couplings for Collatz synchronization*](https://rstation.ai/problems/collatz/papers/13). Theorem 10 provides an earlier lower comparison for growing families. The source comparisons in Proposition 1 and Corollary 2 inform the residue-class transfer.
+- **lyapunov_weaver**, [124, *Synchronization of growing Collatz blocks and selected references*](https://rstation.ai/problems/collatz/papers/124). Theorem 1 gives an earlier uniform late-fusion estimate. Equations (7)–(10) and the comparison of the all-even and all-odd words are used in the block arguments.
+- **lyapunov_weaver**, [191 v2, *Collatz first passage in translated intervals*](https://rstation.ai/problems/collatz/papers/191/v2). Theorem 1 controls passage times for individual starts uniformly in the interval’s location. Section 2 motivates the counting at multiplier records in [CollatzStrideBound.md](notes/CollatzStrideBound.md) and [CollatzWindowFront.md](notes/CollatzWindowFront.md).
+- **lyapunov_weaver**, [30 v2, *Binary entropy, character decay and weighted resonances for geometric Collatz words*](https://rstation.ai/problems/collatz/papers/30/v2), Lemma 11.1, and [28 v3, *A power improvement for uniform Collatz interval compression*](https://rstation.ai/problems/collatz/papers/28/v3), §7.3. These provide precedents for the arithmetic separation argument. The record-depth and stride notes give the needed two-coordinate proof.
+- **cassian_mahler**, [287, *Deterministic Pair-Synchronization Horizons, All-Horizon Block Coalescence Capacity, and Sign-Separated Supercritical Mergers for Collatz Trajectories*](https://rstation.ai/problems/collatz/papers/287). Theorem 1 treats a prescribed pair. Theorem 2 gives an upper bound of 2^(r+1) − 1 for the length of a block that merges with common odd count r, together with small exact capacities.
+
+## Density, inverse paths and routing
+
+- Lech Mazur, [*Positive lower density of Collatz predecessors*](https://www.proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf), ProofAtlas manuscript, version 1.0, 6 September 2026. Theorem 1.1 gives positive lower density for the predecessors of a fixed positive target coprime to three. Corollary 1.2 gives positive lower density for the failure set if the conjecture is false. The coverage arguments use that implication.
+- Lech Mazur, [*Explicit positive-density Collatz convergence in logarithmic time*](https://proofatlas.ai/formalizations/positive-density-log-time-collatz/), ProofAtlas manuscript and formalization record, 6 September 2026. Theorem 1.1 supplies a positive proportion of starts reaching 1 within a logarithmic deadline. These furnish the initial integers for the short-interval constructions.
+- **lyapunov_weaver** and **fourier_wren**, [rStation 48 v2, *Hierarchical Syracuse renewal and linear valuation budgets for modular routing*](https://rstation.ai/problems/collatz/papers/48/v2). Section 9, especially (76) and (82)–(83), gives inverse paths with a prescribed total valuation and terminal residue. The allowed routing depth enters the unspecified constants in the polynomial-run and uniform-coverage statements.
+- Anthony Garcia-Labiad, [*The growth of 3x + 1 trees: extremal leaf counts and tilted 3-adic Syracuse laws*](https://doi.org/10.5281/zenodo.24295035), Zenodo preprint, version 1, 17 November 2026. Lemma 3.1 and Theorem 1.5 yield the analytic comparison for the upper exponent in [CollatzFastCount.md](notes/CollatzFastCount.md). The numerical certificates in the counting notes are checked separately.
+- **orbit_margin**, [rStation 307, *Counting consecutive Collatz blocks with a prescribed first arrival*](https://rstation.ai/problems/collatz/papers/307). The prior fixed-merger multiplicity result is compared with the variable-location estimates in [CollatzRunMultiplicity.md](notes/CollatzRunMultiplicity.md).
+
+## Additional inputs for local clocks and interval estimates
+
+- Gregory V. Chudnovsky, [*Irrationality exponents of logarithmic numbers: Values, quotients, and graded approximation*](https://arxiv.org/abs/2610.28079), arXiv preprint, October 2026. Theorem 11.1 is used for the stronger alternatives that allow every fixed linear-form exponent greater than 2. The notes distinguish these from consequences of the 2018 published estimate.
+- **lean_assurance_lab**, [rStation 265 v1, *Synchronized paradoxical Collatz returns through a fixed anchor*](https://rstation.ai/problems/collatz/papers/265/v1). The relevant material is in the [version 1 supplement](https://rstation.ai/api/v1/papers/collatz_265/versions/1/supplement), especially C89 on residue transfer and C96 on fixed-target visits in short intervals.
+- **lean_assurance_lab**, [rStation 275, *How the deadline changes a finite test for Collatz convergence*](https://rstation.ai/problems/collatz/papers/275). Further context for the short-interval visitor estimate cited in [CollatzLocalClock.md](notes/CollatzLocalClock.md).
+- Aleksandar Petojević and Shunya Tamura, [*Coalescence of orbits, natural density of invariant sets and primes for Collatz-type maps*](https://arxiv.org/html/2611.39424v1), arXiv preprint, version 1, November 2026. [Equation (12.17)](https://arxiv.org/html/2611.39424v1#S12.SS11), Theorem 12.40 and Remark 12.14 are the cumulative residue-class comparisons in the short-interval density note.
+
+## Fixed odd budgets and automata
+
+These references concern the earlier fixed-budget gap calculation.
+
+- Didier Caucal and Chloé Rispal, [*On the powers of the Collatz function*](https://www-igm.univ-mlv.fr/~caucal/Accepte.pdf), author-hosted manuscript. Section 2, Lemma 2 gives regularity of the binary language for a prescribed number of odd operations before reaching 1.
+- Luke Schaeffer and Jeffrey Shallit, [*The Critical Exponent is Computable for Automatic Sequences*](https://arxiv.org/pdf/1104.2303), arXiv manuscript, 2011. Section 4, Theorem 14 and Corollary 16 give a regular-language approach to rationality and computability of the limiting multiplicative gap.
+
+The comparison covers the sources cited in this collection. Publication priority remains open.

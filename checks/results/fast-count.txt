@@ -1,0 +1,19 @@
+upper z=96349/100000, r=589941/5000000: verified 13122 lifted unit residues
+lower z=3011/3125, r=29470987/250000000: verified 13122 lifted unit residues
+upper z=19271/20000, r=2944491/25000000: verified 13122 lifted unit residues
+lower z=48179/50000, r=23535081/200000000: verified 13122 lifted unit residues
+upper z=96361/100000, r=1469639/12500000: verified 13122 lifted unit residues
+upper z=139/200, r=37/20: verified 354294 lifted unit residues
+Verified tails and exponents using only rational comparisons
+Lower exponent, rounded: 0.17830184849
+Lower exponent with smaller reserve, rounded: 0.17830185025
+Upper exponent, rounded: 0.17830192562
+upper z=48176803/50000000, r=1367397739060818/11605021736504045: verified 118098 lifted unit residues
+lower z=48177143/50000000, r=195306108705306/1657883648316035: verified 118098 lifted unit residues
+upper z=48177483/50000000, r=455629246354966/3868449780358815: verified 118098 lifted unit residues
+lower z=48177823/50000000, r=1366632760933062/11605513145096645: verified 118098 lifted unit residues
+upper z=48178163/50000000, r=1366377739068978/11605676950272845: verified 118098 lifted unit residues
+Verified refined tails and exponents using only rational comparisons
+Refined lower exponent, rounded: 0.178301913516
+Refined lower with smaller reserve, rounded: 0.178301915281
+Refined upper exponent, rounded: 0.178301919206

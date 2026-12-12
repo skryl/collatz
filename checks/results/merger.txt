@@ -1,0 +1,21 @@
+Numerical merger margins passed using rational bounds.
+Entropy root and strict exponent below 0.70 certified.
+Both stride estimates, deadlines, and sparse deletion margins passed.
+Directed merger constants passed, including the time 62 and count 33 coefficients.
+shortcut time | maximum block length | successful anchors for D = 2,3,4,8,16,32
+1  1  0  0  0  0  0  0
+2  1  0  0  0  0  0  0
+3  2  1  0  0  0  0  0
+4  2  3  0  0  0  0  0
+5  3  8  1  0  0  0  0
+6  3  18  3  0  0  0  0
+7  3  39  8  0  0  0  0
+8  5  82  20  2  0  0  0
+9  5  170  45  6  0  0  0
+10  5  351  100  17  0  0  0
+11  6  721  220  46  0  0  0
+12  6  1476  475  114  0  0  0
+13  7  3012  1015  271  0  0  0
+14  7  6130  2150  628  0  0  0
+15  9  12450  4516  1416  6  0  0
+16  11  25241  9422  3131  27  0  0

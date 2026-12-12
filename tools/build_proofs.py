@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Build both Collatz reports with Pandoc, XeLaTeX and PyMuPDF.
+
+From the repository root run: python3 tools/build_proofs.py
+All intermediate papers are built in a temporary directory.
+"""
+
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import os
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+from urllib.parse import quote, unquote, urlsplit
+
+try:
+    import pymupdf as pdf
+except ImportError:
+    raise SystemExit("Install PyMuPDF with python3 -m pip install 'PyMuPDF>=1.24.3'")
+
+ROOT = Path(__file__).resolve().parents[1]
+NOTES = ROOT / "notes"
+BLOB = "https://github.com/skryl/collatz/blob/main/"
+DATE = "12 December 2026"
+TITLE = "Collatz blocks and the coverage problem"
+
+# Each key completes notes/Collatz<key>.md. Order also sets the bookmarks.
+PAPERS = [
+    ("Progress", "Results and the open question"),
+    ("DirectedMerger", "A faster construction for balanced mergers"),
+    ("FourLevels", "Four successive decreases of the odd-count gap"),
+    ("StrideBound", "Bounds for every interval and after sparse deletions"),
+    ("FusionProbability", "The probability of an early merger"),
+    ("FairPairProof", "Elementary pair and block estimates"),
+    ("UniformCoverage", "When coverage by convergent starts would suffice"),
+    ("PolynomialRuns", "Polynomial-length runs sharing a first arrival"),
+    ("FastCountRefinement", "A tighter count for a common arrival time"),
+    ("FastCount", "Counting starts with an early arrival"),
+    ("WindowFront", "Earliest descent in a sliding window"),
+    ("CriticalLaw", "The conditional law of the merger time"),
+    ("AdjacentDenominator", "Two successive continued-fraction denominators"),
+    ("PowerWindowRefinement", "A mean-square estimate for locating runs"),
+    ("ExplicitPowerWindows", "An explicit estimate for locating runs"),
+    ("PowerWindows", "The initial estimate for locating runs"),
+    ("RecordDepth", "An earlier bound using multiplier records"),
+    ("CapacityUpper", "The initial upper bound on block length"),
+    ("CriticalCoverage", "Coverage at the critical width"),
+    ("RoutedFastRuns", "A common clock by inverse routing"),
+    ("FastRunBounds", "The earlier construction of long runs"),
+    ("FastWindowBarrier", "An earlier exclusion of fast starts in short windows"),
+]
+SECTIONS = {
+    "Progress": "RESULTS AND MERGER BOUNDS",
+    "UniformCoverage": "COVERAGE, FIRST ARRIVALS AND PROBABILITIES",
+    "AdjacentDenominator": "LOCATING THE RUNS",
+    "RecordDepth": "EARLIER ESTIMATES AND SUPPORTING ARGUMENTS",
+}
+TEAL = (0.01, 0.34, 0.34)
+INK = (0.09, 0.16, 0.22)
+MUTED = (0.30, 0.39, 0.44)
+LIGHT = (0.80, 0.85, 0.86)
+
+
+def render(key, work):
+    """Retain the typography of the source edition, including compact papers."""
+    source = f"Collatz{key}.md"
+    margin = "0.90" if key in {"CriticalLaw", "FastWindowBarrier"} else "0.89"
+    size = "10pt" if key in {"CriticalLaw", "FastCountRefinement"} else "11pt"
+    target = work / f"{key}.pdf"
+    command = [
+        "pandoc", source, "-f", "markdown+tex_math_single_backslash",
+        "--pdf-engine=xelatex", "-V", "papersize=letter",
+        "-V", f"geometry:margin={margin}in", "-V", f"fontsize={size}",
+        "-V", "colorlinks=true", "-V", "urlcolor=teal", "-V", "linkcolor=teal",
+        "-o", str(target),
+    ]
+    subprocess.run(command, cwd=NOTES, check=True)
+    return target
+
+
+def jump(page, rect, destination, point=None):
+    page.insert_link({
+        "kind": pdf.LINK_GOTO, "from": rect, "page": destination,
+        "to": pdf.Point(0, 0) if point is None else point, "zoom": 0,
+    })
+
+
+def restore_link(page, link, start, chapters):
+    """Resolve relative targets from notes/, never from the temporary PDFs."""
+    rect = link["from"]
+    if link["kind"] == pdf.LINK_GOTO and link["page"] >= 0:
+        jump(page, rect, start + link["page"], link.get("to"))
+        return
+    href = link.get("uri") or link.get("file")
+    if not href:
+        raise ValueError(f"Unsupported PDF link: {link}")
+    parsed = urlsplit(href)
+    if parsed.scheme in {"http", "https"}:
+        uri = href
+    else:
+        if parsed.scheme not in {"", "file"} or parsed.netloc:
+            raise ValueError(f"Unsupported link: {href}")
+        target = (NOTES / unquote(parsed.path)).resolve()
+        relative = target.relative_to(ROOT)
+        if target in chapters:
+            jump(page, rect, chapters[target])
+            return
+        if not target.is_file():
+            raise FileNotFoundError(f"Missing repository link: {relative}")
+        uri = BLOB + quote(relative.as_posix())
+        if parsed.fragment:
+            uri += "#" + parsed.fragment
+    page.insert_link({"kind": pdf.LINK_URI, "from": rect, "uri": uri})
+
+
+def heading(page, title, guide):
+    page.insert_text((64, 33), "COLLATZ     /     " + title.upper(),
+                     fontname="hebo", fontsize=7.6, color=TEAL)
+    page.insert_textbox((502, 24, 548, 40), f"{page.number + 1:02d}",
+                        fontsize=9, fontname="hebo", align=2, color=INK)
+    page.draw_line((64, 43), (548, 43), width=0.42, color=LIGHT)
+    jump(page, pdf.Rect(62, 20, 550, 43), guide)
+
+
+def draw_guide(page, starts):
+    page.insert_text((64, 53), "RESEARCH NOTES      /      " + DATE.upper(),
+                     fontname="hebo", fontsize=8, color=TEAL)
+    page.insert_text((64, 91), "Guide to the proofs", fontname="tibo", fontsize=26, color=INK)
+    page.insert_text((64, 113), "Select a title or use the bookmarks. "
+                     "The upper page number is for the collection.", fontsize=10, color=MUTED)
+    page.insert_text((64, 127), "The lower number is local to each note. "
+                     "The repository includes the checkers.", fontsize=10, color=MUTED)
+    y = 148
+    for number, ((key, title), dest) in enumerate(zip(PAPERS, starts), 1):
+        if key in SECTIONS:
+            page.insert_text((64, y + 17), SECTIONS[key], fontsize=8.3,
+                             fontname="hebo", color=TEAL)
+            page.draw_line((64, y + 24), (548, y + 24), width=0.5, color=LIGHT)
+            y += 29
+        y += 19
+        page.insert_text((64, y), f"{number:02d}", fontsize=8.5, fontname="hebo", color=MUTED)
+        page.insert_text((88, y), title, fontsize=10.6, color=INK)
+        text = str(dest + 1)
+        width = pdf.get_text_length(text, fontname="hebo", fontsize=9)
+        page.insert_text((548 - width, y), text, fontsize=9, fontname="hebo", color=TEAL)
+        jump(page, pdf.Rect(62, y - 12, 550, y + 4), dest)
+    page.insert_text((64, 739), "The final section preserves earlier versions. "
+                     "The first two pages give the strongest bounds.",
+                     fontsize=9, fontname="heit", color=MUTED)
+    page.insert_text((535, 739), str(page.number + 1), fontsize=9, color=INK)
+
+
+def verify(path, page_count, toc, guide, starts):
+    """Check the saved PDF, including guide destinations and text boundaries."""
+    with pdf.open(path) as doc:
+        if len(doc) != page_count or doc.get_toc() != toc:
+            raise ValueError(f"Incorrect pagination or bookmarks in {path.name}")
+        if guide is not None:
+            if [link.get("page") for link in doc[guide].get_links()] != starts:
+                raise ValueError("The guide does not link to the expected chapter starts")
+        count = 0
+        for page in doc:
+            text = page.get_text()
+            if len(text) < 60 or "\ufffd" in text:
+                raise ValueError(f"Missing or unreadable text on page {page.number + 1}")
+            safe = pdf.Rect(12, 12, page.rect.width - 12, page.rect.height - 12)
+            for block in page.get_text("blocks"):
+                if not safe.contains(pdf.Rect(block[:4])):
+                    raise ValueError(f"Text near the page edge on page {page.number + 1}: {block}")
+            for link in page.get_links():
+                count += 1
+                if link["kind"] == pdf.LINK_GOTO and 0 <= link["page"] < len(doc):
+                    continue
+                if link["kind"] == pdf.LINK_URI and link["uri"].startswith(("http:", "https:")):
+                    continue
+                raise ValueError(f"Unresolved link on page {page.number + 1}: {link}")
+        print(f"{path.name}: {len(doc)} pages, {count} links, {len(toc)} bookmarks")
+
+
+def assemble(paths, output, collection):
+    """Add the guide only in the collection. Standalone references open on GitHub."""
+    chapters, starts, toc, pending = {}, [], [], []
+    guide = None
+    with pdf.open() as doc:
+        doc.set_metadata({
+            "title": TITLE,
+            "subject": f"Balanced mergers and first arrivals, {DATE}",
+            "keywords": "Collatz, stopping times, synchronization, coverage",
+        })
+        for (key, title), path in zip(PAPERS, paths):
+            if collection and len(starts) == 1:
+                guide = len(doc)
+                doc.new_page(width=612, height=792)
+                toc.append([1, "Guide to the proofs", guide + 1])
+            start = len(doc)
+            starts.append(start)
+            if collection:
+                chapters[NOTES / f"Collatz{key}.md"] = start
+                toc.append([1, title, start + 1])
+            with pdf.open(path) as src:
+                for page in src:
+                    for link in page.get_links():
+                        pending.append((start + page.number, link, start))
+                doc.insert_pdf(src, links=False)
+        # All page numbers must be known before inserting cross-paper links.
+        if collection:
+            draw_guide(doc[guide], starts)
+            for (_, title), lo, hi in zip(PAPERS, starts, starts[1:] + [len(doc)]):
+                for index in range(lo, hi):
+                    if index != guide:
+                        heading(doc[index], title, guide)
+            doc.set_toc(toc)
+        for index, link, source_start in pending:
+            restore_link(doc[index], link, source_start, chapters)
+        page_count = len(doc)
+        doc.save(output, garbage=4, deflate=True)
+    verify(output, page_count, toc, guide, starts)
+
+
+def build(reports):
+    for program in ("pandoc", "xelatex"):
+        if not shutil.which(program):
+            raise SystemExit(f"{program} is required but not on PATH")
+    with TemporaryDirectory(prefix="collatz-proofs-") as temp:
+        work = Path(temp)
+        # Only the external Pandoc processes run concurrently. PyMuPDF runs serially.
+        with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+            paths = list(pool.map(lambda paper: render(paper[0], work), PAPERS))
+        summary = work / "CollatzProgress.pdf"
+        collection = work / "CollatzCollectedProofs.pdf"
+        assemble(paths[:1], summary, collection=False)
+        assemble(paths, collection, collection=True)
+        reports.mkdir(parents=True, exist_ok=True)
+        for report in (summary, collection):
+            shutil.copyfile(report, reports / report.name)
+
+
+if __name__ == "__main__":
+    build(ROOT / "reports")
