@@ -45,21 +45,21 @@ At [ternary cuts](CollatzCleanRuns.md) of depth $1\le a\le A$ and odd count $a+u
 
 [Add three positive starts](CollatzAdditive.md) to a prescribed $N$. Put $x=1+\lfloor\log_2(N+1)\rfloor$ and $c=3/(2-\log_2 3)$. The fraction reaching 1 by $cx$ ordinary steps on the first two coordinates and missing by $7.23x$ on the third tends to $(h/2)^2(1-h)$. Vanishing along a subsequence is equivalent to Collatz.
 
-On paper [two early starts](CollatzClockPairs.md) suffice to represent every large sum. The disagreement rate for ultimate success at $n,5n$ or $n,N-n$ tends to $2h(1-h)$ even under [parity selection](CollatzPrefixPatterns.md) of positive density using a fixed fraction below one of the low bits. A [sparse Fourier test](CollatzSpectrum.md) also suffices.
+[Two early starts](CollatzClockPairs.md) also suffice on paper. Ultimate outcomes at $n,5n$ or $n,N-n$ disagree at rate $2h(1-h)$ even under [parity selection](CollatzPrefixPatterns.md). See also the [Fourier test](CollatzSpectrum.md).
 
 ## What a local search can detect
 
-At widths $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, the [variance](CollatzLocalFractions.md) of the fraction reaching 1 within a window tends to
+At $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, almost every interval has [sharp agreement bounds](CollatzTranslationPowers.md) for all shifts up to $D$ at once. The [variance](CollatzLocalFractions.md) of its success fraction tends to
 $$
                 h(1-h)\frac2\pi\arcsin\sqrt{1-\lambda}.
 $$
-For $a=\log_2D\to\infty$ and $a=o(\sqrt x)$, if $h<1$, seeing [both outcomes](CollatzShortWindows.md) has probability of order $a/\sqrt x$. Seeing a [fraction between one quarter and three quarters](CollatzShortMoments.md) has smaller order $\sqrt{a/x}$. At width 16, [10,307 mixed patterns](CollatzPatterns.md) up to exchanging the outcomes would each occur with positive leading coefficient. Lean rules out `010010` at any position.
+If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](CollatzShortWindows.md) occur with probability of order $a/\sqrt x$, a [roughly even split](CollatzShortMoments.md) with order $\sqrt{a/x}$. Width 16 allows [10,307 mixed patterns](CollatzPatterns.md) up to exchanging outcomes. Lean excludes `010010`.
 
 ## First visits, descent and mergers
 
 By [Lean's Gaussian law](CollatzGaussianClocks.md), the limiting fraction reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps is $h$ times the centered normal CDF at $t$ with variance $(1+\alpha)^2/(4d^3)$. At critical or shorter widths, misses vanish iff Collatz holds and $t\to+\infty$. See the [finite-time profile](CollatzWindowProfile.md) and [short-window gain](CollatzShortDeadlines.md), which persists even if $h=1$.
 
-[Lean proves](CollatzTranslatedBarrier.md) that at most $KXB^{-0.0503155}$ starts through $X$ miss $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps, with one constant for all $B,X\ge1$. The [paper bound](CollatzDeadline.md) improves the exponent to $0.06961$ and controls the first landing site. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between $8.63768\log_2D$ and $\lceil62\log D\rceil$ on paper. See the [stride bound](CollatzStrideBound.md), [construction](CollatzDirectedMerger.md) and [first arrivals](CollatzRotationClock.md).
+[Lean](CollatzTranslatedBarrier.md) bounds the number through $X$ missing $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps by $KXB^{-0.0503155}$ for all $B,X\ge1$. On paper the [exponent](CollatzDeadline.md) reaches $0.06961$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$8.63768\log_2D$](CollatzStrideBound.md) and [$\lceil62\log D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
 
 The [Lean audit](../formal/Audit.lean) checks the statements and dependencies of the formal results. The critical profile, supercritical rate, local variance and merger time estimates are paper arguments. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
@@ -281,3 +281,13 @@ The [smooth curve law](CollatzCurves.md) gives independent random limiting frequ
 [Conditioning on digits](CollatzPrefixPatterns.md) preserves the limiting disagreement even after a selection of positive proportion based on any fixed fraction below one of the initial shortcut parities. This statement concerns eventual success. At an ordinary deadline $cx+t\sqrt x$, revealing $\gamma x$ low bits gives a random change in success frequency described in [the two-summand proof](CollatzClockPairs.md). This proof covers complete critical windows with deadlines. For finite normalized thresholds the limiting conditional hit probability is strictly between zero and one almost surely, even if Collatz holds. Thus testing all such patterns on a positive fraction of residues cannot remove the deadline effect.
 
 On the spectral side a nonconstant label would force the [Walsh sample](CollatzWalsh.md) to converge after rescaling to a random union of intervals obtained from Brownian zeros. The [ordinary spectrum](CollatzSpectrum.md) detects the power of three in accurate dyadic frequency approximants. The explicit short list in (5) there must carry a positive fraction of the squared Fourier mass. The Lean bound on individual coefficients is $o(X)$, which does not yet control that growing list.
+
+## Sharp agreement in almost every interval
+
+[Plan 029](../plans/029-translation-patterns-at-all-powers.md) extends the range $\lambda\le d$ to every fixed $0<\lambda<1$. The [proof](CollatzTranslationPowers.md) has two steps. [A count estimate](CollatzCountReset.md) allows the odd counts at translated starts to remain dependent. The comparison with independent Gaussian increments is used backwards once all coordinates can be tested against the same function.
+
+For $H=X^{\lambda+o(1)}$ consider the interval of length $H$ at a random anchor $M\in[X,2X)$. Choose a class of first-landing records, and let $p$ be its local fraction. For any fixed positive integer $m$, the least local fraction with all $m$ shifted starts in that class tends to $p^m$ in mean absolute error. The minimum runs over all distinct offsets in $[0,H)$ with one offset zero. Both the list and the class can be chosen **after seeing the interval**. A record can include the landing site in $[1,R]$ and both exact elapsed costs, with $R\le X^{1-\lambda-\epsilon}$ for fixed $\epsilon>0$. The empirical distributions of the complete records change by vanishing total variation in mean under all shifts $O(H)$ at once.
+
+For nonresonant slopes the [grouped comparison](CollatzGroupedClocks.md) treats a whole translated list as one variable. The product error is uniform over choices of a separate test for each list. For a growing alphabet this controls product events. It leaves the total variation distance of the joint laws on that product alphabet unresolved.
+
+In particular the maximum disagreement formula in the preceding section holds for every fixed $\lambda<1$. Under a counterexample both the success and failure classes would contain all fixed-length patterns of prescribed offsets in almost every power interval. The argument gives a lower bound for each monochromatic configuration of fixed size. The upper bound on the frequency of fully missed critical windows remains open.

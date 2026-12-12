@@ -49,18 +49,18 @@ At [ternary cuts](CollatzCleanRuns.md) of depth $1\le a\le A$ and odd count $a+u
 
 [Add three positive starts](CollatzAdditive.md) to a prescribed $N$. Put $x=1+\lfloor\log_2(N+1)\rfloor$ and $c=3/(2-\log_2 3)$. The fraction reaching 1 by $cx$ ordinary steps on the first two coordinates and missing by $7.23x$ on the third tends to $(h/2)^2(1-h)$. Vanishing along a subsequence is equivalent to Collatz.
 
-On paper [two early starts](CollatzClockPairs.md) suffice to represent every large sum. The disagreement rate for ultimate success at $n,5n$ or $n,N-n$ tends to $2h(1-h)$ even under [parity selection](CollatzPrefixPatterns.md) of positive density using a fixed fraction below one of the low bits. A [sparse Fourier test](CollatzSpectrum.md) also suffices.
+[Two early starts](CollatzClockPairs.md) also suffice on paper. Ultimate outcomes at $n,5n$ or $n,N-n$ disagree at rate $2h(1-h)$ even under [parity selection](CollatzPrefixPatterns.md). See also the [Fourier test](CollatzSpectrum.md).
 
 ## What a local search can detect
 
-At widths $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, the [variance](CollatzLocalFractions.md) of the fraction reaching 1 within a window tends to
+At $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, almost every interval has [sharp agreement bounds](CollatzTranslationPowers.md) for all shifts up to $D$ at once. The [variance](CollatzLocalFractions.md) of its success fraction tends to
 $$
                 h(1-h)\frac2\pi\arcsin\sqrt{1-\lambda}.
 $$
-For $a=\log_2D\to\infty$ and $a=o(\sqrt x)$, if $h<1$, seeing [both outcomes](CollatzShortWindows.md) has probability of order $a/\sqrt x$. Seeing a [fraction between one quarter and three quarters](CollatzShortMoments.md) has smaller order $\sqrt{a/x}$. At width 16, [10,307 mixed patterns](CollatzPatterns.md) up to exchanging the outcomes would each occur with positive leading coefficient. Lean rules out `010010` at any position.
+If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](CollatzShortWindows.md) occur with probability of order $a/\sqrt x$, a [roughly even split](CollatzShortMoments.md) with order $\sqrt{a/x}$. Width 16 allows [10,307 mixed patterns](CollatzPatterns.md) up to exchanging outcomes. Lean excludes `010010`.
 
 ## First visits, descent and mergers
 
 By [Lean's Gaussian law](CollatzGaussianClocks.md), the limiting fraction reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps is $h$ times the centered normal CDF at $t$ with variance $(1+\alpha)^2/(4d^3)$. At critical or shorter widths, misses vanish iff Collatz holds and $t\to+\infty$. See the [finite-time profile](CollatzWindowProfile.md) and [short-window gain](CollatzShortDeadlines.md), which persists even if $h=1$.
 
-[Lean proves](CollatzTranslatedBarrier.md) that at most $KXB^{-0.0503155}$ starts through $X$ miss $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps, with one constant for all $B,X\ge1$. The [paper bound](CollatzDeadline.md) improves the exponent to $0.06961$ and controls the first landing site. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between $8.63768\log_2D$ and $\lceil62\log D\rceil$ on paper. See the [stride bound](CollatzStrideBound.md), [construction](CollatzDirectedMerger.md) and [first arrivals](CollatzRotationClock.md).
+[Lean](CollatzTranslatedBarrier.md) bounds the number through $X$ missing $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps by $KXB^{-0.0503155}$ for all $B,X\ge1$. On paper the [exponent](CollatzDeadline.md) reaches $0.06961$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$8.63768\log_2D$](CollatzStrideBound.md) and [$\lceil62\log D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
