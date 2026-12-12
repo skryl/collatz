@@ -438,6 +438,67 @@ example (L : ℕ → ℕ) (k : ℕ) :
           L k * Nat.sqrt (2^(k+1)) :=
   Collatz.Trace.retainedValues_card L k
 
+open scoped Classical in
+private theorem expanded_misses (D X : ℕ) :
+    ((Finset.Icc 1 X).filter (fun n => ∀ i < D, ¬ ∃ k : ℕ,
+      (fun m : ℕ => if m % 2 = 0 then m / 2 else 3*m + 1)^[k] (n+i) = 1)).card =
+      Collatz.count (Collatz.Misses D) X := by
+  apply congrArg Finset.card
+  ext n
+  rw [Finset.mem_filter, Collatz.mem_anchors, Finset.mem_Icc, and_assoc]
+  rfl
+
+open scoped Classical in
+example :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
+      (¬ (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+        (fun m : ℕ => if m % 2 = 0 then m / 2 else 3*m + 1)^[k] n = 1) →
+       ∃ ρ : ℝ, 0 < ρ ∧ ∃ N : ℕ, ∀ X ≥ N, ∀ D : ℕ, 1 ≤ D → (D:ℝ) ≤ (X:ℝ)^c →
+        ρ * Real.exp (-C * (Real.log D)^2 / Real.log X) ≤
+          (((Finset.Icc 1 X).filter (fun n => ∀ i < D, ¬ ∃ k : ℕ,
+            (fun m : ℕ => if m % 2 = 0 then m / 2 else 3*m + 1)^[k] (n+i) = 1)).card : ℝ) / X) :=
+  by
+    simp only [expanded_misses]
+    exact Collatz.quadratic_coverage
+
+open scoped Classical in
+example :
+    let C := fun m : ℕ => if m % 2 = 0 then m / 2 else 3*m + 1
+    ∃ p₀ : ℝ, 0 < p₀ ∧ ∀ p : ℝ, 0 < p → p ≤ p₀ →
+      ((∀ N : ℕ, ∃ X ≥ N,
+        (((Finset.Icc 1 X).filter (fun n => ∀ i < ⌊(X:ℝ)^p⌋₊, ¬ ∃ k : ℕ,
+          C^[k] (n+i) = 1)).card : ℝ) / X ≤ (X:ℝ)^(-(p/100))) ↔
+       (∀ n : ℕ, 0 < n → ∃ k : ℕ, C^[k] n = 1)) :=
+  by
+    simp only [expanded_misses]
+    exact Collatz.polynomial_coverage_iff
+
+example :
+    (∀ a : ℕ, 1 ≤ a → ∃ m j : ℕ, a ≤ m ∧
+      2^(a*m) * Collatz.budgetMissCount j (2^(m^2)) (2^(m^3)) < 2^(m^3)) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m % 2 = 0 then m / 2 else 3*m + 1)^[k] n = 1) :=
+  Collatz.cubic_budget_iff
+
+example :
+    (∀ a : ℕ, 1 ≤ a → ∃ m j : ℕ, a ≤ m ∧
+      2^(a*m) * Collatz.gapSum (2^(m^2)) 0 (2^(m^3)+2^(m^2))
+        (Collatz.anchors (fun n => ∃ t : ℕ,
+          (fun z : ℕ => if z % 2 = 0 then z / 2 else (3*z+1)/2)^[t] n = 1 ∧
+          Collatz.oddInputs t n ≤ j) (2^(m^3)+2^(m^2)-1)).sort < 2^(m^3)) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m % 2 = 0 then m / 2 else 3*m + 1)^[k] n = 1) :=
+  Collatz.cubic_gaps_iff
+
+#print axioms Collatz.Trace.compressed_criterion_iff
+#print axioms Collatz.dyadic_merger
+#print axioms Collatz.quadratic_coverage
+#print axioms Collatz.polynomial_criterion
+#print axioms Collatz.polynomial_coverage_iff
+#print axioms Collatz.moving_budget_iff
+#print axioms Collatz.cubic_budget_iff
+#print axioms Collatz.cubic_gaps_iff
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

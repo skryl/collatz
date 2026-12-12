@@ -27,7 +27,7 @@ The [rotation argument](CollatzRotationProfile.md) identifies the limiting searc
 
 ## What remains to be shown?
 
-If there is a counterexample, [the rate estimate](CollatzSupercritical.md) gives $-\log M_X(D)\sim c A_X$ for a finite $c>0$ whenever $A_X\to\infty$ and $A_X=o(\log\log x)$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. Neither the value $h=1$ nor that faster decay is proved.
+If there is a counterexample, [the rate estimate](CollatzSupercritical.md) gives $-\log M_X(D)\sim c A_X$ for a finite $c>0$ whenever $A_X\to\infty$ and $A_X=o(\log\log x)$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. [Lean also gives a power-width test](CollatzQuadratic.md). For any sufficiently small fixed $p>0$, it suffices to prove $M_X(\lfloor X^p\rfloor)\le X^{-p/100}$ for arbitrarily large $X$. Both upper bounds remain open.
 
 ## Three ways to test the open step
 
@@ -60,6 +60,8 @@ The [Lean project](../formal/README.md) now checks both the positive predecessor
 The exact gap identity, odd-budget recurrences, parity lifting, prefix-class counting and conditional moment inequality have Lean proofs. The [finite checker](../checks/verify_coverage.py) independently checks arbitrary hit sets and dyadic budget rows. Its [recorded output](../checks/results/coverage.txt) reports 395 budgeted misses for 262,144 anchors, width 16 and budget 54. These counts refer only to the specified budgets.
 
 The [upper tail](../formal/Collatz/BlockTail.lean) and [matching lower bound](../formal/Collatz/BlockTailLower.lean) give order $\min(1,(\log D)/\sqrt N)$ for the chance of failing to merge at time $N$ when $D\ge2$. A separate exponential upper bound on merger holds above the critical scale. These results formalize arguments about the fair binary model. See [the probability bounds and credits](../formal/README.md).
+
+The [quadratic estimate](CollatzQuadratic.md) in [plan 013](../plans/013-quadratic-coverage-and-sparse-tests.md) gives matching orders for the negative log of the binary merger probability from diffusive widths through sufficiently small powers. A uniform failure bound in every prefix gives a positive prefactor independent of the width. The resulting [gap criterion](../formal/Collatz/QuadraticGaps.lean) has no unspecified constants at $X=2^{m^3}$, $D=2^{m^2}$. The audit reached 16,787 declarations in 1,217 modules. The [finite tests](../checks/results/cubic.txt) check all 134,217,728 anchors at $m=3$. The missed fraction at that sample has no known implication for arbitrarily large $m$.
 
 The [compressed test](../formal/Collatz/TraceCompressed.lean) in §13 works for any length schedule and needs no verified base. The audit reached 16,517 declarations in 1,203 modules. The [independent arithmetic checks](../checks/results/compressed.txt) compare forward and backward filters and confirm the rational recurrence at all 83 eligible units from 7 through 256 and three larger targets.
 

@@ -1,0 +1,9 @@
+m=1 X=2 D=2
+  a=1 least j=0 misses=0 previous=2 threshold=1 (strict)
+m=2 X=256 D=16
+  a=1 least j=2 misses=35 previous=119 threshold=64 (strict)
+  a=2 least j=4 misses=13 previous=19 threshold=16 (strict)
+m=3 X=134217728 D=512
+  a=1 least j=33 misses=14623931 previous=16910034 threshold=16777216 (strict)
+  a=2 least j=44 misses=1793382 previous=2320160 threshold=2097152 (strict)
+  a=3 least j=52 misses=229173 previous=290912 threshold=262144 (strict)

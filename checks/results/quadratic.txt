@@ -1,0 +1,3 @@
+Verified 65536 valuations and 289270 local exit budgets.
+Terminal prefixes from all trials {'low': 2221, 'high': 17304, 'merge': 764, 'tie': 40750, 'late': 56329}
+Verified 196512 exact affine lifts including the last representative.

@@ -48,6 +48,13 @@ $$
 
 See [BlockTailLower](Collatz/BlockTailLower.lean) for the comparison with a pair whose initial counts differ by $k$, following Weaver. Each estimate concerns synchronized paths. The event does not specify which integer they reach.
 
+## Polynomial windows and finite gaps
+
+[QuadraticCoverage](Collatz/QuadraticCoverage.lean) proves `quadratic_coverage`, `polynomial_criterion` and `polynomial_coverage_iff`. If there is a counterexample, the missed fraction for $D\le X^c$ is at least $\rho\exp(-C(\log D)^2/\log X)$ eventually. The constants $c,C>0$ are absolute. A saving of $X^{-p/100}$ at any sufficiently small fixed width exponent $p>0$ would settle the conjecture.
+
+* [Local exits](Collatz/LocalExit.lean), [extremes](Collatz/Frontier.lean), [pauses](Collatz/Pause.lean) and the [stopping argument](Collatz/Trial.lean) price the loss of a path or a reduction in the charge span. [Repeated trials](Collatz/RepeatedTrials.lean) and [preparation](Collatz/QuadraticMerger.lean) give the lower bound on the merger probability.
+* [Absolute prefix transfer](Collatz/AbsolutePrefix.lean) permits the same prefix fraction regardless of the density witness. [QuadraticGaps](Collatz/QuadraticGaps.lean) gives equivalent tests with a finite odd budget. See the [proof and statement](../notes/CollatzQuadratic.md), [trial checks](../checks/results/quadratic.txt) and [gap counts](../checks/results/cubic.txt).
+
 ## Finite inverse tests
 
 [TraceApplication](Collatz/TraceApplication.lean) proves a second equivalence, `optimal_candidate_criterion_iff`. The [proof and statement](../notes/CollatzFiniteTraces.md) give the recurrence in §9 and both comparisons in §11. Those comparisons remain unproved. The [audit](Audit.lean) restates the ordinary and shortcut maps, the base, the candidate filter and the quantifiers explicitly.

@@ -28,6 +28,7 @@ TITLE = "Collatz blocks and the coverage problem"
 PAPERS = [
     ("Progress", "Results and the open question"),
     ("FormalReduction", "The critical window equivalence in Lean"),
+    ("Quadratic", "Quadratic coverage and polynomial windows in Lean"),
     ("FiniteTraces", "Finite inverse tests for cycles and divergence"),
     ("TerminalBranches", "Terminal branches and the mass of each component"),
     ("NaturalDensity", "Natural density and the subcritical window law"),
