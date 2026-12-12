@@ -39,7 +39,7 @@ A [parity test](CollatzParityTest.md) uses $k=1+\lfloor\log_2 X\rfloor$. The fra
 
 Two bounds on a [finite recurrence](CollatzFiniteTraces.md) at candidate odd maxima are equivalent to Collatz with a verified base. On $[2^k,2^{k+1})$, both the target count and depth in the [compressed test](../formal/Collatz/TraceCompressed.lean) are [bounded in Lean](CollatzImages.md) by $192\cdot2^{Hk}$ for $H=H_2(\log_3 2)$. Both comparisons remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
 
-A [pair test](CollatzPhases.md) runs two starts for $5k$ steps and allows the second one more. Agreement for almost every pair is equivalent to Collatz. [Two further tests](CollatzPairTests.md) separate cycles and escape.
+A [pair test](CollatzPhases.md) runs two starts for $5k$ steps and allows the second one more. Agreement for almost every pair is equivalent to Collatz. [Separate tests](CollatzPairTests.md) detect cycles and escape. With [two deadlines](CollatzTimedPairs.md) at the Gaussian centers, a limiting intersection probability of $1/4$ is equivalent to Collatz.
 
 ## What a local search can detect
 
@@ -199,3 +199,9 @@ Put $H_m=m^{-1}\sum_{n=1}^{2^m}(2(T^m n\bmod2)-1)/n$ and $c=\ln2-\frac12\ln3$. T
 First-visit residues for the two maps are [jointly uniform](CollatzPhases.md) at a common target outside the skipped progression. For one start the two deadline events have limiting intersection equal to the smaller marginal. For independent starts the limiting agreement mass is multiplied by the product of the two Gaussian arrival factors. The error is uniform in both deadlines. The [window estimate](CollatzWindowClocks.md#5-uniformity-over-every-width-and-deadline) now covers all widths and deadlines simultaneously.
 
 With late collision probabilities $J_T,J_C$, [Lean proves](CollatzPairTests.md) that $2J_T=3J_C$ exactly when there is no extra cycle. The limiting probability of an intersection by $20x$ ordinary steps on each side with no repetition on the first shortcut path through $5x$ is the sum of squared densities of escaping components. It vanishes exactly when no start escapes. The [image bound](../formal/Collatz/PhaseSubmass.lean) limits how much total density many small components can contribute. Neither limiting estimate needed to rule out failure has been proved.
+
+## Intersections with two deadlines
+
+The [uniform estimate](CollatzTimedPairs.md) covers ordinary and shortcut paths with independent choices of map and deadline. The coefficient of the product of their Gaussian arrival probabilities is $W=\sum_z a_z^2$. It equals one exactly when all positive starts reach 1. A [finite test](../formal/Collatz/IntersectionScan.lean) uses $\lfloor4.82x\rfloor$ shortcut or $\lfloor7.23x\rfloor$ ordinary steps, where $x$ is the bit length of the sample bound.
+
+The [joint observation](../formal/Collatz/PhaseJointEnergy.lean) compares both endpoint coordinates on an ordered pair of starts. With $L$ its late agreement probability, $D_2=W-6L$ satisfies $D_2\le W-h^2\le(163889/163883)D_2$. This replaces the earlier factor $317/315$. The [numerical table](../checks/results/timed_pairs.txt) tests finite calculations. No rate of convergence of its normalized counts is asserted.

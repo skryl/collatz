@@ -29,6 +29,7 @@ import Collatz.PhaseMixedEnergy
 import Collatz.PhaseExtraCycles
 import Collatz.PhaseAdjacent
 import Collatz.ClockAllWidths
+import Collatz.IntersectionScan
 
 /-!
 # Collatz research

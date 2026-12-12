@@ -27,7 +27,7 @@ theorem sync_gap_limit (hd : ∀ m, HasDensity (Component m) (a m)) (hs : HasSum
   simpa only [one_pow,mul_one] using
     (async_meeting_limit hd hs).sub (default_profile.energy_limit.const_mul 2)
 
-private theorem residual_moments (hd : ∀ m, HasDensity (Component m) (a m))
+theorem residual_moments (hd : ∀ m, HasDensity (Component m) (a m))
     (hs : HasSum a 1) :
     ∃ p : ℕ → ℝ, (∀ m, 0 ≤ p m) ∧ (∀ m, p m ≤ a m) ∧ p 1 = 0 ∧
       HasSum p (1-a 1) ∧ (∑' m, p m ^ 2) = (∑' m, a m ^ 2) - a 1 ^ 2 := by

@@ -41,7 +41,7 @@ A [parity test](CollatzParityTest.md) uses $k=1+\lfloor\log_2 X\rfloor$. The fra
 
 Two bounds on a [finite recurrence](CollatzFiniteTraces.md) at candidate odd maxima are equivalent to Collatz with a verified base. On $[2^k,2^{k+1})$, both the target count and depth in the [compressed test](../formal/Collatz/TraceCompressed.lean) are [bounded in Lean](CollatzImages.md) by $192\cdot2^{Hk}$ for $H=H_2(\log_3 2)$. Both comparisons remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
 
-A [pair test](CollatzPhases.md) runs two starts for $5k$ steps and allows the second one more. Agreement for almost every pair is equivalent to Collatz. [Two further tests](CollatzPairTests.md) separate cycles and escape.
+A [pair test](CollatzPhases.md) runs two starts for $5k$ steps and allows the second one more. Agreement for almost every pair is equivalent to Collatz. [Separate tests](CollatzPairTests.md) detect cycles and escape. With [two deadlines](CollatzTimedPairs.md) at the Gaussian centers, a limiting intersection probability of $1/4$ is equivalent to Collatz.
 
 ## What a local search can detect
 

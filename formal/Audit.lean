@@ -943,6 +943,23 @@ example :
 #print axioms Collatz.Phase.ordinary_cycles_iff
 #print axioms Collatz.Phase.sharp_gap_bounds
 
+#print axioms Collatz.Intersection.finite_comparison
+#print axioms Collatz.Intersection.entry_tracks
+#print axioms Collatz.Intersection.small_atoms
+#print axioms Collatz.Intersection.intersection_uniform
+#print axioms Collatz.Intersection.sequence_iff
+#print axioms Collatz.Intersection.center_limit
+#print axioms Collatz.Intersection.center_iff
+#print axioms Collatz.Intersection.component_bounds
+#print axioms Collatz.Intersection.late
+#print axioms Collatz.Intersection.scan_iff
+#print axioms Collatz.Phase.paired_states_uniform
+#print axioms Collatz.Phase.paired_match_uniform
+#print axioms Collatz.Phase.pair_coefficient_formula
+#print axioms Collatz.Phase.paired_iff
+#print axioms Collatz.Phase.paired_gap_iff
+#print axioms Collatz.Phase.paired_gap_bounds
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

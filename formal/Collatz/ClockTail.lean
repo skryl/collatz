@@ -30,7 +30,7 @@ theorem Additive.miss_test (hs : Additive R a b P s) : Test R a b (missTest P s)
       · simp [hp, mt hi.mpr hp]
     simp only [missTest, he]
 
-private theorem strict_cdf {v : NNReal} (hv : v ≠ 0) (T : ℝ) :
+theorem strict_cdf {v : NNReal} (hv : v ≠ 0) (T : ℝ) :
     (gaussianReal 0 v).real (Set.Iic T) < 1 := by
   have hpos : 0 < (gaussianReal 0 v).real (Set.Ioi T) := by
     apply lt_of_le_of_ne measureReal_nonneg

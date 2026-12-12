@@ -155,6 +155,14 @@ The [phase proof](../notes/CollatzPhases.md) develops the following steps.
 
 See the [phase counts](../checks/results/phases.txt) and [intersections](../checks/results/intersections.txt) for integer examples.
 
+## Two independent paths with separate deadlines
+
+[Meetings with two deadlines](../notes/CollatzTimedPairs.md) treats all four choices of shortcut or ordinary clocks. Times may differ even on the same choice of map.
+
+* [IntersectionFinite](Collatz/IntersectionFinite.lean) compares an intersection with first entrances to a fixed low interval. [IntersectionClock](Collatz/IntersectionClock.lean) includes positive and negative shifts. [IntersectionAtoms](Collatz/IntersectionAtoms.lean) controls first entrances at a common value and the absence of any entrance.
+* [IntersectionLabel](Collatz/IntersectionLabel.lean) separates late starts on the two paths. [IntersectionComparison](Collatz/IntersectionComparison.lean) proves the product estimate uniformly in both deadlines. [IntersectionLimit](Collatz/IntersectionLimit.lean) gives the exact central and sparse sequence criteria. [IntersectionScan](Collatz/IntersectionScan.lean) gives the integer test with 482 or 723 hundredths of a step per bit.
+* [PhaseJointState](Collatz/PhaseJointState.lean) controls pairs of endpoint labels on each input, with four free deadlines across the two inputs. [PhaseJointEnergy](Collatz/PhaseJointEnergy.lean) detects other cycles. [PhaseJointGap](Collatz/PhaseJointGap.lean) reduces the error in recovering the sum of squared exceptional component masses.
+
 ## Sharp deadlines across windows
 
 The [window theorem](../notes/CollatzWindowClocks.md) uses the following steps.
