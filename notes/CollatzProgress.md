@@ -2,7 +2,7 @@
 
 *Research update, 12 December 2026*
 
-**The conjecture remains open.** Lean verifies equivalent tests using window coverage, branch densities, parity, inverse paths, meetings and ternary cuts. A paper argument identifies the limiting chance that a window contains no start reaching 1, in terms of the still unknown convergence density $h$.
+**The conjecture remains open.** Lean verifies equivalent tests using window coverage, branch densities, parity, inverse paths, meetings, ternary cuts and sums. A paper argument identifies the limiting chance that a window contains no start reaching 1, in terms of the still unknown convergence density $h$.
 
 ## How wide must a window be?
 
@@ -33,19 +33,21 @@ The [Lean audit](../formal/Audit.lean) checks the statements and dependencies of
 
 \newpage
 
-## Six ways to test the open step
+## Seven ways to test the open step
 
-[Lean proves](CollatzFormalReduction.md) that a counterexample forces a positive limiting density of failures. At critical widths, mergers spread failure from the anchor to a whole window. At $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, allowing $3L$ odd inputs suffices for the [equivalence](CollatzWindowClocks.md).
+A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices.
 
-For $j\ge2$ let $h_j$ be the visiting density of $(4^j-1)/3$. The [terminal branch theorem](CollatzTerminalBranches.md) gives $h=\sum_{j\ge2}h_j$. Showing that finite partial sums approach one would suffice. A list of $O(1.9314502^R)$ selected branches carries all but $K_r r^R$ of $h$ for each $r>0.9657251$. The [joint approximation](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a separate deadline and clock for each branch. Their indices depend on the orbits of low starting values.
+The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.9314502^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.9657251$. [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
 
-A [parity test](CollatzParityTest.md) uses $k=1+\lfloor\log_2 X\rfloor$. The fraction of starts through $X$ with more than $5k$ odd inputs in $9k$ shortcut steps tends to $1-h$. All other starts reach 1 within $9k+70$ steps. A [single parity](CollatzHarmonicParity.md) with harmonic weights gives another equivalent test.
+With $k=1+\lfloor\log_2 X\rfloor$, the fraction through $X$ exceeding $5k$ odd inputs in $9k$ [shortcut steps](CollatzParityTest.md) tends to $1-h$. All others reach 1 within $9k+70$ steps. A [single parity](CollatzHarmonicParity.md) with harmonic weights also suffices.
 
-Two bounds on a [finite recurrence](CollatzFiniteTraces.md) at candidate odd maxima are equivalent to Collatz with a verified base. On $[2^k,2^{k+1})$, both the target count and depth in the [compressed test](../formal/Collatz/TraceCompressed.lean) are [bounded in Lean](CollatzTranslatedBarrier.md) by $O(1.9314502^k)$, which is $o(2^{(H-1/3700)k})$ for $H=H_2(\log_3 2)$. Both comparisons remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
+With a verified base, two [recurrence bounds](CollatzFiniteTraces.md) at candidate odd maxima suffice. On $[2^k,2^{k+1})$, [Lean](CollatzTranslatedBarrier.md) bounds the [test](../formal/Collatz/TraceCompressed.lean) count and depth by $O(1.9314502^k)=o(2^{(H_2(\log_3 2)-1/3700)k})$. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) refutes a square-root test even at base $2^{68}$.
 
-A [pair test](CollatzPhases.md) runs two starts for $5k$ steps and allows the second one more. Agreement for almost every pair is equivalent to Collatz. [Separate tests](CollatzPairTests.md) detect cycles and escape. With [two deadlines](CollatzTimedPairs.md) at the Gaussian centers, a limiting intersection probability of $1/4$ is equivalent to Collatz.
+[Pair agreement](CollatzPhases.md) with budgets $5k,5k+1$ detects failure. [Separate tests](CollatzPairTests.md) detect cycles and escape. At the [Gaussian centers](CollatzTimedPairs.md), a limiting intersection probability of $1/4$ is equivalent to Collatz.
 
-At each [ternary cut](CollatzCleanRuns.md) of depth $a$, test shared labels at odd count $a+u$. [Lean proves](CollatzResidualWalk.md) there are runs of $28\,397\,374$ values of $u$ allowing only endpoints $3^u+1,3^u+2$ for every length and all $1\le a\le A$, arbitrarily far out at each fixed $A$. Arbitrary run lengths are equivalent to Collatz.
+At [ternary cuts](CollatzCleanRuns.md) of depth $1\le a\le A$ and odd count $a+u$, [Lean](CollatzResidualWalk.md) gives arbitrarily late runs of $28\,397\,374$ consecutive $u$ with shared endpoints confined to $3^u+1,3^u+2$ for all lengths. Arbitrary run lengths for each $A$ are equivalent to Collatz.
+
+[Add three positive starts](CollatzAdditive.md) to a prescribed $N$. Put $x=1+\lfloor\log_2(N+1)\rfloor$ and $c=3/(2-\log_2 3)$. The fraction reaching 1 by $cx$ ordinary steps on the first two coordinates and missing by $7.23x$ on the third tends to $(h/2)^2(1-h)$. Vanishing along a subsequence is equivalent to Collatz.
 
 ## What a local search can detect
 
@@ -57,6 +59,6 @@ For $a=\log_2D\to\infty$ and $a=o(\sqrt x)$, if $h<1$, seeing [both outcomes](Co
 
 ## First visits, descent and mergers
 
-The [Gaussian law in Lean](CollatzGaussianClocks.md) gives the limiting probability of reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps. It is $h$ times the centered normal distribution function at $t$ with variance $(1+\alpha)^2/(4d^3)$. For critical or shorter windows the missed fraction tends to zero exactly when Collatz holds and the normalized deadline $t$ tends to $+\infty$. At subcritical widths and $t=0$, it tends to $1-h/2$. On paper, the [finite-time profile](CollatzWindowProfile.md) counts marked survivors to the left of a deadline and the [short-window gain](CollatzShortDeadlines.md) includes a term that persists even if $h=1$.
+By [Lean's Gaussian law](CollatzGaussianClocks.md), the limiting fraction reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps is $h$ times the centered normal CDF at $t$ with variance $(1+\alpha)^2/(4d^3)$. At critical or shorter widths, misses vanish iff Collatz holds and $t\to+\infty$. See the [finite-time profile](CollatzWindowProfile.md) and [short-window gain](CollatzShortDeadlines.md), which persists even if $h=1$.
 
 [Lean proves](CollatzTranslatedBarrier.md) that at most $KXB^{-0.0503155}$ starts through $X$ miss $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps, with one constant for all $B,X\ge1$. The [paper bound](CollatzDeadline.md) improves the exponent to $0.06961$ and controls the first landing site. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between $8.63768\log_2D$ and $\lceil62\log D\rceil$ on paper. See the [stride bound](CollatzStrideBound.md), [construction](CollatzDirectedMerger.md) and [first arrivals](CollatzRotationClock.md).

@@ -1222,6 +1222,60 @@ example :
 #print axioms Collatz.Barrier.Strong.flight_control
 #print axioms Collatz.Barrier.Strong.paired_control
 
+open Finset Filter Topology in
+example (B : ℕ) (ε : ℝ) (he : 0 < ε) :
+    ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ f : ℕ → ℝ, Collatz.Mean.Label B f →
+      ∀ μ : ℝ, Tendsto (fun n => Collatz.Passage.avg n f) atTop (𝓝 μ) →
+      ∀ z : ℂ, ‖z‖ = 1 → ‖∑ n ∈ range N, ((f n-μ:ℝ):ℂ)*z^n‖ ≤ ε*N :=
+  Collatz.Additive.fourier B ε he
+
+open Filter Topology Collatz.Clock in
+example (t : ℝ) :
+    ∀ᶠ N : ℕ in atTop, ∃ i j k : ℕ, i+j+k=N ∧
+      (0 < i ∧ ∃ s ≤ rounded 1 1 t (N+1), collatz^[s] i = 1) ∧
+      (0 < j ∧ ∃ s ≤ rounded 1 1 t (N+1), collatz^[s] j = 1) ∧
+      (0 < k ∧ ∃ s ≤ rounded 1 1 t (N+1), collatz^[s] k = 1) :=
+  Collatz.Additive.early_basis t
+
+open Filter Topology in
+example {h : ℝ} (hd : Collatz.Mean.HasDensity Collatz.Reaches h) :
+    Tendsto Collatz.Additive.test atTop (𝓝 ((h/2)^2*(1-h))) :=
+  Collatz.Additive.test_limit hd
+
+example :
+    (∀ d L : ℕ, ∃ N ≥ L,
+      d*2*Collatz.Additive.missedSplits N < (N+1)*(N+2)) ↔
+      ∀ n : ℕ, 0 < n → ∃ t : ℕ, collatz^[t] n = 1 :=
+  Collatz.Additive.integer_iff
+
+#print axioms Collatz.Additive.dilate
+#print axioms Collatz.Additive.Regular.prefix
+#print axioms Collatz.Additive.energy
+#print axioms Collatz.Additive.cross
+#print axioms Collatz.Additive.find_small
+#print axioms Collatz.Additive.Regular.fourier
+#print axioms Collatz.Additive.fourier
+#print axioms Collatz.Additive.progression_energy
+#print axioms Collatz.Additive.progression_limit
+#print axioms Collatz.Additive.progression_interval
+#print axioms Collatz.Additive.clock_fourier
+#print axioms Collatz.Additive.Approx.products
+#print axioms Collatz.Additive.triple_bound
+#print axioms Collatz.Additive.form_factor
+#print axioms Collatz.Additive.three_sets
+#print axioms Collatz.Additive.clock_ways
+#print axioms Collatz.Additive.early_limit
+#print axioms Collatz.Additive.early_basis
+#print axioms Collatz.Additive.central_iff
+#print axioms Collatz.Additive.mixed_limit
+#print axioms Collatz.Additive.test_limit
+#print axioms Collatz.Additive.test_iff
+#print axioms Collatz.Additive.centerStep_eq
+#print axioms Collatz.Additive.missedSplits_eq
+#print axioms Collatz.Additive.integer_iff
+
+#print axioms Collatz.Additive.boundary_example
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
