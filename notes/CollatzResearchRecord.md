@@ -41,7 +41,7 @@ Two bounds on a [finite recurrence](CollatzFiniteTraces.md) at candidate odd max
 
 A [pair test](CollatzPhases.md) runs two starts for $5k$ steps and allows the second one more. Agreement for almost every pair is equivalent to Collatz. [Separate tests](CollatzPairTests.md) detect cycles and escape. With [two deadlines](CollatzTimedPairs.md) at the Gaussian centers, a limiting intersection probability of $1/4$ is equivalent to Collatz.
 
-At each [ternary cut](CollatzCleanRuns.md) of depth $a$, test shared labels at odd count $a+u$. Lean proves that 735 consecutive $u$ allow only endpoints $3^u+1,3^u+2$, simultaneously for every length and all $1\le a\le A$, arbitrarily far out for each fixed $A$. Extending 735 to every run length is equivalent to Collatz.
+At each [ternary cut](CollatzCleanRuns.md) of depth $a$, test shared labels at odd count $a+u$. [Lean proves](CollatzFirstDrops.md) there are runs of $1\,505\,389$ values of $u$ allowing only endpoints $3^u+1,3^u+2$ for every length and all $1\le a\le A$, arbitrarily far out at each fixed $A$. Arbitrary run lengths are equivalent to Collatz.
 
 ## What a local search can detect
 
@@ -228,4 +228,8 @@ At a ternary cut of depth $a$, any shared endpoint at odd count $s\ge a$ equals 
 
 ## How often can other residuals occur?
 
-For $1\le a\le A$ and all bit lengths, count distinct pairs $(u,w)$ from shared labels $(3^u+w,a+u)$ with $0\le u\le U$, $w>2$. Given convergence below $M$, the [Lean bound](CollatzCleanRuns.md) is $(233/147)\cdot225U/(32M+44)+O_M(3^A)$. It gives runs of 735 clean counts with all inputs verified in Lean. The [separate range check](CollatzSimpleCorrection.md) improves the run length to $3\,083\,130\,983$ using Python and C++. The [inverse estimate](CollatzResidualBounds.md) is sharp in its exponent before testing the subsequent trajectory. The same paper bounds the escaping part above and below in terms of the sum of inverse squares of escaping starts.
+For $1\le a\le A$ and all bit lengths, count distinct pairs $(u,w)$ from shared labels $(3^u+w,a+u)$ with $0\le u\le U$, $w>2$. Given convergence below $M$, the [Lean bound](CollatzCleanRuns.md) is $(233/147)\cdot225U/(32M+44)+O_M(3^A)$. It gives runs of 735 from the small range and [runs of $1\,505\,389$](CollatzFirstDrops.md) using the full Lean check. The [separate range check](CollatzSimpleCorrection.md) improves the run length to $3\,083\,130\,983$ using Python and C++. The [inverse estimate](CollatzResidualBounds.md) is sharp in its exponent before testing the subsequent trajectory. The same paper bounds the escaping part above and below in terms of the sum of inverse squares of escaping starts.
+
+## First drops through 16,777,217
+
+[The finite proof](CollatzFirstDrops.md) verifies all jumps in the kernel. On any second positive cycle, grouping twelve successive odd inputs gives the same upper product estimate as a pointwise floor of $22\,400\,000$. The period minima are $13\,606$ odd steps, $21\,565$ shortcut steps and $35\,171$ ordinary steps. This improves the factor for the joint agreement test above to $758462615/758462609$ and the lower multiplier for the three-endpoint miss rate to $35168/35171$. [Phase estimates](../formal/Collatz/DropPhase.lean) · [Independent verification](../checks/results/drop.txt)

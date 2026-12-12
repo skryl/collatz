@@ -47,10 +47,31 @@ theorem cycle_weights_squares (hd : ∀ m, HasDensity (Component m) (a m)) (hs :
   · simp [hm,flightWeights,cycleWeights,ends_one]
   by_cases he : Ends m <;> simp [hm,flightWeights,cycleWeights,he]
 
+/-- A certificate for the two periods on every nonprincipal positive cycle.
+S and O are lower bounds on their sizes. The other parameters compare them. -/
+structure PeriodBounds (A B C D S O : ℝ) : Prop where
+  shortcut_pos : 2 < S
+  ordinary_pos : 3 < O
+  apply : ∀ {n : ℕ}, 2 < n → n ∈ periodicPts shortcut →
+    let d : ℝ := minimalPeriod shortcut n
+    let e : ℝ := minimalPeriod collatz n
+    A*d < B*e ∧ C*e < D*d ∧ S ≤ d ∧ O ≤ e
+
+theorem period_bounds : PeriodBounds 380 233 84 137 317 517 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  intro n hn hp
+  have hw := second_cycle_bounds hn hp
+  dsimp only at hw ⊢
+  exact_mod_cast hw
+
+namespace PeriodBounds
+
+variable {A B C D S O : ℝ}
+
 private theorem sharp_fraction {d e u : ℝ} (hd : 0 < d) (he : 0 < e)
-    (hl : 380*d < 233*e) (hu : 84*e < 137*d) (hw : 317 ≤ d) :
-    84*(u^2/d) ≤ 137*(u^2/e) ∧ 380*(u^2/e) ≤ 233*(u^2/d) ∧
-    317*(u^2/d) ≤ u^2 := by
+    (hl : A*d < B*e) (hu : C*e < D*d) (hw : S ≤ d) :
+    C*(u^2/d) ≤ D*(u^2/e) ∧ A*(u^2/e) ≤ B*(u^2/d) ∧
+    S*(u^2/d) ≤ u^2 := by
   constructor
   · rw [← mul_div_assoc,← mul_div_assoc,div_le_div_iff₀ hd he]
     linarith only [mul_le_mul_of_nonneg_left hu.le (sq_nonneg u)]
@@ -60,10 +81,11 @@ private theorem sharp_fraction {d e u : ℝ} (hd : 0 < d) (he : 0 < e)
   rw [← mul_div_assoc,div_le_iff₀ hd]
   linarith only [mul_le_mul_of_nonneg_left hw (sq_nonneg u)]
 
-private theorem sharp_parts (hd : ∀ m, HasDensity (Component m) (a m)) (m : ℕ) :
+private theorem sharp_parts (hb : PeriodBounds A B C D S O)
+    (hd : ∀ m, HasDensity (Component m) (a m)) (m : ℕ) :
     let s := componentEnergy mass m - if m = 1 then a 1 ^ 2/2 else 0
     let o := componentEnergy ordinaryMass m - if m = 1 then a 1 ^ 2/3 else 0
-    84*s ≤ 137*o ∧ 380*o ≤ 233*s ∧ 317*s ≤ cycleWeights a m ^ 2 := by
+    C*s ≤ D*o ∧ A*o ≤ B*s ∧ S*s ≤ cycleWeights a m ^ 2 := by
   by_cases hm : m = 1
   · simp [hm,(main_component hd).1,(main_component hd).2,cycleWeights]
   dsimp only
@@ -79,29 +101,73 @@ private theorem sharp_parts (hd : ∀ m, HasDensity (Component m) (a m)) (m : �
     have he : Ends (least n) := (ends_least n).mp ⟨0,hp⟩
     rw [shortcut_component hd hn hp,ordinary_component hd hn hq,
         cycleWeights,ite_eq_right hm,ite_eq_left he]
-    have hb := second_cycle_bounds hy hp
+    have hw := hb.apply hy hp
     apply sharp_fraction (Nat.cast_pos.mpr (minimalPeriod_pos_of_mem_periodicPts hp))
       (Nat.cast_pos.mpr (minimalPeriod_pos_of_mem_periodicPts hq))
-    · exact_mod_cast hb.1
-    · exact_mod_cast hb.2.1
-    · exact_mod_cast hb.2.2.1
+    · exact hw.1
+    · exact hw.2.1
+    · exact hw.2.2.1
   · simp [(component_vanish hx).1,(component_vanish hx).2,sq_nonneg]
 
-theorem sharp_components (hd : ∀ m, HasDensity (Component m) (a m)) (hs : HasSum a 1) :
+theorem components (hb : PeriodBounds A B C D S O)
+    (hd : ∀ m, HasDensity (Component m) (a m)) (hs : HasSum a 1) :
     let s := coefficient - a 1 ^ 2/2
     let o := ordinaryCoefficient - a 1 ^ 2/3
-    84*s ≤ 137*o ∧ 380*o ≤ 233*s ∧ 317*s ≤ ∑' m, cycleWeights a m ^ 2 := by
+    C*s ≤ D*o ∧ A*o ≤ B*s ∧ S*s ≤ ∑' m, cycleWeights a m ^ 2 := by
   have ht := shortcut_component_sum.sub (hasSum_ite_eq 1 (a 1 ^ 2/2))
   have ho := ordinary_component_sum.sub (hasSum_ite_eq 1 (a 1 ^ 2/3))
   dsimp only
   constructor
-  · apply le_of_tendsto_of_tendsto' (ht.mul_left 84) (ho.mul_left 137)
-    exact fun _ => sum_le_sum (fun m _ => (sharp_parts hd m).1)
+  · apply le_of_tendsto_of_tendsto' (ht.mul_left C) (ho.mul_left D)
+    exact fun _ => sum_le_sum (fun m _ => (sharp_parts hb hd m).1)
   constructor
-  · apply le_of_tendsto_of_tendsto' (ho.mul_left 380) (ht.mul_left 233)
-    exact fun _ => sum_le_sum (fun m _ => (sharp_parts hd m).2.1)
-  · apply le_of_tendsto_of_tendsto' (ht.mul_left 317) (cycle_weights_squares hd hs).summable.hasSum
-    exact fun _ => sum_le_sum (fun m _ => (sharp_parts hd m).2.2)
+  · apply le_of_tendsto_of_tendsto' (ho.mul_left A) (ht.mul_left B)
+    exact fun _ => sum_le_sum (fun m _ => (sharp_parts hb hd m).2.1)
+  · apply le_of_tendsto_of_tendsto' (ht.mul_left S) (cycle_weights_squares hd hs).summable.hasSum
+    exact fun _ => sum_le_sum (fun m _ => (sharp_parts hb hd m).2.2)
+
+/-- Remove the two terms belonging to the main cycle, then divide each
+remaining term by its ordinary period. Applies to masses and squares. -/
+theorem compare (hb : PeriodBounds A B C D S O)
+    {f : ℕ → ℝ} {main total score : ℝ}
+    (hn : ∀ y, 0 ≤ f y) (hz : ∀ y, mass y = 0 → f y = 0)
+    (h₁ : f 1 = main) (h₂ : f 2 = main)
+    (ht : HasSum f total)
+    (hs : HasSum (fun y => f y / minimalPeriod collatz y) score) :
+    0 ≤ score-2*main/3 ∧ O*(score-2*main/3) ≤ total-2*main := by
+  have hi := ordinary_one.period
+  have hj : minimalPeriod collatz 2 = 3 :=
+    (minimalPeriod_apply_iterate (mk_mem_periodicPts ordinary_one.pos ordinary_one.lap) 2).trans hi
+  have h (y : ℕ) :
+      let u := f y / minimalPeriod collatz y -
+        (if y = 1 then main/3 else 0) - (if y = 2 then main/3 else 0)
+      let v := f y - (if y = 1 then main else 0) - (if y = 2 then main else 0)
+      0 ≤ u ∧ O*u ≤ v := by
+    rcases le_or_gt y 2 with hy|hy
+    · interval_cases y <;> norm_num [h₁,h₂,hi,hj,hz 0 (by simp [mass])]
+    have he : y ≠ 1 := by omega
+    simp only [ite_eq_right hy.ne',ite_eq_right he,sub_zero]
+    refine ⟨div_nonneg (hn y) (Nat.cast_nonneg _),?_⟩
+    by_cases hu : y ∈ periodicPts shortcut
+    · have hl := (hb.apply hy hu).2.2.2
+      rw [← mul_div_assoc,div_le_iff₀ (by linarith only [hl,hb.ordinary_pos])]
+      linarith only [mul_le_mul_of_nonneg_left hl (hn y)]
+    simp [hz _ (mass_eq_zero hu)]
+  have hs' := (hs.sub (hasSum_ite_eq 1 (main/3))).sub (hasSum_ite_eq 2 (main/3))
+  have ht' := (ht.sub (hasSum_ite_eq 1 main)).sub (hasSum_ite_eq 2 main)
+  rw [show score-2*main/3 = score-main/3-main/3 by ring,
+      show total-2*main = total-main-main by ring]
+  exact ⟨ge_of_tendsto' hs' (fun _ => sum_nonneg (fun y _ => (h y).1)),
+    le_of_tendsto_of_tendsto' (hs'.mul_left O) ht'
+      (fun _ => sum_le_sum (fun y _ => (h y).2))⟩
+
+end PeriodBounds
+
+theorem sharp_components (hd : ∀ m, HasDensity (Component m) (a m)) (hs : HasSum a 1) :
+    let s := coefficient - a 1 ^ 2/2
+    let o := ordinaryCoefficient - a 1 ^ 2/3
+    84*s ≤ 137*o ∧ 380*o ≤ 233*s ∧ 317*s ≤ ∑' m, cycleWeights a m ^ 2 :=
+  period_bounds.components hd hs
 
 theorem sharp_contrast {h : ℝ} (hp : HasDensity Reaches h) :
     (61/380)*(coefficient-h^2/2) ≤ 2*coefficient-3*ordinaryCoefficient ∧

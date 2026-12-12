@@ -45,7 +45,7 @@ Two bounds on a [finite recurrence](CollatzFiniteTraces.md) at candidate odd max
 
 A [pair test](CollatzPhases.md) runs two starts for $5k$ steps and allows the second one more. Agreement for almost every pair is equivalent to Collatz. [Separate tests](CollatzPairTests.md) detect cycles and escape. With [two deadlines](CollatzTimedPairs.md) at the Gaussian centers, a limiting intersection probability of $1/4$ is equivalent to Collatz.
 
-At each [ternary cut](CollatzCleanRuns.md) of depth $a$, test shared labels at odd count $a+u$. Lean proves that 735 consecutive $u$ allow only endpoints $3^u+1,3^u+2$, simultaneously for every length and all $1\le a\le A$, arbitrarily far out for each fixed $A$. Extending 735 to every run length is equivalent to Collatz.
+At each [ternary cut](CollatzCleanRuns.md) of depth $a$, test shared labels at odd count $a+u$. [Lean proves](CollatzFirstDrops.md) there are runs of $1\,505\,389$ values of $u$ allowing only endpoints $3^u+1,3^u+2$ for every length and all $1\le a\le A$, arbitrarily far out at each fixed $A$. Arbitrary run lengths are equivalent to Collatz.
 
 ## What a local search can detect
 

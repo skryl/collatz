@@ -37,6 +37,7 @@ PAPERS = [
     ("MovingCuts", "Moving ternary cuts and a prescribed odd count"),
     ("ResidualEndpoints", "Residual endpoints and a single sample length"),
     ("CleanRuns", "Long runs of clean counts at every bit length"),
+    ("FirstDrops", "Verified first drops and twelve odd inputs"),
     ("SimpleCorrection", "Explicit bounds for simple-path corrections"),
     ("ResidualBounds", "How sparse can the residuals at ternary cuts be?"),
     ("RationalCuts", "Rational cuts and sign-changing orbits"),
@@ -109,7 +110,11 @@ PAPERS = [
 ]
 SECTIONS = {
     "Progress": "SUMMARY AND CHECKED CRITERIA",
-    "NaturalDensity": "MEANS AND DESCENT IN LEAN",
+    "TranslationCost": "TRANSLATIONS AND TERNARY CUTS",
+    "CleanRuns": "RESIDUAL COUNTS AND FIRST DROPS",
+    "TerminalBranches": "DENSITIES, CLOCKS AND PARITY",
+    "Phases": "CYCLES, TRANSIENT STATES AND MEETINGS",
+    "AdaptiveDescent": "DESCENT IN LEAN",
     "Deadline": "FIRST PASSAGE AND BARRIER ESTIMATES",
     "Overview": "THE CRITICAL PROFILE",
     "EarlyRange": "INVERSE PATHS AND EARLY COUNTS",
@@ -123,7 +128,8 @@ SECTIONS = {
 }
 # Name each guide by the first chapter on that page.
 GUIDES = [
-    ("Progress", "Criteria and Lean proofs"),
+    ("Progress", "Criteria and ternary cuts"),
+    ("TerminalBranches", "Densities and clocks in Lean"),
     ("Deadline", "Descent and critical windows"),
     ("ShortWindows", "Short windows, rotations and mergers"),
     ("UniformCoverage", "First arrivals and earlier results"),
@@ -154,7 +160,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

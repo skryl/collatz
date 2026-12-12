@@ -41,41 +41,23 @@ theorem paired_late {k l : ℕ → ℕ} (hk : Tendsto (cutoff 1 0 k) atTop atTop
     exact hN _ _ _ _
   simpa only [zero_add,mul_one,sub_add_cancel] using he.add ((ht.const_mul pairCoefficient).mul ht)
 
-private theorem separate_pair {h : ℝ} (hp : HasDensity Reaches h) (y : ℕ) :
-    let u := mass y^2 / minimalPeriod collatz y -
-      (if y = 1 then h^2/12 else 0) - (if y = 2 then h^2/12 else 0)
-    let v := mass y^2 - (if y = 1 then h^2/4 else 0) - (if y = 2 then h^2/4 else 0)
-    0 ≤ u ∧ 517*u ≤ v := by
-  have h₁ := ordinary_one.period
-  have h₂ : minimalPeriod collatz 2 = 3 :=
-    (minimalPeriod_apply_iterate (mk_mem_periodicPts ordinary_one.pos ordinary_one.lap) 2).trans h₁
-  rcases le_or_gt y 2 with hy|hy
-  · interval_cases y <;>
-      norm_num [(mass_main hp).1,(mass_main hp).2,h₁,h₂,show mass 0 = 0 by simp [mass]]
-      <;> constructor <;> linarith
-  have he : y ≠ 1 := by omega
-  simp only [ite_eq_right hy.ne',ite_eq_right he,sub_zero]
-  refine ⟨by positivity,?_⟩
-  by_cases hu : y ∈ periodicPts shortcut
-  · have hl : (517:ℝ) ≤ minimalPeriod collatz y :=
-      by exact_mod_cast (second_cycle_bounds hy hu).2.2.2
-    rw [← mul_div_assoc,div_le_iff₀ (by linarith only [hl])]
-    linarith only [mul_le_mul_of_nonneg_left hl (sq_nonneg (mass y))]
-  simp [mass_eq_zero hu]
+theorem PeriodBounds.paired_bounds {A B C D S O h : ℝ}
+    (hb : PeriodBounds A B C D S O) (hp : HasDensity Reaches h) :
+    h^2/6 ≤ pairCoefficient ∧
+    pairCoefficient ≤ h^2/6 + (coefficient-h^2/2)/O := by
+  obtain ⟨hl,hu⟩ := hb.compare (f := fun y => mass y ^ 2) (main := (h/2)^2)
+    (total := coefficient) (fun _ => sq_nonneg _) (fun y hy => by simp [hy])
+    (by rw [(mass_main hp).1]) (by rw [(mass_main hp).2])
+    mass_square_summable.hasSum pair_coefficient_formula
+  constructor
+  · linarith only [hl]
+  rw [← sub_le_iff_le_add', le_div_iff₀ (by linarith only [hb.ordinary_pos])]
+  linarith only [hu]
 
 theorem paired_bounds {h : ℝ} (hp : HasDensity Reaches h) :
     h^2/6 ≤ pairCoefficient ∧
-    pairCoefficient ≤ h^2/6 + (coefficient-h^2/2)/517 := by
-  have hs := (pair_coefficient_formula.sub (hasSum_ite_eq 1 (h^2/12))).sub
-    (hasSum_ite_eq 2 (h^2/12))
-  have ht : HasSum (fun y => mass y ^ 2) coefficient := mass_square_summable.hasSum
-  have ho := (ht.sub (hasSum_ite_eq 1 (h^2/4))).sub (hasSum_ite_eq 2 (h^2/4))
-  have hl : 0 ≤ pairCoefficient-h^2/12-h^2/12 :=
-    ge_of_tendsto' hs (fun _ => sum_nonneg (fun y _ => (separate_pair hp y).1))
-  have hu : 517*(pairCoefficient-h^2/12-h^2/12) ≤ coefficient-h^2/4-h^2/4 :=
-    le_of_tendsto_of_tendsto' (hs.mul_left 517) ho (fun _ =>
-      sum_le_sum (fun y _ => (separate_pair hp y).2))
-  constructor <;> linarith only [hl,hu]
+    pairCoefficient ≤ h^2/6 + (coefficient-h^2/2)/517 :=
+  period_bounds.paired_bounds hp
 
 theorem paired_nonneg : 0 ≤ coefficient - 3*pairCoefficient := by
   obtain ⟨_,_,ha,_⟩ := component_law

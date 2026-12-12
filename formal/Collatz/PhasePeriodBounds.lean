@@ -42,12 +42,10 @@ theorem odd_upper (B t n : ℕ) (ha : ∀ i < t, B ≤ shortcut^[i] n) :
         Nat.mul_le_mul_left _ hs
       _ = _ := by ring
 
-theorem cycle_fraction {B d n p q r s : ℕ} (hn : 0 < n) (hd : 0 < d)
-    (he : shortcut^[d] n = n) (ha : ∀ i < d, B ≤ shortcut^[i] n)
+theorem fraction_of_upper {B d n p q r s : ℕ} (hn : 0 < n) (hd : 0 < d)
+    (he : shortcut^[d] n = n) (hh : 2^d * B^(oddInputs d n) ≤ (3*B+1)^(oddInputs d n))
     (hl : (3*B+1)^p < 2^q * B^p) (hu : 2^s < 3^r) :
     p*d < q * oddInputs d n ∧ s * oddInputs d n < r*d := by
-  have hh : 2^d * B^(oddInputs d n) ≤ (3*B+1)^(oddInputs d n) :=
-    Nat.le_of_mul_le_mul_right (by simpa only [he] using odd_upper B d n ha) hn
   have ho : 0 < oddInputs d n := by
     by_contra! h
     rw [Nat.eq_zero_of_le_zero h,pow_zero,pow_zero,mul_one] at hh
@@ -69,6 +67,14 @@ theorem cycle_fraction {B d n p q r s : ℕ} (hn : 0 < n) (hd : 0 < d)
     apply (Nat.pow_lt_pow_left hu ho.ne').trans_le
     rw [← pow_mul,mul_comm,pow_mul]
     exact Nat.pow_le_pow_left hb _
+
+theorem cycle_fraction {B d n p q r s : ℕ} (hn : 0 < n) (hd : 0 < d)
+    (he : shortcut^[d] n = n) (ha : ∀ i < d, B ≤ shortcut^[i] n)
+    (hl : (3*B+1)^p < 2^q * B^p) (hu : 2^s < 3^r) :
+    p*d < q * oddInputs d n ∧ s * oddInputs d n < r*d := by
+  have hh : 2^d * B^(oddInputs d n) ≤ (3*B+1)^(oddInputs d n) :=
+    Nat.le_of_mul_le_mul_right (by simpa only [he] using odd_upper B d n ha) hn
+  exact fraction_of_upper hn hd he hh hl hu
 
 theorem second_cycle_bounds {n : ℕ} (hn : 2 < n) (hp : n ∈ periodicPts shortcut) :
     let d := minimalPeriod shortcut n

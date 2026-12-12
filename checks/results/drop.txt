@@ -1,0 +1,8 @@
+positive starts through 16777217
+maximum eight-step blocks needed for starts above 2 39
+first start attaining maximum 8865705
+upper density 3495/5261335996 run length 1505389
+least odd positions checked 12 largest product at 11
+effective height for twelve odd inputs 22400000
+period minima (odd, shortcut, ordinary) 13606 21565 35171
+simultaneous denominator 758462615

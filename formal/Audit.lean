@@ -1043,6 +1043,41 @@ example :
 #print axioms Collatz.Cut.Tail.verified_gaps
 #print axioms Collatz.Cut.Tail.all_gaps_iff
 
+example (n : ℕ) (hn : 1 ≤ n) (hu : n ≤ 16777217) :
+    ∃ t, (fun x : ℕ => if x % 2 = 0 then x / 2 else 3*x+1)^[t] n = 1 :=
+  Collatz.Drop.reaches_checked hn (by omega)
+
+example (A K : ℕ) :
+    ∃ s ≥ K, ∀ u ∈ Finset.Ico s (s+1505389), ∀ a : ℕ, 0 < a → a ≤ A →
+      ∀ k : ℕ, Collatz.Cut.Clean a k (a+u) :=
+  Collatz.Cut.Tail.checked_gaps A K
+
+#print axioms Collatz.Drop.verified
+#print axioms Collatz.Drop.checked_drop
+#print axioms Collatz.Drop.reaches_checked
+#print axioms Collatz.Drop.first_drop
+#print axioms Collatz.Drop.twelve
+#print axioms Collatz.Drop.cycle_bound
+#print axioms Collatz.Drop.second_period
+
+#print axioms Collatz.Cut.Tail.checked_count
+#print axioms Collatz.Cut.Tail.checked_density
+#print axioms Collatz.Cut.Tail.checked_clear
+#print axioms Collatz.Cut.Tail.checked_gaps
+
+#print axioms Collatz.Drop.certificate
+#print axioms Collatz.Drop.sharp_components
+#print axioms Collatz.Drop.sharp_contrast
+#print axioms Collatz.Drop.density_interval
+#print axioms Collatz.Drop.small_excess
+#print axioms Collatz.Drop.paired_bounds
+#print axioms Collatz.Drop.paired_gap_error
+#print axioms Collatz.Drop.paired_gap_estimate
+#print axioms Collatz.Drop.paired_gap_bounds
+#print axioms Collatz.Drop.diagonal_bounds
+#print axioms Collatz.Drop.diagonal_deficit
+#print axioms Collatz.Drop.diagonal_extra
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
