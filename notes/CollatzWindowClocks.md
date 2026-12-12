@@ -91,3 +91,14 @@ This [shift estimate](../formal/Collatz/ClockCenter.lean) keeps the dependence o
 If there is a counterexample, the [unlimited reduction](CollatzFormalReduction.md) gives a positive lower bound valid at every deadline. When the missed fraction tends to zero, §3 further forces the normalized deadline to tend to infinity. Conversely, if Collatz holds, $h=1$ and the single-start law gives arbitrarily small missed fractions at the anchor for sufficiently large normalized deadlines. Every nonempty window includes that anchor. The [uniform bounds](../formal/Collatz/ClockCritical.lean) also give the two assertions about subsequences and liminf in Theorem 1.
 
 The [finite checker](../checks/verify_clock_windows.py) independently verifies the selection inequality and lifts balanced mergers to 73,818 blocks. It also finds examples with unequal first visits below the size cutoff. The [audit](../formal/Audit.lean) checks the ordinary statement with the map, width, centering and quantifiers expanded.
+
+## 5. Uniformity over every width and deadline
+
+For a fixed clock and target, let $h$ now denote the corresponding visiting density. There is $K>0$ such that for every $\varepsilon>0$, all sufficiently large $X$, every integer $k\ge0$ and every integer $D\ge1$,
+$$
+ \left|M_X^{[k]}(D)-\left(1-h\Phi\left(\frac{k-cx}{\sigma\sqrt x}\right)\right)\right|
+ < \varepsilon + K\frac{1+\lfloor\log_2 D\rfloor}{\sqrt{\lfloor\log_2 X\rfloor}} .
+$$
+Here $\sigma^2$ is the variance per bit of the chosen clock. The [Lean theorem](../formal/Collatz/ClockAllWidths.lean) applies to any of the tracked deadline events of positive rate and nonzero amplitude. As before the width error need not be small at critical widths.
+
+To prove the estimate, first use the one-start Gaussian limit at each fixed normalized time. The finite arrival fraction is nondecreasing as the deadline increases. Its upper bound is the fraction ever visiting the target, which tends to $h$. The [uniform approximation lemma](../formal/Collatz/ClockUniform.lean) takes a finite cover of the range $[0,h]$ of limiting probabilities, using fixed normalized deadlines to bracket each interior part of the cover. This gives error less than $\varepsilon$ for **all** integer deadlines after a common sample cutoff. Apply the disagreement bound of §2 to pass from the anchor to any window. No convergence assumption on the normalized deadline is needed.

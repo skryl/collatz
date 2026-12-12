@@ -29,15 +29,17 @@ The [rotation argument](CollatzRotationProfile.md) identifies the limiting searc
 
 If there is a counterexample, [the rate estimate](CollatzSupercritical.md) gives $-\log M_X(D)\sim c A_X$ for a finite $c>0$ whenever $A_X\to\infty$ and $A_X=o(\log\log x)$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. [Lean also gives a power-width test](CollatzQuadratic.md). For any sufficiently small fixed $p>0$, it suffices to prove $M_X(\lfloor X^p\rfloor)\le X^{-p/100}$ for arbitrarily large $X$. Both upper bounds remain open.
 
-## Four ways to test the open step
+## Five ways to test the open step
 
-A [formal reduction](CollatzFormalReduction.md) starts with the fact that every counterexample forces a positive limiting proportion of failures. At any fixed critical width, a positive fraction of binary prefixes cause all paths in a window to merge with the same count of odd inputs. Failure then spreads from an anchor to its entire window. At $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, it suffices to allow $3L$ odd inputs. [Lean also determines](CollatzWindowClocks.md) the necessary time allowance at this scale.
+[Lean proves](CollatzFormalReduction.md) that a counterexample forces a positive limiting density of failures. At critical widths, mergers spread failure from the anchor to a whole window. At $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, allowing $3L$ odd inputs suffices for the [equivalence](CollatzWindowClocks.md).
 
 For $j\ge2$ let $h_j$ be the visiting density of $(4^j-1)/3$. The [terminal branch theorem](CollatzTerminalBranches.md) gives $h=\sum_{j\ge2}h_j$. Showing that finite partial sums approach one would suffice. At most $2^R$ selected branches carry all but $K_r r^R$ of $h$ for each $r>0.9659067$. Their indices depend on the orbits of low starting values.
 
 A [parity test](CollatzParityTest.md) uses $k=1+\lfloor\log_2 X\rfloor$. The fraction of starts through $X$ with more than $5k$ odd inputs in $9k$ shortcut steps tends to $1-h$. All other starts reach 1 within $9k+70$ steps. A [single parity](CollatzHarmonicParity.md) with harmonic weights gives another equivalent test.
 
-A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible odd maximum $M$. Two upper bounds on these ratios, with a verified finite base, are equivalent to Collatz. On $[2^k,2^{k+1})$, both the target count and depth in the [compressed test](../formal/Collatz/TraceCompressed.lean) are [bounded in Lean](CollatzImages.md) by $192\cdot2^{Hk}$ for $H=H_2(\log_3 2)$. Both comparisons remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
+Two bounds on a [finite recurrence](CollatzFiniteTraces.md) at candidate odd maxima are equivalent to Collatz with a verified base. On $[2^k,2^{k+1})$, both the target count and depth in the [compressed test](../formal/Collatz/TraceCompressed.lean) are [bounded in Lean](CollatzImages.md) by $192\cdot2^{Hk}$ for $H=H_2(\log_3 2)$. Both comparisons remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
+
+A [pair test](CollatzPhases.md) runs two starts for $5k$ steps and allows the second one more. Agreement for almost every pair is equivalent to Collatz. [Two further tests](CollatzPairTests.md) separate cycles and escape.
 
 ## What a local search can detect
 
@@ -191,3 +193,9 @@ Let $s=\lfloor ck\rfloor$ and $m/\sqrt k\to\infty$. In the block starting at tim
 ## One parity per start
 
 Put $H_m=m^{-1}\sum_{n=1}^{2^m}(2(T^m n\bmod2)-1)/n$ and $c=\ln2-\frac12\ln3$. The [harmonic identity](CollatzHarmonicParity.md) expresses $H_m$ up to $o(1)$ as $c$ times a mixture of time averages on component representatives. Both limits inferior and superior lie between $c(1-h)/4$ and $c(1-h)$. A nonpositive lower limit is therefore equivalent to universal convergence. The [enclosures](../checks/results/harmonic.txt) are negative at every odd index through 25. That finite observation leaves the upper estimate open.
+
+## Meetings and phases
+
+First-visit residues for the two maps are [jointly uniform](CollatzPhases.md) at a common target outside the skipped progression. For one start the two deadline events have limiting intersection equal to the smaller marginal. For independent starts the limiting agreement mass is multiplied by the product of the two Gaussian arrival factors. The error is uniform in both deadlines. The [window estimate](CollatzWindowClocks.md#5-uniformity-over-every-width-and-deadline) now covers all widths and deadlines simultaneously.
+
+With late collision probabilities $J_T,J_C$, [Lean proves](CollatzPairTests.md) that $2J_T=3J_C$ exactly when there is no extra cycle. The limiting probability of an intersection by $20x$ ordinary steps on each side with no repetition on the first shortcut path through $5x$ is the sum of squared densities of escaping components. It vanishes exactly when no start escapes. The [image bound](../formal/Collatz/PhaseSubmass.lean) limits how much total density many small components can contribute. Neither limiting estimate needed to rule out failure has been proved.

@@ -21,6 +21,14 @@ import Collatz.DeadlineCheck
 import Collatz.ClockCoverage
 import Collatz.BiasScan
 import Collatz.HarmonicExact
+import Collatz.PhaseCentral
+import Collatz.PhaseDiagonal
+import Collatz.PhaseFlight
+import Collatz.PhaseGap
+import Collatz.PhaseMixedEnergy
+import Collatz.PhaseExtraCycles
+import Collatz.PhaseAdjacent
+import Collatz.ClockAllWidths
 
 /-!
 # Collatz research

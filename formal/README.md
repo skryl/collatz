@@ -144,6 +144,17 @@ The [formal proof guide](../notes/CollatzGaussianClocks.md) gives the constants 
 
 [HarmonicFlow](Collatz/HarmonicFlow.lean) gives the finite identity for a single weighted parity. [HarmonicPrefix](Collatz/HarmonicPrefix.lean) and [HarmonicSum](Collatz/HarmonicSum.lean) bound the ternary progression error uniformly in the observation time. [HarmonicIdentity](Collatz/HarmonicIdentity.lean) passes to the lower boundary and [HarmonicExact](Collatz/HarmonicExact.lean) identifies it with a mixture over all components. [HarmonicBound](Collatz/HarmonicBound.lean) proves the bounds in terms of the missing density and two equivalences to the ordinary conjecture. See the [proof](../notes/CollatzHarmonicParity.md) and [enclosures](../checks/results/harmonic.txt). The required upper bound remains open.
 
+## First-visit phases and pair probabilities
+
+The [phase proof](../notes/CollatzPhases.md) develops the following steps.
+
+* [Periodic families](Collatz/PhaseFamily.lean), [dilation](Collatz/PhaseDilation.lean), [balance](Collatz/PhaseBalance.lean) and [visits](Collatz/PhaseVisits.lean) give the clock residues. [Joint deadlines](Collatz/PhaseCentral.lean) use the [bounded correction](Collatz/PhaseOrder.lean) on a simple path.
+* The [moving-target theorem](Collatz/PhaseMoving.lean) and [atom bounds](Collatz/PhaseDiffuse.lean) control individual states. [Total mass](Collatz/PhaseEscape.lean) equals the density of eventual periodicity, with the [tail criterion](Collatz/PhaseDiagonal.lean) for escape.
+* [Meeting times](Collatz/PhaseMeetings.lean), [uniform state frequencies](Collatz/PhaseState.lean), the [two-time comparison](Collatz/PhaseCross.lean) and the [extra-step test](Collatz/PhaseAdjacent.lean) use two independent uniform starts. The [ordinary](Collatz/PhaseOrdinaryEnergy.lean) and [mixed](Collatz/PhaseMixedEnergy.lean) probabilities use the same finite [dot-product bound](Collatz/PhaseCompare.lean).
+* [Testing cycles and escape separately](../notes/CollatzPairTests.md) uses the [period comparison](Collatz/PhaseContrast.lean), [intersections](Collatz/PhaseMeet.lean), [component weights](Collatz/PhaseSubmass.lean), [difference of meeting probabilities](Collatz/PhaseGap.lean) and [paths without a repeat](Collatz/PhaseFlight.lean). [PhaseExtraCycles](Collatz/PhaseExtraCycles.lean) gives two nonnegative tests and [PhaseSeparation](Collatz/PhaseSeparation.lean) bounds the density in terms of the two collision probabilities. Both vanishing estimates remain open.
+
+See the [phase counts](../checks/results/phases.txt) and [intersections](../checks/results/intersections.txt) for integer examples.
+
 ## Sharp deadlines across windows
 
 The [window theorem](../notes/CollatzWindowClocks.md) uses the following steps.
@@ -151,6 +162,8 @@ The [window theorem](../notes/CollatzWindowClocks.md) uses the following steps.
 * [Agreement on balanced mergers](Collatz/ClockDiscord.lean), the [window law](Collatz/ClockWindow.lean) and [central Gaussian value](Collatz/ClockRounding.lean) give the exact short-window limit under a common deadline.
 * [Residue selection](Collatz/ClockSelected.lean), a [restricted transfer](Collatz/ClockRestricted.lean), a [fixed prefix](Collatz/ClockPrefix.lean) and the [new center](Collatz/ClockCenter.lean) let us use a [positive Gaussian tail](Collatz/ClockTail.lean) on a positive fraction of merging prefixes. This gives the [uniform lower bound](Collatz/ClockBound.lean) at all widths up to any fixed critical multiplier.
 * [Subsequences and liminf](Collatz/ClockCritical.lean) and the [three clock applications](Collatz/ClockCoverage.lean) include an exact characterization of the odd-input budgets in the dyadic gap problem. The gap estimate itself remains open.
+
+[ClockUniform](Collatz/ClockUniform.lean) passes from fixed normalized cutoffs to a common estimate for every integer deadline. [ClockAllWidths](Collatz/ClockAllWidths.lean) adds the window error for every width.
 
 ## Reproduce
 

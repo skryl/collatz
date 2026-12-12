@@ -749,6 +749,200 @@ example :
 #print axioms Collatz.Harmonic.zero_iff
 #print axioms Collatz.Harmonic.comparison_iff
 
+private theorem audit_count (P : ℕ → Prop) [DecidablePred P] (N : ℕ) :
+    Collatz.count P N = ((Finset.Icc 1 N).filter P).card := by
+  unfold Collatz.count
+  congr 1
+  ext n
+  rw [Collatz.mem_anchors, Finset.mem_filter, Finset.mem_Icc, and_assoc]
+
+open Filter Topology Collatz.Clock in
+open scoped Classical in
+example {h : ℝ} (hp : Collatz.Mean.HasDensity Collatz.Reaches h)
+    {k L : ℕ → ℕ} {s r : ℝ}
+    (hk : Tendsto (cutoff 1 0 k) atTop (𝓝 s))
+    (hL : Tendsto (cutoff 1 1 L) atTop (𝓝 r)) (i j : ℕ → ℕ) :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    let C := fun n : ℕ => if n%2=0 then n/2 else 3*n+1
+    Tendsto (fun N : ℕ => (((Finset.Icc 1 N).filter fun n =>
+        T^[k N] n = T^[i N] 1 ∧ C^[L N] n = C^[j N] 1).card : ℝ) / N)
+      atTop (𝓝 (h * min (gaussian 1 0 s) (gaussian 1 1 r) / 6)) :=
+  by
+    simp only [← audit_count]
+    exact Collatz.Phase.joint_transition_one hp hk hL i j
+
+open Filter Topology in
+open scoped Classical in
+example {t : ℕ → ℕ} (ht : Tendsto t atTop atTop) (k : ℕ → ℕ) :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    let C := fun n : ℕ => if n%2=0 then n/2 else 3*n+1
+    Tendsto (fun N : ℕ => (((Finset.Icc 1 N).filter fun n =>
+        T^[k N] n = t N).card : ℝ) / N) atTop (𝓝 0) ∧
+    Tendsto (fun N : ℕ => (((Finset.Icc 1 N).filter fun n =>
+        C^[k N] n = t N).card : ℝ) / N) atTop (𝓝 0) :=
+  by
+    simp only [← audit_count]
+    exact ⟨Collatz.Phase.shortcut_diffuse ht k, Collatz.Phase.ordinary_diffuse ht k⟩
+
+#print axioms Collatz.Phase.Family.balance
+#print axioms Collatz.Phase.shortcut_joint
+#print axioms Collatz.Phase.ordinary_joint
+#print axioms Collatz.Phase.ordinary_uniform
+#print axioms Collatz.Phase.moving_shortcut
+#print axioms Collatz.Phase.moving_ordinary
+#print axioms Collatz.Phase.shortcut_late_odd
+#print axioms Collatz.Phase.ordinary_late_odd
+#print axioms Collatz.Phase.shortcut_deadline
+#print axioms Collatz.Phase.ordinary_deadline
+#print axioms Collatz.Phase.shortcut_transient
+#print axioms Collatz.Phase.ordinary_transient
+#print axioms Collatz.Phase.shortcut_diffuse
+#print axioms Collatz.Phase.ordinary_diffuse
+#print axioms Collatz.Phase.reciprocal_prefix
+#print axioms Collatz.Phase.first_scaled
+#print axioms Collatz.Phase.visits_order
+#print axioms Collatz.Phase.timed_joint_visits
+#print axioms Collatz.Phase.timed_joint
+#print axioms Collatz.Phase.joint_transition
+#print axioms Collatz.Phase.joint_transition_one
+
+open Filter Topology in
+open scoped Classical in
+example :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    let m := fun N : ℕ => 5 * (N.log2 + 1)
+    (∀ d K : ℕ, ∃ N ≥ K, d * N^2 < (d+1) *
+      (((Finset.Icc 1 N).product (Finset.Icc 1 N)).filter fun p =>
+        T^[m N] p.1 = T^[m N] p.2 ∨ T^[m N] p.1 = T^[m N+1] p.2).card) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m%2 = 0 then m/2 else 3*m+1)^[k] n = 1) :=
+  Collatz.Phase.adjacent_scan_iff
+
+open Filter Topology in
+open scoped Classical in
+example :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    let m := fun N : ℕ =>
+      ⌊((1:ℝ)+0/2) / (1 - (Real.log 3 / Real.log 2)/2) * (↑(N.log2+1) : ℝ)⌋₊
+    Tendsto (fun N : ℕ =>
+      ((((Finset.Icc 1 N).product (Finset.Icc 1 N)).filter fun p =>
+        T^[m N] p.1 = T^[m N] p.2).card : ℝ)/(N:ℝ)^2) atTop (𝓝 (1/8)) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m%2 = 0 then m/2 else 3*m+1)^[k] n = 1) := by
+  have ht := Collatz.Phase.center_energy_iff
+  simp only [Collatz.Clock.rounded, zero_mul, add_zero] at ht
+  exact ht
+
+open Filter Topology in
+open scoped Classical in
+example :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    Tendsto (fun N : ℕ =>
+      ((((Finset.Icc 1 N).product (Finset.Icc 1 N)).filter fun p =>
+        ∃ k : ℕ, T^[k] p.1 = T^[k] p.2).card : ℝ)/(N:ℝ)^2) atTop (𝓝 (1/2)) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m%2 = 0 then m/2 else 3*m+1)^[k] n = 1) :=
+  Collatz.Phase.meeting_iff
+
+#print axioms Collatz.Clock.Curve.uniform
+#print axioms Collatz.Clock.Tracks.uniform
+#print axioms Collatz.Clock.Tracks.all_widths
+#print axioms Collatz.Phase.tail_bound
+#print axioms Collatz.Phase.uniform_cap
+#print axioms Collatz.Phase.collisions_iff
+#print axioms Collatz.Phase.transition_energy_limit
+#print axioms Collatz.Phase.center_energy_iff
+#print axioms Collatz.Phase.late_energy_limit
+#print axioms Collatz.Phase.coefficient_lower
+#print axioms Collatz.Phase.coefficient_upper
+#print axioms Collatz.Phase.cycles_iff
+#print axioms Collatz.Phase.coefficient_iff
+#print axioms Collatz.Phase.total_density
+#print axioms Collatz.Phase.escape_density
+#print axioms Collatz.Phase.no_escape_iff
+#print axioms Collatz.Phase.tight_iff
+#print axioms Collatz.Phase.Profile.slow_tail
+#print axioms Collatz.Phase.meeting_limit
+#print axioms Collatz.Phase.meeting_iff
+#print axioms Collatz.Phase.late_remainder
+#print axioms Collatz.Phase.uniform_energy
+#print axioms Collatz.Phase.states_uniform
+#print axioms Collatz.Phase.match_approx
+#print axioms Collatz.Phase.two_times
+#print axioms Collatz.Phase.match_transition
+#print axioms Collatz.Phase.adjacent_limit
+#print axioms Collatz.Phase.adjacent_scan_iff
+
+open Filter Topology in
+open scoped Classical in
+example :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    let C := fun n : ℕ => if n%2=0 then n/2 else 3*n+1
+    let e := fun (f : ℕ → ℕ) (k N : ℕ) =>
+      ((((Finset.Icc 1 N).product (Finset.Icc 1 N)).filter fun p =>
+        f^[k] p.1 = f^[k] p.2).card : ℝ)/(N:ℝ)^2
+    Tendsto (fun N : ℕ => 2 * e T (5*(N.log2+1)) N - 3 * e C (8*(N.log2+1)) N)
+      atTop (𝓝 0) ↔ ∀ n : ℕ, 2 < n → n ∉ Function.periodicPts T :=
+  Collatz.Phase.contrast_limit_iff
+
+open Filter Topology in
+example :
+    Tendsto Collatz.Phase.syncGap atTop (𝓝 0) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m%2 = 0 then m/2 else 3*m+1)^[k] n = 1) :=
+  Collatz.Phase.sync_gap_iff
+
+open Filter Topology in
+example :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    Tendsto Collatz.Phase.flightRate atTop (𝓝 0) ↔
+      ∀ n : ℕ, 0 < n → ∃ j : ℕ, T^[j] n ∈ Function.periodicPts T :=
+  Collatz.Phase.flight_iff
+
+#print axioms Collatz.Phase.joined_early
+#print axioms Collatz.Phase.async_meeting_limit
+#print axioms Collatz.Phase.coefficient_components
+#print axioms Collatz.Phase.submass_bound
+#print axioms Collatz.Phase.sync_gap_limit
+#print axioms Collatz.Phase.sync_gap_estimate
+#print axioms Collatz.Phase.sync_gap_bounds
+#print axioms Collatz.Phase.sync_gap_iff
+#print axioms Collatz.Phase.flight_limit
+#print axioms Collatz.Phase.flight_bounds
+#print axioms Collatz.Phase.flight_iff
+#print axioms Collatz.Phase.periods_bound
+#print axioms Collatz.Phase.periods_upper
+#print axioms Collatz.Phase.ordinary_states_uniform
+#print axioms Collatz.Phase.ordinary_match_uniform
+#print axioms Collatz.Phase.mixed_coefficient
+#print axioms Collatz.Phase.mixed_match_uniform
+#print axioms Collatz.Phase.shortcut_component
+#print axioms Collatz.Phase.ordinary_component
+#print axioms Collatz.Phase.coefficient_contrast
+#print axioms Collatz.Phase.contrast_iff
+#print axioms Collatz.Phase.contrast_limit_iff
+#print axioms Collatz.Phase.contrast_center_iff
+
+#print axioms Collatz.Phase.supported_card
+#print axioms Collatz.Phase.submass_compressed
+#print axioms Collatz.Phase.sync_gap_compressed
+#print axioms Collatz.Phase.flight_compressed
+
+#print axioms Collatz.Phase.reaches_small
+#print axioms Collatz.Phase.cycle_fraction
+#print axioms Collatz.Phase.second_cycle_bounds
+#print axioms Collatz.Phase.sharp_contrast
+#print axioms Collatz.Phase.density_interval
+#print axioms Collatz.Phase.small_excess
+#print axioms Collatz.Phase.cycle_reduce
+#print axioms Collatz.Phase.extra_mass_iff
+#print axioms Collatz.Phase.cycle_rate_limit
+#print axioms Collatz.Phase.cycle_bounds
+#print axioms Collatz.Phase.cycle_rate_iff
+#print axioms Collatz.Phase.cycle_and_flight
+#print axioms Collatz.Phase.ordinary_cycles_iff
+#print axioms Collatz.Phase.sharp_gap_bounds
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

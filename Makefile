@@ -13,6 +13,8 @@ check:
 	$(PYTHON) checks/verify_images.py
 	$(PYTHON) checks/verify_bias.py
 	$(PYTHON) checks/verify_short_bias.py
+	$(PYTHON) checks/verify_phases.py
+	$(PYTHON) checks/verify_intersections.py
 	CXX="$(CXX)" $(PYTHON) checks/verify_harmonic.py
 	$(PYTHON) checks/verify_quadratic.py
 	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \
