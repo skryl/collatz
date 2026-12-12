@@ -2,7 +2,7 @@
 
 UPDATED = "2026-12-12"
 # The last successful full axiom audit, as a dated snapshot.
-AUDIT = ("2d22b03a9564a6b36de7d1e7fc199cb8736bb776", 26698, 1735)
+AUDIT = ("e1767a9878bcdd83e3fc1e5b1d3be59011cb748e", 26985, 1741)
 
 STATES = {
     "lean": "Lean verified",
@@ -192,6 +192,12 @@ TRACKS = [
 
 # Keep the most recent substantive result first. Link each to its exact revision.
 UPDATES = [
+    ("2026-12-12", "lean", "e1767a9878bcdd83e3fc1e5b1d3be59011cb748e", "Six ternary digits improve descent times",
+     "For x equal to the bit length of X, the exponent in the bound on the fraction still above B rises to 0.05297 by 56x shortcut steps and 0.053306 by 112x. This estimate needs B to grow.",
+     "notes/CollatzSixClocks.md"),
+    ("2026-12-12", "paper", "e1767a9878bcdd83e3fc1e5b1d3be59011cb748e", "Adaptive estimates raise the descent exponent to 0.08171",
+     "Tracking how far paths climb gives a stronger estimate on paper. The numerical checks include 774,840,978 exact comparisons for the ternary bound.",
+     "notes/CollatzAdaptiveExcursions.md"),
     ("2026-12-12", "paper", "2d22b03a9564a6b36de7d1e7fc199cb8736bb776", "The cubic test beats every fixed inverse power of m",
      "Both the window and list tests now have missed fraction below m⁻ᴬ for every fixed A and all sufficiently large m. Beating 2⁻ᵐ at arbitrarily large m is still open.",
      "notes/CollatzShorter.md"),
