@@ -1,0 +1,16 @@
+width-16 witnesses 10307 largest depth 78
+D=2 mixed splits=1 forbidden=0
+D=3 mixed splits=3 forbidden=0
+D=4 mixed splits=7 forbidden=0
+D=5 mixed splits=15 forbidden=0
+D=6 mixed splits=30 forbidden=1
+D=7 mixed splits=59 forbidden=4
+D=8 mixed splits=114 forbidden=13
+D=9 mixed splits=212 forbidden=43
+D=10 mixed splits=395 forbidden=116
+D=11 mixed splits=715 forbidden=308
+D=12 mixed splits=1308 forbidden=739
+D=13 mixed splits=2252 forbidden=1843
+D=14 mixed splits=3825 forbidden=4366
+D=15 mixed splits=6333 forbidden=10050
+D=16 mixed splits=10307 forbidden=22460

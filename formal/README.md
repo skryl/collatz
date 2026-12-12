@@ -86,6 +86,10 @@ The [proof guide](../notes/CollatzNaturalDensity.md) covers the following module
 
 [Components](Collatz/BranchComponents.lean) proves countable additivity for disjoint sets with a common invariance threshold and the distribution over components. [A single altered input](Collatz/BranchDefect.lean) preserves all iterates from a chosen finite sample and creates a second cycle with positive visiting density. See the [proof guide](../notes/CollatzTerminalBranches.md).
 
+## Patterns of invariant labels
+
+[Pattern](Collatz/Pattern.lean) proves the alternating equalities along columns of the form $3^j m-1$, a general necessary condition on finite patterns and the exclusion of $a,b,a,a,b,a$ whenever $a$ and $b$ differ. The [table through width sixteen](../notes/CollatzPatterns.md) is checked separately with integer arithmetic. The asymptotic claims in the [split measure proof](../notes/CollatzThreeSurvivors.md) are on paper.
+
 ## Reproduce
 
 With Git and [Elan](https://github.com/leanprover/elan) installed, run from the repository root. The Mathlib cache is optional. The first build compiles over a thousand files from the density project and can take significant time and disk space.

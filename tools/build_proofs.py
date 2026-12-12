@@ -44,6 +44,10 @@ PAPERS = [
     ("Supercritical", "Joint windows and a simultaneous large-width limit"),
     ("LocalFractions", "The distribution of local densities at power widths"),
     ("SiblingLoss", "The leading constant for a late sibling loss"),
+    ("ShortWindows", "The first correction to short-window coverage"),
+    ("ShortMoments", "Local fractions in windows of subpower width"),
+    ("ThreeSurvivors", "Three surviving classes and mixed pattern frequencies"),
+    ("Patterns", "Finite witnesses and a complete table through length sixteen"),
     ("Rotation", "Finding convergent starts in almost every window"),
     ("Progressions", "Invariant averages on arithmetic progressions"),
     ("RotationOverlap", "Shared binary digits at different rotation lags"),
@@ -78,6 +82,7 @@ SECTIONS = {
     "Overview": "THE CRITICAL PROFILE",
     "EarlyRange": "INVERSE PATHS AND EARLY COUNTS",
     "RotationProfile": "SPATIAL LIMIT LAWS",
+    "ShortWindows": "SHORT WINDOWS AND PATTERNS",
     "Rotation": "THE ROTATION ESTIMATE",
     "DirectedMerger": "BALANCED MERGERS",
     "UniformCoverage": "COVERAGE, FIRST ARRIVALS AND PROBABILITIES",
@@ -87,7 +92,7 @@ SECTIONS = {
 # Name each guide by the first chapter on that page.
 GUIDES = [
     ("Progress", "Criteria and critical windows"),
-    ("Rotation", "Rotation and balanced mergers"),
+    ("ShortWindows", "Short windows, rotations and mergers"),
     ("UniformCoverage", "First arrivals and earlier results"),
 ]
 OFFSETS = [next(i for i, (k, _) in enumerate(PAPERS) if k == key)

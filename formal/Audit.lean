@@ -232,6 +232,11 @@ example :
 #print axioms Collatz.Branch.changed_cycle
 #print axioms Collatz.Branch.perturbation
 
+#print axioms Collatz.Pattern.alternating
+#print axioms Collatz.Pattern.compatible
+#print axioms Collatz.Pattern.paired8
+#print axioms Collatz.Pattern.six
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

@@ -1,0 +1,17 @@
+D=2 span=3860362 active=1246415 triples=0 split_mass=3860362 witnessed=1 allowed10=1 total=1
+D=3 span=6012232 active=1746642 triples=499727 split_mass=3606622 witnessed=3 allowed10=3 total=3
+D=4 span=7499671 active=1958408 triples=1035386 split_mass=2517056 witnessed=7 allowed10=7 total=7
+D=5 span=8622704 active=2027821 triples=1488067 split_mass=1401813 witnessed=15 allowed10=15 total=15
+D=6 span=9573655 active=2069595 triples=1724840 split_mass=873370 witnessed=30 allowed10=31 total=31
+D=7 span=10343861 active=2088303 triples=1898528 split_mass=454159 witnessed=58 allowed10=63 total=63
+D=8 span=11006500 active=2092884 triples=1983958 split_mass=249720 witnessed=110 allowed10=125 total=127
+D=9 span=11529773 active=2094756 triples=2027573 split_mass=150174 witnessed=189 allowed10=243 total=255
+D=10 span=12008234 active=2095702 triples=2051142 split_mass=96997 witnessed=270 allowed10=466 total=511
+D=11 span=12442596 active=2096290 triples=2067870 split_mass=60429 witnessed=336 allowed10=872 total=1023
+D=12 span=12829680 active=2096780 triples=2079381 split_mass=35934 witnessed=376 allowed10=1627 total=2047
+D=13 span=13185031 active=2096947 triples=2086261 split_mass=20833 witnessed=389 allowed10=2873 total=4095
+D=14 span=13512770 active=2097032 triples=2090457 split_mass=12563 witnessed=345 allowed10=5022 total=8191
+D=15 span=13826715 active=2097080 triples=2093236 split_mass=7207 witnessed=279 allowed10=8513 total=16383
+D=16 span=14110690 active=2097119 triples=2095323 split_mass=3249 witnessed=218 allowed10=14424 total=32767
+depth=21 denominator=2097152
+rows=4194303 child states=262112 drift tests=4586960 strict=2092304

@@ -45,7 +45,7 @@ At widths $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, the [variance](C
 $$
                 h(1-h)\frac2\pi\arcsin\sqrt{1-\lambda}.
 $$
-Even when almost every window contains a witness, the proportion can vary substantially if $h<1$. At critical widths, nearby disjoint windows have asymptotically identical miss indicators for translations of size $X^{o(1)}$. A [sibling comparison](CollatzSiblingLoss.md) counts one success and one failure by late finite deadlines. Its leading term also contains $h(1-h)$.
+For $a=\log_2D\to\infty$ and $a=o(\sqrt x)$, if $h<1$, seeing [both outcomes](CollatzShortWindows.md) has probability of order $a/\sqrt x$. Seeing a [fraction between one quarter and three quarters](CollatzShortMoments.md) has smaller order $\sqrt{a/x}$. At width 16, [10,307 mixed patterns](CollatzPatterns.md) up to exchanging the outcomes would each occur with positive leading coefficient. Lean rules out `010010` at any position.
 
 ## Descent and mergers
 

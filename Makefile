@@ -13,6 +13,10 @@ check:
 	$(PYTHON) checks/verify_digits.py
 	$(PYTHON) checks/verify_means.py
 	$(PYTHON) checks/verify_branches.py
+	$(PYTHON) checks/verify_splits.py
+	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \
+	  $(CXX) -std=c++17 -O2 checks/verify_short.cpp -o "$$binary"; \
+	  "$$binary"
 	$(PYTHON) checks/verify_four_levels.py
 	$(PYTHON) checks/verify_fusion_bounds.py
 	$(PYTHON) checks/verify_fast_count.py

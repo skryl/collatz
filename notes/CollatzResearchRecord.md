@@ -43,7 +43,7 @@ At widths $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, the [variance](C
 $$
                 h(1-h)\frac2\pi\arcsin\sqrt{1-\lambda}.
 $$
-Even when almost every window contains a witness, the proportion can vary substantially if $h<1$. At critical widths, nearby disjoint windows have asymptotically identical miss indicators for translations of size $X^{o(1)}$. A [sibling comparison](CollatzSiblingLoss.md) counts one success and one failure by late finite deadlines. Its leading term also contains $h(1-h)$.
+For $a=\log_2D\to\infty$ and $a=o(\sqrt x)$, if $h<1$, seeing [both outcomes](CollatzShortWindows.md) has probability of order $a/\sqrt x$. Seeing a [fraction between one quarter and three quarters](CollatzShortMoments.md) has smaller order $\sqrt{a/x}$. At width 16, [10,307 mixed patterns](CollatzPatterns.md) up to exchanging the outcomes would each occur with positive leading coefficient. Lean rules out `010010` at any position.
 
 ## Descent and mergers
 
@@ -68,6 +68,12 @@ The [uniform estimate](CollatzUniformPassage.md) removes the bit-length loss. In
 The [natural mean theorem](CollatzNaturalDensity.md) holds uniformly for bounded labels unchanged above a common threshold. For any fully invariant set its density is approximated by the density of first landings in its part below $2^R$, inclusive, within $K_r r^R$ for any $r>0.969$. The limiting miss fraction at subcritical widths is the natural density of failures. The [finite comparisons](../checks/results/means.txt) cover 150 distributions. The audit checked 15,600 declarations in 1,158 modules.
 
 The [terminal branches](CollatzTerminalBranches.md) account for the entire density $h$. At most $2^R$ branches account for all but $K_r r^R$ of $h$ when $r>0.969$. The proof selects those seen by low orbits and gives no bound on their largest index. The component densities sum to one, with every nonempty positive component having positive density. Changing one odd transition above any fixed sample can preserve every orbit in the sample and create a cycle with arbitrarily small positive basin density. The audit checked 15,745 declarations across 1,165 modules. [Independent checks](../checks/results/branches.txt) compare ordinary and shortcut paths through 65,536.
+
+## Short windows and patterns
+
+[Plan 009](../plans/009-short-windows-and-hitting-times.md) gives the first correction to the missed fraction relative to the sample mean. The [span estimate](CollatzShortWindows.md) works for $m$ offsets in width $D$ whenever $(\log D)\log(2m)=o(\log X)$. The [local moment calculation](CollatzShortMoments.md) identifies the leading distribution inside $(0,1)$ at every diverging subpower width. The [three-class bound](CollatzThreeSurvivors.md) gives a measure on all nonconstant patterns. For the indicator of convergence, a single mixed word at any width forces a finite witness and occurrences of both orientations with equal leading frequency. These results are on paper.
+
+The [alternating equalities and six-letter exclusion](../formal/Collatz/Pattern.lean) pass a Lean audit of 15,796 declarations in 1,166 modules. The [table](CollatzPatterns.md) is certified by [10,307 explicit prefixes](../checks/certificates/splits16.txt). The independent checks cover [all splits through width 16](../checks/results/splits.txt) and [all binary prefixes through depth 21](../checks/results/short.txt).
 
 ## Critical windows on paper
 
