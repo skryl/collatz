@@ -13,7 +13,7 @@ open scoped Classical
 noncomputable def odds : ℝ := 1709000051/1000000000
 noncomputable def p : ℝ := 1709000051/2709000051
 noncomputable def b : ℝ := 1000000000/2709000051
-noncomputable def rate : ℝ := 17171/50000
+noncomputable def rate : ℝ := 6791/20000
 
 theorem odds_pos : 0 < odds := by unfold odds; norm_num
 theorem p_pos : 0 < p := by unfold p; norm_num

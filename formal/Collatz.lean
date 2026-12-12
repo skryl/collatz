@@ -63,6 +63,8 @@ import Collatz.StrongTransferMoment
 import Collatz.PhaseTrioTest
 import Collatz.PhasePredCorrection
 import Collatz.ModeDiff
+import Collatz.SixRows
+import Collatz.SixMass
 
 /-!
 # Collatz research

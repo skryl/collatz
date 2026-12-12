@@ -96,8 +96,9 @@ structure Budget where
   N : ℕ
   b : ℕ
   B : ℕ
-  width : 750 ≤ w ∨ w = 0
-  lift : 30 ≤ N ∧ (w = 0 ∨ 30*w + 320*N ≤ w*N)
+  width : 500 ≤ w ∨ w = 0
+  lift : 23 ≤ N ∧ ((mode.width = 5030 ∧ (w = 0 ∨ 344*w + 3740*N ≤ 15*w*N)) ∨
+    30 ≤ N ∧ (w = 0 ∨ 30*w + 320*N ≤ w*N))
   room : 2 ≤ B
   starts : ∀ R ≥ 10000000, (mode.pace-1)^b*(2*R/N+reserve mode w R) ≤ mode.pace^b*reserve mode w R
   time : ∀ R ≥ 10000000, ∀ Q ≤ R+2*R/N, mode.cost b R Q Q ≤ B*R
@@ -126,7 +127,7 @@ noncomputable def motion (c : Budget) (R : ℕ) : Scheme where
     cases em : c.mode <;> simp only [em,Mode.pace,Mode.bonus] at hg ⊢ <;> omega
   room := by
     intro q h
-    have hv : min q R / c.w ≤ q/750 := by
+    have hv : min q R / c.w ≤ q/500 := by
       rcases c.width with hc | hc
       · exact (Nat.div_le_div_right (min_le_left q R)).trans (Nat.div_le_div_left hc (by decide))
       rw [hc, Nat.div_zero]
@@ -155,11 +156,39 @@ private theorem bonus_le {R k w N : ℕ}
     linarith only [h₁, h₂, h₃]
   omega
 
+/-- Shorter blocks admit a larger variable allowance at the same cost. -/
+private theorem factorial_bonus {R k w N : ℕ}
+    (hN : 23 ≤ N) (hc : w = 0 ∨ 344*w + 3740*N ≤ 15*w*N)
+    (hl : R < k) (ht : k ≤ R+2*R/N) :
+    (k-R)/15 + 4*(R/w)/3 ≤ k/187 := by
+  have hd : (k-R)*N ≤ 2*R :=
+    (Nat.le_div_iff_mul_le (by omega : 0 < N)).mp (by omega)
+  rcases eq_or_ne w 0 with hw | hw
+  · have := Nat.mul_le_mul_left (k-R) hN
+    rw [hw,Nat.div_zero]
+    omega
+  have h₁ := Nat.mul_le_mul_left (172*w) hd
+  have h₂ := Nat.mul_le_mul_left R (hc.resolve_left hw)
+  have h₃ := Nat.mul_le_mul_left (3740*N) (Nat.div_mul_le_self R w)
+  have hh : 172*(k-R) + 3740*(R/w) ≤ 15*R := by
+    apply Nat.le_of_mul_le_mul_left _ (show 0 < w*N from Nat.mul_pos (by omega) (by omega))
+    linarith only [h₁, h₂, h₃]
+  omega
+
+private def Mode.roomDivisor : Mode → ℕ
+  | .factor | .tight => 187
+  | _ => 240
+
 private theorem allowance (c : Budget) {k R : ℕ} (hl : R < k) (hu : k ≤ c.floorRank R) :
-    (k-R)/c.mode.pace + c.mode.bonus (R/c.w) ≤ k/240 := by
+    (k-R)/c.mode.pace + c.mode.bonus (R/c.w) ≤ k/c.mode.roomDivisor := by
   unfold Budget.floorRank at hu
-  have h := bonus_le c.lift.1 c.lift.2 hl hu
-  cases c.mode <;> simp only [Mode.pace,Mode.bonus] <;> omega
+  obtain ⟨hN, h⟩ := c.lift
+  rcases h with ⟨hm,hc⟩ | ⟨hn,hc⟩
+  · have h := factorial_bonus hN hc hl hu
+    cases hM : c.mode <;>
+      simp only [hM,Mode.width,Mode.roomDivisor,Mode.pace,Mode.bonus] at hm ⊢ <;> omega
+  have h := bonus_le hn hc hl hu
+  cases c.mode <;> simp only [Mode.pace,Mode.bonus,Mode.roomDivisor] <;> omega
 
 private theorem tall (c : Budget) {k m R n : ℕ} (hR : 10000000 ≤ R) (hl : R < k)
     (hu : k ≤ c.floorRank R) (hk : c.mode.width*m ≤ k) (hk' : k < c.mode.width*(m+1))
@@ -178,7 +207,7 @@ private theorem tall (c : Budget) {k m R n : ℕ} (hR : 10000000 ≤ R) (hl : R 
   have h₀ : 8*i ≤ 5*(i+(k-d)-1) ∧ 1 ≤ i+(k-d) ∧
       k-(c.mode.fixed m+((k-R)/c.mode.pace+c.mode.bonus (R/c.w))) + i ≤ i+(k-d)-1 := by
     dsimp [d]
-    cases hm : c.mode <;> simp only [hm,Mode.fixed,Mode.width,Mode.divisor,Mode.pace,Mode.bonus] at hk hk' he ⊢ <;> omega
+    cases hm : c.mode <;> simp only [hm,Mode.roomDivisor,Mode.fixed,Mode.width,Mode.divisor,Mode.pace,Mode.bonus] at hk hk' he ⊢ <;> omega
   let e := i+(k-d)-1
   have ho : offset i n < 2^e :=
     (short_offset i n).trans_le (three_pow (by unfold e; omega))
@@ -192,7 +221,7 @@ private theorem tall (c : Budget) {k m R n : ℕ} (hR : 10000000 ≤ R) (hl : R 
       exact Nat.pow_le_pow_right (by decide) (by unfold e; omega)
     _ ≤ 3^oddInputs i n * n := by omega
     _ ≤ 3^oddInputs i n * 2^k := Nat.mul_le_mul_left _ hle
-    _ = _ := by rw [mul_assoc, ← pow_add, Nat.add_sub_cancel' (by cases hm : c.mode <;> simp only [hm,Mode.fixed,Mode.width,Mode.pace,Mode.bonus] at hk he ⊢ <;> omega)]
+    _ = _ := by rw [mul_assoc, ← pow_add, Nat.add_sub_cancel' (by cases hm : c.mode <;> simp only [hm,Mode.roomDivisor,Mode.fixed,Mode.width,Mode.pace,Mode.bonus] at hk he ⊢ <;> omega)]
 
 noncomputable def Budget.price (c : Budget) (z : ℝ) := z * (2:ℝ)^(1/(c.w:ℝ))
 
@@ -220,7 +249,7 @@ theorem blocked_variable (c : Budget) {z : ℝ} (h : Flexible c.mode z) (hz : 0 
   have hg : D ≤ c.mode.slack*m := by
     have := allowance c hl hu
     dsimp [D]
-    cases hm : c.mode <;> simp only [hm,Mode.width,Mode.slack,Mode.pace,Mode.bonus] at hk' this ⊢ <;> omega
+    cases hm : c.mode <;> simp only [hm,Mode.roomDivisor,Mode.width,Mode.slack,Mode.pace,Mode.bonus] at hk' this ⊢ <;> omega
   have htoll : c.mode.toll D ≤ G+R/c.w+1 := by
     dsimp [D,G]
     cases c.mode <;> simp only [Mode.toll] <;> omega

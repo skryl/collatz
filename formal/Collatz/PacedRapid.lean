@@ -100,7 +100,7 @@ noncomputable def tuned : Scheme where
     have he : R/s.V ≤ 2*R/s.c.N := by
       rw [← Nat.mul_div_mul_left R s.V (by decide : 0 < 2)]
       exact Nat.div_le_div_left s.nesting (by omega)
-    have hs : 2*R/s.c.N ≤ 2*R/30 := Nat.div_le_div_left hN (by decide)
+    have hs : 2*R/s.c.N ≤ 2*R/23 := Nat.div_le_div_left hN (by decide)
     unfold Budget.floorRank
     omega
   duration_mono := by intro x y h; dsimp; omega
@@ -109,7 +109,7 @@ noncomputable def tuned : Scheme where
   rounds := by
     intro R hR Q hQ
     unfold Budget.floorRank at hQ
-    have ht : 2*R/s.c.N ≤ 2*R/30 := Nat.div_le_div_left s.c.lift.1 (by decide)
+    have ht : 2*R/s.c.N ≤ 2*R/23 := Nat.div_le_div_left s.c.lift.1 (by decide)
     have hh := Nat.mul_le_mul_right R s.c.room
     exact ⟨1, by omega, by omega⟩
 

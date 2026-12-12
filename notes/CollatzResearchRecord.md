@@ -35,7 +35,7 @@ Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficie
 
 A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices. For $L=m^3$, [power lists](CollatzShorter.md) beat $m^{-A}$ for every fixed $A$ on paper. [Lean](CollatzPowerCost.md) gives tests with a target below $2^{-m}$.
 
-The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.928814^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.964407$ by the [tail bound](../formal/Collatz/FactorTightMass.lean). [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
+The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.9274438^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.9637219$ by the [tail bound](../formal/Collatz/SixMass.lean). [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
 
 With $k=1+\lfloor\log_2 X\rfloor$, the fraction through $X$ exceeding $5k$ odd inputs in $9k$ [shortcut steps](CollatzParityTest.md) tends to $1-h$. All others reach 1 within $9k+70$ steps. A [single parity](CollatzHarmonicParity.md) with harmonic weights also suffices.
 
@@ -61,7 +61,7 @@ If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](Coll
 
 By [Lean's Gaussian law](CollatzGaussianClocks.md), the limiting fraction reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps is $h$ times the centered normal CDF at $t$ with variance $(1+\alpha)^2/(4d^3)$. At critical or shorter widths, misses vanish iff Collatz holds and $t\to+\infty$. See the [finite-time profile](CollatzWindowProfile.md) and [short-window gain](CollatzShortDeadlines.md), which persists even if $h=1$.
 
-Set $x=1+\lfloor\log_2 X\rfloor$. For all $B,X\ge1$, [Lean](CollatzFactorialClocks.md) proves that at most $KXB^{-0.05201}$ starts through $X$ miss $[1,B]$ by $\lfloor7672x/84\rfloor$ ordinary steps. Twice the budget before rounding gives $0.05228$. On paper the [exponent](CollatzDeadline.md) reaches $0.08103$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$41.677647\ln D$](CollatzForcedPaths.md) and [$\lceil51.68\ln D\rceil$](CollatzStationaryOffsets.md).
+Put $x=1+\lfloor\log_2 X\rfloor$. For all $X,B\ge1$, [Lean](CollatzSixClocks.md) bounds the fraction through $X$ missing $[1,B]$ by $KB^{-.05304}$ within $\lfloor8220x/84\rfloor$ ordinary steps. At $\lfloor16303x/84\rfloor$ steps the exponent is $.05331$. The [paper estimate](CollatzAdaptiveExcursions.md) reaches $.08171$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$41.677647\ln D$](CollatzForcedPaths.md) and [$\lceil51.68\ln D\rceil$](CollatzStationaryOffsets.md).
 
 The [Lean audit](../formal/Audit.lean) checks formal statements and dependencies. The critical profile and rate remain paper results. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
@@ -443,3 +443,9 @@ The [angular estimate](CollatzPolyheight.md) works for lists of $J\ge a\sqrt y(\
 As a result the [growing exponent](CollatzOutlierRate.md) applies already as soon as $\log_2 D\ge a\sqrt x(\log x)^{20}$, where $x=\log_2 X$. The [paper proof](CollatzShorter.md) also gives a missed fraction below $m^{-A}$ for every fixed $A$ and all large $m$ in the cubic list test with $2^{m^3}$ anchors. It uses only $O(m^{3/2}(\log m)^{20})$ initial indices and permits a common finite deadline. The missing estimate is below $2^{-m}$ for arbitrarily large $m$.
 
 [Lean](CollatzModeProof.md) now covers the finite identities (2)–(5) in [Count spectra](CollatzCountSpectra.md), including arbitrary restrictions on the prefix count, total mass one and the explicit difference bound for high frequencies. The angular transfer and the coverage rate remain paper arguments.
+
+## Ternary precision and descent
+
+[Lean](CollatzSixClocks.md) now proves exponents $0.05297$, $0.05304$, $0.053306$ and $0.05331$ for the fraction missing $[1,B]$ by 56, 60, 112 and 119 shortcut steps per input bit. At the same 56 and 112 steps, the preceding values were $0.05201$ and $0.05228$. The [six-digit certificate](CollatzFiniteTrit.md) uses 826,686 integer checks. The [same argument](../formal/Collatz/SixMass.lean) accounts for all but $O_r(r^R)$ of the terminal mass with $O(1.9274438^R)$ tags for every $r>0.9637219$.
+
+On paper the [excursion estimate](CollatzAdaptiveExcursions.md) raises the exponent from $0.08103$ to $0.08171$. It prices the positive variation of a limiting path and uses [two new moment checks](../checks/results/clock_excursions.txt). One verifies 774,840,978 integer inequalities. The bound retains an ineffective constant through the Subspace Theorem. Both the formal and paper estimates concern a growing target and do not control convergence to one at every start.

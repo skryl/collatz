@@ -1,2 +1,2 @@
-39366 U inequalities, 39366 W inequalities, 13122 quadratic bounds
-maximum ratio 2295682809401/2228273530668 <= 103026/100000
+354294 U inequalities, 354294 W inequalities, 118098 quadratic bounds
+maximum ratio 1083975649/1064129641 <= 101865/100000

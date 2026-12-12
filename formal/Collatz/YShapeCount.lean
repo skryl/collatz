@@ -20,7 +20,7 @@ theorem AdmissibleAt.weighted_of_length {W : ℕ} {A C : ℝ} (ha : AdmissibleAt
     (hS : ∀ n ∈ S, AdmissibleAt W a H L J u v k m G n) :
     ((S.card:ℝ) * A^(a.t+a.e))^4 ≤
       (40000*(1000*m:ℕ)*C)^2 * 2^(W+G) * (1001/1000:ℝ)^u *
-        (103026/100000:ℝ)^(a.f+v) * (1+A)^(4*k+2*(1000*m)) *
+        (101865/100000:ℝ)^(a.f+v) * (1+A)^(4*k+2*(1000*m)) *
           (A^a.e)^2 / 2^(2*(1000*m)) := by
   let P := 1000*m
   have hl := ha.fits.left
@@ -42,7 +42,7 @@ theorem Admissible.weighted_of_length {A C : ℝ} (ha : Admissible a H L J u v k
     (hS : ∀ n ∈ S, Admissible a H L J u v k m G n) :
     ((S.card:ℝ) * A^(a.t+a.e))^4 ≤
       (40000*(1000*m:ℕ)*C)^2 * 2^(11*m/5+G) * (1001/1000:ℝ)^u *
-        (103026/100000:ℝ)^(a.f+v) * (1+A)^(4*k+2*(1000*m)) *
+        (101865/100000:ℝ)^(a.f+v) * (1+A)^(4*k+2*(1000*m)) *
           (A^a.e)^2 / 2^(2*(1000*m)) :=
   AdmissibleAt.weighted_of_length ha hA hC hM hm hk S hs hS
 
@@ -53,7 +53,7 @@ theorem Admissible.weighted {A C : ℝ} (ha : Admissible a H L J u v k m G n)
     (hS : ∀ n ∈ S, Admissible a H L J u v k m G n) :
     ((S.card:ℝ) * A^(a.t+a.e))^4 ≤
       (40000*(1000*m:ℕ)*C)^2 * 2^(11*m/5+G) * (1001/1000:ℝ)^u *
-        (103026/100000:ℝ)^(a.f+v) * (1+A)^(4*k+2*(1000*m)) *
+        (101865/100000:ℝ)^(a.f+v) * (1+A)^(4*k+2*(1000*m)) *
           (A^a.e)^2 / 2^(2*(1000*m)) := by
   exact ha.weighted_of_length hA hC hM hm (by omega) S hs hS
 

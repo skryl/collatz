@@ -19,7 +19,7 @@ def TritEnergy (a C : ℝ) : Prop :=
     ∑ z ∈ ending L v, ∑ w ∈ ending L v,
     if ((offset L x:ℤ) - offset L y - offset L z + offset L w - j) % (3:ℤ)^v = 0 then
       a^oddInputs L x * a^oddInputs L y * a^oddInputs L z * a^oddInputs L w else 0) ≤
-      C * (17171/50000:ℝ)^v * (1+a)^(4*L)
+      C * (6791/20000:ℝ)^v * (1+a)^(4*L)
 
 /-- At the initial block the power of three in the signed list size
 combines with the trit rate, leaving one small cost per odd input. -/
@@ -28,7 +28,7 @@ theorem TritEnergy.first {a C : ℝ} (h : TritEnergy a C)
     {P L k f G B : ℕ} (hp : 0 < P) (hk : P ≤ k)
     (hs : 2^P ≤ 3^f * 2^G) (hb : B ≤ P*3^f*2^G) :
     energy (slab L f B) (high P (k+P) f L) (fun x => a^oddInputs L x) ≤
-      20000*P*C*2^G*(103026/100000:ℝ)^f*(1+a)^(4*L) / 2^P := by
+      20000*P*C*2^G*(101865/100000:ℝ)^f*(1+a)^(4*L) / 2^P := by
   obtain ⟨I,hJ,hj⟩ := first_trit_list (L := L) hp hk hs hb
   have hsub : slab L f B ⊆ ending L f := by
     intro x hx
@@ -39,7 +39,7 @@ theorem TritEnergy.first {a C : ℝ} (h : TritEnergy a C)
   apply (mul_le_mul_of_nonneg_right h₁ (by positivity : 0 ≤ (2:ℝ)^P)).trans
   rw [mul_right_comm]
   apply (mul_le_mul_of_nonneg_right hc (by positivity)).trans_eq
-  rw [show (103026/100000:ℝ) = 3*(17171/50000) by norm_num, mul_pow (3:ℝ)]
+  rw [show (101865/100000:ℝ) = 3*(6791/20000) by norm_num, mul_pow (3:ℝ)]
   ring
 
 /-- The middle list is paid for by the powers kept at the chosen split. -/
@@ -48,7 +48,7 @@ theorem TritEnergy.middle {a C : ℝ} (h : TritEnergy a C)
     {P J r s t u v B : ℕ} (hp : 12 ≤ P) (hs : NoSmall P r s)
     (hl : 2^P ≤ 2^u*3^v) (hb : B ≤ P*2^u*3^v) (hu : u ≤ J) :
     energy (splitSlab J t B u v) (high P r s J) (fun x => a^oddInputs J x) ≤
-      40000*P*C*(1001/1000:ℝ)^u*(103026/100000:ℝ)^v*(1+a)^(4*J) / 2^P := by
+      40000*P*C*(1001/1000:ℝ)^u*(101865/100000:ℝ)^v*(1+a)^(4*J) / 2^P := by
   have ha₀ : 0 ≤ a := by rw [ha]; positivity
   obtain ⟨I,hJ,hj⟩ := middle_offset_list (L := J) (t := t) hp hs hl hb
   have hA : splitSlab J t B u v ⊆ slab J t B := filter_subset _ _
@@ -61,7 +61,7 @@ theorem TritEnergy.middle {a C : ℝ} (h : TritEnergy a C)
   apply (mul_le_mul_of_nonneg_right h₁ (by positivity : 0 ≤ (2:ℝ)^P)).trans
   rw [mul_right_comm]
   apply (mul_le_mul_of_nonneg_right hc (by positivity)).trans
-  rw [mul_pow (5005/10000:ℝ), show (103026/100000:ℝ) = 3*(17171/50000) by norm_num,
+  rw [mul_pow (5005/10000:ℝ), show (101865/100000:ℝ) = 3*(6791/20000) by norm_num,
     mul_pow (3:ℝ), show (1001/1000:ℝ) = 2 * (5005/10000) by norm_num,
     mul_pow (2:ℝ), ← pow_mul, show 4*J = 4*u + 4*(J-u) by omega, pow_add]
   exact le_of_eq (by ring)
@@ -76,7 +76,7 @@ theorem TritEnergy.pair {a C : ℝ} (h : TritEnergy a C)
     (hb₂ : B₂ ≤ P*2^u*3^v) (hu : u ≤ J) :
     energy (slab L f B₁) (high P (k+P) f L) (fun x => a^oddInputs L x) *
     energy (splitSlab J t B₂ u v) (high P r s J) (fun x => a^oddInputs J x) ≤
-      (40000*P*C)^2*2^G*(1001/1000:ℝ)^u*(103026/100000:ℝ)^(f+v)*
+      (40000*P*C)^2*2^G*(1001/1000:ℝ)^u*(101865/100000:ℝ)^(f+v)*
         (1+a)^(4*(L+J)) / 2^(2*P) := by
   have ha₀ : 0 ≤ a := by rw [ha]; positivity
   have he₁ := TritEnergy.first h (L := L) ha₀ hC (by omega : 0 < P) hk h₁ hb₁

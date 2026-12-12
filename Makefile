@@ -83,6 +83,12 @@ check: check-status
 	  $(CXX) -std=c++17 -O2 checks/verify_capacity_lower.cpp -o "$$binary"; \
 	  "$$binary"
 
+.PHONY: check-clock-excursions
+check-clock-excursions:
+	@set -eu; report=$$(mktemp); trap 'rm -f "$$report"' EXIT; \
+	  $(PYTHON) -u checks/verify_clock_excursions.py > "$$report"; \
+	  diff -u checks/results/clock_excursions.txt "$$report"; cat "$$report"
+
 .PHONY: check-power-cubic
 check-power-cubic:
 	@set -eu; binary=$$(mktemp); report=$$(mktemp); trap 'rm -f "$$binary" "$$report"' EXIT; \

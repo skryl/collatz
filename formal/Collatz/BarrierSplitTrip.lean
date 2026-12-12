@@ -23,7 +23,7 @@ theorem triple_bound {a C : ℝ} (ha : a = 1709000051/1000000000)
     (hs : NoSmall P r s) (hl : 2^P ≤ 2^u*3^v)
     (hb₂ : B₂ ≤ P*2^u*3^v) (hu : u ≤ J) :
     (tripleMass a P L J k r f s s₃ t e B₁ B₂ u v j)^4 ≤
-      (40000*P*C)^2 * 2^D * (1001/1000:ℝ)^u * (103026/100000:ℝ)^(f+v) *
+      (40000*P*C)^2 * 2^D * (1001/1000:ℝ)^u * (101865/100000:ℝ)^(f+v) *
         (1+a)^(4*(L+J)+2*P) * (a^e)^2 / 2^(2*P) := by
   have ha₀ : 0 ≤ a := by rw [ha]; positivity
   have hpair := TritEnergy.pair hM (L := L) (J := J) ha hC (t := t) hp hk h₁ hb₁ hs hl hb₂ hu

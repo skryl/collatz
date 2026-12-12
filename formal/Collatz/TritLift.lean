@@ -1,7 +1,7 @@
 import Collatz.TritStep
 
 /-!
-# Square sums over all lifts of a five-trit residue
+# Square sums over all lifts of a six-trit residue
 -/
 
 namespace Collatz.Trit
@@ -11,7 +11,7 @@ open scoped Classical
 
 
 noncomputable def massSq (n x : ℕ) (f : ℕ → ℝ) : ℝ :=
-  ∑ j ∈ range (3^n), (f (x+243*j))^2
+  ∑ j ∈ range (3^n), (f (x+729*j))^2
 
 theorem massSq_zero {f : ℕ → ℝ} {F : ℝ} (x : ℕ) (hf : 0 ≤ f x) (hf' : f x ≤ 1)
     (hF : 1 ≤ F) : massSq 0 x f ≤ F^2 * rate^0 := by
@@ -26,8 +26,8 @@ theorem combine (n x : ℕ) (f g h : ℕ → ℝ) (a b F G H : ℝ)
     massSq n x f ≤ F^2 * rate^n := by
   have hr := rate_pos
   let S := range (3^n)
-  let u := fun j => g (x+243*j)
-  let v := fun j => h (x+243*j)
+  let u := fun j => g (x+729*j)
+  let v := fun j => h (x+729*j)
   have hcross : ∑ j ∈ S, u j * v j ≤ G*H*rate^n := by
     apply le_of_pow_le_pow_left₀ (by decide : 2 ≠ (0:ℕ)) (by positivity)
     apply (sum_mul_sq_le_sq_mul_sq S u v).trans
@@ -46,7 +46,7 @@ theorem combine (n x : ℕ) (f g h : ℕ → ℝ) (a b F G H : ℝ)
     _ ≤ _ := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) ht _) (by positivity)
 
 theorem massSq_double (n x : ℕ) (f : ℕ → ℝ)
-    (h : ∀ i j, i ≡ j [MOD 3^(n+5)] → f i = f j) :
+    (h : ∀ i j, i ≡ j [MOD 3^(n+6)] → f i = f j) :
     massSq n x (fun i => f (2*i)) ≤ massSq n (2*x) f := by
   apply sum_le_sum_of_injOn (fun i => 2*i % 3^n)
   · intro i hi j hj he
@@ -57,8 +57,8 @@ theorem massSq_double (n x : ℕ) (f : ℕ → ℝ)
   · intro i _
     apply le_of_eq
     exact congrArg (fun y : ℝ => y^2) (h _ _ (by
-      rw [show 2*(x+243*i) = 2*x + 243*(2*i) by ring,
-        show 3^(n+5) = 243*3^n by rw [add_comm, pow_add]; rfl]
+      rw [show 2*(x+729*i) = 2*x + 729*(2*i) by ring,
+        show 3^(n+6) = 729*3^n by rw [add_comm, pow_add]; rfl]
       exact ((Nat.mod_modEq _ _).symm.mul_left' _).add_left _))
   · exact fun _ _ _ => sq_nonneg _
 
@@ -88,8 +88,8 @@ theorem sum_grid (w z : ℕ) (hw : 0 < w) (f : ℕ → ℝ) :
     exact mem_range.mp hi
 
 theorem massSq_step (n x : ℕ) (f : ℕ → ℝ) :
-    (∑ j ∈ range (3^(n+1)), (f (x+81*j))^2) =
-      massSq n x f + massSq n (x+81) f + massSq n (x+162) f := by
+    (∑ j ∈ range (3^(n+1)), (f (x+243*j))^2) =
+      massSq n x f + massSq n (x+243) f + massSq n (x+486) f := by
   rw [pow_succ', sum_grid _ _ (by decide)]
   simp only [sum_range_succ, sum_range_zero, zero_add]
   unfold massSq

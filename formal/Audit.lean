@@ -1673,6 +1673,20 @@ example :
 #print axioms Collatz.Mode.loss_limit
 #print axioms Collatz.Mode.restricted_high
 
+#print axioms Collatz.Barrier.Strong.Factor.Six.Fast.priced
+#print axioms Collatz.Barrier.Strong.Factor.Six.Tight.priced
+#print axioms Collatz.Barrier.Strong.Factor.Six.Fast.descent
+#print axioms Collatz.Barrier.Strong.Factor.Six.Tight.descent
+#print axioms Collatz.Barrier.Strong.Factor.Six.earlier_clocks
+#print axioms Collatz.Barrier.Strong.Factor.Six.Tight.landing
+#print axioms Collatz.Barrier.Strong.Factor.Six.Tight.powers
+#print axioms Collatz.Barrier.Strong.Factor.Six.Tight.flight_control
+#print axioms Collatz.Barrier.Strong.Factor.Six.Tight.paired_control
+#print axioms Collatz.Barrier.Strong.Factor.Six.Tight.mass_tail
+#print axioms Collatz.Barrier.Strong.Factor.Six.Tight.component_tail
+#print axioms Collatz.Barrier.Strong.Factor.Six.Tight.tags_card
+#print axioms Collatz.Barrier.Strong.Factor.Six.Tight.labels_card
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

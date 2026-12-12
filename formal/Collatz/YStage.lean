@@ -14,7 +14,7 @@ open scoped Classical
 
 theorem card_one_at {W : ℕ} {c Q : ℝ} {a : Shape} {k m G H L J u v N : ℕ} {r R : ℝ}
     (hc₀ : 0 ≤ c) (hq : 0 ≤ Q)
-    (hQ : c * (10726/10000000:ℝ)^10 * ((35153/100)^6 * (6156/1000)) ≤ Q^4)
+    (hQ : c * (10726/10000000:ℝ)^10 * ((364410/10000)^6 * (3048548/1000000)) ≤ Q^4)
     (hw : Trit.Affordable W m c) (hr : 0 < r) (hr' : r ≤ 1) (hR : Trit.z*r ≤ 2*R)
     (hN : Q ≤ r^N) (hm : 1000 ≤ m) (hk : 1000*m ≤ k)
     (hk' : k ≤ N*m) {lo : ℕ} (S : Finset ℕ)
@@ -74,7 +74,7 @@ def PricedAt (W : ℕ → ℕ) (L A : ℕ) (V : ℝ) : Prop :=
 
 theorem uniform_at {W : ℕ → ℕ} {c Q : ℝ} {M L N A : ℕ} {r R V : ℝ} (hM : 1000 ≤ M)
     (hc₀ : 0 ≤ c) (hq : 0 ≤ Q)
-    (hQ : c * (10726/10000000:ℝ)^10 * ((35153/100)^6 * (6156/1000)) ≤ Q^4)
+    (hQ : c * (10726/10000000:ℝ)^10 * ((364410/10000)^6 * (3048548/1000000)) ≤ Q^4)
     (hw : ∀ m : ℕ, W m ≤ 11*m/5) (hcw : ∀ m, Trit.Affordable (W m) m c)
     (hc : A ≤ 70) (hL : 2000 ≤ L) (hL' : L ≤ 14000)
     (hN : Q ≤ r^N) (hNL : L*(M+1) ≤ N*M)

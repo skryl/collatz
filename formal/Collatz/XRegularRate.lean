@@ -30,17 +30,17 @@ private theorem hold :
     (pow_le_pow_left₀ (by norm_num) h _)
 
 private theorem budget {k m u f : ℕ} (hk : k ≤ 14014*m) (hu : u ≤ 1000*m) (h : 3^f ≤ 2^(2116*m)) :
-    98^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^f * (Trit.z/2)^(2*(1000*m)) ≤
+    98^m * (1001/1000:ℝ)^u * (101865/100000:ℝ)^f * (Trit.z/2)^(2*(1000*m)) ≤
       ((999577/1000000:ℝ)^k)^4 := by
   refine Trit.comparison (T := (1453/10)^8) hk (by norm_num) (by norm_num)
     (by positivity) (by norm_num) ?_ (by norm_num) hold
   apply mul_le_mul (pow_le_pow_right₀ (by norm_num) hu) _ (by positivity) (by positivity)
-  apply (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 103026/100000) (trit_length h)).trans
+  apply (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 101865/100000) (trit_length h)).trans
   rw [pow_mul]
   apply pow_le_pow_left₀ (by positivity)
   exact (pow_mul _ 167 8).trans_le
     (pow_le_pow_left₀ (by positivity)
-      (by norm_num : (103026/100000:ℝ)^167 ≤ 1453/10) _)
+      (by norm_num : (101865/100000:ℝ)^167 ≤ 1453/10) _)
 
 theorem card_one {a : Shape} {k m G H u v : ℕ} (hm : 1000 ≤ m) (hk : 14000*m ≤ k)
     (hk' : k < 14000*(m+1)) {lo : ℕ} (S : Finset ℕ)

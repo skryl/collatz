@@ -31,22 +31,22 @@ private theorem combine {b c : ℝ} (hb : 1 ≤ b) (hc : b ≤ c)
     _ ≤ _ := by have := hb.trans hc; gcongr
 
 theorem budget_for {c Q : ℝ} {k m u f v N : ℕ} {r : ℝ} (hc : 0 ≤ c) (hq : 0 ≤ Q)
-    (hQ : c * (10726/10000000:ℝ)^10 * ((35153/100)^6 * (6156/1000)) ≤ Q^4)
+    (hQ : c * (10726/10000000:ℝ)^10 * ((364410/10000)^6 * (3048548/1000000)) ≤ Q^4)
     (hr : 0 ≤ r) (hr' : r ≤ 1)
     (hR : Q ≤ r^N) (hk : k ≤ N*m)
     (hu : u+v ≤ 1000*m) (hf : f ≤ 631*m) (hv : v ≤ 631*m) :
-    c^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^(f+v) * (Trit.z/2)^(2*(1000*m)) ≤
+    c^m * (1001/1000:ℝ)^u * (101865/100000:ℝ)^(f+v) * (Trit.z/2)^(2*(1000*m)) ≤
       (r^k)^4 := by
-  refine Trit.comparison_for (T := (35153/100)^6 * (6156/1000)) hc hk hr hr'
+  refine Trit.comparison_for (T := (364410/10000)^6 * (3048548/1000000)) hc hk hr hr'
     (by positivity) hq ?_ hQ hR
   apply (combine (by norm_num : (1:ℝ) ≤ 1001/1000)
-    (by norm_num : (1001/1000:ℝ) ≤ 103026/100000) hu hf hv).trans
+    (by norm_num : (1001/1000:ℝ) ≤ 101865/100000) hu hf hv).trans
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   rw [pow_mul]
   apply pow_le_pow_left₀ (by positivity)
-  let q : ℝ := 103026/100000 * (103026/100000 / (1001/1000))
-  have h₁ : q^100 ≤ 35153/100 := by unfold q; norm_num
-  have h₂ : q^31 ≤ 6156/1000 := by unfold q; norm_num
+  let q : ℝ := 101865/100000 * (101865/100000 / (1001/1000))
+  have h₁ : q^100 ≤ 364410/10000 := by unfold q; norm_num
+  have h₂ : q^31 ≤ 3048548/1000000 := by unfold q; norm_num
   change q^631 ≤ _
   rw [show (631:ℕ) = 100*6+31 by decide, pow_add, pow_mul]
   have hp : 0 < q := by unfold q; norm_num
@@ -55,13 +55,13 @@ theorem budget_for {c Q : ℝ} {k m u f v N : ℕ} {r : ℝ} (hc : 0 ≤ c) (hq 
 theorem budget_of {k m u f v N : ℕ} {r : ℝ} (hr : 0 ≤ r) (hr' : r ≤ 1)
     (hR : (1235/1000000:ℝ) ≤ r^N) (hk : k ≤ N*m)
     (hu : u+v ≤ 1000*m) (hf : f ≤ 631*m) (hv : v ≤ 631*m) :
-    98^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^(f+v) * (Trit.z/2)^(2*(1000*m)) ≤
+    98^m * (1001/1000:ℝ)^u * (101865/100000:ℝ)^(f+v) * (Trit.z/2)^(2*(1000*m)) ≤
       (r^k)^4 :=
   budget_for (by norm_num) (by norm_num) (by norm_num) hr hr' hR hk hu hf hv
 
 theorem budget {k m u f v : ℕ} (hk : k ≤ 12120*m)
     (hu : u+v ≤ 1000*m) (hf : f ≤ 631*m) (hv : v ≤ 631*m) :
-    98^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^(f+v) * (Trit.z/2)^(2*(1000*m)) ≤
+    98^m * (1001/1000:ℝ)^u * (101865/100000:ℝ)^(f+v) * (Trit.z/2)^(2*(1000*m)) ≤
       ((999448/1000000:ℝ)^k)^4 :=
   budget_of (by norm_num) (by norm_num) hold hk hu hf hv
 

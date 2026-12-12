@@ -22,9 +22,9 @@ private theorem binary :
 
 theorem comparison_for {c : ℝ} {k m u f N : ℕ} {r T Q : ℝ} (hc : 0 ≤ c) (hk : k ≤ N*m)
     (hr : 0 ≤ r) (hr' : r ≤ 1) (ht : 0 ≤ T) (hq : 0 ≤ Q)
-    (hT : (1001/1000:ℝ)^u * (103026/100000:ℝ)^f ≤ (1001/1000:ℝ)^(1000*m) * T^m)
+    (hT : (1001/1000:ℝ)^u * (101865/100000:ℝ)^f ≤ (1001/1000:ℝ)^(1000*m) * T^m)
     (hQ : c * (10726/10000000:ℝ)^10 * T ≤ Q^4) (hR : Q ≤ r^N) :
-    c^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^f * (z/2)^(2*(1000*m)) ≤ (r^k)^4 := by
+    c^m * (1001/1000:ℝ)^u * (101865/100000:ℝ)^f * (z/2)^(2*(1000*m)) ≤ (r^k)^4 := by
   have hz := z_pos
   have hrm : Q^m ≤ r^k := by
     apply (pow_le_pow_left₀ hq hR m).trans
@@ -44,9 +44,9 @@ theorem comparison_for {c : ℝ} {k m u f N : ℕ} {r T Q : ℝ} (hc : 0 ≤ c) 
 
 theorem comparison {k m u f N : ℕ} {r T Q : ℝ} (hk : k ≤ N*m)
     (hr : 0 ≤ r) (hr' : r ≤ 1) (ht : 0 ≤ T) (hq : 0 ≤ Q)
-    (hT : (1001/1000:ℝ)^u * (103026/100000:ℝ)^f ≤ (1001/1000:ℝ)^(1000*m) * T^m)
+    (hT : (1001/1000:ℝ)^u * (101865/100000:ℝ)^f ≤ (1001/1000:ℝ)^(1000*m) * T^m)
     (hQ : 98 * (10726/10000000:ℝ)^10 * T ≤ Q^4) (hR : Q ≤ r^N) :
-    98^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^f * (z/2)^(2*(1000*m)) ≤ (r^k)^4 :=
+    98^m * (1001/1000:ℝ)^u * (101865/100000:ℝ)^f * (z/2)^(2*(1000*m)) ≤ (r^k)^4 :=
   comparison_for (by norm_num) hk hr hr' ht hq hT hQ hR
 
 end Collatz.Trit

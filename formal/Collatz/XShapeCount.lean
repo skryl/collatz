@@ -21,7 +21,7 @@ theorem Admissible.weighted {A C : ℝ} (ha : Admissible a H u v k m G n)
     (hS : ∀ n ∈ S, Admissible a H u v k m G n) :
     ((S.card:ℝ) * A^(a.t+a.e))^4 ≤
       (40000*(1000*m:ℕ)*C)^2 * 2^(11*m/5+G) * (1001/1000:ℝ)^u *
-        (103026/100000:ℝ)^(a.f+v) * (1+A)^(4*k+2*(1000*m)) *
+        (101865/100000:ℝ)^(a.f+v) * (1+A)^(4*k+2*(1000*m)) *
           (A^a.e)^2 / 2^(2*(1000*m)) := by
   let P := 1000*m
   have h₁ := ha.tall (1000*m) (by omega)

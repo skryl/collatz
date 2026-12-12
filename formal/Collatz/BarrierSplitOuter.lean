@@ -102,7 +102,7 @@ theorem outer {a C : ℝ} (ha : a = 1709000051/1000000000)
     (hsum : ∀ n ∈ S, high P (k+P) f L (x n) + high P r s J (y n) +
       high P P s₃ P (z n) = j (w n) (w' n)) :
     ((S.card:ℝ) * a^(t+e))^4 ≤
-      (40000*P*C)^2 * 2^D * (1001/1000:ℝ)^u * (103026/100000:ℝ)^(f+v) *
+      (40000*P*C)^2 * 2^D * (1001/1000:ℝ)^u * (101865/100000:ℝ)^(f+v) *
         (1+a)^(4*k+2*P) * (a^e)^2 / 2^(2*P) := by
   have ha₀ : 0 ≤ a := by rw [ha]; positivity
   obtain ⟨d, hd⟩ := outer_mass_of a ha₀ P (k+P) r f s s₃ L J e l h t

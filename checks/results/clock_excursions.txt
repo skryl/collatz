@@ -1,0 +1,26 @@
+L 8019/4649 gain 80901/1000000 penalty 39/100 intervals 204
+L 871/501 gain 80929/1000000 penalty 39/100 intervals 224
+gain 4494183059/55000000000 0.08171241925454545
+L 814/477 gain 81677/1000000 penalty 39/100 intervals 98
+L 86/49 gain 82229/1000000 penalty 39/100 intervals 198
+gain 4494556719/55000000000 0.08171921307272727
+L 1628/939 gain 24541148027/303297000000 penalty 183/500 intervals 50
+L 87/50 gain 2023/25000 penalty 179/500 intervals 65
+L 7/4 gain 1011/12500 penalty 177/500 intervals 46
+L 177/100 gain 807/10000 penalty 343/1000 intervals 75
+time 2 target .93786 stages 1
+time 3 target .92868 stages 2
+time 4 target .92312 stages 2
+time 5 target .92059 stages 3
+time 6 target .91955 stages 3
+time 7 target .91886 stages 4
+time 8 target .91862 stages 5
+time 9 target .91844 stages 5
+time 10 target .918368 stages 6
+time 12 target .918307 stages 7
+time 15 target .9182906 stages 9
+time 18 target .91828832 stages 10
+time 20 target .91828809 stages 11
+table 639 1000 q 9 depth 10 loss 420
+binary order 9 passed
+p 63/100 order 3 depth 9 entries 258280326 rows 774840978 multiplier 1010980/1000000
