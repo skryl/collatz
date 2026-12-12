@@ -20,6 +20,7 @@ The asymptotic bounds are research manuscripts. The notes identify which argumen
 
 | Location | Contents |
 | --- | --- |
+| [plans/](plans/) | Research plans, status and links to results |
 | [notes/](notes/) | Editable Markdown proofs, the research record and supporting notes |
 | [reports/](reports/) | Downloadable summary and collected proofs with a linked chapter guide |
 | [checks/](checks/) | Python and C++ verifiers, with [recorded output](checks/results/) |
@@ -38,7 +39,7 @@ make check-lean
 
 ## Continue the research
 
-Use this repository for further work. Edit the relevant manuscript in `notes/`, keep its citations and verification instructions with the result, and update the research record when a bound or dependency changes. To regenerate both PDFs, install Pandoc, XeLaTeX with the standard Pandoc LaTeX dependencies, and PyMuPDF. The December build used Pandoc 3.1.11.1 and PyMuPDF 1.26.6.
+Use this repository for further work. Archive each new plan in the [plan index](plans/README.md) and verify the plan commit on GitHub before implementation. Edit the relevant manuscript in `notes/`, keep its citations and verification instructions with the result, and update the research record when a bound or dependency changes. To regenerate both PDFs, install Pandoc, XeLaTeX with the standard Pandoc LaTeX dependencies, and PyMuPDF. The December build used Pandoc 3.1.11.1 and PyMuPDF 1.26.6.
 
 ~~~sh
 python3 tools/build_proofs.py
