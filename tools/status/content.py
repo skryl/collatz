@@ -166,6 +166,12 @@ TRACKS = [
 
 # Keep the most recent substantive result first. Link each to its exact revision.
 UPDATES = [
+    ("2026-12-12", "paper", "9007a0e38be15b1873b7889b54b4e607b06e2135", "Fewer missed windows at growing widths",
+     "At every fixed positive power of X, the missed fraction is bounded by a negative power of ln X. For the cubic test this gives a power of 1/m. The target is below 2^{−m}.",
+     "notes/CollatzReplicas.md"),
+    ("2026-12-12", "paper", "9007a0e38be15b1873b7889b54b4e607b06e2135", "Fast visits at every large location",
+     "For every fixed B > 0, every sufficiently large interval (X, X + X / (ln X)^{B}] contains a start reaching 1 within (1 + ε) log₂ X ordinary steps for any fixed ε > 0.",
+     "notes/CollatzAnyLog.md"),
     ("2026-12-12", "paper", "5ade5d98a69ab7d4639a51b8f0f25594376495d2", "A weaker coverage estimate would suffice",
      "For 2^{m³} anchors and windows of length 2^{m²}, a missed fraction below 2^{−m} for arbitrarily large m would suffice. The upper estimate remains open.",
      "notes/CollatzCoverageRate.md"),
