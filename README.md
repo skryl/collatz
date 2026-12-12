@@ -18,6 +18,8 @@ With $x=\log_2 X$ and $A_X=\log_2D/\sqrt x$, the [window law](notes/CollatzOverv
 
 Here $\kappa$ is the [optimal average cost of an inverse odd step](notes/CollatzEarlyRange.md). The [Brownian probability](notes/CollatzRotationProfile.md) $\Psi_h$ measures the chance that no survivor of a merging family receives a success label. It is strictly positive at every finite argument if $h<1$. A counterexample would also imply [a specific exponential rate](notes/CollatzSupercritical.md) as $A_X\to\infty$ with $A_X=o(\log\log x)$. The paper claims have not been verified in Lean. [Prior work](notes/CollatzWindowLiterature.md)
 
+With a finite ordinary deadline $k(X)$ put $t_X=(k(X)-3x/(2-\log_2 3))/\sqrt{x}$. For any width with $A_X$ bounded, [Lean proves](notes/CollatzWindowClocks.md) that the missed fraction tends to zero **if and only if Collatz holds and $t_X\to+\infty$**. The same condition applies along any prescribed unbounded sequence tending to infinity. At $A_X\to0$ and $t_X\to0$, the missed fraction tends to $1-h/2$.
+
 A **balanced merger** occurs when all trajectories reach the same integer after the same number of shortcut steps and with the same number of odd inputs. A shortcut step halves an even integer or takes an odd integer $n$ to $(3n+1)/2$.
 
 | Question | Result in the research notes | Proof |

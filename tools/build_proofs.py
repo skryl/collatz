@@ -33,6 +33,7 @@ PAPERS = [
     ("NaturalDensity", "Natural density and the subcritical window law"),
     ("FiniteCoverage", "A finite deadline for the coverage test"),
     ("GaussianClocks", "Gaussian first visits and the odd-budget gap test in Lean"),
+    ("WindowClocks", "Sharp deadlines across Collatz windows"),
     ("UniformPassage", "Uniform descent and the first landing distribution"),
     ("FiniteDescent", "Counting late first passages in Lean"),
     ("Overview", "The critical window formula and what it leaves open"),

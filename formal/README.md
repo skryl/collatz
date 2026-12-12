@@ -103,6 +103,14 @@ The [formal proof guide](../notes/CollatzGaussianClocks.md) gives the constants 
 * [Lévy convergence](Collatz/ClockDistribution.lean) and the [endpoint correction](Collatz/ClockScale.lean) yield a [law for moving integer cutoffs](Collatz/ClockLaw.lean). The [visit identities](Collatz/ClockVisits.lean) give the [three first-visit laws](Collatz/ClockApplication.lean), including ordinary targets skipped by shortcut steps.
 * The [ordinary test](Collatz/ClockDeadline.lean) works with 7.23 steps per bit, rounded down. The [dyadic gap criterion](Collatz/ClockGaps.lean) works both with the initial budget of $3L$ and with $\lfloor2.41(L+1)\rfloor$ odd inputs. The estimate on those gaps remains open.
 
+## Sharp deadlines across windows
+
+The [window theorem](../notes/CollatzWindowClocks.md) uses the following steps.
+
+* [Agreement on balanced mergers](Collatz/ClockDiscord.lean), the [window law](Collatz/ClockWindow.lean) and [central Gaussian value](Collatz/ClockRounding.lean) give the exact short-window limit under a common deadline.
+* [Residue selection](Collatz/ClockSelected.lean), a [restricted transfer](Collatz/ClockRestricted.lean), a [fixed prefix](Collatz/ClockPrefix.lean) and the [new center](Collatz/ClockCenter.lean) let us use a [positive Gaussian tail](Collatz/ClockTail.lean) on a positive fraction of merging prefixes. This gives the [uniform lower bound](Collatz/ClockBound.lean) at all widths up to any fixed critical multiplier.
+* [Subsequences and liminf](Collatz/ClockCritical.lean) and the [three clock applications](Collatz/ClockCoverage.lean) include an exact characterization of the odd-input budgets in the dyadic gap problem. The gap estimate itself remains open.
+
 ## Reproduce
 
 With Git and [Elan](https://github.com/leanprover/elan) installed, run from the repository root. The Mathlib cache is optional. The first build compiles over a thousand files from the density project and can take significant time and disk space.

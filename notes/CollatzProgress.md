@@ -33,7 +33,7 @@ If there is a counterexample, [the rate estimate](CollatzSupercritical.md) gives
 
 ## Three ways to test the open step
 
-A [formal reduction](CollatzFormalReduction.md) starts with the fact that every counterexample forces a positive limiting proportion of failures. At any fixed critical width, a positive fraction of binary prefixes cause all paths in a window to merge with the same count of odd inputs. Failure then spreads from an anchor to its entire window. The [finite version](CollatzGaussianClocks.md) allows 7.23 ordinary steps per sample bit, rounded down. At $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, it also suffices to allow $3L$ odd inputs.
+A [formal reduction](CollatzFormalReduction.md) starts with the fact that every counterexample forces a positive limiting proportion of failures. At any fixed critical width, a positive fraction of binary prefixes cause all paths in a window to merge with the same count of odd inputs. Failure then spreads from an anchor to its entire window. At $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, it suffices to allow $3L$ odd inputs. [Lean also determines](CollatzWindowClocks.md) the necessary time allowance at this scale.
 
 For $j\ge2$ let $h_j$ be the visiting density of $(4^j-1)/3$. The [terminal branch theorem](CollatzTerminalBranches.md) gives $h=\sum_{j\ge2}h_j$. Showing that finite partial sums approach one would suffice. At most $2^R$ selected branches carry all but $K_r r^R$ of $h$ for each $r>0.969$. Their indices depend on the orbits of low starting values.
 
@@ -49,7 +49,7 @@ For $a=\log_2D\to\infty$ and $a=o(\sqrt x)$, if $h<1$, seeing [both outcomes](Co
 
 ## First visits, descent and mergers
 
-The [Gaussian law in Lean](CollatzGaussianClocks.md) gives the limiting probability of reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps. It is $h$ times the centered normal distribution function at $t$ with variance $(1+\alpha)^2/(4d^3)$. The corresponding centers for shortcut steps and odd inputs are $x/d$ and $x/(2d)$.
+The [Gaussian law in Lean](CollatzGaussianClocks.md) gives the limiting probability of reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps. It is $h$ times the centered normal distribution function at $t$ with variance $(1+\alpha)^2/(4d^3)$. For critical or shorter windows the missed fraction tends to zero exactly when Collatz holds and the normalized deadline $t$ tends to $+\infty$. At subcritical widths and $t=0$, it tends to $1-h/2$.
 
 [Lean proves](CollatzFiniteCoverage.md) that at most $KXB^{-0.045}$ starts through $X$ miss $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps, with one constant for all $B,X\ge1$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between $8.63768\log_2D$ and $\lceil62\log D\rceil$ on paper. See the [stride bound](CollatzStrideBound.md), [construction](CollatzDirectedMerger.md) and [first arrivals](CollatzRotationClock.md).
 

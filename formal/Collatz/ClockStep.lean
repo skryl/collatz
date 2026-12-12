@@ -63,7 +63,7 @@ theorem Test.avg_shift (h : Test R a b F) (z : ℝ) (t N : ℕ) :
       fun _ hn => mem_range.mpr (mem_filter.mp hn).2
     exact_mod_cast (card_le_card hsub).trans_eq (card_range _)
 
-private theorem trim_avg {N Q : ℕ} (f : ℕ → ℝ) (hf : ∀ n, f n ∈ Set.Icc (0:ℝ) 1)
+theorem trim_avg {N Q : ℕ} (f : ℕ → ℝ) (hf : ∀ n, f n ∈ Set.Icc (0:ℝ) 1)
     (hp : 0 < Q) (hl : Q ≤ N) :
     |avg N f - avg Q f| ≤ ((N-Q:ℕ):ℝ) / N := by
   have hc (n : ℕ) (hn : 0 < n) : avg n (fun i => 1 - f i) = 1 - avg n f := by
@@ -101,7 +101,7 @@ private theorem split_clock (a b z : ℝ) (F : ℝ → ℕ → ℝ) (k t M : ℕ
   congr 1
   ring
 
-private theorem clock_row (h : Test R a b F) (z : ℝ) (k t M g c : ℕ)
+theorem clock_row (h : Test R a b F) (z : ℝ) (k t M g c : ℕ)
     (hm : 2^(R+k) ≤ M) (hg : g ≤ k) (hc : c < 3^g) :
     |indexedSample t g M c (fun p => F (z + (a*t + b*p))) -
       avg (3^g*(2^t*M)) (F z)| ≤ (∑ j ∈ range k, Digit.total t j) + 1 / (2:ℝ)^k := by
@@ -118,7 +118,7 @@ private theorem clock_row (h : Test R a b F) (z : ℝ) (k t M g c : ℕ)
   rw [abs_sub_comm] at hs
   exact (abs_sub_le _ _ _).trans (add_le_add hd hs)
 
-private theorem avg_close {N : ℕ} {f g : ℕ → ℝ} {d : ℝ}
+theorem avg_close {N : ℕ} {f g : ℕ → ℝ} {d : ℝ}
     (hN : 0 < N) (h : ∀ n < N, |f n - g n| ≤ d) :
     |avg N f - avg N g| ≤ d := by
   unfold avg
@@ -128,7 +128,7 @@ private theorem avg_close {N : ℕ} {f g : ℕ → ℝ} {d : ℝ}
   apply (sum_le_sum (s := range N) fun i hi => h i (mem_range.mp hi)).trans
   rw [sum_const, card_range, nsmul_eq_mul, mul_comm]
 
-private theorem count_le (k u : ℕ) : oddInputs k u ≤ k := by
+theorem count_le (k u : ℕ) : oddInputs k u ≤ k := by
   induction k generalizing u with
   | zero => simp [oddInputs]
   | succ k ih =>

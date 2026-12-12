@@ -13,7 +13,7 @@ import Collatz.BranchComponents
 import Collatz.BranchDefect
 import Collatz.Pattern
 import Collatz.DeadlineCheck
-import Collatz.ClockGaps
+import Collatz.ClockCoverage
 
 /-!
 # Collatz research

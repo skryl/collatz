@@ -342,6 +342,59 @@ example :
 #print axioms Collatz.Clock.dyadic_gaps_iff
 #print axioms Collatz.Clock.all_dyadic_gaps_iff
 
+#print axioms Collatz.Clock.discord
+#print axioms Collatz.Clock.Tracks.short_transition
+#print axioms Collatz.Clock.three_centers
+#print axioms Collatz.Clock.restricted_step
+#print axioms Collatz.Clock.selected_avg
+#print axioms Collatz.Clock.Additive.tail
+#print axioms Collatz.Clock.Tracks.critical_bound
+#print axioms Collatz.Clock.Tracks.sequence_iff
+#print axioms Collatz.Clock.ordinary_transition
+#print axioms Collatz.Clock.shortcut_transition
+#print axioms Collatz.Clock.odd_transition
+#print axioms Collatz.Clock.sparse_scan_iff
+#print axioms Collatz.Clock.budget_sparse_iff
+#print axioms Collatz.Clock.gap_transition
+
+open Filter Topology in
+example (j : ℕ → ℕ) :
+    Tendsto (fun L => (Collatz.Clock.dyadicGaps (j L) L : ℝ)/(2:ℝ)^L) atTop (𝓝 0) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k] n = 1) ∧
+    Tendsto (fun L => ((j L:ℝ) - (L+1:ℝ)/(2-Real.log 3/Real.log 2)) /
+      Real.sqrt (L+1:ℝ)) atTop atTop :=
+  Collatz.Clock.gap_transition j
+
+open Filter Topology in
+open scoped Classical in
+example {A : ℝ} (ha : 0 < A) (k D : ℕ → ℕ)
+    (hd : ∀ᶠ X : ℕ in atTop, 1 ≤ D X ∧ D X ≤ ⌊Real.exp (A*Real.sqrt (Real.log X))⌋₊) :
+    let C := fun n : ℕ => if n % 2 = 0 then n/2 else 3*n+1
+    let x := fun X : ℕ => ((X.log2 + 1 : ℕ):ℝ)
+    Tendsto (fun X => (((Finset.Icc 1 X).filter (fun n =>
+      ∀ i < D X, ¬ ∃ j ≤ k X, C^[j] (n+i) = 1)).card : ℝ)/X) atTop (𝓝 0) ↔
+    (∀ n : ℕ, 0 < n → ∃ j : ℕ, C^[j] n = 1) ∧
+    Tendsto (fun X => ((k X:ℝ) - 3/(2-Real.log 3/Real.log 2)*x X) /
+      Real.sqrt (x X)) atTop atTop := by
+  intro C x
+  have he := Collatz.Clock.ordinary_transition ha k D hd
+  have hr : Collatz.Clock.rate 1 1 = 3/(2-Real.log 3/Real.log 2) := by
+    rw [Collatz.Clock.clock_constants.1, Collatz.Clock.drift, Collatz.Clock.alpha,
+      show 2*(1-Real.log 3/Real.log 2/2) = 2-Real.log 3/Real.log 2 by ring]
+  have hw (X : ℕ) : ((Finset.Icc 1 X).filter (fun n =>
+      ∀ i < D X, ¬ ∃ j ≤ k X, C^[j] (n+i) = 1)) =
+      Collatz.anchors (Collatz.Deadline.Miss (k X) (D X)) X := by
+    ext n
+    rw [Finset.mem_filter, Collatz.mem_anchors, Finset.mem_Icc, and_assoc]
+    rfl
+  unfold Collatz.Clock.cutoff at he
+  simp only [Collatz.Deadline.scan_eq, hr] at he
+  simp only [hw]
+  exact he
+
+#print axioms Collatz.Clock.early_pair
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

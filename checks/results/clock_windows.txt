@@ -1,0 +1,10 @@
+81910 residues, 174 selected-mass bounds, 73818 complete lifted blocks
+106887 first-visit triples agree with the anchor on the lifted blocks
+39 merged blocks had unequal arrival times in the omitted initial segment
+L X D center_C center_T center_odd blocked_C blocked_T blocked_odd
+6 64 4 50 33 16 0 0 0
+8 256 4 65 43 21 4 4 5
+10 1024 8 79 53 26 0 0 0
+12 4096 8 93 62 31 33 33 33
+14 16384 8 108 72 36 301 285 311
+16 65536 16 122 81 40 272 271 311
