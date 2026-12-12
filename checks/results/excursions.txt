@@ -1,0 +1,16 @@
+L 8239/4758 gain 80231/1000000 penalty 71/200 intervals 126
+L 8723/4978 gain 40143/500000 penalty 71/200 intervals 111
+certified gain 891356205109/11000000000000 > 10129/125000
+time 2 target .93793 stages 1
+time 3 target .92900 stages 2
+time 4 target .92349 stages 2
+time 5 target .92108 stages 3
+time 6 target .92005 stages 3
+time 7 target .91941 stages 4
+time 8 target .91923 stages 5
+time 9 target .91908 stages 5
+time 10 target .919026 stages 6
+time 12 target .918981 stages 7
+time 15 target .9189696 stages 9
+time 18 target .91896818 stages 10
+time 20 target .91896805 stages 11

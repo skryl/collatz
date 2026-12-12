@@ -61,7 +61,7 @@ If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](Coll
 
 By [Lean's Gaussian law](CollatzGaussianClocks.md), the limiting fraction reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps is $h$ times the centered normal CDF at $t$ with variance $(1+\alpha)^2/(4d^3)$. At critical or shorter widths, misses vanish iff Collatz holds and $t\to+\infty$. See the [finite-time profile](CollatzWindowProfile.md) and [short-window gain](CollatzShortDeadlines.md), which persists even if $h=1$.
 
-Set $x=1+\lfloor\log_2 X\rfloor$. For all $B,X\ge1$, [Lean](CollatzSymmetricDescent.md) proves that at most $KXB^{-0.05155}$ starts through $X$ miss $[1,B]$ by $\lfloor7535x/84\rfloor$ ordinary steps. On paper the [exponent](CollatzDeadline.md) reaches $0.08027$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$41.677647\ln D$](CollatzForcedPaths.md) and [$\lceil62\ln D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
+Set $x=1+\lfloor\log_2 X\rfloor$. For all $B,X\ge1$, [Lean](CollatzSymmetricDescent.md) proves that at most $KXB^{-0.05155}$ starts through $X$ miss $[1,B]$ by $\lfloor7535x/84\rfloor$ ordinary steps. On paper the [exponent](CollatzDeadline.md) reaches $0.08103$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$41.677647\ln D$](CollatzForcedPaths.md) and [$\lceil62\ln D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
 
 The [Lean audit](../formal/Audit.lean) checks formal statements and dependencies. The critical profile and rate remain paper results. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
@@ -306,14 +306,18 @@ The [simultaneous passage theorem](CollatzPassage.md) covers every translated in
 
 The [Lean proof](CollatzTwoTerms.md) permits the two deadlines to vary with the sum, using the order of the two families of tests. At $k$ let $R(k)$ count ordered positive pairs with sum $k$ whose first member reaches 1 by the central deadline and whose second misses by $7.23$ ordinary steps per bit of $k+1$. Lean proves convergence of $R(k)/(k+1)$ to $(h/2)(1-h)$ in mean absolute error. It suffices that for every $d\ge1$, the sums with $d R(k)<k+1$ have positive upper density. This is an open [integer criterion](../formal/Collatz/AdditivePairCompare.lean). The [pointwise law](CollatzClockPairs.md) uses a separate paper argument.
 
-## Improving the exceptional fraction from $B^{-.06961}$ to $B^{-.08027}$
+## Improving the exceptional fraction from $B^{-.06961}$ to $B^{-.08103}$
 
 For any interval of length $2^r$ record the shortcut odd count $N_t$ at $t=\lfloor7r/4\rfloor$. The paper estimate at [this single time](CollatzTritCubic.md) gives, for every real $y$,
 $$
        \#\{(\log_2 3)N_t-t\ge y\}
           \ll 2^{.91972r+.347(-y)_+-.20(y)_+}.
 $$
-Passing to the [first-landing theorem](CollatzDeadline.md) gives $\beta=.08027$ and the term $\delta m^{1.91973}$ for a prescribed landing set. This also improves the [simultaneous clocks](CollatzPassage.md), [exact-clock bounds](CollatzExactClock.md) and the moving-site estimate in [Grid](CollatzGrid.md) §14. The Subspace Theorem makes the constants ineffective. The argument controls descent to growing thresholds.
+The [excursion bound](CollatzExcursions.md) counts starts whose path stays above a barrier up to $\lfloor1.749r\rfloor$. When the minimum of $(\log_2 3)N_i-i$ through this time is at least $-G$ with $G\ge0$, the count is
+$$
+              O(2^{.918968r+.355G}).
+$$
+It helps to use long pieces starting at a local minimum, then choose different moment orders on the two families of short pieces. Passing to the [first-landing theorem](CollatzDeadline.md) gives $\beta=.08103$ and the term $\delta m^{1.91897}$ for a prescribed landing set. This also improves the [simultaneous clocks](CollatzPassage.md), [exact-clock bounds](CollatzExactClock.md) and the moving-site estimate in [Grid](CollatzGrid.md) §14. The Subspace Theorem makes the constants ineffective. The argument controls descent to growing thresholds.
 
 | Paper argument | Admissible $\beta$ | Numerical check |
 | --- | ---: | --- |
@@ -325,12 +329,13 @@ Passing to the [first-landing theorem](CollatzDeadline.md) gives $\beta=.08027$ 
 | [A single terminal count](CollatzEndpoint.md) | .07762 | [Fixed time](../checks/results/endpoint.txt) |
 | [Local height budget](CollatzWeightedBudget.md) | .07886 | [Budget](../checks/results/weighted_budget.txt) |
 | [A third moment of ternary differences](CollatzTritCubic.md) | .08027 | [Cubic](../checks/results/trit_cubic.txt) · [Final rates](../checks/results/trit_rates.txt) |
+| [Excursions of the count path](CollatzExcursions.md) | .08103 | [Moment budgets and interval images](../checks/results/excursions.txt) |
 
 The third moment uses six independent copies of the gap series. A floating-point calculation proposes a table. The verifier checks all $86\,093\,442$ inequalities using integer upper bounds, including the tails of the infinite series. Separate rational inequalities certify the choice of exponents. The remaining analytic steps are on paper.
 
-The [earlier image schedule](CollatzConditionalCompression.md) and [its checks](../checks/results/conditional_compression.txt) treat the conditional count. The latest schedule gives at most $O(m^{.91982})$ distinct pairs of state and count in an interval of length $m$ at $9\lceil\log_2 m\rceil$ steps and $O(m^{.91972015})$ at $18\lceil\log_2 m\rceil$ or later. The latter applies to both the number and depth of [the reduced tests](CollatzCompression.md) in §7. The two remaining trace comparisons are open.
+The [earlier image schedule](CollatzConditionalCompression.md) and [its checks](../checks/results/conditional_compression.txt) treat the conditional count. The [excursion schedule](CollatzExcursions.md) gives at most $O(m^{.91908})$ distinct pairs of state and count in an interval of length $m$ at $9\lceil\log_2 m\rceil$ steps and $O(m^{.91896818})$ at $18\lceil\log_2 m\rceil$ or later. The latter applies to both the number and depth of [the reduced tests](CollatzCompression.md) in §7. The two remaining trace comparisons are open.
 
-The [coding proof](CollatzResidualCoding.md) now uses a relative error at each odd input before the descent. This permits the longer horizon in the new count. It reduces the prefix-free description bound for $n$ bits of the residual rate to $.45986n+O(\log n)$.
+The [coding proof](CollatzResidualCoding.md) now uses a relative error at each odd input before the descent. This permits the longer horizon in the new count. It reduces the prefix-free description bound for $n$ bits of the residual rate to $.459484n+O(\log n)$.
 
 ## Two stopped blocks and shorter deadlines in Lean
 

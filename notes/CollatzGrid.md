@@ -1248,7 +1248,7 @@ does not tend to either zero or one.
 Using the published two-logarithm bound of §6.1 and the
 [finite deadline theorem](CollatzDeadline.md), the errors in the rounding theorem with the cell choice below and in (25) are
 $$
-                     O(L^{-1/25}+B^{-\beta}),\qquad\beta=.08027.                  \tag{27}
+                     O(L^{-1/25}+B^{-\beta}),\qquad\beta=.08103.                  \tag{27}
 $$
 This assertion concerns landing and any deterministic continuation
 of the rounded pair, with both successes and failures counted.

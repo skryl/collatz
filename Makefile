@@ -89,6 +89,7 @@ check-passage:
 	  $(CXX) -std=c++17 -O3 checks/verify_trit_cubic.cpp -o "$$binary"; \
 	  "$$binary"
 	$(PYTHON) checks/verify_trit_rates.py
+	$(PYTHON) checks/verify_excursions.py
 
 .PHONY: check-profile
 check-profile:

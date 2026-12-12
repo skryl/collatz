@@ -1,24 +1,24 @@
 # Coding the equal-count meeting relation
 
-Use $P_z(j)=(Q_j(z),T^j z)$, its meeting relation $\sim$, and the residual limit $R$ from [the limit theorem](CollatzResidualLimit.md), abbreviated RL. Thus $z\sim z'$ means equality of the pairs at some two times, possibly different. If this occurs the time difference is unique. Our other input is the [third-moment estimate for ternary differences](CollatzTritCubic.md).
+Use $P_z(j)=(Q_j(z),T^j z)$, its meeting relation $\sim$, and the residual limit $R$ from [the limit theorem](CollatzResidualLimit.md), abbreviated RL. Thus $z\sim z'$ means equality of the pairs at some two times, possibly different. If this occurs the time difference is unique. Our other input is the [excursion estimate](CollatzExcursions.md).
 
 Write $K$ for prefix-free Kolmogorov complexity for a fixed universal machine, and $R{\upharpoonright}n$ for the initial $n$ binary fractional digits, using terminating expansions for dyadic rationals. We prove
 $$
-                  K(R{\upharpoonright}n)\le .45986\,n+O(\log(2+n)).    \tag{1}
+                  K(R{\upharpoonright}n)\le .459484\,n+O(\log(2+n)).    \tag{1}
 $$
 Moreover, on $[1,N]$ the entire table of decisions $z\sim z'$ and the exact integer lag on every affirmative answer can be recovered from
 $$
-                       .91972\log_2 N+O(\log\log(4+N))               \tag{2}
+                       .918968\log_2 N+O(\log\log(4+N))               \tag{2}
 $$
 bits of one fixed right-computably enumerable real of the same Turing degree as $R$. This second real is specified by the counts of equivalence classes visible at successive scales. For recovering the relation directly from $R$, RL §7 gives a larger bit budget. No time bounds or decision procedure without the extra information are claimed. The numerical exponents use ineffective implied constants.
 
 ## 1. Marks and their weights
 
-Put $A=.91972$, $B=.347$, $\alpha=\log_2 3$, and $D_j=\alpha Q_j-j$. We use the single-date bound of [Trit cubic](CollatzTritCubic.md) (1). Among the starts in $[0,2^r)$ at most
+Put $A=.918968$, $B=.355$, $\alpha=\log_2 3$, and $D_j=\alpha Q_j-j$. We use the full-path bound of [Excursions](CollatzExcursions.md) (8). Among the starts in $[0,2^r)$ at most
 $$
                             O(2^{Ar+BG})                            \tag{3}
 $$
-satisfy $D_\ell\ge-G$ for $\ell=\lfloor7r/4\rfloor$ and $G\ge0$.
+satisfy $D_i\ge-G$ at every $0\le i\le\ell$ for $\ell=\lfloor1.749r\rfloor$ and $G\ge0$.
 
 Mark $1$. Mark $v>1$ if it does not reach $[1,v/2]$ within $\lceil2\log_2 v\rceil$ shortcut steps. Denote the first mark from $n$ by $Z(n)$ and its first visit time by $j(n)$. Then
 $$
@@ -31,14 +31,14 @@ $$
  \#\{z\in I_y:z\text{ marked}\}\ll 2^{Ay},\qquad
  \sum_{Z(n)\ge2^y}n^{-2}\ll 2^{(A-2)y}.                \tag{5}
 $$
-To see both assertions at once take $y$ large. Necessarily $n\in I_k$ for $k\ge y$. The total sum at $k>1.1y$ is $O(2^{-1.1y})$, smaller than $O(2^{(A-2)y})$, so consider $y\le k\le1.1y$. At every time before the first mark the state is at least $2^y$ by (4) applied from that state. After reaching the mark the state stays above $2^{y-1}$ for at least $2y$ more steps. Set $r=k+1$, $G=r-y+2$. Then $\ell\le7r/4<2y$ for large $y$. Use the relative error at each odd input along this initial segment. In detail,
+To see both assertions at once take $y$ large. Necessarily $n\in I_k$ for $k\ge y$. The total sum at $k>1.1y$ is $O(2^{-1.1y})$, smaller than $O(2^{(A-2)y})$, so consider $y\le k\le1.1y$. At every time before the first mark the state is at least $2^y$ by (4) applied from that state. After reaching the mark the state stays above $2^{y-1}$ for at least $2y$ more steps. Set $r=k+1$, $G=r-y+2$. Then $\ell\le1.749r<2y$ for large $y$. Use the relative error at each odd input along this initial segment. In detail,
 $$
  0\le\log_2(T^\ell n/n)-D_\ell
     =\sum_{\substack{0\le i<\ell\\ T^i n\ {\rm odd}}}
        \log_2\!\left(1+\frac{1}{3T^i n}\right)
                    \ll \ell\,2^{-y}<1.
 $$
-The lower bound $T^\ell n>2^{y-1}$ and $n<2^r$ now give $D_\ell\ge-G$.
+The same calculation holds at every $i\le\ell$. The bounds $T^i n>2^{y-1}$ and $n<2^r$ give $D_i\ge-G$ throughout.
 
 Use (3) at $k=y$ to bound the marked starts themselves. For the weighted estimate sum (3) times $2^{-2k}$ in the stated range. The geometric ratio is $2^{A+B-2}<1$, proving (5).
 

@@ -121,7 +121,7 @@ The prefactor tends to one in every finite $L^p$ by LV (9), proving (9) here. Th
 
 ## 5. Adjacent windows at and above the transition
 
-Assume $H,R\to\infty$, $H=o(X)$ and $R=o(X)$. Use $\beta=.08027$ in the [finite deadline bound](CollatzDeadline.md), FD, with its [improved barrier](CollatzTritCubic.md). We have
+Assume $H,R\to\infty$, $H=o(X)$ and $R=o(X)$. Use $\beta=.08103$ in the [finite deadline bound](CollatzDeadline.md), FD, with its [improved barrier](CollatzExcursions.md). We have
 $$
  \begin{aligned}
  \mathbb E_M\min_{|D|\le H}(1-V_H(M,D))
@@ -156,7 +156,7 @@ $$
     \mathbb E[(\widehat n-n)\mathbf 1_{\rm good}]\ll X/R .           \tag{11}
 $$
 
-Write $d=1-(\log_2 3)/2$. To show this take $\beta<\beta'<.080279$, so FD applies with $\beta'$. For $U=2^jR$ with $j\ge1$ up to the first $U\ge4X$, set
+Write $d=1-(\log_2 3)/2$. To show this take $\beta<\beta'<.081031$, so FD applies with $\beta'$. For $U=2^jR$ with $j\ge1$ up to the first $U\ge4X$, set
 $$
                  A_{U,t}=\{z\le U:H_{U/2}(z)>t\},
                      \qquad \delta_{U,t}=|A_{U,t}|/U
