@@ -2,7 +2,12 @@
 
 The project uses Lean 4.35.0-rc2. The ordinary map comes from the pinned [AxiomMath implementation](https://github.com/AxiomMath/CollatzPositiveDensity/tree/c2e1f71e5ac8f54292d633cda70d23853c4e2c42). The [manifest](../lake-manifest.json) pins Mathlib at `065356127b1dc0016f66b7283ce0ce2c4055aa55` and fixes all transitive package revisions.
 
-**Status.** The positive lower density implication has a checked proof. Universal convergence remains open. The three hypotheses of the main implication are visible in [Coverage.lean](Collatz/Coverage.lean). No unconditional theorem named `collatz_conjecture` is claimed.
+The [checked theorem](Collatz/Coverage.lean) `critical_coverage_iff` proves that **Collatz is equivalent to the fixed-coefficient coverage condition**. For any fixed $A>0$ and any natural numbers $d,N$, one must find $X\ge N$ with
+$$
+  d\,\#\{1\le n\le X : n,\ldots,n+D_A(X)-1\text{ all fail}\}<X ,
+  \qquad D_A(X)=\lfloor e^{A\sqrt{\log X}}\rfloor .
+$$
+This condition is open. The proof covers both directions, including all the dependencies of the reduction. The [proof guide](../notes/CollatzFormalReduction.md) explains the argument. The [paper result at growing coefficients](../notes/CollatzRotation.md) is a separate assertion.
 
 ## What has been proved
 
@@ -13,15 +18,19 @@ The project uses Lean 4.35.0-rc2. The ordinary map comes from the pinned [AxiomM
 * [Gains](Collatz/Gains.lean) proves the exact change when both sample and width double, the product of conditional survival fractions, and a second-moment lower bound for each gain. It derives a vanishing subsequence **if** cumulative gains are unbounded. Each row keeps its budget fixed. A zero denominator contributes gain zero.
 * [Parity](Collatz/Parity.lean) proves the parity-word bijection, affine lifting, and periodicity of balanced mergers. [PrefixTransfer](Collatz/PrefixTransfer.lean) gives the finite lower bound for missed windows by counting failures on merged residue classes, including incomplete final periods.
 
-## Remaining proof obligations
+## Proof of the critical-window reduction
 
-[Reduction.lean](Collatz/Reduction.lean) defines all three estimates in the implication `conjecture_of_critical_windows`.
+| Step | Lean results |
+| --- | --- |
+| Fair binary averages | [Fair](Collatz/Fair.lean) and [PairLifting](Collatz/PairLifting.lean) identify a two-path calculation with a full binary period of integer starts. |
+| Survival of a pair | [Valuation](Collatz/Valuation.lean), [holding times](Collatz/PairHolding.lean), [moments](Collatz/PairMoments.lean) and [visits](Collatz/PairVisits.lean) yield the [uniform tail](Collatz/PairTail.lean). [PairSmall](Collatz/PairSmall.lean) gives logarithmic dependence on the offset at equal initial counts. |
+| Prefix transfer | [UniformTransfer](Collatz/UniformTransfer.lean) compares each progression to nearby translates. The [application](Collatz/Coverage.lean) proves `uniformPrefixTransfer` without assumptions. |
+| Pair merger at critical scale | [Exit estimates](Collatz/PairExit.lean), [descent](Collatz/PairDescent.lean) and a [finite schedule](Collatz/PairSchedule.lean) give [positive probability](Collatz/PairPositive.lean) for each fixed multiple of the square root of the time. |
+| Whole block | [Initial compression](Collatz/BlockCompression.lean), [cardinality](Collatz/BlockPairs.lean), [count range](Collatz/BlockSpread.lean), [moments](Collatz/BlockWeight.lean) and [successive stages](Collatz/BlockStages.lean) bound the surviving family. The [block tail](Collatz/BlockTail.lean) is an independent consequence. |
+| Critical merger abundance | [Size reduction](Collatz/BlockDrop.lean) and [positive probability for a family](Collatz/BlockPositive.lean) combine with the [prefix schedule](Collatz/CriticalSchedule.lean) and [positive-anchor identity](Collatz/BlockLifting.lean) in [CriticalMerger](Collatz/CriticalMerger.lean). |
+| Final implication | [Coverage](Collatz/Coverage.lean) proves `counterexample_forces_critical_misses`, `conjecture_of_critical_windows` and the equivalence. A version using certified finite gap sums is `conjecture_of_critical_gaps`. |
 
-| Hypothesis | Meaning | Status |
-| --- | --- | --- |
-| `UniformPrefixTransfer` | Under a positive lower density of failures, some fixed fraction of the input bits may be prescribed, retaining a positive lower proportion of failures in every resulting class. | [Paper argument](../notes/CollatzUniformCoverage.md). Lean proof pending. |
-| `MergerAbundance` | At each fixed coefficient and fixed prefix fraction, a positive fraction of binary prefixes give a balanced merger by the prefix length. | [Paper argument](../notes/CollatzFusionProbability.md). Lean proof pending. |
-| `SparseWindows (criticalWidth A)` | For one fixed $A>0$, the missed fraction at width $\lfloor\exp(A\sqrt{\log X})\rfloor$ becomes arbitrarily small at arbitrarily large $X$. | Open. |
+[Reduction](Collatz/Reduction.lean) defines all three estimates used in the general argument. The critical-width application discharges `UniformPrefixTransfer` and `MergerAbundance` and leaves only `SparseWindows (criticalWidth A)`. Varying the width outside this application requires checking the corresponding merger hypothesis again.
 
 ## Reproduce
 
@@ -34,6 +43,6 @@ make check-lean
 
 The default project builds the [Collatz library](Collatz.lean). Four previous standalone standard-library proofs are also checked, with warnings as errors. Use `make check-std` to run only those four. Set `LEAN_NUM_THREADS` to limit parallel jobs on smaller machines.
 
-[Audit.lean](Audit.lean) independently restates the target map and quantifiers, checks the density implication's type and rejects imports of the upstream statement-only challenge. It collects transitive axiom dependencies for every declaration in the imported project and density modules. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. A conditional theorem can pass this audit while still having hypotheses. The audit does not discharge them.
+[Audit.lean](Audit.lean) independently restates the target map and the entire window equivalence, checks the density implication's type and rejects imports of the upstream statement-only challenge. It collects transitive axiom dependencies for every declaration in the imported project and density modules. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. A conditional theorem can pass this audit while still having hypotheses. The audit does not discharge them.
 
 For a separate replay of all imported and project declarations into an empty kernel environment, run `make replay-lean`. This uses Lean's own kernel. It is a more expensive check than building the project and listing axioms.

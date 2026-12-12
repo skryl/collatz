@@ -27,6 +27,7 @@ TITLE = "Collatz blocks and the coverage problem"
 # Each key completes notes/Collatz<key>.md. Order also sets the bookmarks.
 PAPERS = [
     ("Progress", "Results and the open question"),
+    ("FormalReduction", "The critical window equivalence in Lean"),
     ("Rotation", "Finding convergent starts in almost every window"),
     ("Progressions", "Invariant averages on arithmetic progressions"),
     ("RotationOverlap", "Shared binary digits at different rotation lags"),

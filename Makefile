@@ -7,6 +7,7 @@ CXX ?= c++
 
 check:
 	$(PYTHON) checks/verify_coverage.py
+	$(PYTHON) checks/verify_fair.py
 	$(PYTHON) checks/verify_four_levels.py
 	$(PYTHON) checks/verify_fusion_bounds.py
 	$(PYTHON) checks/verify_fast_count.py

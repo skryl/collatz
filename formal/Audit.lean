@@ -19,9 +19,37 @@ example (n : ℕ) (hn : 0 < n) (hf : ¬ ∃ k : ℕ, collatz^[k] n = 1) :
     ∃ d N : ℕ, 0 < d ∧ ∀ X ≥ N, X ≤ d * Collatz.count Collatz.Fails X :=
   Collatz.failure_positive_density hn hf
 
+open scoped Classical in
+example {A : ℝ} (hA : 0 < A) :
+    (∀ d N : ℕ, ∃ X ≥ N,
+      d * ((Finset.Icc 1 X).filter (fun n =>
+        ∀ i < ⌊Real.exp (A * Real.sqrt (Real.log X))⌋₊,
+          ¬ ∃ k : ℕ, (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k] (n + i) = 1)).card
+      < X) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k] n = 1) :=
+  by
+    refine Iff.trans ?_ (Collatz.critical_coverage_iff hA)
+    unfold Collatz.SparseWindows
+    refine forall_congr' fun d => forall_congr' fun N => exists_congr fun X => and_congr_right fun _ => ?_
+    suffices h : ((Finset.Icc 1 X).filter (fun n =>
+        ∀ i < ⌊Real.exp (A * Real.sqrt (Real.log X))⌋₊,
+          ¬ ∃ k : ℕ, (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k] (n + i) = 1)) =
+        Collatz.anchors (Collatz.Misses (Collatz.criticalWidth A X)) X by
+      rw [h]; rfl
+    ext n
+    rw [Finset.mem_filter, Collatz.mem_anchors, Finset.mem_Icc, and_assoc]
+    rfl
+
 #print axioms positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd
 #print axioms Collatz.failure_positive_density
+#print axioms Collatz.Pair.tailBound
+#print axioms Collatz.uniformPrefixTransfer
+#print axioms Collatz.balancedMerger_tail
+#print axioms Collatz.critical_merger_abundance
+#print axioms Collatz.counterexample_forces_critical_misses
 #print axioms Collatz.conjecture_of_critical_windows
+#print axioms Collatz.critical_coverage_iff
 
 run_cmd do
   let env ← getEnv

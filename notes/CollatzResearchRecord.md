@@ -2,7 +2,7 @@
 
 *Research update, 12 December 2026*
 
-**The main new result is a paper proof that almost every sufficiently wide window contains an integer that reaches 1.** The conjecture that every positive integer reaches 1 remains open.
+**Lean verifies that one fixed window estimate is equivalent to Collatz.** A separate paper argument proves coverage for almost every anchor at slightly larger widths. Whether every positive integer reaches 1 remains open.
 
 ## How wide must a window be?
 
@@ -30,7 +30,7 @@ The main difficulty is that the sampled paths share binary digits. A [count of p
 
 A shortcut step halves an even input and sends an odd $n$ to $(3n+1)/2$. The odd branch takes two ordinary steps. A **balanced merger** occurs when paths reach the same integer after the same number of shortcut steps with the same count of odd inputs. From then on they have a common fate.
 
-[Lean proves](../formal/Collatz/Density.lean) that a single positive counterexample forces positive lower density of failures. The [coverage argument](CollatzUniformCoverage.md) transfers a positive proportion to every short binary prefix. For a fixed $A$, a positive fraction of those prefixes produce a balanced merger over the entire window. If the anchor fails, the whole merged window fails. This would force a positive missed fraction for every sufficiently large $X$, contradicting the desired fixed-$A$ estimate.
+[Lean proves](../formal/Collatz/Density.lean) that a single positive counterexample forces positive lower density of failures. The [formal proof](CollatzFormalReduction.md) transfers a positive proportion to every short binary prefix. For a fixed $A$, a positive fraction of those prefixes produce a balanced merger over the entire window. If the anchor fails, the whole merged window fails. This would force a positive missed fraction for every sufficiently large $X$, contradicting the desired fixed-$A$ estimate.
 
 ## Arrival times and merger bounds
 
@@ -44,17 +44,17 @@ See the [stride bound](CollatzStrideBound.md) and [directed construction](Collat
 
 ## What has been verified
 
-The [Lean project](../formal/README.md) integrates AxiomMath's endpoint theorem and proves the density implication, exact gap and parity identities, finite budget checker and conditional moment inequality. The [conditional theorem](../formal/Collatz/Coverage.lean) still assumes the prefix transfer, merger estimate and fixed-$A$ coverage. The asymptotic results are written mathematical arguments. They have not been verified end to end in Lean. [Finite checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)
+The [Lean project](../formal/README.md) integrates AxiomMath's endpoint theorem and proves the density implication, prefix transfer, critical merger probability and [coverage equivalence](../formal/Collatz/Coverage.lean). The [audit](../formal/Audit.lean) restates the map and both sides of the equivalence explicitly. The rotation estimate, arrival-time results and numerical constants for minimum merger times are paper arguments. [Pair checks](../checks/results/fair.txt) · [Gap checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)
 
 ## Formal milestones
 
-The [Lean project](../formal/README.md) now checks both the positive predecessor-density input and its consequence for a counterexample. We built the pinned AxiomMath implementation from source using the Mathlib cache. The first full audit checked 13,855 declarations across 1,055 project and implementation modules and found only the three allowed foundations. The [window reduction](../formal/Collatz/Coverage.lean) remains conditional.
+The [Lean project](../formal/README.md) now checks both the positive predecessor-density input and its consequence for a counterexample. We built the pinned AxiomMath implementation from source using the Mathlib cache. The first full audit checked 13,855 declarations across 1,055 project and implementation modules and found only the three allowed foundations. The next audit checked 14,436 declarations in 1,087 modules, including the [full reduction](CollatzFormalReduction.md). It also verified the equivalence against an independently written formula for ordinary iterations and positive anchors. Both prefix transfer and critical merger abundance have proofs. The fixed-coefficient estimate remains open.
 
 The exact gap identity, odd-budget recurrences, parity lifting, prefix-class counting and conditional moment inequality have Lean proofs. The [finite checker](../checks/verify_coverage.py) independently checks arbitrary hit sets and dyadic budget rows. Its [recorded output](../checks/results/coverage.txt) reports 395 budgeted misses for 262,144 anchors, width 16 and budget 54. These counts refer only to the specified budgets.
 
 ## Guide to the files
 
-The [collected proofs](../reports/CollatzCollectedProofs.pdf) open with the summary and a two-page guide. The coverage chapters present the [rotation argument](CollatzRotation.md), [progression bounds](CollatzProgressions.md), [overlap estimate](CollatzRotationOverlap.md), [four-path calculation](CollatzFourPaths.md), [arrival times](CollatzRotationClock.md) and [literature review](CollatzWindowLiterature.md). The merger chapters begin with the faster construction, the four-level calculation and the stride bound. The next two chapters give the general probability argument and its elementary appendix. Later chapters on record depths and capacity document earlier, weaker estimates. The [earlier statements](CollatzCriticalCoverage.md) explain the transition to critical widths. The seed and phase arguments progress through [an initial power bound](CollatzPowerWindows.md), [an explicit gain](CollatzExplicitPowerWindows.md), [the mean-square refinement](CollatzPowerWindowRefinement.md) and [the two-denominator argument](CollatzAdjacentDenominator.md). Their strongest application is in [Polynomial-length runs](CollatzPolynomialRuns.md).
+The [collected proofs](../reports/CollatzCollectedProofs.pdf) open with the summary and a two-page guide. The coverage chapters present the [Lean proof guide](CollatzFormalReduction.md), the [rotation argument](CollatzRotation.md), [progression bounds](CollatzProgressions.md), [overlap estimate](CollatzRotationOverlap.md), [four-path calculation](CollatzFourPaths.md), [arrival times](CollatzRotationClock.md) and [literature review](CollatzWindowLiterature.md). The merger chapters begin with the faster construction, the four-level calculation and the stride bound. The next two chapters give the general probability argument and its elementary appendix. Later chapters on record depths and capacity document earlier, weaker estimates. The [earlier statements](CollatzCriticalCoverage.md) explain the transition to critical widths. The seed and phase arguments progress through [an initial power bound](CollatzPowerWindows.md), [an explicit gain](CollatzExplicitPowerWindows.md), [the mean-square refinement](CollatzPowerWindowRefinement.md) and [the two-denominator argument](CollatzAdjacentDenominator.md). Their strongest application is in [Polynomial-length runs](CollatzPolynomialRuns.md).
 
 Run the current numerical checks from the repository root using Python 3.
 

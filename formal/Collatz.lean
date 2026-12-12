@@ -1,4 +1,6 @@
 import Collatz.Coverage
+import Collatz.BlockTail
+import Collatz.PairPositive
 import Collatz.DecideBudget
 import Collatz.Gains
 

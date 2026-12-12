@@ -4,9 +4,9 @@ Each plan has its own numbered Markdown file. The index records progress and lin
 
 | Plan | Date | Objective | Status | Results |
 | --- | --- | --- | --- | --- |
-| [001 · Full Collatz conjecture](001-full-collatz-conjecture.md) | 2026-12-12 | Prove universal convergence in Lean, leading with coverage | Density checked in Lean. Almost-everywhere coverage proved on paper for growing multipliers. Fixed multipliers open. | [Proof map](../formal/README.md) · [Research record](../notes/CollatzResearchRecord.md) |
+| [001 · Full Collatz conjecture](001-full-collatz-conjecture.md) | 2026-12-12 | Prove universal convergence in Lean, leading with coverage | Phases 1 and 2 checked in Lean. Coverage at growing multipliers proved on paper. Fixed multipliers open. | [Proof map](../formal/README.md) · [Research record](../notes/CollatzResearchRecord.md) |
 | [002 · Implementation and archive](002-implementation-and-archive.md) | 2026-12-12 | Archive the plans, integrate formal dependencies and run parallel research | Archive published. Initial Lean and finite checks passed. | [Axiom audit](../formal/Audit.lean) · [Finite checks](../checks/results/coverage.txt) |
-| [003 · Fair binary digits and critical mergers](003-fair-bits-and-critical-mergers.md) | 2026-12-12 | Implementation steps for Phase 2 of plan 001 | Working plan | [Target statements](../formal/Collatz/Reduction.lean) |
+| [003 · Fair binary digits and critical mergers](003-fair-bits-and-critical-mergers.md) | 2026-12-12 | Implementation steps for Phase 2 of plan 001 | Both hypotheses removed from the Lean theorem | [Proof guide](../notes/CollatzFormalReduction.md) · [Equivalence](../formal/Collatz/Coverage.lean) |
 
 ## Progress on plan 001
 

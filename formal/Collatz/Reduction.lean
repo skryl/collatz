@@ -5,8 +5,8 @@ import Collatz.PrefixTransfer
 /-!
 # Conditional window reduction
 
-This file isolates the mathematical estimates still to formalize. They
-are ordinary propositions used as hypotheses, never global assumptions.
+This file isolates three estimates as ordinary propositions. The prefix
+and critical merger estimates are discharged in the application.
 A prefix length is a fixed positive fraction of the binary digit count,
 rounded down. All finite counts use the same positive-anchor convention.
 -/
