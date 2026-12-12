@@ -10,6 +10,7 @@ Each plan has its own numbered Markdown file. The index records progress and lin
 | [004 · Finite inverse counts](004-finite-inverse-traces.md) | 2026-12-12 | Arithmetic conditions excluding cycles and escape | Sparse recurrence equivalence verified in Lean. Square test obstructed. The two upper bounds remain open. | [Proof](../notes/CollatzFiniteTraces.md) · [Checked theorem](../formal/Collatz/TraceApplication.lean) |
 | [005 · Finite descent and transport](005-finite-descent-and-transport.md) | 2026-12-12 | Explicit deadline and exceptional count in Lean | Finite count, first landings and natural density proved in Lean. Uniformity continues in plan 006. | [Proof](../notes/CollatzFiniteDescent.md) · [Checks](../checks/results/descent.txt) |
 | [006 · Binary blocks and uniform descent](006-binary-blocks-and-uniform-descent.md) | 2026-12-12 | Remove the sample-size loss using finite ternary digits | Proved in Lean, including first landings and a finite deadline. | [Proof](../notes/CollatzUniformPassage.md) · [Checks](../checks/results/digits.txt) |
+| [007 · Natural density and local coverage](007-natural-density-and-local-coverage.md) | 2026-12-12 | Prove natural means and the subcritical window law in Lean | Working plan | [Digit estimates](../notes/CollatzUniformPassage.md) |
 
 ## Progress on plan 001
 
