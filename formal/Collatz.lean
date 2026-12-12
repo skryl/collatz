@@ -45,6 +45,7 @@ import Collatz.XStage
 import Collatz.YTheorem
 import Collatz.ZSlide
 import Collatz.SymTheorem
+import Collatz.ForcedDelete
 import Collatz.AdditiveCompare
 import Collatz.AdditivePairBasis
 import Collatz.AdditivePairCompare

@@ -1398,6 +1398,32 @@ example : ∃ K : ℝ, 0 < K ∧ ∀ k s t : ℕ, 239*k ≤ 32*t →
 #print axioms Collatz.Barrier.Strong.Sym.component_tail
 #print axioms Collatz.Barrier.Strong.Sym.terminal_compressed
 
+example : ∀ᶠ D : ℕ in Filter.atTop, ∀ n : ℕ,
+    ∃ x y : ℕ, n ≤ x ∧ x < n+D ∧ n ≤ y ∧ y < n+D ∧ x ≠ y ∧
+      (∀ i : ℕ, Collatz.shortcut^[i] x = Collatz.shortcut^[i] y ∨
+        Collatz.shortcut^[i] x = 1 →
+        41.677647*Real.log D < i ∧ 25.385428*Real.log D < Collatz.oddInputs i x) ∧
+      (∀ i : ℕ, (fun m : ℕ => if m % 2 = 0 then m/2 else 3*m+1)^[i] x =
+        (fun m : ℕ => if m % 2 = 0 then m/2 else 3*m+1)^[i] y ∨
+        (fun m : ℕ => if m % 2 = 0 then m/2 else 3*m+1)^[i] x = 1 →
+        67.063075*Real.log D < i) :=
+  Collatz.Carry.Forced.simultaneous
+
+#print axioms Collatz.Carry.Forced.padded
+#print axioms Collatz.Carry.Forced.block
+#print axioms Collatz.Carry.Forced.repeat_block
+#print axioms Collatz.Carry.Forced.patch
+#print axioms Collatz.Carry.Forced.all_windows
+#print axioms Collatz.Carry.Forced.explicit_windows
+#print axioms Collatz.Carry.Forced.Contains.apart
+#print axioms Collatz.Carry.Forced.simultaneous
+#print axioms Collatz.Carry.Forced.mergers
+#print axioms Collatz.Carry.Forced.visits
+
+#print axioms Collatz.Carry.Forced.Contains.after_delete
+#print axioms Collatz.Carry.Forced.deletions
+#print axioms Collatz.Carry.Forced.Contains.propagate
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

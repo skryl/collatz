@@ -61,7 +61,7 @@ If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](Coll
 
 By [Lean's Gaussian law](CollatzGaussianClocks.md), the limiting fraction reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps is $h$ times the centered normal CDF at $t$ with variance $(1+\alpha)^2/(4d^3)$. At critical or shorter widths, misses vanish iff Collatz holds and $t\to+\infty$. See the [finite-time profile](CollatzWindowProfile.md) and [short-window gain](CollatzShortDeadlines.md), which persists even if $h=1$.
 
-Set $x=1+\lfloor\log_2 X\rfloor$. For all $B,X\ge1$, [Lean](CollatzSymmetricDescent.md) proves that at most $KXB^{-0.05155}$ starts through $X$ miss $[1,B]$ by $\lfloor7535x/84\rfloor$ ordinary steps. On paper the [exponent](CollatzDeadline.md) reaches $0.08027$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$8.63768\log_2D$](CollatzStrideBound.md) and [$\lceil62\log D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
+Set $x=1+\lfloor\log_2 X\rfloor$. For all $B,X\ge1$, [Lean](CollatzSymmetricDescent.md) proves that at most $KXB^{-0.05155}$ starts through $X$ miss $[1,B]$ by $\lfloor7535x/84\rfloor$ ordinary steps. On paper the [exponent](CollatzDeadline.md) reaches $0.08027$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$41.677647\ln D$](CollatzForcedPaths.md) and [$\lceil62\ln D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
 
 The [Lean audit](../formal/Audit.lean) checks formal statements and dependencies. The critical profile and rate remain paper results. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
@@ -353,3 +353,7 @@ The records include both exact costs. Other comparisons cover [identical records
 ## A common divisor and an earlier deadline
 
 The [new Lean proof](CollatzSymmetricDescent.md) replaces the separation step in [the stopped block argument](CollatzStoppedBlocks.md). A ratio of binomial coefficients gives a [symmetric common factor](CollatzSymmetricDivisor.md). There is an [independent asymmetric estimate](CollatzChargedSlide.md) using prime powers. The resulting ordinary exponent is $0.05155$ by $7535/84$ steps per bit, with [earlier alternatives](CollatzSymmetricClocks.md) down to $4521/84$. For every translated interval of length $2^k$, Lean bounds the joint image by $O(1.929796^k)$ from time $\lceil239k/32\rceil$ on. This reduces the size of the inverse tests. The proof of both comparisons is still missing.
+
+## Two paths in every translated interval
+
+The [inverse cost argument in Lean](CollatzForcedPaths.md) improves the guaranteed shortcut time before a block of $D$ starts can merge from $8.63768\log_2 D$ to $41.677647\ln D$. The same two starts stay apart for more than $67.063075\ln D$ ordinary steps. A common odd count must exceed $25.385428\ln D$. One of the starts needs at least these costs to reach 1 even if no common visit is required. The [paper argument](CollatzForcedCounts.md) gives sharp exponents for the minimum supply of high odd counts and for the maximum that must remain after deletions at the specified observation time.

@@ -78,6 +78,10 @@ The [cycle test](Collatz/TraceCycles.lean) gives a quantitative gap when the rec
 * The [adaptive experiment](Collatz/CarryExperiment.lean) gives [cheap words on average](Collatz/CarryCheap.lean). A second use of digit averaging with [return words](Collatz/CarryReturn.lean) gives [uniform transfer](Collatz/CarryTransfer.lean) to a supplied integer.
 * The [counting lower bound](Collatz/CarryRoots.lean), [integer tests](Collatz/CarryCut.lean) and [real limit](Collatz/CarryLimit.lean) yield the [exact endpoint](Collatz/CarryEndpoint.lean). [Numerical checks](../checks/results/carry_return.txt) independently verify small instances and the two power comparisons.
 
+## Lower bounds in every window
+
+[Padding](Collatz/ForcedBlocks.lean) gives exact inverse lengths at every target coprime to three. The [scale argument](Collatz/ForcedScale.lean) keeps the lengths independent of the position of the window. [Two inputs](Collatz/ForcedTimes.lean) in every sufficiently long window stay apart through $41.677647\ln D$ shortcut steps and $67.063075\ln D$ ordinary steps. A balanced merger requires more than $25.385428\ln D$ odd inputs. [The deletion lemma](Collatz/ForcedDelete.lean) allows an arbitrary discarded set with a corresponding change in the constants. [Proof guide](../notes/CollatzForcedPaths.md)
+
 ## Prescribed inverse paths and long stopping times
 
 [CarryTypical](Collatz/CarryTypical.lean) bounds the lower tail of the optimum by counting. [CarryAlmost](Collatz/CarryAlmost.lean) gives almost sure convergence for random starting units with marginals dominated by a constant times uniform. No sampling assumption enters the remaining construction.

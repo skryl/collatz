@@ -151,6 +151,8 @@ PAPERS = [
     ("FourPaths", "Joint normal approximation for four paths"),
     ("RotationClock", "The earliest actual arrival in almost every window"),
     ("WindowLiterature", "What earlier window theorems establish"),
+    ("ForcedPaths", "Two paths forced in every interval"),
+    ("ForcedCounts", "Sharp odd counts after deletions"),
     ("DirectedMerger", "A faster construction for balanced mergers"),
     ("FourLevels", "Four successive decreases of the odd-count gap"),
     ("StrideBound", "Bounds for every interval and after sparse deletions"),
@@ -198,7 +200,7 @@ SECTIONS = {
     "Walsh": "SPECTRAL TESTS FOR CONVERGENCE",
     "ShortWindows": "SHORT WINDOWS AND PATTERNS",
     "Rotation": "THE ROTATION ESTIMATE",
-    "DirectedMerger": "BALANCED MERGERS",
+    "ForcedPaths": "BALANCED MERGERS",
     "UniformCoverage": "COVERAGE, FIRST ARRIVALS AND PROBABILITIES",
     "AdjacentDenominator": "LOCATING THE RUNS",
     "RecordDepth": "EARLIER ESTIMATES AND SUPPORTING ARGUMENTS",
@@ -242,7 +244,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "Additive", "LinearForms", "AffineTests", "Resonance", "Curves", "LocalForms", "PrefixPatterns", "Walsh", "Spectrum", "ClockPairs", "AllShifts", "Dilation", "CountReset", "TranslationPowers", "GroupedClocks", "Passage", "Grid", "LandingVariation", "ExactClock", "TernaryResidue", "ParityWindows", "TwoTerms", "MixedBarrier", "Projection", "ConditionalBarrier", "ConditionalCompression", "BalancedStopping", "SortedFragments", "FractionalBarrier", "Endpoint", "WeightedBudget", "TritCubic", "StoppedBlocks", "FiniteTrit", "CriticalProbes", "ModerateProbes", "WindowBand", "Synchronous", "SampledAtom", "RecordRuns", "RankedLandings", "LandingSizes", "LandingShifts", "Subwindows", "SymmetricDivisor", "SymmetricSlide", "PadeDivisor", "ChargedSlide", "SymmetricDescent", "SymmetricClocks", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "Additive", "LinearForms", "AffineTests", "Resonance", "Curves", "LocalForms", "PrefixPatterns", "Walsh", "Spectrum", "ClockPairs", "AllShifts", "Dilation", "CountReset", "TranslationPowers", "GroupedClocks", "Passage", "Grid", "LandingVariation", "ExactClock", "TernaryResidue", "ParityWindows", "TwoTerms", "MixedBarrier", "Projection", "ConditionalBarrier", "ConditionalCompression", "BalancedStopping", "SortedFragments", "FractionalBarrier", "Endpoint", "WeightedBudget", "TritCubic", "StoppedBlocks", "FiniteTrit", "CriticalProbes", "ModerateProbes", "WindowBand", "Synchronous", "SampledAtom", "RecordRuns", "RankedLandings", "LandingSizes", "LandingShifts", "Subwindows", "SymmetricDivisor", "SymmetricSlide", "PadeDivisor", "ChargedSlide", "SymmetricDescent", "SymmetricClocks", "ForcedPaths", "ForcedCounts", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",
