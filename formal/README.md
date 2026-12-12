@@ -70,6 +70,14 @@ The [compressed criterion](Collatz/TraceCompressed.lean) gives `compressed_crite
 
 The [cycle test](Collatz/TraceCycles.lean) gives a quantitative gap when the recurrence depth doubles. The theorem `optimal_stability_iff` combines stability with small ratios on sparse intervals and removes the need for a verified base. Both conditions remain open.
 
+## The exact uniform inverse cost
+
+[CarryUniform](Collatz/CarryUniform.lean) proves `uniform_threshold` for the least budget that works for every eligible root at a given depth. It states the limit, a strict inequality at every positive finite depth and the recurrence in terms of integer arrays. The [audit](Audit.lean) unfolds all path conditions and checks the threshold equation and rational certificate. See [the proof, §8](../notes/CollatzFiniteSlope.md).
+
+* [Finite affine experiments](Collatz/CarryModel.lean), the [digit gain](Collatz/CarryDigit.lean), [prediction bound](Collatz/CarryPredict.lean) and [scale selection](Collatz/CarryScale.lean) lead to [first-digit averaging](Collatz/CarryMain.lean).
+* The [adaptive experiment](Collatz/CarryExperiment.lean) gives [cheap words on average](Collatz/CarryCheap.lean). A second use of digit averaging with [return words](Collatz/CarryReturn.lean) gives [uniform transfer](Collatz/CarryTransfer.lean) to a supplied integer.
+* The [counting lower bound](Collatz/CarryRoots.lean), [integer tests](Collatz/CarryCut.lean) and [real limit](Collatz/CarryLimit.lean) yield the [exact endpoint](Collatz/CarryEndpoint.lean). [Numerical checks](../checks/results/carry_return.txt) independently verify small instances and the two power comparisons.
+
 ## First passages
 
 The [descent proof](../notes/CollatzFiniteDescent.md) gives a finite upper bound for the number of starts up to $2^x$ missing $[1,2^R]$ by $128x$ shortcut steps. The [parity count](Collatz/DescentParity.lean), [transport](Collatz/DescentTransport.lean), [preimage bound](Collatz/DescentFiber.lean), [route](Collatz/DescentRoute.lean) and [sum](Collatz/DescentSum.lean) prove [the estimate](Collatz/DescentBound.lean). A [first-landing variant](Collatz/DescentLanding.lean) controls every forward invariant property from its count below the threshold. The [ordinary-clock consequence](Collatz/DescentDensity.lean) proves zero exceptional natural density for a polylogarithmic minimum.

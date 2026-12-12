@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 from fractions import Fraction as Fr
-from functools import cache
+from functools import lru_cache
 from itertools import accumulate, combinations
 from math import comb
 from random import Random
@@ -82,7 +82,7 @@ def step(x, e):
     return (2**e * x - 1) // 3
 
 
-@cache
+@lru_cache(None)
 def legal(x9):
     return tuple(e for e in range(1, 7) if 2**e * x9 % 9 in [4, 7])
 
@@ -270,7 +270,7 @@ print("paired blocks and bridge checked", len(ex) ** 2)
 
 
 # Complementary lower cut, minimax for n=1..6 with all labels by primitive root cycle.
-@cache
+@lru_cache(None)
 def cost(x, n):
     if not n:
         return 0

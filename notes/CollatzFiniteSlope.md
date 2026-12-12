@@ -1,13 +1,13 @@
 # A finite proof of the inverse slope bound
 
-[Inverse paths](CollatzFullEntropy.md) · [Capped exponents](CollatzCapEntropy.md) · [Critical windows](CollatzOverview.md) · [Exact checks](../checks/results/finite_slope.txt)
+[Lean theorem](../formal/Collatz/CarryUniform.lean) · [Inverse paths](CollatzFullEntropy.md) · [Capped exponents](CollatzCapEntropy.md) · [Critical windows](CollatzOverview.md) · [Exact checks](../checks/results/finite_slope.txt)
 
 A unit is a residue prime to three. From a unit $x$ modulo $3^{N+1}$ a legal step chooses $e\ge1$ and goes to $I_e(x)=(2^e x-1)/3$ modulo $3^N$, with the numerator divisible by three and the new residue still a unit. Let $m_N(x)$ be the least total of the labels on a legal path of $N$ steps. We prove
 $$
     \lim_{N\to\infty}\frac{\max_x m_N(x)}{N}=\kappa=1.64179412077\ldots,
     \qquad \kappa\log\kappa-(\kappa-1)\log(\kappa-1)=\log 3.
 $$
-All logarithms are natural. This gives a second proof of the uniform slope in [the inverse entropy theorem](CollatzFullEntropy.md). Particular roots can have lower costs.
+All logarithms are natural. This gives a second proof of the uniform slope in [the inverse entropy theorem](CollatzFullEntropy.md). Particular roots can have lower costs. [Lean verifies](../formal/Audit.lean) the uniform limit, its rational tests and the strict finite lower bound. Section 8 explains how the formal proof differs from §§1–6.
 
 The proof uses finite lists of weighted points. The main difficulty is turning a cheap path sampled together with a random root into a cheap path from **every** root. Sections 1–3 show that fresh random choices in a sequence of affine maps force an average conditional digit distribution close to uniform. Section 4 applies this first to the corrections needed in a cheap word construction. Section 5 applies it again to a randomized rule starting from any prescribed unit. Section 6 gives the exact threshold by integer comparisons.
 
@@ -268,3 +268,52 @@ At every unit one of the first four labels works, since the two choices of corre
 The [output](../checks/results/finite_slope.txt) illustrates finite parts of the proof. The growth of the scale choices in §2 makes the asymptotic upper argument impractical for small numerical bounds.
 
 For a more precise lower estimate at finite lengths, see [Weaver, Theorem 3](https://rstation.ai/problems/collatz/papers/150/v2). Its logarithmic correction to the mean lower bound is beyond the counting argument of §6.
+
+## 8. The checked proof
+
+The [formal endpoint](../formal/Collatz/CarryUniform.lean) takes $m(n)$ to be the smallest integer $s$ with the following property. For every odd $x<2\cdot3^{n+1}$ prime to three there are arrays $y_0,\ldots,y_n$ and $e_0,\ldots,e_{n-1}$ of natural numbers satisfying
+$$
+  \begin{gathered}
+       y_0=x,\qquad 3\nmid y_i\quad(0\le i\le n),\\
+       e_i>0,\qquad 2^{e_i}y_i=3y_{i+1}+1\quad(0\le i<n),\qquad
+       \sum_{i<n}e_i\le s.
+  \end{gathered}
+$$
+There is one such odd representative of each unit class modulo $3^{n+1}$. The [word identity](../formal/Collatz/CarryWords.lean) transports legality and cost across each class. Every child in the displayed recurrence is positive and odd. The [audit](../formal/Audit.lean) restates the limit and the integer test with the arrays expanded.
+
+For $n>0$ the checked results include **strictness** $m(n)/n>\kappa$, convergence $m(n)/n\to\kappa$ and attainment of $m(n)$ as a minimum at some odd input. Given integers $a>b>0$, some finite length admits $m(n)\le an/b$ exactly when $a^a>3^b b^b(a-b)^{a-b}$. Two applications of the integer test give
+$$
+   1.6417941206<\frac{111532}{67933}<\kappa<
+        \frac{151357}{92190}<1.6417941209 .
+$$
+The proof of the limit is self-contained within the finite carry modules and Mathlib. The derivation of the full stationary entropy spectrum and the capped versions is separate.
+
+### 8.1. Finite affine experiments
+
+[CarryMain](../formal/Collatz/CarryMain.lean) gives a version of (5) at $D=0$. Each [stage](../formal/Collatz/CarryModel.lean) has a finite weighted space, an observed record and a hidden integer. On a segment of $r$ steps a fresh draw $a$ is made from a law determined by the record and the $r$ low digits of the integer $z$. Its summary $s$ determines the new record, the binary exponent and a shift. The next coordinate has the form
+$$
+                 (2^{d(s)}z+F(a)+C(s))/q^r .
+$$
+The exact transition is checked on points of positive mass. The [prediction test](../formal/Collatz/CarryPredict.lean) uses injectivity of the pair $(s,F)$ on the support, $2|F|<q^{cr}$, and a probability bound per draw whose sum over summaries is at most $\theta^r$. Normalizing the noise by a power of two is legitimate in every ternary residue ring.
+
+The [continuation value](../formal/Collatz/CarryValue.lean) uses half the sum of absolute deviations from uniform as its first-digit score. The [convolution inequality](../formal/Collatz/CarryDigit.lean) uses the coefficient $2Q^4/\eta$ with this score in (2). The square norm still measures the loss under convolution. [Summation](../formal/Collatz/CarryAverage.lean) and [two finite scale selections](../formal/Collatz/CarryScale.lean) show that the time mean of the expected first-digit score tends to zero, uniformly in the allowed initial experiments.
+
+### 8.2. Cheap words on average
+
+For the first application the block parameters are exactly (11). On the current hidden low-digit law $p$, the [mixture](../formal/Collatz/CarryBlend.lean) chooses the regular mode with probability
+$$
+                 \alpha=(1+q\|p-\mathbf u\|_1)^{-1}.
+$$
+Each public digit receives its deficit from uniform via a reserve draw. The reserve probability is bounded by $q\|p-\mathbf u\|_1$, which has vanishing mean. The [reserve words](../formal/Collatz/CarryReserve.lean) use legal labels from one through six, including at the last step. Keep one [pending label](../formal/Collatz/CarryWitness.lean) at every block boundary. It absorbs the next displacement and provides the unit condition on the last retained vertex. With $n=kL$, $B=6L+2$ and $v_j$ the expected first-digit score, [the sum over classes](../formal/Collatz/CarryShare.lean) gives
+$$
+   \frac1{3^n}\sum_{i<3^n}m_n(3i+2)\le kA+2Bq\sum_{j<k}v_j .
+$$
+Thus the average cost per label is at most $A/L+o(1)$ at these lengths.
+
+### 8.3. Transfer to a supplied root
+
+The second use of the same digit lemma replaces the finite Markov argument in §5. [Enter class two](../formal/Collatz/CarryReturn.lean) with one label at most six. Write the current state as $3z+2$ and now use radix $q=3^{n+1}$. Take a minimum-cost length-$n$ word at $3(z\bmod3^n)+2$, lift it to the supplied root, then append one of two labels returning to class two, chosen by a fair bit. They have values $e$ and $e+6$, where $1\le e\le6$. The word is chosen from $z\bmod q$ and this bit. Its total is at most $m_n(3(z\bmod3^n)+2)+12$.
+
+Over $r$ returns only the total label sum is needed as summary. The [offset decodes](../formal/Collatz/CarrySegment.lean) the word with that sum, and the different return labels distinguish the fair bits. The [segment test](../formal/Collatz/CarryRestart.lean) has at most $(4n+12)r+1$ summaries of weight $2^{-r}$, with product at most $(3/4)^r$ for $r\ge25(4n+12)$. The first-digit score now controls the mean cost of these returns from any initial $z$. For fixed $n$ the expected cost per return is at most the uniform mean minimum plus $12+o(1)$. A minimum is bounded by the expectation. Up to $n$ leftover steps at cost at most four each have vanishing average cost as $r\to\infty$. [Transfer](../formal/Collatz/CarryTransfer.lean), the [rational cut](../formal/Collatz/CarryCut.lean) and the [real limit](../formal/Collatz/CarryLimit.lean) finish the argument.
+
+The [second checker](../checks/verify_carry_return.py) tests the mixture on three exact laws, 19,674 lifted return words and 4,096 coin histories with 79 different summary totals. It independently verifies the two rational comparisons. [Output](../checks/results/carry_return.txt)

@@ -1,0 +1,6 @@
+entropy root lies between 111532/67933 and 151357/92190
+blend support 1 regular probability 1/13121 nonzero reserve digits 6561
+blend support 3 regular probability 1/13117 nonzero reserve digits 6561
+blend support 6561 regular probability 1 nonzero reserve digits 0
+return lifts checked 19674
+return histories 4096 public totals 79

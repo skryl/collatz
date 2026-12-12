@@ -19,6 +19,7 @@ check:
 	$(PYTHON) checks/verify_adaptive.py
 	$(PYTHON) checks/verify_carries.py
 	$(PYTHON) checks/verify_finite_slope.py
+	$(PYTHON) checks/verify_carry_return.py
 	$(PYTHON) checks/verify_digits.py
 	$(PYTHON) checks/verify_means.py
 	$(PYTHON) checks/verify_deadlines.py

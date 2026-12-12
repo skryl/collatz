@@ -527,6 +527,46 @@ example (k : ℕ) :
 #print axioms Collatz.Trace.jointImage_entropy
 #print axioms Collatz.Trace.jointImage_linear
 
+open Filter Topology in
+example :
+    ∃ x : ℝ, 8/5 < x ∧ x < 2 ∧
+      x * Real.log x - (x-1)*Real.log (x-1) = Real.log 3 ∧
+      Real.log 3 < x * Real.log 2 ∧
+      ∃ m : ℕ → ℕ, (∀ n s, m n ≤ s ↔
+        ∀ v < 2*3^(n+1), v%2=1 → v%3≠0 →
+          ∃ y e : ℕ → ℕ, y 0 = v ∧ (∀ i ≤ n, y i % 3 ≠ 0) ∧
+            (∀ i < n, 0 < e i ∧ 2^(e i)*y i = 3*y (i+1)+1) ∧
+            ∑ i ∈ Finset.range n, e i ≤ s) ∧
+      (∀ n : ℕ, 0 < n → x < (m n : ℝ)/n) ∧
+      Tendsto (fun n : ℕ => (m n : ℝ)/n) atTop (𝓝 x) :=
+  Collatz.Carry.uniform_threshold
+
+example {a b : ℕ} (hb : 0 < b) (hba : b < a) :
+    (∃ n : ℕ, 0 < n ∧
+      ∀ x < 2*3^(n+1), x%2=1 → x%3≠0 →
+        ∃ y e : ℕ → ℕ, y 0 = x ∧ (∀ i ≤ n, y i % 3 ≠ 0) ∧
+          (∀ i < n, 0 < e i ∧ 2^(e i)*y i = 3*y (i+1)+1) ∧
+          ∑ i ∈ Finset.range n, e i ≤ a*n/b) ↔
+      3^b*b^b*(a-b)^(a-b) < a^a :=
+  Collatz.Carry.finite_cut hb hba
+
+#print axioms Collatz.Carry.first_small
+#print axioms Collatz.Carry.cheap_in_mean
+#print axioms Collatz.Carry.worst_tests
+#print axioms Collatz.Carry.root_unique
+#print axioms Collatz.Carry.worst_endpoint
+#print axioms Collatz.Carry.finite_cut
+#print axioms Collatz.Carry.finite_worst
+#print axioms Collatz.Carry.uniform_threshold
+
+example {x : ℝ} (hx : 1 < x)
+    (he : x*Real.log x - (x-1)*Real.log (x-1) = Real.log 3) :
+    16417941206/10000000000 < x ∧ x < 16417941209/10000000000 := by
+  have h := Collatz.Carry.root_bounds hx he
+  constructor <;> linarith only [h.1,h.2]
+
+#print axioms Collatz.Carry.root_bounds
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

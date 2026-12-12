@@ -21,7 +21,7 @@ The first line is verified in Lean. The other two have paper proofs. The last li
 
 ## What happens at the critical width?
 
-Put $\alpha=\log_2 3$ and $d=1-\alpha/2$. The [early count argument](CollatzEarlyRange.md) determines how the possible counts of odd inputs spread out. The [exact inverse cost](CollatzFullEntropy.md) per odd step is $\kappa=1.64179412\ldots$, solving $\kappa\log\kappa-(\kappa-1)\log(\kappa-1)=\log3$. This converts $A$ into an interval of length $B=A/(\kappa-\alpha)\approx17.59584 A$.
+Put $\alpha=\log_2 3$ and $d=1-\alpha/2$. The [early count argument](CollatzEarlyRange.md) determines how the possible counts of odd inputs spread out. Lean shows the [worst inverse cost](CollatzFiniteSlope.md) per odd step tends to $\kappa=1.64179412\ldots$, solving $\kappa\log\kappa-(\kappa-1)\log(\kappa-1)=\log3$. This converts $A$ into an interval of length $B=A/(\kappa-\alpha)\approx17.59584 A$.
 
 The [rotation argument](CollatzRotationProfile.md) identifies the limiting search on that interval. Start particles on a fine grid, moving as independent Brownian motions of variance rate $1/(4d^3)$ until they meet. Particles that meet stay together. At time 1 mark each survivor independently with probability $h$. The probability of no marks tends to $\Psi_h(B)$ as the mesh tends to zero. The limit is positive for every finite $B$ if $h<1$.
 
@@ -166,9 +166,9 @@ The [new rank schedule](CollatzAdaptiveDescent.md) reduces the distance left to 
 
 A [stationary argument for ternary carries](CollatzFullEntropy.md) reaches Leen's entropy ceiling. It gives the typical optimal inverse odd frequency $0.6090897679238186\ldots$ and fixes the interval length multiplier in the critical profile at $17.5958383571840444\ldots$. [Transfer to every unit](CollatzCarryTransfer.md) uses a separate proof for positive branch laws and a stationary flow. [The cap-six argument](CollatzCapEntropy.md) extends the entropy identity to every finite exponent cap from six onward.
 
-From the supplied root five, the transfer gives one chain realizing the lower direction of the Lagarias–Weiss prediction for long finite shortcut clocks. The [finite calculations](../checks/results/carries.txt) check logarithm enclosures, edits, the output law in a two-block example and the reserve lists through seven positions. The limiting proofs remain on paper. The convergence density $h$ is still unknown.
+From the supplied root five, the transfer gives one chain realizing the lower direction of the Lagarias–Weiss prediction for long finite shortcut clocks. The [finite calculations](../checks/results/carries.txt) check logarithm enclosures, edits, the output law in a two-block example and the reserve lists through seven positions. The chain and the capped spectrum have paper proofs. The convergence density $h$ is still unknown.
 
-The [finite proof](CollatzFiniteSlope.md) obtains the worst-root slope with finite weighted lists and counting. The same digit lemma controls both the cost of correcting a sampled path and the cost of starting at an arbitrary supplied root. The [checker](../checks/results/finite_slope.txt) examines all corrective choices in an eight-step example and computes the worst minimum cost through ten steps. The asymptotic argument still requires formalization.
+The [finite proof](CollatzFiniteSlope.md) obtains the worst-root slope with finite weighted lists and counting. The same digit lemma controls both the cost of correcting a sampled path and the cost of starting at an arbitrary supplied root. The [checker](../checks/results/finite_slope.txt) examines all corrective choices in an eight-step example and computes the worst minimum cost through ten steps. The [formal endpoint](../formal/Collatz/CarryUniform.lean) now gives the exact worst-root limit and strict inequalities at every finite depth. Its second digit averaging argument uses two return labels in place of the finite Markov transfer. [Return checks](../checks/results/carry_return.txt) · [Axiom audit](../formal/Audit.lean)
 
 ## Images on translated intervals
 
