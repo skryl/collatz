@@ -1078,6 +1078,37 @@ example (A K : ℕ) :
 #print axioms Collatz.Drop.diagonal_deficit
 #print axioms Collatz.Drop.diagonal_extra
 
+example (A K : ℕ) :
+    ∃ s ≥ K, ∀ u ∈ Finset.Ico s (s+28397374), ∀ a : ℕ, 0 < a → a ≤ A →
+      ∀ k y : ℕ, (y,a+u) ∈ Collatz.Cut.shared k (Collatz.Cut.ternary a k) →
+        y = 3^u+1 ∨ y = 3^u+2 := by
+  obtain ⟨s,hs,hh⟩ := Collatz.Cut.Tail.long_runs A K
+  refine ⟨s,hs,?_⟩
+  intro u hu a ha hA k y hy
+  simpa only [Nat.add_sub_cancel_left] using hh u hu a ha hA k y hy
+
+#print axioms Collatz.Cut.Tail.count_overlap
+#print axioms Collatz.Cut.Tail.roots_strong
+#print axioms Collatz.Cut.Tail.step_rows
+#print axioms Collatz.Cut.Tail.check_one
+#print axioms Collatz.Cut.Tail.check_two
+#print axioms Collatz.Cut.Tail.mean_one
+#print axioms Collatz.Cut.Tail.mean_two
+#print axioms Collatz.Cut.Tail.progression
+#print axioms Collatz.Cut.Tail.class_sum
+#print axioms Collatz.Cut.Tail.all_classes
+#print axioms Collatz.Cut.Tail.walk_bound
+#print axioms Collatz.Cut.Tail.survives
+#print axioms Collatz.Cut.Tail.moment_bound_of_survival
+#print axioms Collatz.Cut.Tail.survival_count
+#print axioms Collatz.Cut.Tail.survival_rate
+#print axioms Collatz.Cut.Tail.four_price
+#print axioms Collatz.Cut.Tail.survival_density
+#print axioms Collatz.Cut.Tail.precise_rate
+#print axioms Collatz.Cut.Tail.rare_residuals
+#print axioms Collatz.Cut.Tail.frequent_runs
+#print axioms Collatz.Cut.Tail.long_runs
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

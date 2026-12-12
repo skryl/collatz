@@ -41,7 +41,7 @@ Two bounds on a [finite recurrence](CollatzFiniteTraces.md) at candidate odd max
 
 A [pair test](CollatzPhases.md) runs two starts for $5k$ steps and allows the second one more. Agreement for almost every pair is equivalent to Collatz. [Separate tests](CollatzPairTests.md) detect cycles and escape. With [two deadlines](CollatzTimedPairs.md) at the Gaussian centers, a limiting intersection probability of $1/4$ is equivalent to Collatz.
 
-At each [ternary cut](CollatzCleanRuns.md) of depth $a$, test shared labels at odd count $a+u$. [Lean proves](CollatzFirstDrops.md) there are runs of $1\,505\,389$ values of $u$ allowing only endpoints $3^u+1,3^u+2$ for every length and all $1\le a\le A$, arbitrarily far out at each fixed $A$. Arbitrary run lengths are equivalent to Collatz.
+At each [ternary cut](CollatzCleanRuns.md) of depth $a$, test shared labels at odd count $a+u$. [Lean proves](CollatzResidualWalk.md) there are runs of $28\,397\,374$ values of $u$ allowing only endpoints $3^u+1,3^u+2$ for every length and all $1\le a\le A$, arbitrarily far out at each fixed $A$. Arbitrary run lengths are equivalent to Collatz.
 
 ## What a local search can detect
 
@@ -233,3 +233,9 @@ For $1\le a\le A$ and all bit lengths, count distinct pairs $(u,w)$ from shared 
 ## First drops through 16,777,217
 
 [The finite proof](CollatzFirstDrops.md) verifies all jumps in the kernel. On any second positive cycle, grouping twelve successive odd inputs gives the same upper product estimate as a pointwise floor of $22\,400\,000$. The period minima are $13\,606$ odd steps, $21\,565$ shortcut steps and $35\,171$ ordinary steps. This improves the factor for the joint agreement test above to $758462615/758462609$ and the lower multiplier for the three-endpoint miss rate to $35168/35171$. [Phase estimates](../formal/Collatz/DropPhase.lean) · [Independent verification](../checks/results/drop.txt)
+
+## Forward survival and the rate by bit length
+
+The same verified segment through $2^{24}+1$ gives [runs of $28\,397\,374$ in Lean](CollatzResidualWalk.md). The proof restricts the first 21 steps of a possible failing orbit, computes two moments of an integer walk and [accounts for overlap](CollatzInverseEnvelope.md) in the inverse offset bound. The resulting upper rate of exceptional pairs is below $3.52146\cdot10^{-8}$ for $3^A=o(U)$. The [separate paper proof](CollatzResidualSurvival.md) using the Python and C++ verification at $2^{35}$ gives runs of $128\,465\,352\,894$.
+
+Counting instead through bit length $K$ gives a [limiting rate](CollatzResidualLimit.md) when the depth bound tends to infinity in the [allowed range](CollatzResidualRange.md). It is a sum of measures over classes of trajectories that meet at equal cumulative odd counts. A single failing orbit would give positive mass. The fixed numerical estimates leave this possibility open.

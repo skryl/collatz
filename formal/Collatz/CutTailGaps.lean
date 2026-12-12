@@ -56,11 +56,11 @@ theorem missing_bound (A L U : ℕ) :
   rw [card_range] at ht
   omega
 
-theorem density_clear {M : ℕ} (hM : 0 < M)
-    (hm : ∀ x : ℕ, 0 < x → x < M → Reaches x) {A : ℕ → ℕ} (hA : Slow A)
-    {L : ℕ} {δ : ℝ} (hd : δ + L*rate M < 1) :
+theorem DensityRate.runs {ρ : ℝ} (hr : DensityRate ρ)
+    {A : ℕ → ℕ} (hA : Slow A)
+    {L : ℕ} {δ : ℝ} (hd : δ + L*ρ < 1) :
     ∀ᶠ U : ℕ in atTop, δ*U < ((starts (A U+1) L U).card:ℝ) := by
-  obtain ⟨C,_,h⟩ := depth_bound hM hm
+  obtain ⟨C,_,h⟩ := hr
   have he := (Tendsto.const_mul ((L:ℝ)*C) hA).add
     (tendsto_const_nhds.div_atTop (a := (L:ℝ)) tendsto_natCast_atTop_atTop)
   rw [mul_zero,add_zero] at he
@@ -71,6 +71,12 @@ theorem density_clear {M : ℕ} (hM : 0 < M)
       (L:ℝ)*(exceptions (A U+1) U).ncard + L := by exact_mod_cast missing_bound (A U+1) L U
   linarith only [hc,ht,hu]
 
+theorem density_clear {M : ℕ} (hM : 0 < M)
+    (hm : ∀ x : ℕ, 0 < x → x < M → Reaches x) {A : ℕ → ℕ} (hA : Slow A)
+    {L : ℕ} {δ : ℝ} (hd : δ + L*rate M < 1) :
+    ∀ᶠ U : ℕ in atTop, δ*U < ((starts (A U+1) L U).card:ℝ) :=
+  DensityRate.runs (ρ:=rate M) (depth_bound hM hm) hA hd
+
 theorem verified_clear {A : ℕ → ℕ} (hA : Slow A) :
     ∀ᶠ U : ℕ in atTop, U < 2100 * (starts (A U+1) 735 U).card := by
   have h := density_clear (M:=8194) (by decide) (@Phase.reaches_small) hA
@@ -78,12 +84,12 @@ theorem verified_clear {A : ℕ → ℕ} (hA : Slow A) :
   filter_upwards [h] with U hu
   exact_mod_cast (show (U:ℝ) < 2100*((starts (A U+1) 735 U).card:ℝ) by linarith)
 
-theorem long_gaps {M : ℕ} (hM : 0 < M)
-    (hm : ∀ x : ℕ, 0 < x → x < M → Reaches x) {L : ℕ} (hl : L*rate M < 1)
+theorem DensityRate.exists_run {ρ : ℝ} (hr : DensityRate ρ)
+    {L : ℕ} (hl : L*ρ < 1)
     (A K : ℕ) : ∃ s ≥ K, Clear A L s := by
-  let δ := (1-L*rate M)/2
+  let δ := (1-L*ρ)/2
   have hd : 0 < δ := by unfold δ; linarith
-  have h := density_clear hM hm (slow_fixed A) (L:=L) (δ:=δ) (by unfold δ; linarith)
+  have h := hr.runs (slow_fixed A) (L:=L) (δ:=δ) (by unfold δ; linarith)
   obtain ⟨N,hN⟩ := exists_nat_gt ((K:ℝ)/δ)
   obtain ⟨U,hU,hu⟩ := (h.and (eventually_ge_atTop N)).exists
   have hc : K < (starts (A+1) L U).card := by
@@ -95,6 +101,11 @@ theorem long_gaps {M : ℕ} (hM : 0 < M)
   refine ⟨s,Nat.le_of_not_gt (fun h => hs' (mem_range.mpr h)),?_⟩
   intro u hu a ha hA
   exact (mem_filter.mp hs).2 u hu a ha (by omega)
+
+theorem long_gaps {M : ℕ} (hM : 0 < M)
+    (hm : ∀ x : ℕ, 0 < x → x < M → Reaches x) {L : ℕ} (hl : L*rate M < 1)
+    (A K : ℕ) : ∃ s ≥ K, Clear A L s :=
+  DensityRate.exists_run (ρ:=rate M) (depth_bound hM hm) hl A K
 
 theorem verified_gaps (A K : ℕ) : ∃ s ≥ K, Clear A 735 s :=
   long_gaps (M:=8194) (by decide) (@Phase.reaches_small) (by norm_num [rate]) A K

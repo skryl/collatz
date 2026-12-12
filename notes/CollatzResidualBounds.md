@@ -80,6 +80,8 @@ as required. The proof works on any interval of counts if $j$ is also constraine
 
 ## 3. A uniform improvement verified in Lean
 
+For the strongest Lean bound see the [later envelope](CollatzInverseEnvelope.md), which accounts for overlap between odd gaps. The [survival proof](CollatzResidualWalk.md) combines it with a forward restriction.
+
 The [finite bound](CollatzCleanRuns.md) uses the following sharper form of (3), with the strict inequality inside $P_A$ as before.
 $$
              P_A(x)\le\min\left(\frac23,\frac{150}{(4x+9)^2}\right)

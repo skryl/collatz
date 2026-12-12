@@ -22,6 +22,9 @@ check:
 	$(PYTHON) checks/verify_moving_cuts.py
 	$(PYTHON) checks/verify_residual_bounds.py
 	$(PYTHON) checks/verify_drop.py
+	$(PYTHON) checks/verify_cut_tail_strong.py
+	$(PYTHON) checks/verify_residual_walk.py
+	$(PYTHON) checks/verify_source_launch.py
 	$(PYTHON) checks/verify_inverse_correction.py
 	@set -eu; binary=$$(mktemp); trap 'unlink "$$binary"' EXIT; \
 	  $(CXX) -std=c++17 -O3 checks/verify_inverse_descent.cpp -o "$$binary"; \

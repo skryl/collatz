@@ -38,6 +38,7 @@ import Collatz.CutTailGaps
 import Collatz.DropPeriod
 import Collatz.DropPhase
 import Collatz.CutTailChecked
+import Collatz.CutTailRecord
 import Collatz.PhaseTrioTest
 import Collatz.PhasePredCorrection
 

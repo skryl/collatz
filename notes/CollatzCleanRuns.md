@@ -2,7 +2,7 @@
 
 [Plan 022](../plans/022-counting-exceptional-residuals.md) · [Residual endpoints](CollatzResidualEndpoints.md) · [Lean](../formal/Collatz/CutTailGaps.lean) · [Exact constants](../checks/results/residual_bounds.txt)
 
-**Update.** The [larger initial segment](CollatzFirstDrops.md) gives $1\,505\,389$ in place of 735 in the theorem below. Both range checks are in Lean.
+**Update.** The [larger initial segment](CollatzFirstDrops.md) raises 735 to $1\,505\,389$. Using the same verified range, the [reflected walk](CollatzResidualWalk.md) gives $28\,397\,374$ in Lean. A [paper argument with separate integer checks](CollatzResidualSurvival.md) gives $128\,465\,352\,894$.
 
 For fixed $A$, arbitrarily far out there are **735 consecutive relative odd counts** for which only two endpoints are possible at every cut depth $1\le a\le A$ and every bit length $k$. Lean verifies this statement with all inputs, as well as the criterion obtained by replacing 735 by an arbitrary length. That generalization is equivalent to the Collatz conjecture.
 

@@ -40,6 +40,11 @@ PAPERS = [
     ("FirstDrops", "Verified first drops and twelve odd inputs"),
     ("SimpleCorrection", "Explicit bounds for simple-path corrections"),
     ("ResidualBounds", "How sparse can the residuals at ternary cuts be?"),
+    ("InverseEnvelope", "A finite envelope for inverse corrections"),
+    ("ResidualWalk", "A reflected walk and 28 million clean counts"),
+    ("ResidualRange", "A longer range of ternary cuts by reading the last inverse gaps"),
+    ("ResidualSurvival", "Explicit bounds for surviving Collatz residuals"),
+    ("ResidualLimit", "The limit when residuals are counted through a binary depth"),
     ("RationalCuts", "Rational cuts and sign-changing orbits"),
     ("TerminalBranches", "Terminal branches and the mass of each component"),
     ("NaturalDensity", "Natural density and the subcritical window law"),
@@ -160,7 +165,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",
