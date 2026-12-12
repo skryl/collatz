@@ -83,6 +83,13 @@ check: check-status
 	  $(CXX) -std=c++17 -O2 checks/verify_capacity_lower.cpp -o "$$binary"; \
 	  "$$binary"
 
+.PHONY: check-power-cubic
+check-power-cubic:
+	@set -eu; binary=$$(mktemp); report=$$(mktemp); trap 'rm -f "$$binary" "$$report"' EXIT; \
+	  $(CXX) -std=c++17 -O3 checks/verify_power_cubic.cpp -o "$$binary"; \
+	  "$$binary" > "$$report"; \
+	  diff -u checks/results/power_cubic.txt "$$report"; cat "$$report"
+
 .PHONY: check-inverse-error
 check-inverse-error:
 	@set -eu; binary=$$(mktemp); report=$$(mktemp); trap 'rm -f "$$binary" "$$report"' EXIT; \

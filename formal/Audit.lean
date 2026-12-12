@@ -1619,6 +1619,49 @@ example (N : ℕ) (hN : 0 < N) :
 #print axioms Collatz.Carry.Forced.three_bits
 #print axioms Collatz.Carry.Forced.three_uniform
 
+example :
+    (∀ a : ℕ, 1 ≤ a → ∃ m k : ℕ, a ≤ m ∧
+      2^(a*m) * Collatz.PowerList.tally k (List.range (m^2+1)) (2^(m^3)) < 2^(m^3)) ↔
+    ∀ n : ℕ, 0 < n → ∃ k : ℕ, (fun m : ℕ => if m % 2 = 0 then m/2 else 3*m+1)^[k] n = 1 :=
+  Collatz.PowerList.cubic_iff
+
+example :
+    ∃ D₀ : ℕ, 0 < D₀ ∧ ∀ D ≥ D₀,
+      (∀ N : ℕ, ∃ m ≥ N, ∃ k : ℕ,
+        2^m * Collatz.PowerList.tally k (List.range (m^2/D+1)) (2^(m^3)) < 2^(m^3)) ↔
+      ∀ n : ℕ, 0 < n → ∃ k : ℕ,
+        (fun m : ℕ => if m % 2 = 0 then m/2 else 3*m+1)^[k] n = 1 :=
+  Collatz.PowerList.some_cutoff
+
+#print axioms Collatz.PowerList.extra_le_iff
+#print axioms Collatz.PowerList.extra_iff_tail
+#print axioms Collatz.PowerList.extra_strict
+#print axioms Collatz.PowerList.extra_limit
+#print axioms Collatz.PowerList.cost_bounds
+#print axioms Collatz.PowerList.transfer_aligned
+#print axioms Collatz.PowerList.InBand.locate
+#print axioms Collatz.PowerList.mem_bands
+#print axioms Collatz.PowerList.bands_length
+#print axioms Collatz.PowerList.failures_eq
+#print axioms Collatz.PowerList.failures_map
+#print axioms Collatz.PowerList.Admissible.transfer
+#print axioms Collatz.PowerList.list_constants
+#print axioms Collatz.PowerList.failures_zero
+#print axioms Collatz.PowerList.width_scale
+#print axioms Collatz.PowerList.small_scale
+#print axioms Collatz.PowerList.full_scale
+#print axioms Collatz.PowerList.ListLower.cubic
+#print axioms Collatz.PowerList.rate_iff
+#print axioms Collatz.PowerList.small_iff
+#print axioms Collatz.PowerList.cubic_rate
+#print axioms Collatz.PowerList.cubic_list_iff
+#print axioms Collatz.PowerList.cubic_iff
+#print axioms Collatz.PowerList.fixed_of_constant
+#print axioms Collatz.PowerList.small_list_iff
+#print axioms Collatz.PowerList.trimmed_iff
+#print axioms Collatz.PowerList.cutoff_iff
+#print axioms Collatz.PowerList.some_cutoff
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

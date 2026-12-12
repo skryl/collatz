@@ -1,0 +1,12 @@
+m=1 anchors=2 probes=2 final_deadline=6 first_last_anchor=2
+a minimum_k misses_at_k_minus_1 misses_at_k strict_cutoff
+1 6 1 0 1
+m=2 anchors=256 probes=5 final_deadline=121 first_last_anchor=154
+a minimum_k misses_at_k_minus_1 misses_at_k strict_cutoff
+1 31 73 61 64
+2 53 16 14 16
+m=3 anchors=134217728 probes=10 final_deadline=608 first_last_anchor=90243803
+a minimum_k misses_at_k_minus_1 misses_at_k strict_cutoff
+1 187 17138564 16269854 16777216
+2 244 2163337 2013558 2097152
+3 293 277531 252914 262144

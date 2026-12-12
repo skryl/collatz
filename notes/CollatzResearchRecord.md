@@ -33,7 +33,7 @@ Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficie
 
 ## Eight ways to test the open step
 
-A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices. A [list of normalized powers of three](CollatzPowerTest.md) uses just $1+\lfloor\sqrt L\rfloor$ tests per anchor.
+A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices. For $L=m^3$, [a short list](CollatzLogProbes.md) of $O(\log m)$ powers saves a power of $m$ on paper. [Lean](CollatzPowerCost.md) gives tests with a target below $2^{-m}$.
 
 The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.928814^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.964407$ by the [tail bound](../formal/Collatz/FactorTightMass.lean). [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
 
@@ -414,3 +414,9 @@ The argument couples polynomially many copies of the rotation list and uses a [b
 ## Fast visits at every location
 
 For every fixed $B>0$, [the location theorem](CollatzAnyLog.md) gives a first visit to 1 by $(1+\epsilon)\log_2 X$ ordinary steps somewhere in $(X,X+X/(\log X)^B]$ for all sufficiently large $X$, for each fixed $\epsilon>0$. The quantifier is uniform in the location. The argument combines [rotation samples](CollatzRotationSamples.md), [sparse operators](CollatzSparseTail.md), the [Gaussian clock](CollatzGaussianClocks.md) and [inverse error bounds](CollatzInverseError.md). At a common deadline of $1.1\log_2 X$, [the earlier routing and word count](CollatzPolynomialRuns.md) give at least $X^{0.178301915}$ disjoint runs of length $\lfloor X^\gamma\rfloor$ for some fixed $\gamma>0$ in this same interval, with the same first arrival time throughout. The interval is larger than $X^{1-\delta}$ for every fixed $\delta>0$ at sufficiently large $X$.
+
+## How much can a short list save?
+
+For $2^L$ anchors and $0<h<1$, [a paper argument](CollatzLogProbes.md) shows that $\Theta(\log L)$ deterministic indices among $0\le j\le L^{.52}$ are necessary and sufficient for a power saving in $L$. At $r=\lfloor c\log L\rfloor$ indices, for sufficiently small fixed $c>0$, the optimum miss rate is $(1+o(1))(1-h)^r$. On the shorter span $0\le j\le A\sqrt L$ with $A$ tending to infinity up to $b_h\log L$, even a net with mesh $o(\sqrt L)$ has negative log miss rate asymptotic to $\rho_h A$ for the prescribed probes.
+
+[Lean](CollatzPowerCost.md) gives the least common arithmetic excess for all indices through $J$ under a uniform inverse numerator condition. It is asymptotic to $(\kappa-\log_2 3)J$. For $L=m^3$, the fixed multiplier $2^m$ now works with any cutoff $o(m^2)$, or with $\lfloor m^2/D\rfloor$ for all sufficiently large fixed $D$. The full $m^2$ cutoff has a Lean test with unbounded coefficients and a [paper test](CollatzCoverageRate.md) with fixed coefficient. The [finite search](../checks/results/power_cubic.txt) covers all anchors for each $m\le3$. The estimate at arbitrarily large ranks remains open.

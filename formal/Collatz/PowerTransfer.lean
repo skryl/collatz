@@ -26,14 +26,11 @@ private theorem inside {n D : ℕ} (hn : 1 ≤ n) (hd : 0 < D)
 
 /-- An interval twice as long as an aligned block contains such a
 block. At most one block length of anchors maps to each block. -/
-theorem transfer (s : List ℕ) (M w : ℕ)
-    (h : ∀ j ∈ s, bitsNeeded j ≤ w+rank j) :
-    count (Misses (2*span w)) (M*span w) ≤ count (NoneHit s) M * span w := by
-  let D := span w
-  have hd : 0 < D := by unfold D span; positivity
+theorem transfer_aligned {P : ℕ → Prop} {D : ℕ} (M : ℕ) (hd : 0 < D)
+    (h : ∀ b, 1 ≤ b → Misses D (b*D+1) → P b) :
+    count (Misses (2*D)) (M*D) ≤ count P M * D := by
   unfold count
-  change _ ≤ _ * D
-  rw [← card_range D,← card_product]
+  conv_rhs => rw [← card_range D,← card_product]
   apply card_le_card_of_injOn (fun n => ((n-1)/D+1,(n-1)%D))
   · intro n hn
     obtain ⟨ha,hb,hm⟩ := mem_anchors.mp hn
@@ -41,8 +38,7 @@ theorem transfer (s : List ℕ) (M w : ℕ)
       lt_of_lt_of_le (by omega) hb)
     refine mem_product.mpr ⟨mem_anchors.mpr ⟨Nat.succ_pos _,hu,?_⟩,
       mem_range.mpr (Nat.mod_lt _ hd)⟩
-    intro j hj
-    exact aligned (inside ha hd hm) j (h j hj)
+    exact h _ (Nat.succ_pos _) (inside ha hd hm)
   · intro n hn n' hn' he
     have h₁ := (mem_anchors.mp hn).1
     have h₂ := (mem_anchors.mp hn').1
@@ -50,6 +46,12 @@ theorem transfer (s : List ℕ) (M w : ℕ)
     have hh := Nat.div_add_mod (n-1) D
     rw [Nat.add_right_cancel he₁,he₂,Nat.div_add_mod] at hh
     omega
+
+theorem transfer (s : List ℕ) (M w : ℕ)
+    (h : ∀ j ∈ s, bitsNeeded j ≤ w+rank j) :
+    count (Misses (2*span w)) (M*span w) ≤ count (NoneHit s) M * span w := by
+  apply transfer_aligned M (by unfold span; positivity)
+  exact fun _ _ hf j hj => aligned hf j (h j hj)
 
 /-- The time allowance is a multiple of the number of tested
 indices only through their maximum. The indices can have gaps. -/
