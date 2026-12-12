@@ -1109,6 +1109,54 @@ example (A K : ℕ) :
 #print axioms Collatz.Cut.Tail.frequent_runs
 #print axioms Collatz.Cut.Tail.long_runs
 
+open scoped Classical in
+example :
+    ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ,
+      (((Finset.Icc 1 X).filter (fun n =>
+        ∀ t, 19*t ≤ 3968 * (X.log2 + 1) → B <
+          (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t] n)).card : ℝ) *
+        (B:ℝ)^(500699/10000000:ℝ) ≤ K * X :=
+  Collatz.Barrier.ordinary
+
+example :
+    1 - Real.binEntropy (Real.log 2 / Real.log 3) / Real.log 2 < 500699/10000000 :=
+  Collatz.Barrier.strict_gain
+
+#print axioms Collatz.Barrier.obstruction
+#print axioms Collatz.Barrier.slide
+#print axioms Collatz.Barrier.four_bits
+#print axioms Collatz.Barrier.energy_residues
+#print axioms Collatz.Barrier.triple
+#print axioms Collatz.Barrier.triple_bound
+#print axioms Collatz.Barrier.first_list
+#print axioms Collatz.Barrier.middle_list
+#print axioms Collatz.Barrier.outer
+#print axioms Collatz.Barrier.atypical
+#print axioms Collatz.Barrier.regular_rate
+#print axioms Collatz.Barrier.slope
+#print axioms Collatz.Barrier.offset_small
+#print axioms Collatz.Barrier.has_block
+#print axioms Collatz.Barrier.offset_append
+#print axioms Collatz.Barrier.total_mod
+#print axioms Collatz.Barrier.rounded_pair
+#print axioms Collatz.Barrier.Shape.inputs_inj
+#print axioms Collatz.Barrier.Shape.card_one
+#print axioms Collatz.Barrier.regular_card
+#print axioms Collatz.Barrier.stage
+#print axioms Collatz.Barrier.Fast.uniform_avoidance
+#print axioms Collatz.Barrier.entropy_cost
+#print axioms Collatz.Barrier.shortcut_bound
+#print axioms Collatz.Barrier.strict_gain
+#print axioms Collatz.Barrier.ordinary
+
+#print axioms Collatz.Barrier.uniform_prior
+#print axioms Collatz.Barrier.Fast.uniform_landing
+#print axioms Collatz.Barrier.limiting_landing
+#print axioms Collatz.Barrier.mass_tail
+#print axioms Collatz.Barrier.component_tail
+#print axioms Collatz.Barrier.landing
+#print axioms Collatz.Barrier.invariant
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

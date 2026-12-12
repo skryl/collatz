@@ -7,7 +7,7 @@ $$
  \#\{1\le n\le X:\ C^t(n)>B\ \text{whenever }19t\le3968x\}
       \le K X B^{-0.050044},\qquad x=1+\lfloor\log_2 X\rfloor .
 $$
-This improves the earlier Lean exponent $0.045$. The proof also sharpens [the first-landing estimate](CollatzUniformPassage.md) and the [tail estimates for components and terminal branches](CollatzTerminalBranches.md). It does not use the [paper bound](CollatzDeadline.md) or Diophantine approximation.
+This improves the earlier Lean exponent $0.045$. The [longer word calculation](CollatzElementaryBarrier.md) raises the exponent again to $0.0500699$ at the same deadline. The proof also sharpens [the first-landing estimate](CollatzUniformPassage.md) and the [tail estimates for components and terminal branches](CollatzTerminalBranches.md). It does not use the [paper bound](CollatzDeadline.md) or Diophantine approximation.
 
 ## 1. Paying for first crossings
 

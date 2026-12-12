@@ -36,6 +36,7 @@ check:
 	  "$$binary"
 	$(PYTHON) checks/verify_descent.py
 	$(PYTHON) checks/verify_adaptive.py
+	$(PYTHON) checks/verify_elementary_barrier.py
 	$(PYTHON) checks/verify_carries.py
 	$(PYTHON) checks/verify_finite_slope.py
 	$(PYTHON) checks/verify_carry_return.py

@@ -1,0 +1,6 @@
+Two tilts, fourth moment, geometric rates and final exponent passed
+1 - H_2(log_3(2)) < 0.0500445 < 0.0500699
+Pade coefficient identities and size bounds passed at scales 1 through 40
+Five-block identities and rounding checked for 10752 start and cut pairs
+All signed four-copy residues checked through 8 bits
+Budget and rounding checked on 100000 successive target ranks
