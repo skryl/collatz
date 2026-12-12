@@ -21,7 +21,7 @@ The first line is verified in Lean. The other two have paper proofs. The last li
 
 ## What happens at the critical width?
 
-Put $\alpha=\log_2 3$ and $d=1-\alpha/2$. The [early count argument](CollatzEarlyRange.md) determines how the possible counts of odd inputs spread out. Lean shows the [worst inverse cost](CollatzFiniteSlope.md) per odd step tends to $\kappa=1.64179412\ldots$, solving $\kappa\log\kappa-(\kappa-1)\log(\kappa-1)=\log3$. This converts $A$ into an interval of length $B=A/(\kappa-\alpha)\approx17.59584 A$.
+Put $\alpha=\log_2 3$ and $d=1-\alpha/2$. The [early count argument](CollatzEarlyRange.md) determines how the possible counts of odd inputs spread out. Lean shows the [worst inverse cost](CollatzFiniteSlope.md) per odd step tends to $\kappa=1.64179412\ldots$, solving $\kappa\log\kappa-(\kappa-1)\log(\kappa-1)=\log3$. This converts $A$ into an interval of length $B=A/(\kappa-\alpha)\approx17.59584 A$. The same $\kappa$ gives [slow terminating starts](CollatzLongClocks.md). In every sufficiently large $(X/2,X]$ some odd start takes more than $67.063075\ln X$ ordinary steps to reach 1.
 
 The [rotation argument](CollatzRotationProfile.md) identifies the limiting search on that interval. Start particles on a fine grid, moving as independent Brownian motions of variance rate $1/(4d^3)$ until they meet. Particles that meet stay together. At time 1 mark each survivor independently with probability $h$. The probability of no marks tends to $\Psi_h(B)$ as the mesh tends to zero. The limit is positive for every finite $B$ if $h<1$.
 

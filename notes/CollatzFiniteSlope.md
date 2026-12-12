@@ -317,3 +317,26 @@ The second use of the same digit lemma replaces the finite Markov argument in §
 Over $r$ returns only the total label sum is needed as summary. The [offset decodes](../formal/Collatz/CarrySegment.lean) the word with that sum, and the different return labels distinguish the fair bits. The [segment test](../formal/Collatz/CarryRestart.lean) has at most $(4n+12)r+1$ summaries of weight $2^{-r}$, with product at most $(3/4)^r$ for $r\ge25(4n+12)$. The first-digit score now controls the mean cost of these returns from any initial $z$. For fixed $n$ the expected cost per return is at most the uniform mean minimum plus $12+o(1)$. A minimum is bounded by the expectation. Up to $n$ leftover steps at cost at most four each have vanishing average cost as $r\to\infty$. [Transfer](../formal/Collatz/CarryTransfer.lean), the [rational cut](../formal/Collatz/CarryCut.lean) and the [real limit](../formal/Collatz/CarryLimit.lean) finish the argument.
 
 The [second checker](../checks/verify_carry_return.py) tests the mixture on three exact laws, 19,674 lifted return words and 4,096 coin histories with 79 different summary totals. It independently verifies the two rational comparisons. [Output](../checks/results/carry_return.txt)
+
+\newpage
+
+## 9. Typical starting classes
+
+Write $m_n(x)$ for the minimum cost through $n$ labels. Sample $x$ uniformly among the $2\cdot3^n$ unit residues modulo $3^{n+1}$. Set $\lambda=\log\kappa-\log(\kappa-1)>0$. [Lean proves](../formal/Collatz/CarryTypical.lean), for every real $b$,
+$$
+ \Pr(m_n(x)\le b)\le\exp\big((b-\kappa n)\lambda\big).
+$$
+For negative $b$ the event is empty. For $b\ge0$ the positive words of cost at most $\lfloor b\rfloor$ number $\binom{\lfloor b\rfloor}{n}$. Each word allows exactly two source classes by the affine identity and the unit endpoint condition. For $s=\lfloor b\rfloor$, bound
+$$
+ \binom{s}{n}\le \kappa^n \left(\frac{\kappa}{\kappa-1}\right)^{s-n}
+ =3^n e^{(s-\kappa n)\lambda}
+$$
+by keeping the term at $n$ of the binomial distribution with success probability $1/\kappa$. The case $n=0$ is immediate. Combining the estimate with the worst-root limit gives an exponential upper bound for the proportion with $|m_n/n-\kappa|\ge\epsilon$ for every fixed $\epsilon>0$ and all sufficiently large $n$.
+
+More generally, take random unit representatives $x_n$ whose mass in each such residue is at most $C/(2\cdot3^n)$ for a fixed finite $C$. For each $p>1$, the probabilities of
+$$
+                 m_n(x_n)\le \kappa n - p\log n/\lambda
+$$
+are summable. Hence [almost surely](../formal/Collatz/CarryAlmost.lean) this happens only finitely often, and $m_n(x_n)/n\to\kappa$. No independence or consistency across levels is required. In particular a single Haar-random ternary unit works. The result gives no lower bound of this form at a specified integer root. Compare [rStation 229, §2](https://rstation.ai/problems/collatz/papers/229/v1) on the relation to the worst slope and [Weaver, Theorem 3](https://rstation.ai/problems/collatz/papers/150/v2) on the sharper finite correction.
+
+At every given unit root the [path construction](CollatzLongClocks.md) realizes mean cost $\kappa$, possibly alongside paths of lower cost.

@@ -50,6 +50,7 @@ PAPERS = [
     ("FiniteSlope", "A finite proof of the inverse slope bound"),
     ("FullEntropy", "The exact inverse cost and entropy of Collatz paths"),
     ("CarryTransfer", "Uniform transfer and a chain of slow terminating starts"),
+    ("LongClocks", "Long first visits in every ternary unit class"),
     ("CapEntropy", "The entropy formula for all exponent caps from six onward"),
     ("InverseWindow", "Integer certificates for inverse slopes"),
     ("StrictGain", "Why every finite inverse window can be improved"),
@@ -139,7 +140,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

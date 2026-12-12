@@ -627,6 +627,55 @@ by
 #print axioms Collatz.Bias.heavy_limit
 #print axioms Collatz.Bias.heavy_iff
 
+open Filter Topology in
+example {a b : ℕ} (hb : 0 < b) (hba : b < a) (g : ℕ → ℕ) (hg : ∀ n, 0 < g n)
+    (hmod : Tendsto (fun n : ℕ => (3:ℝ)^(g n)/n) atTop (𝓝 0)) :
+    (∀ᶠ n : ℕ in atTop, ∀ x r : ℕ, x%3 ≠ 0 → r%3 ≠ 0 → ∀ t ≥ a*n/b,
+      ∃ w : List ℕ, Collatz.Carry.Positive w ∧ w.length = n ∧ w.sum = t ∧
+        ∃ y : ℕ, y%3 ≠ 0 ∧ y ≡ r [MOD 3^(g n)] ∧
+          2^t*x = 3^n*y + Collatz.Carry.code w) ↔
+    3^b*b^b*(a-b)^(a-b) < a^a :=
+  Collatz.Carry.rational_exact hb hba g hg hmod
+
+open Filter Topology in
+example (d g : ℕ → ℕ) (hg : ∀ X, 0 < g X)
+    (hd : Tendsto (fun X : ℕ => (d X:ℝ)/Real.log X) atTop (𝓝 0))
+    (hr : Tendsto (fun X : ℕ => (3:ℝ)^g X/Real.log X) atTop (𝓝 0)) :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    let C := fun n : ℕ => if n%2=0 then n/2 else 3*n+1
+    ∀ᶠ X : ℕ in atTop, ∃ u v : ℕ,
+      41.677647 * Real.log X < u ∧ 67.063075 * Real.log X < v ∧
+      ∀ a : ℕ, a%3 ≠ 0 → ∃ y : Fin (2^(d X)) → ℕ, Function.Injective y ∧ ∀ j,
+        X < 2*y j ∧ y j ≤ X ∧ y j%2 = 1 ∧ y j ≡ a [MOD 3^(g X)] ∧
+        T^[u] (y j) = 1 ∧ (∀ i < u, T^[i] (y j) ≠ 1) ∧
+        C^[v] (y j) = 1 ∧ (∀ i < v, C^[i] (y j) ≠ 1) :=
+  Collatz.Carry.long_octaves d g hg hd hr
+
+open Filter in
+example :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    let C := fun n : ℕ => if n%2=0 then n/2 else 3*n+1
+    ∀ᶠ X : ℕ in atTop, ∃ y u v : ℕ, X < 2*y ∧ y ≤ X ∧ y%2 = 1 ∧
+      41.677647 * Real.log X < u ∧ 67.063075 * Real.log X < v ∧
+      T^[u] y = 1 ∧ (∀ i < u, T^[i] y ≠ 1) ∧ C^[v] y = 1 ∧ (∀ i < v, C^[i] y ≠ 1) :=
+  Collatz.Carry.long_starts
+
+#print axioms Collatz.Carry.lowCost_fraction
+#print axioms Collatz.Carry.atypical_exp
+#print axioms Collatz.Carry.UnitMarginals.ae_lower
+#print axioms Collatz.Carry.ae_minCost_of_uniform
+#print axioms Collatz.Carry.arrive_all
+#print axioms Collatz.Carry.rational_exact
+#print axioms Collatz.Carry.prescribed
+#print axioms Collatz.Carry.Path.positive_limit
+#print axioms Collatz.Carry.long_path
+#print axioms Collatz.Carry.slow_ceiling
+#print axioms Collatz.Carry.common_clocks
+#print axioms Collatz.Carry.many_slow_octaves
+#print axioms Collatz.Carry.ratio_bounds
+#print axioms Collatz.Carry.long_octaves
+#print axioms Collatz.Carry.long_starts
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

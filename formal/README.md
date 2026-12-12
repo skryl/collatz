@@ -78,6 +78,14 @@ The [cycle test](Collatz/TraceCycles.lean) gives a quantitative gap when the rec
 * The [adaptive experiment](Collatz/CarryExperiment.lean) gives [cheap words on average](Collatz/CarryCheap.lean). A second use of digit averaging with [return words](Collatz/CarryReturn.lean) gives [uniform transfer](Collatz/CarryTransfer.lean) to a supplied integer.
 * The [counting lower bound](Collatz/CarryRoots.lean), [integer tests](Collatz/CarryCut.lean) and [real limit](Collatz/CarryLimit.lean) yield the [exact endpoint](Collatz/CarryEndpoint.lean). [Numerical checks](../checks/results/carry_return.txt) independently verify small instances and the two power comparisons.
 
+## Prescribed inverse paths and long stopping times
+
+[CarryTypical](Collatz/CarryTypical.lean) bounds the lower tail of the optimum by counting. [CarryAlmost](Collatz/CarryAlmost.lean) gives almost sure convergence for random starting units with marginals dominated by a constant times uniform. No sampling assumption enters the remaining construction.
+
+[CarryExact](Collatz/CarryExact.lean) uses the powers of two modulo a power of three to adjust the total and endpoint with two labels. [CarryExactLimit](Collatz/CarryExactLimit.lean) proves the sharp rational cut for exact costs. [CarryPrescribed](Collatz/CarryPrescribed.lean) gives a path with any requested mean at least the root. The [first-visit identities](Collatz/CarryVisits.lean) from 5, the [height limit](Collatz/CarryHeight.lean) and [selection below every large ceiling](Collatz/CarryCeiling.lean) give simultaneous lower bounds.
+
+[CarryTreeLimit](Collatz/CarryTreeLimit.lean) produces many odd starts with common exact clocks in each unit class. [CarryClocks](Collatz/CarryClocks.lean) states both first-visit conditions with all earlier times excluded, proves decimal enclosures and gives an unconditional theorem about starts in $(X/2,X]$. [Explanation](../notes/CollatzLongClocks.md) · [Examples](../checks/results/long_clocks.txt)
+
 ## First passages
 
 The [descent proof](../notes/CollatzFiniteDescent.md) gives a finite upper bound for the number of starts up to $2^x$ missing $[1,2^R]$ by $128x$ shortcut steps. The [parity count](Collatz/DescentParity.lean), [transport](Collatz/DescentTransport.lean), [preimage bound](Collatz/DescentFiber.lean), [route](Collatz/DescentRoute.lean) and [sum](Collatz/DescentSum.lean) prove [the estimate](Collatz/DescentBound.lean). A [first-landing variant](Collatz/DescentLanding.lean) controls every forward invariant property from its count below the threshold. The [ordinary-clock consequence](Collatz/DescentDensity.lean) proves zero exceptional natural density for a polylogarithmic minimum.

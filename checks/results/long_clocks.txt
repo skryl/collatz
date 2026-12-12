@@ -1,0 +1,21 @@
+length units cheap_at_slope_8/5 binomial_bound worst
+1 6 2 2 4
+2 18 6 6 7
+3 54 8 8 10
+4 162 26 30 12
+5 486 88 112 14
+6 1458 136 168 17
+7 4374 497 660 19
+8 13122 771 990 21
+9 39366 2924 4004 23
+exact two-gap routes 17472
+d g extra bits_X starts shortcut ordinary
+0 1 0 42 2 48 52
+0 1 1 43 2 50 55
+2 2 0 103 24 112 118
+2 2 1 104 24 114 121
+4 3 0 238 288 250 258
+4 3 1 239 288 252 261
+7 4 0 599 6912 616 627
+7 4 1 600 6912 618 630
+first-visit pairs checked 14452

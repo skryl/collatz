@@ -7,7 +7,9 @@ import Collatz.DecideBudget
 import Collatz.Gains
 import Collatz.TraceApplication
 import Collatz.TraceTranslated
-import Collatz.CarryUniform
+import Collatz.CarryAlmost
+import Collatz.CarryClocks
+import Collatz.CarryExactLimit
 import Collatz.TraceCounterexample
 import Collatz.PassageApplication
 import Collatz.MeanCoverage

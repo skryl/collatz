@@ -21,7 +21,7 @@ The first line is verified in Lean. The other two have paper proofs. The last li
 
 ## What happens at the critical width?
 
-Put $\alpha=\log_2 3$ and $d=1-\alpha/2$. The [early count argument](CollatzEarlyRange.md) determines how the possible counts of odd inputs spread out. Lean shows the [worst inverse cost](CollatzFiniteSlope.md) per odd step tends to $\kappa=1.64179412\ldots$, solving $\kappa\log\kappa-(\kappa-1)\log(\kappa-1)=\log3$. This converts $A$ into an interval of length $B=A/(\kappa-\alpha)\approx17.59584 A$.
+Put $\alpha=\log_2 3$ and $d=1-\alpha/2$. The [early count argument](CollatzEarlyRange.md) determines how the possible counts of odd inputs spread out. Lean shows the [worst inverse cost](CollatzFiniteSlope.md) per odd step tends to $\kappa=1.64179412\ldots$, solving $\kappa\log\kappa-(\kappa-1)\log(\kappa-1)=\log3$. This converts $A$ into an interval of length $B=A/(\kappa-\alpha)\approx17.59584 A$. The same $\kappa$ gives [slow terminating starts](CollatzLongClocks.md). In every sufficiently large $(X/2,X]$ some odd start takes more than $67.063075\ln X$ ordinary steps to reach 1.
 
 The [rotation argument](CollatzRotationProfile.md) identifies the limiting search on that interval. Start particles on a fine grid, moving as independent Brownian motions of variance rate $1/(4d^3)$ until they meet. Particles that meet stay together. At time 1 mark each survivor independently with probability $h$. The probability of no marks tends to $\Psi_h(B)$ as the mesh tends to zero. The limit is positive for every finite $B$ if $h<1$.
 
@@ -179,3 +179,7 @@ For $2^k$ consecutive starts, [Lean bounds](CollatzImages.md) the number of dist
 ## A finite parity criterion
 
 [Uniform separation](CollatzParityTest.md) proves a simultaneous test at every shortcut horizon $t$ beyond $ck$, where $c=(1-\tfrac12\log_2 3)^{-1}$ and $k$ is the bit length of the sample endpoint. For $w/\sqrt k\to\infty$, outside one set of density zero, $2Q_t-t>q$ detects failure whenever $4w\le q$ and $4q+18w\le t-ck$. The integer test $Q_{9k}>5k$ therefore has limiting frequency $1-h$. A weight restriction and a single binary congruence give the same finite count. The open upper bound concerns a short selection of residues, so a binomial tail on the full binary period is insufficient.
+
+## Simultaneous lower bounds for long first visits
+
+[Lean proves](../formal/Collatz/CarryClocks.lean) that for all sufficiently large $X$ there are terminating odd starts in $(X/2,X]$ with both first-visit times exceeding $41.677647\log X$ shortcut and $67.063075\log X$ ordinary steps. The [construction](CollatzLongClocks.md) works with common exact times for $2^d$ starts per unit class modulo $3^g$ if $d=o(\log X)$ and $3^g=o(\log X)$. It also allows polynomially many with a tradeoff in the two constants. The [typical-root result](CollatzFiniteSlope.md) gives almost sure convergence to $\kappa$ under bounded unit marginals. Neither result bounds the time required for every start.
