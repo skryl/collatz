@@ -30,6 +30,11 @@ check:
 	  $(CXX) -std=c++17 -O2 checks/verify_capacity_lower.cpp -o "$$binary"; \
 	  "$$binary"
 
+.PHONY: check-passage
+check-passage:
+	$(PYTHON) checks/verify_binary_barrier.py
+	$(PYTHON) checks/verify_ternary_fourth.py
+
 .PHONY: check-profile
 check-profile:
 	$(PYTHON) checks/verify_pair_constant.py

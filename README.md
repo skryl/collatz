@@ -35,6 +35,7 @@ A **balanced merger** occurs when all trajectories reach the same integer after 
 | What would suffice on dyadic samples? | At $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$ the fraction missed under a $3L$ odd-input budget must approach zero along some unbounded sequence. This is equivalent to Collatz, even with the smaller budget $\lfloor2.41(L+1)\rfloor$. | [Gap equivalence in Lean](formal/Collatz/ClockGaps.lean) · [Finite counts](checks/results/clocks.txt) |
 | How far do most individual orbits descend? | For all $B,X\ge1$ at most $KXB^{-0.045}$ starts through $X$ miss $[1,B]$ by $209(\lfloor\log_2 X\rfloor+1)$ ordinary steps, with one absolute constant $K$. | [Uniform proof](notes/CollatzUniformPassage.md) · [Sharper deadline](formal/Collatz/Deadline.lean) |
 | How much of the basin is accounted for by the last odd inputs? | Exactly $h=\sum_{j\ge2}h_j$ where $h_j$ is the visiting density of $(4^j-1)/3$. At most $2^R$ selected branches capture all but $K_r r^R$ of $h$ for $r>0.969$. | [Proof](notes/CollatzTerminalBranches.md) · [Lean](formal/Collatz/BranchApplication.lean) |
+| How small can the exceptional set be made on paper? | Uniformly for $X\ge B\ge4$, the fraction that stays above $B$ is $O(B^{-.06917})$. The proof also bounds late first visits and landings in an arbitrary set. It uses the Subspace Theorem and has an ineffective constant. | [Proof](notes/CollatzDeadline.md) · [Barrier count](notes/CollatzStrongBarrier.md) · [Fourier estimate](notes/CollatzTernaryFourth.md) |
 | Which maxima need inverse tests? | At most $12(1.932)^k$ possible targets in $[2^k,2^{k+1})$. Two open bounds on a finite recurrence at those targets, plus a verified finite base, are equivalent to Collatz. | [Recurrence and proof](notes/CollatzFiniteTraces.md) and [checked theorem](formal/Collatz/TraceApplication.lean) |
 | What would imply convergence for every starting value? | For one fixed $A>0$, it suffices that the fraction of windows of length $\lfloor e^{A\sqrt{\ln X}}\rfloor$ containing a start that eventually reaches 1 tends to one along an unbounded sequence of $X$. The anchor is chosen uniformly from $1,\ldots,\lfloor X\rfloor$. Proving this coverage estimate is open. | [Checked equivalence](formal/Collatz/Coverage.lean) |
 
@@ -65,6 +66,8 @@ make check
 lake exe cache get
 make check-lean
 ~~~
+
+Run `make check-passage` to reproduce the [binary](checks/results/binary_barrier.txt) and [ternary](checks/results/ternary_fourth.txt) bounds for the paper estimate. It needs Python 3.9+, a C++17 compiler supporting `unsigned __int128` named `c++` and about 2.57 GiB for the largest check.
 
 A separate `make check-profile` runs the [inverse policy certificates](notes/CollatzInverseWindow.md), the [additional inverse-word calculations](notes/CollatzStrictGain.md) and [pair constant](notes/CollatzSiblingLoss.md). It uses NumPy, a C++17 compiler with OpenMP and about 1.71 GiB for the largest check. It does not reconstruct the external depth-22 certificate.
 

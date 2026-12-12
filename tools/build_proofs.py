@@ -36,6 +36,9 @@ PAPERS = [
     ("WindowClocks", "Sharp deadlines across Collatz windows"),
     ("UniformPassage", "Uniform descent and the first landing distribution"),
     ("FiniteDescent", "Counting late first passages in Lean"),
+    ("Deadline", "Descent with exponent 0.06917 and the distribution of first landings"),
+    ("StrongBarrier", "Counting exceptional paths in translated intervals"),
+    ("TernaryFourth", "A certified fourth moment for ternary residues"),
     ("Overview", "The critical window formula and what it leaves open"),
     ("DensityClocks", "A direct proof of density and Gaussian first-hit clocks"),
     ("SyracuseDigits", "Finite entropy and the ternary transfer"),
@@ -82,6 +85,7 @@ PAPERS = [
 SECTIONS = {
     "Progress": "SUMMARY AND CHECKED CRITERIA",
     "NaturalDensity": "MEANS AND DESCENT IN LEAN",
+    "Deadline": "FIRST PASSAGE AND BARRIER ESTIMATES",
     "Overview": "THE CRITICAL PROFILE",
     "EarlyRange": "INVERSE PATHS AND EARLY COUNTS",
     "RotationProfile": "SPATIAL LIMIT LAWS",
@@ -94,7 +98,8 @@ SECTIONS = {
 }
 # Name each guide by the first chapter on that page.
 GUIDES = [
-    ("Progress", "Criteria and critical windows"),
+    ("Progress", "Criteria and Lean proofs"),
+    ("Deadline", "Descent and critical windows"),
     ("ShortWindows", "Short windows, rotations and mergers"),
     ("UniformCoverage", "First arrivals and earlier results"),
 ]
@@ -124,7 +129,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits"} else "11pt"
+                             "SyracuseDigits", "Deadline", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

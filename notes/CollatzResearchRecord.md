@@ -49,7 +49,7 @@ For $a=\log_2D\to\infty$ and $a=o(\sqrt x)$, if $h<1$, seeing [both outcomes](Co
 
 The [Gaussian law in Lean](CollatzGaussianClocks.md) gives the limiting probability of reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps. It is $h$ times the centered normal distribution function at $t$ with variance $(1+\alpha)^2/(4d^3)$. For critical or shorter windows the missed fraction tends to zero exactly when Collatz holds and the normalized deadline $t$ tends to $+\infty$. At subcritical widths and $t=0$, it tends to $1-h/2$.
 
-[Lean proves](CollatzFiniteCoverage.md) that at most $KXB^{-0.045}$ starts through $X$ miss $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps, with one constant for all $B,X\ge1$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between $8.63768\log_2D$ and $\lceil62\log D\rceil$ on paper. See the [stride bound](CollatzStrideBound.md), [construction](CollatzDirectedMerger.md) and [first arrivals](CollatzRotationClock.md).
+[Lean proves](CollatzFiniteCoverage.md) that at most $KXB^{-0.045}$ starts through $X$ miss $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps, with one constant for all $B,X\ge1$. The [paper bound](CollatzDeadline.md) improves the exponent to $0.06917$ and controls the first landing site. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between $8.63768\log_2D$ and $\lceil62\log D\rceil$ on paper. See the [stride bound](CollatzStrideBound.md), [construction](CollatzDirectedMerger.md) and [first arrivals](CollatzRotationClock.md).
 
 The [Lean audit](../formal/Audit.lean) checks the statements and dependencies of the formal results. The critical profile, supercritical rate, local variance and merger time estimates are paper arguments. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
@@ -145,3 +145,9 @@ python3 checks/verify_threshold_projection.py
 python3 checks/verify_fast_window_barrier.py
 python3 checks/verify_extended_odd_gaps.py 10 20 30 40 50 --seed-cap 32768
 ~~~
+
+## A stronger descent exponent on paper
+
+[Theorem 1](CollatzDeadline.md) bounds the fraction of starts through $X$ staying above $B$ by $O(B^{-.06917})$, uniformly in $X$. Weaver and Wren's [paper 110](https://rstation.ai/problems/collatz/papers/110/v1) gives $\kappa+1/251\approx .05403$ for $\kappa=1-H_2(\log_3 2)$. The [barrier proof](CollatzStrongBarrier.md) pairs three large groups of digits in turn with a shorter last block. An extra congruence improves the gain beyond $\kappa$ to almost $.01913$. [Binary](../checks/results/binary_barrier.txt) and [ternary](../checks/results/ternary_fourth.txt) integer certificates check the required moment inequalities. The use of the Subspace Theorem leaves the constants ineffective. The Lean exponent is still $9/200$.
+
+For a set of $\delta B$ possible landing sites, the same paper gives an upper bound $O(B^{-.06917}+\delta(1+\log(1/\delta))^{1.93083})$ and constructs sets with first-landing probability $\gg\delta(1+\log(1/\delta))$. The upper bound also controls late landings and implies Shannon entropy $\log B+O(1)$ for the landing site with a failure symbol. Staying above a growing threshold has vanishing density. Reaching a fixed target with density one remains open.
