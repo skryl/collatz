@@ -22,6 +22,7 @@ Each plan has its own numbered Markdown file. The index records progress and lin
 | [016 · Time shifts and late parities](016-time-shifts-and-late-parities.md) | 2026-12-12 | Shorten the parity observation and bound the bias at a single time | Uniform short-block bounds proved in Lean. Phase laws in progress. | [Integer scan](../formal/Collatz/BiasScan.lean) · [Checks](../checks/results/short_bias.txt) · [Prefix test](../notes/CollatzParityTest.md) · [Clocks](../notes/CollatzGaussianClocks.md) |
 | [017 · A harmonic identity for one parity](017-a-harmonic-identity-for-one-parity.md) | 2026-12-12 | Reduce convergence to the sign of one weighted parity sum with a direct Lean proof | Identity and equivalences proved in Lean. Upper bound open. | [Proof](../notes/CollatzHarmonicParity.md) · [Enclosures](../checks/results/harmonic.txt) · [Prefix test](../notes/CollatzParityTest.md) · [Means](../notes/CollatzNaturalDensity.md) |
 | [018 · Synchronous collisions and sampling](018-synchronous-collisions-and-sampling.md) | 2026-12-12 | Relate equal-time mergers to coverage and sharpen parity tests | Planned | [Time shifts](016-time-shifts-and-late-parities.md) · [Harmonic parity](../notes/CollatzHarmonicParity.md) |
+| [019 · Timing the first intersection](019-timing-the-first-intersection.md) | 2026-12-12 | Recover the distribution of meetings with unequal deadlines by comparing first landings | Planned | [Adaptive descent](../notes/CollatzAdaptiveDescent.md) · [Clocks](../notes/CollatzGaussianClocks.md) |
 
 ## Progress on plan 001
 
