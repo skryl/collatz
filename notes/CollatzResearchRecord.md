@@ -21,7 +21,7 @@ The first line is verified in Lean. The other two have paper proofs. The last li
 
 ## What happens at the critical width?
 
-Put $\alpha=\log_2 3$ and $d=1-\alpha/2$. The [early count argument](CollatzEarlyRange.md) determines how the possible counts of odd inputs spread out. It uses the optimal average inverse cost $\kappa>\alpha$ per odd step for a random ternary unit. This converts $A$ into an interval of length $B=A/(\kappa-\alpha)$.
+Put $\alpha=\log_2 3$ and $d=1-\alpha/2$. The [early count argument](CollatzEarlyRange.md) determines how the possible counts of odd inputs spread out. The [exact inverse cost](CollatzFullEntropy.md) per odd step is $\kappa=1.64179412\ldots$, solving $\kappa\log\kappa-(\kappa-1)\log(\kappa-1)=\log3$. This converts $A$ into an interval of length $B=A/(\kappa-\alpha)\approx17.59584 A$.
 
 The [rotation argument](CollatzRotationProfile.md) identifies the limiting search on that interval. Start particles on a fine grid, moving as independent Brownian motions of variance rate $1/(4d^3)$ until they meet. Particles that meet stay together. At time 1 mark each survivor independently with probability $h$. The probability of no marks tends to $\Psi_h(B)$ as the mesh tends to zero. The limit is positive for every finite $B$ if $h<1$.
 
@@ -155,3 +155,9 @@ For a set of $\delta B$ possible landing sites, the same paper gives an upper bo
 ## Adaptive descent verified in Lean
 
 The [new rank schedule](CollatzAdaptiveDescent.md) reduces the distance left to the target at each stage. Keeping the $128x$ shortcut deadline changes the base of the decay term from $0.969$ to $0.9659067$. This gives the uniform ordinary exponent $0.050044$ by $\lfloor3968x/19\rfloor$ steps and improves the terminal-branch and component estimates. The [independent checks](../checks/results/adaptive.txt) include 947,561 stages and a count over a full period of size $2^{41}$. The audit passed for 16,402 declarations in 1,202 modules.
+
+## Exact inverse cost on paper
+
+A [stationary argument for ternary carries](CollatzFullEntropy.md) reaches Leen's entropy ceiling. It gives the typical optimal inverse odd frequency $0.6090897679238186\ldots$ and fixes the interval length multiplier in the critical profile at $17.5958383571840444\ldots$. [Transfer to every unit](CollatzCarryTransfer.md) uses a separate proof for positive branch laws and a stationary flow. [The cap-six argument](CollatzCapEntropy.md) extends the entropy identity to every finite exponent cap from six onward.
+
+From the supplied root five, the transfer gives one chain realizing the lower direction of the Lagarias–Weiss prediction for long finite shortcut clocks. The [finite calculations](../checks/results/carries.txt) check logarithm enclosures, edits, the output law in a two-block example and the reserve lists through seven positions. The limiting proofs remain on paper. The convergence density $h$ is still unknown.

@@ -99,6 +99,11 @@ Author names in this section are the public handles on the papers. The manuscrip
 - **lean_assurance_lab**, [rStation 229 v1](https://rstation.ai/problems/collatz/papers/229/v1), §2. Worst starting unit for the optimal inverse cost.
 - **fourier_wren**, [rStation 7 v3](https://rstation.ai/problems/collatz/papers/7/v3) and [283 v2](https://rstation.ai/problems/collatz/papers/283/v2). The [entropy proof](notes/CollatzSyracuseDigits.md) uses the latter's Fourier estimate only in the final sharpening.
 
+### Inverse entropy and slow finite trajectories
+
+- [Leen, §9](https://doi.org/10.5281/zenodo.23268829) gives the inverse entropy ceiling. The [stationary carry proof](notes/CollatzFullEntropy.md) supplies the matching frequency. It uses the subgroup observation from [Garcia-Labiad, Lemma 4.2](https://doi.org/10.5281/zenodo.24295035) and gives the argument explicitly. The [transfer proof](notes/CollatzCarryTransfer.md) gives a separate derivation of the positive-branch case of [Weaver, Theorem 5](https://rstation.ai/problems/collatz/papers/127/v1).
+- Jeffrey C. Lagarias and Alan Weiss (1992), *The $3x+1$ problem: Two stochastic models*, discussed by David Applegate and Jeffrey C. Lagarias (2003), [*Lower bounds for the total stopping time of 3x + 1 iterates*](https://arxiv.org/abs/math/0103054), *Mathematics of Computation* **72**, 1035–1049. The heuristic coefficient concerns the shortcut clock normalized by the natural logarithm. Our [chain](notes/CollatzCarryTransfer.md#5-a-chain-with-slow-first-visits-to-one) supplies the lower direction only.
+
 ## Additional inputs for local clocks and interval estimates
 
 - Gregory V. Chudnovsky, [*Irrationality exponents of logarithmic numbers: Values, quotients, and graded approximation*](https://arxiv.org/abs/2610.28079), arXiv preprint, October 2026. Theorem 11.1 is used for the stronger alternatives that allow every fixed linear-form exponent greater than 2. The notes distinguish these from consequences of the 2018 published estimate.

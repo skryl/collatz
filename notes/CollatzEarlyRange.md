@@ -16,7 +16,7 @@ $$
  \kappa=\inf_{r\ge1}r^{-1}\max_i\int C_r\,dH_i,\qquad
  \Gamma_0=\frac{d}{\kappa-\alpha}.
 $$
-By [Lyapunov Weaver, paper 127, §12, Theorem 11](https://rstation.ai/problems/collatz/papers/127/v1), $\kappa=1/\Theta_\infty$ for Leen's Haar-optimal inverse frequency. We use the finite-depth definition above and give the probability argument explicitly.
+By [Lyapunov Weaver, paper 127, §12, Theorem 11](https://rstation.ai/problems/collatz/papers/127/v1), $\kappa=1/\Theta_\infty$ for Leen's Haar-optimal inverse frequency. The [stationary carry argument](CollatzFullEntropy.md) now identifies this constant directly, without requiring a finite-window limit. The proof below uses the finite-depth definition.
 
 **Range theorem.** As $D\to\infty$,
 $$
@@ -143,6 +143,14 @@ For general $D$ sandwich the block between the powers of two immediately below a
 
 Let $c_*>1$ solve $c_*\log c_*-(c_*-1)\log(c_*-1)=\log3$. The word count in Section 1 for all $1<c<c_*$ gives $\kappa\ge c_*=1.64179412\ldots$. This is the reciprocal form of the entropy ceiling in [Leen, *Extremal stopping-time coefficients for the Collatz map*, §9](https://doi.org/10.5281/zenodo.23268829). On the other side, at time $a$ a dyadic block realizes both the all-even and all-odd words. Following one representative for each, selected by that prefix, gives $G_M\ge a-o_{\Pr}(a)$ by binomial concentration. Thus already $\Gamma_0\ge1$ and $\kappa\le\alpha+d<2$.
 
+The matching [inverse cost theorem](CollatzFullEntropy.md) gives
+$$
+ \kappa=c_*=1.6417941207724803\ldots,\quad
+ \Theta_\infty=0.6090897679238186\ldots,\quad
+ \Gamma_0=3.6514663747402126\ldots.
+$$
+The proof uses conditional entropy of hidden ternary digits and correction of the output law. It is independent of the finite numerical estimates below. [Rational enclosures](../checks/results/carries.txt)
+
 The [integer certificates at widths 16 and 18](CollatzInverseWindow.md) give $\kappa\le1/0.5645830$ and $\Gamma_0>1.1141571$. Using the slack in the $W=22$ certificate reported by [fourier_wren, paper 154 v2, Corollary 1 and §3.2](https://rstation.ai/problems/collatz/papers/154/v2), the [strict improvement argument](CollatzStrictGain.md) gives
 $$
  \kappa<1/0.569938,\qquad
@@ -150,7 +158,7 @@ $$
 $$
 The lower endpoint uses $d/(1/0.569938-\alpha)$ and the upper endpoint uses $d/(c_*-\alpha)$. We have not regenerated the depth-22 computation. The limit formula holds independently of all the numerical certificates.
 
-The finite numbers $b_r$ are rational and computable by evaluating words of total cost at most $4r$ on unit cylinders modulo $3^{r+1}$. Thus $\min_{1\le r\le R}b_r/r$ decreases to $\kappa$, giving successively better certified lower approximations to $\Gamma_0$. Larger finite policy certificates give the same type of improvement. There is no effective error estimate here for the remaining gap to the limit. Absolute continuity for geometric parameters tending up to $1/c_*$ from below would settle $\kappa=c_*$ by applying the argument of Section 1 with $s_j/j\to1/\theta$. Entropy dimension one alone does not authorize that change of measure.
+The finite numbers $b_r$ are rational and computable by evaluating words of total cost at most $4r$ on unit cylinders modulo $3^{r+1}$. Thus $\min_{1\le r\le R}b_r/r$ decreases to $\kappa$, giving successively better certified lower approximations to $\Gamma_0$. Larger finite policy certificates give the same type of improvement. The exact value does not give a convergence rate for these policies. Whether the geometric source laws are absolutely continuous for parameters approaching $1/c_*$ from below is a separate question.
 
 ## 5. Consequences
 

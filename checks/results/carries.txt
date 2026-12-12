@@ -1,0 +1,20 @@
+1.6417941207724803 < optimal cost < 1.6417941207724804
+0.6090897679238186 < inverse odd frequency < 0.6090897679238187
+17.5958383571840444 < width multiplier < 17.5958383571840445
+3.6514663747402126 < early span coefficient < 3.6514663747402127
+41.6776476556544027 < shortcut coefficient < 41.6776476556544028
+67.0630763938476285 < ordinary coefficient < 67.0630763938476286
+Reserve action has the required entropy for N >= 7.
+1 editable positions give all 9 residues.
+2 editable positions give all 81 residues.
+3 editable positions give all 729 residues.
+4 editable positions give all 6561 residues.
+5 editable positions give all 59049 residues.
+Two-block test, 3729 positive histories, 81 uniform classes.
+Cap six, length 1, 3 lists over 3 targets.
+Cap six, length 2, 18 lists over 9 targets.
+Cap six, length 3, 108 lists over 27 targets.
+Cap six, length 4, 648 lists over 81 targets.
+Cap six, length 5, 3888 lists over 243 targets.
+Cap six, length 6, 23328 lists over 729 targets.
+Cap six, length 7, 139968 lists over 2187 targets.

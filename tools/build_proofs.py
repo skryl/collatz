@@ -44,6 +44,9 @@ PAPERS = [
     ("DensityClocks", "A direct proof of density and Gaussian first-hit clocks"),
     ("SyracuseDigits", "Finite entropy and the ternary transfer"),
     ("EarlyRange", "The full range of early odd counts"),
+    ("FullEntropy", "The exact inverse cost and entropy of Collatz paths"),
+    ("CarryTransfer", "Uniform transfer and a chain of slow terminating starts"),
+    ("CapEntropy", "The entropy formula for all exponent caps from six onward"),
     ("InverseWindow", "Integer certificates for inverse slopes"),
     ("StrictGain", "Why every finite inverse window can be improved"),
     ("RotationProfile", "The Brownian limit of rotated labels"),
@@ -130,7 +133,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "Deadline", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",
