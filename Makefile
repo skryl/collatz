@@ -23,6 +23,15 @@ check:
 	  $(CXX) -std=c++17 -O2 checks/verify_capacity_lower.cpp -o "$$binary"; \
 	  "$$binary"
 
+.PHONY: check-profile
+check-profile:
+	$(PYTHON) checks/verify_pair_constant.py
+	$(PYTHON) checks/verify_inverse_gain.py
+	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \
+	  $(CXX) -std=c++17 -O3 -fopenmp checks/verify_inverse_window.cpp -o "$$binary"; \
+	  export OMP_NUM_THREADS=$${OMP_NUM_THREADS:-2}; \
+	  "$$binary" 16 5612600; "$$binary" 18 5645830
+
 check-std:
 	$(LEAN) --trust=0 -DwarningAsError=true formal/CollatzClockLift.lean
 	$(LEAN) --trust=0 -DwarningAsError=true formal/CollatzParityInterceptMean.lean

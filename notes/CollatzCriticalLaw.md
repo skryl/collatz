@@ -28,7 +28,7 @@ $$
  \ \le\ \liminf\Pr(T_D\le N)
  \ \le\ \limsup\Pr(T_D\le N)\ \le\ \operatorname{erfc}(b).       \tag{3}
 $$
-Here $\Gamma=3.65146\ldots$ is defined in Section 5. The upper bound in (3) is also Weaver's deterministic lower comparison for the complementary tail in [paper 124](https://rstation.ai/problems/collatz/papers/124). Identifying a limiting distribution of the initial range $G_M/\sqrt N$ would specify the limit in (2).
+Here $\Gamma=3.65146\ldots$ is defined in Section 5. The upper bound in (3) is also Weaver's deterministic lower comparison for the complementary tail in [paper 124](https://rstation.ai/problems/collatz/papers/124). The subsequent [early count range theorem](CollatzEarlyRange.md) identifies this limit as $\operatorname{erfc}(\Gamma_0 b)$, where $\Gamma_0=d/(\kappa-\alpha)$. It also specializes the estimates below for larger and smaller blocks.
 
 For larger blocks with $a/\sqrt N\to\infty$ and $a/N\to0$, Section 6 proves a logarithmic counterpart,
 $$

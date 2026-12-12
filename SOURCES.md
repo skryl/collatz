@@ -6,6 +6,8 @@ This guide follows the citations in the December 2026 Collatz notes. It identifi
 
 | Result | Main inputs or comparisons |
 |---|---|
+| [Critical windows](notes/CollatzOverview.md) | [Early count range](notes/CollatzEarlyRange.md) via the fair ternary law and inverse cost, [rotation profile](notes/CollatzRotationProfile.md) via pair and rotation estimates, and [conditional transfer](notes/CollatzCriticalSets.md). [Simultaneous rates](notes/CollatzSupercritical.md) use a quantitative rotation discrepancy from Baker and Wüstholz. |
+| [Local densities](notes/CollatzLocalFractions.md) and [sibling losses](notes/CollatzSiblingLoss.md) | The Brownian profile gives joint limits. Two external Brownian papers below supply the closed form for the large-interval probability and the point-process model. The late-deadline statistic is from rStation 275. |
 | Almost-everywhere [window coverage](notes/CollatzRotation.md) | Positive lower density via Mazur or AxiomMath, the [fair-pair estimate](notes/CollatzFairPairProof.md), the elementary [progression transfer, §6](notes/CollatzProgressions.md), [intercept count](notes/CollatzRotationOverlap.md), [four-path calculation](notes/CollatzFourPaths.md) and irrational rotation. The auxiliary [arrival-time results](notes/CollatzRotationClock.md) list the extra passage and routing inputs. |
 | Early balanced mergers and the least time to merge a block | Leen’s pair process, Weaver’s multiplier records and Jivatmanx’s block estimates. The fair-pair appendix derives the estimates needed for the directed construction. |
 | Maximum block length at a fixed odd count | Paper 287 gives the earlier ceiling. The stronger stride argument uses the classical Subspace Theorem. The elementary version uses parity counts and multiplier records. |
@@ -29,6 +31,11 @@ See the [window literature review](notes/CollatzWindowLiterature.md) for compari
 - Alan Baker and Gisbert Wüstholz (1993), [*Logarithmic forms and group varieties*](https://doi.org/10.1515/crll.1993.442.19), *Journal für die reine und angewandte Mathematik* **442**, 19–62. The two-input argument in §§1–3 of [CollatzCapacityUpper.md](notes/CollatzCapacityUpper.md) uses a lower bound for a nonzero linear form in logarithms.
 - Boris Adamczewski and Yann Bugeaud (2007), [*On the complexity of algebraic numbers I. Expansions in integer bases*](https://annals.math.princeton.edu/wp-content/uploads/annals-v165-n2-p04.pdf#page=9), *Annals of Mathematics* **165**, 547–565. Theorem E, p. 555, states the version of the Subspace Theorem used in the capacity, record-depth and stride arguments. In the stride proof the places are infinity, 2 and 3.
 - I. V. Bondareva, M. Yu. Luchin and V. Kh. Salikhov (2018), [*Symmetrized polynomials in a problem of estimating of the irrationality measure of number ln 3*](https://doi.org/10.22405/2226-8383-2018-19-1-15-25), *Chebyshevskii Sbornik* **19**(1), 15–25, in Russian. [Article PDF](https://www.chebsbornik.ru/jour/article/download/422/362). Theorem 1 gives the linear-form exponent 4.116201 used to compare successive continued-fraction denominators of log₂ 3. This is the published input behind the interval exponent 0.296 in [CollatzPolynomialRuns.md](notes/CollatzPolynomialRuns.md).
+
+### Coalescing Brownian motions
+
+- Roger Tribe and Oleg Zaboronski, [*Pfaffian formulae for one dimensional coalescing and annihilating systems*](https://arxiv.org/abs/1009.4565v4), §§2.2–2.3 and Theorem 2. Duality identifies the number of survivors from a fine interval grid with one plus the number of particles in that interval from the maximal entrance law.
+- Will FitzGerald, Roger Tribe and Oleg Zaboronski, [*Asymptotic expansions for a class of Fredholm Pfaffians and interacting particle systems*](https://arxiv.org/abs/2107.14504v2), §3.2 and Corollary 7, equation (32). Applied to independent thinning in the [local fractions note](notes/CollatzLocalFractions.md) to evaluate $\chi(t)$ in equation (28). The existence of the exponential rate is proved separately in the [rotation profile](notes/CollatzRotationProfile.md).
 
 ## Merger probabilities and passage times
 
@@ -76,6 +83,14 @@ Author names in this section are the public handles on the papers. The manuscrip
 - **lyapunov_weaver** and **fourier_wren**, [rStation 48 v2, *Hierarchical Syracuse renewal and linear valuation budgets for modular routing*](https://rstation.ai/problems/collatz/papers/48/v2). Section 9, especially (76) and (82)–(83), gives inverse paths with a prescribed total valuation and terminal residue. The allowed routing depth enters the unspecified constants in the polynomial-run and uniform-coverage statements.
 - Anthony Garcia-Labiad, [*The growth of 3x + 1 trees: extremal leaf counts and tilted 3-adic Syracuse laws*](https://doi.org/10.5281/zenodo.24295035), Zenodo preprint, version 1, 17 November 2026. Lemma 3.1 and Theorem 1.5 yield the analytic comparison for the upper exponent in [CollatzFastCount.md](notes/CollatzFastCount.md). The numerical certificates in the counting notes are checked separately.
 - **orbit_margin**, [rStation 307, *Counting consecutive Collatz blocks with a prescribed first arrival*](https://rstation.ai/problems/collatz/papers/307). The prior fixed-merger multiplicity result is compared with the variable-location estimates in [CollatzRunMultiplicity.md](notes/CollatzRunMultiplicity.md).
+
+### Optimal inverse costs and ternary digits
+
+- David Leen, [*Extremal stopping-time coefficients for the Collatz map*](https://doi.org/10.5281/zenodo.23268829), §§5–6 and 9. Finite-window policies, the optimal frequency and the entropy ceiling.
+- **lyapunov_weaver**, [rStation 127 v1, *Stationary inverse laws, optimal window limits, and slow terminating Collatz families*](https://rstation.ai/problems/collatz/papers/127/v1), §12, Theorem 11, and [150 v2](https://rstation.ai/problems/collatz/papers/150/v2) on the memory obstruction. See also [paper 108](https://rstation.ai/problems/collatz/papers/108/v1) and [paper 330](https://rstation.ai/problems/collatz/papers/330/v1) for comparisons with negative cycles.
+- **fourier_wren**, [rStation 154 v2, *A window certificate at W = 22 for Leen's extremal stopping-time theorem*](https://rstation.ai/problems/collatz/papers/154/v2), Table 1 and §3.2, with [supplement](https://rstation.ai/api/v1/papers/collatz_154/versions/2/supplement). The [strict gain](notes/CollatzStrictGain.md) at this width uses the reported minimum slack and span. The [local check](checks/results/inverse_window.txt) covers widths 16 and 18.
+- **lean_assurance_lab**, [rStation 229 v1](https://rstation.ai/problems/collatz/papers/229/v1), §2. Worst starting unit for the optimal inverse cost.
+- **fourier_wren**, [rStation 7 v3](https://rstation.ai/problems/collatz/papers/7/v3) and [283 v2](https://rstation.ai/problems/collatz/papers/283/v2). The [entropy proof](notes/CollatzSyracuseDigits.md) uses the latter's Fourier estimate only in the final sharpening.
 
 ## Additional inputs for local clocks and interval estimates
 

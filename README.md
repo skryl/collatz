@@ -6,20 +6,24 @@ This repository collects research on how quickly consecutive Collatz trajectorie
 
 ## Results and open question
 
-For each anchor $1\le n\le X$, look for a start that reaches 1 among $n,\ldots,n+D-1$. Let $M_X(D)$ be the fraction of anchors where the search fails, allowing unlimited time. The [rotation argument](notes/CollatzRotation.md) gives the following estimate on paper.
+For each anchor $1\le n\le X$, look for a start that reaches 1 among $n,\ldots,n+D-1$. Let $M_X(D)$ be the fraction of anchors where the search fails, allowing unlimited time. The [natural density proof](notes/CollatzNaturalDensity.md) gives one number $h\in(0,1]$, the density of starts reaching 1. **Proving $h=1$ remains open.**
 
-$$
-\frac{\log D}{\sqrt{\log X}}\to\infty\quad\Longrightarrow\quad M_X(D)\to0.
-$$
+With $x=\log_2 X$ and $A_X=\log_2D/\sqrt x$, the [window law](notes/CollatzOverview.md) has three regimes.
 
-This includes every positive power of $X$ and even $\lfloor e^{A_X\sqrt{\log X}}\rfloor$ for $A_X$ tending to infinity arbitrarily slowly. With **one fixed** $A\ge1$ the upper limit is at most $C/A$ for a constant $C$ independent of $A$. The missing step is to show that the missed fraction becomes arbitrarily small for one fixed $A$. [Prior work and distinctions](notes/CollatzWindowLiterature.md)
+| Width | Limit of $M_X(D)$ | Proof status |
+| --- | --- | --- |
+| $A_X\to0$ | $1-h$ | [Lean](formal/Collatz/MeanCoverage.lean) |
+| $A_X\to A\in(0,\infty)$ | $\Psi_h(A/(\kappa-\log_2 3))$ | [Paper proof](notes/CollatzCriticalSets.md) |
+| $A_X\to\infty$ | $0$ | [Paper proof](notes/CollatzRotation.md) |
+
+Here $\kappa$ is the [optimal average cost of an inverse odd step](notes/CollatzEarlyRange.md). The [Brownian probability](notes/CollatzRotationProfile.md) $\Psi_h$ measures the chance that no survivor of a merging family receives a success label. It is strictly positive at every finite argument if $h<1$. A counterexample would also imply [a specific exponential rate](notes/CollatzSupercritical.md) as $A_X\to\infty$ with $A_X=o(\log\log x)$. The paper claims have not been verified in Lean. [Prior work](notes/CollatzWindowLiterature.md)
 
 A **balanced merger** occurs when all trajectories reach the same integer after the same number of shortcut steps and with the same number of odd inputs. A shortcut step halves an even integer or takes an odd integer $n$ to $(3n+1)/2$.
 
 | Question | Result in the research notes | Proof |
 | --- | --- | --- |
-| Which windows almost always contain a visitor to 1? | All widths with $\log D/\sqrt{\log X}\to\infty$. The claim concerns almost every anchor and allows exceptional gaps. | [Rotation estimate](notes/CollatzRotation.md) and [arrival times](notes/CollatzRotationClock.md) |
-| What happens for shorter windows? | When $\log D=o(\sqrt{\log X})$, the missed fraction tends to $1-h$, where $h$ is the natural density of starts reaching 1. Lean proves this density exists and $h=1$ would imply Collatz. | [Proof](notes/CollatzNaturalDensity.md) · [Lean](formal/Collatz/MeanCoverage.lean) |
+| How variable are the fractions within windows? | With $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, their variance tends to $h(1-h)(2/\pi)\arcsin\sqrt{1-\lambda}$. | [Local densities](notes/CollatzLocalFractions.md) |
+| How likely is a balanced merger? | If $\log_2D/\sqrt N\to A>0$, the merger probability after $N$ steps for a uniform binary anchor tends to $\operatorname{erfc}(\Gamma_0 A)$, where $\Gamma_0=(1-\frac12\log_2 3)/(\kappa-\log_2 3)$. | [Early counts](notes/CollatzEarlyRange.md) and [merger law](notes/CollatzCriticalLaw.md) |
 | Which rate at polynomial widths would suffice? | $M_X(\lfloor X^\lambda\rfloor)=O(X^{-\lambda/100})$ along an unbounded sequence for one fixed $0<\lambda\le 0.0000157$ would imply Collatz. This rate is open. | [Progression estimates, §5](notes/CollatzProgressions.md) |
 | How soon can a block of $D$ consecutive starts merge? | For sufficiently large $D$, the minimum lies between $8.63768\log_2 D$ and $\lceil62\ln D\rceil$ shortcut steps. | [Lower bound](notes/CollatzStrideBound.md) and [construction](notes/CollatzDirectedMerger.md) |
 | How long can a block be if every member uses exactly $r$ odd inputs to merge? | For sufficiently large $r$, the maximum lies between $\lfloor e^{r/33}\rfloor$ and $2^{(1-\frac12\log_2 3+o(1))r}$. | [Construction](notes/CollatzDirectedMerger.md) and [upper bound](notes/CollatzStrideBound.md) |
@@ -55,6 +59,8 @@ make check
 lake exe cache get
 make check-lean
 ~~~
+
+A separate `make check-profile` runs the [inverse policy certificates](notes/CollatzInverseWindow.md), the [additional inverse-word calculations](notes/CollatzStrictGain.md) and [pair constant](notes/CollatzSiblingLoss.md). It uses NumPy, a C++17 compiler with OpenMP and about 1.71 GiB for the largest check. It does not reconstruct the external depth-22 certificate.
 
 ## Continue the research
 

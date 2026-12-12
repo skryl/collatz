@@ -33,6 +33,17 @@ PAPERS = [
     ("NaturalDensity", "Natural density and the subcritical window law"),
     ("UniformPassage", "Uniform descent and the first landing distribution"),
     ("FiniteDescent", "Counting late first passages in Lean"),
+    ("Overview", "The critical window formula and what it leaves open"),
+    ("DensityClocks", "A direct proof of density and Gaussian first-hit clocks"),
+    ("SyracuseDigits", "Finite entropy and the ternary transfer"),
+    ("EarlyRange", "The full range of early odd counts"),
+    ("InverseWindow", "Integer certificates for inverse slopes"),
+    ("StrictGain", "Why every finite inverse window can be improved"),
+    ("RotationProfile", "The Brownian limit of rotated labels"),
+    ("CriticalSets", "Critical misses for whole intervals and selected subsets"),
+    ("Supercritical", "Joint windows and a simultaneous large-width limit"),
+    ("LocalFractions", "The distribution of local densities at power widths"),
+    ("SiblingLoss", "The leading constant for a late sibling loss"),
     ("Rotation", "Finding convergent starts in almost every window"),
     ("Progressions", "Invariant averages on arithmetic progressions"),
     ("RotationOverlap", "Shared binary digits at different rotation lags"),
@@ -62,14 +73,35 @@ PAPERS = [
     ("FastWindowBarrier", "An earlier exclusion of fast starts in short windows"),
 ]
 SECTIONS = {
-    "Progress": "COVERAGE AND THE ROTATION ESTIMATE",
+    "Progress": "SUMMARY AND CHECKED CRITERIA",
+    "NaturalDensity": "MEANS AND DESCENT IN LEAN",
+    "Overview": "THE CRITICAL PROFILE",
+    "EarlyRange": "INVERSE PATHS AND EARLY COUNTS",
+    "RotationProfile": "SPATIAL LIMIT LAWS",
+    "Rotation": "THE ROTATION ESTIMATE",
     "DirectedMerger": "BALANCED MERGERS",
     "UniformCoverage": "COVERAGE, FIRST ARRIVALS AND PROBABILITIES",
     "AdjacentDenominator": "LOCATING THE RUNS",
     "RecordDepth": "EARLIER ESTIMATES AND SUPPORTING ARGUMENTS",
 }
-# A second guide keeps the earlier papers easy to find as the collection grows.
-GUIDE_SPLIT = next(i for i, (k, _) in enumerate(PAPERS) if k == "UniformCoverage")
+# Name each guide by the first chapter on that page.
+GUIDES = [
+    ("Progress", "Criteria and critical windows"),
+    ("Rotation", "Rotation and balanced mergers"),
+    ("UniformCoverage", "First arrivals and earlier results"),
+]
+OFFSETS = [next(i for i, (k, _) in enumerate(PAPERS) if k == key)
+           for key, _ in GUIDES] + [len(PAPERS)]
+
+
+def guide_index(i):
+    return next(g for g in range(len(GUIDES)) if i < OFFSETS[g+1])
+
+
+def neighbors(g):
+    return [i for i in (g - 1, g + 1) if 0 <= i < len(GUIDES)]
+
+
 TEAL = (0.01, 0.34, 0.34)
 INK = (0.09, 0.16, 0.22)
 MUTED = (0.30, 0.39, 0.44)
@@ -81,7 +113,10 @@ def render(key, work):
     source = f"Collatz{key}.md"
     margin = "0.90" if key in {"CriticalLaw", "FastWindowBarrier"} else "0.89"
     size = "10pt" if key in {"CriticalLaw", "FastCountRefinement", "FourPaths",
-                             "Rotation", "Progressions", "RotationClock", "UniformPassage"} else "11pt"
+                             "Rotation", "Progressions", "RotationClock", "UniformPassage",
+                             "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
+                             "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
+                             "SyracuseDigits"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",
@@ -141,14 +176,14 @@ def heading(page, title, guide):
 def draw_guide(page, starts, part):
     page.insert_text((64, 53), "RESEARCH NOTES      /      " + DATE.upper(),
                      fontname="hebo", fontsize=8, color=TEAL)
-    label = "Coverage and mergers" if part == 0 else "First arrivals and earlier results"
+    label = GUIDES[part][1]
     page.insert_text((64, 91), label, fontname="tibo", fontsize=24, color=INK)
     page.insert_text((64, 113), "Select a title or use the bookmarks. "
                      "The upper page number is for the collection.", fontsize=10, color=MUTED)
     page.insert_text((64, 127), "The lower number is local to each note. "
                      "The repository includes the checkers.", fontsize=10, color=MUTED)
     y = 148
-    lo, hi = (0, GUIDE_SPLIT) if part == 0 else (GUIDE_SPLIT, len(PAPERS))
+    lo, hi = OFFSETS[part:part + 2]
     spacing = min(26, (560 - 38 * sum(k in SECTIONS for k, _ in PAPERS[lo:hi])) // (hi - lo))
     if spacing < 17:
         raise ValueError("The proof guide needs another page")
@@ -168,10 +203,15 @@ def draw_guide(page, starts, part):
         page.insert_text((548 - width, y), text, fontsize=9, fontname="hebo", color=TEAL)
         jump(page, pdf.Rect(62, y - 12, 550, y + 4), dest)
     page.draw_line((64, 716), (548, 716), width=0.5, color=LIGHT)
-    other = "Next     /     First arrivals and earlier results" if not part else \
-        "Back     /     Coverage and mergers"
-    page.insert_text((64, 739), other, fontsize=10, fontname="hebo", color=TEAL)
-    jump(page, pdf.Rect(62, 720, 500, 746), page.number + (1 if not part else -1))
+    for neighbor in neighbors(part):
+        before = neighbor < part
+        label = ("Back   /   " if before else "Next   /   ") + GUIDES[neighbor][1]
+        width = pdf.get_text_length(label, fontname="hebo", fontsize=9)
+        if width > 226:
+            raise ValueError(f"Guide label too long: {label}")
+        x = 64 if before else 522 - width
+        page.insert_text((x, 739), label, fontsize=9, fontname="hebo", color=TEAL)
+        jump(page, pdf.Rect(x-2, 720, x+width+2, 746), page.number + neighbor - part)
     page.insert_text((535, 739), str(page.number + 1), fontsize=9, color=INK)
 
 
@@ -181,10 +221,20 @@ def verify(path, page_count, toc, guide, starts):
         if len(doc) != page_count or doc.get_toc() != toc:
             raise ValueError(f"Incorrect pagination or bookmarks in {path.name}")
         if guide is not None:
-            for offset, destinations in enumerate((starts[:GUIDE_SPLIT], starts[GUIDE_SPLIT:])):
-                expected = destinations + [guide + 1 - offset]
+            for offset in range(len(GUIDES)):
+                lo, hi = OFFSETS[offset:offset+2]
+                expected = starts[lo:hi] + [guide + n for n in neighbors(offset)]
                 if [link.get("page") for link in doc[guide + offset].get_links()] != expected:
                     raise ValueError("Incorrect guide links")
+            for i, lo in enumerate(starts):
+                hi = starts[i+1] if i+1 < len(starts) else len(doc)
+                for index in range(lo, hi):
+                    if index in range(guide, guide+len(GUIDES)):
+                        continue
+                    heads = [link.get("page") for link in doc[index].get_links()
+                             if link["from"].y1 < 45]
+                    if heads != [guide + guide_index(i)]:
+                        raise ValueError(f"Incorrect header link on page {index + 1}")
         count = 0
         for page in doc:
             text = page.get_text()
@@ -230,7 +280,7 @@ def assemble(paths, output):
         for (key, title), path in zip(PAPERS, paths):
             if len(starts) == 1:
                 guide = len(doc)
-                for title_part in ("Coverage and mergers", "First arrivals and earlier results"):
+                for _, title_part in GUIDES:
                     doc.new_page(width=612, height=792)
                     toc.append([1, "Guide / " + title_part, len(doc)])
             start = len(doc)
@@ -243,12 +293,12 @@ def assemble(paths, output):
                         pending.append((start + page.number, link, start))
                 doc.insert_pdf(src, links=False)
         # All page numbers must be known before inserting cross-paper links.
-        for part in range(2):
+        for part in range(len(GUIDES)):
             draw_guide(doc[guide + part], starts, part)
         for i, ((_, title), lo, hi) in enumerate(zip(PAPERS, starts, starts[1:] + [len(doc)])):
             for index in range(lo, hi):
-                if index not in (guide, guide + 1):
-                    heading(doc[index], title, guide + int(i >= GUIDE_SPLIT))
+                if index not in range(guide, guide + len(GUIDES)):
+                    heading(doc[index], title, guide + guide_index(i))
         doc.set_toc(toc)
         for index, link, source_start in pending:
             restore_link(doc[index], link, source_start, chapters)

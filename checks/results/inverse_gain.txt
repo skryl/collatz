@@ -1,0 +1,3 @@
+Ternary precision 10, maximum terminal cost 25
+Ternary precision 13, eligible roots 354294 maximum numerator 369270821
+Strict lower increment over 0.569938 exceeds 8 times 10^-72

@@ -2,54 +2,53 @@
 
 *Research update, 12 December 2026*
 
-**Lean verifies criteria for Collatz through window coverage, terminal branches and finite inverse tests.** A separate paper argument proves coverage for almost every anchor at slightly larger widths. Whether every positive integer reaches 1 remains open.
+**The conjecture remains open.** Lean verifies three routes to universal convergence through window coverage, the sum of terminal branch densities and finite inverse tests. A paper argument identifies the limiting chance that a window contains no start reaching 1, in terms of the still unknown convergence density $h$.
 
 ## How wide must a window be?
 
-Let $M_X(D)$ be the fraction of integer anchors $1\le n\le X$ for which none of $n,\ldots,n+D-1$ reaches 1. The right end may exceed $X$. Unless a base is shown, logarithms are natural. The [rotation proof](CollatzRotation.md) gives
-$$
-        \frac{\log D}{\sqrt{\log X}}\longrightarrow\infty
-                  \quad\Longrightarrow\quad M_X(D)\to0.
-$$
-This covers every fixed power width $\lfloor X^\lambda\rfloor$, $\lambda>0$. It also covers $\lfloor\exp(A_X\sqrt{\log X})\rfloor$ with $A_X\to\infty$ arbitrarily slowly. The witnesses may take a long time to reach 1. The result concerns almost every anchor. It allows individual gaps to remain large.
+For $1\le n\le X$, search $n,\ldots,n+D-1$ for an integer whose ordinary orbit reaches 1. Let $M_X(D)$ be the fraction of anchors where the search fails. The window may extend beyond $X$. There is no deadline. Write $x=\log_2X$ and $A_X=\log_2 D/\sqrt x$.
 
-The open step is to replace $A_X$ by **one fixed positive constant** along any unbounded sequence of sample sizes. The proof gives
+[Lean proves](CollatzNaturalDensity.md) that $h$ exists, is positive, and equals one if and only if Collatz holds. Under the hypothesis that there is a counterexample, $0<h<1$ and the [window law](CollatzOverview.md) gives
 $$
-       \limsup_{X\to\infty}M_X(\lfloor e^{A\sqrt{\log X}}\rfloor)
-                     \le C/A\qquad(A\ge1).
+ \lim M_X(D)=
+ \begin{cases}
+       1-h & A_X\to0,\\
+       \Psi_h\big(A/(\kappa-\alpha)\big)& A_X\to A\in(0,\infty),\\
+       0 & A_X\to\infty .
+ \end{cases}
 $$
-Taking $A$ large makes the upper bound small. It still allows a positive missed fraction for every fixed $A$. A separate sufficient estimate is $M_X(\lfloor X^\lambda\rfloor)=O(X^{-\lambda/100})$ for any one fixed $0<\lambda\le0.0000157$. The [progression proof](CollatzProgressions.md) supplies this explicit range. Showing only that the fraction tends to zero at a polynomial width leaves the rate unresolved.
+The first line is verified in Lean. The other two have paper proofs. The last line holds unconditionally and covers every fixed positive power of $X$. Showing that the limit is zero for just one fixed $A>0$, even along a subsequence, is [equivalent to Collatz](CollatzFormalReduction.md).
 
-## How the proof finds a witness
+## What happens at the critical width?
 
-Start from the positive lower density of integers that reach 1. Sample a smaller octave $[Y,2Y)$ at angles separated by $\log_2 3$ modulo one. If the number of samples grows faster than $\sqrt{\log Y}$, their average convergence indicator approaches its angular mean in mean square. Almost every initial angle then gives many usable seeds. Applying inverse odd steps and doublings to a seed places a convergent integer inside the original window.
+Put $\alpha=\log_2 3$ and $d=1-\alpha/2$. The [early count argument](CollatzEarlyRange.md) determines how the possible counts of odd inputs spread out. It uses the optimal average inverse cost $\kappa>\alpha$ per odd step for a random ternary unit. This converts $A$ into an interval of length $B=A/(\kappa-\alpha)$.
 
-The main difficulty is that the sampled paths share binary digits. A [count of possible affine intercepts](CollatzRotationOverlap.md) controls this dependence. A [four-path normal approximation](CollatzFourPaths.md) then bounds the error from smoothing in the angular variable. The [progression estimate](CollatzProgressions.md) transfers the smoothed average to smaller octaves. Iteration reduces the last comparison to an irrational rotation over a bounded range of scales.
+The [rotation argument](CollatzRotationProfile.md) identifies the limiting search on that interval. Start particles on a fine grid, moving as independent Brownian motions of variance rate $1/(4d^3)$ until they meet. Particles that meet stay together. At time 1 mark each survivor independently with probability $h$. The probability of no marks tends to $\Psi_h(B)$ as the mesh tends to zero. The limit is positive for every finite $B$ if $h<1$.
+
+## What remains to be shown?
+
+If there is a counterexample, [the rate estimate](CollatzSupercritical.md) gives $-\log M_X(D)\sim c A_X$ for a finite $c>0$ whenever $A_X\to\infty$ and $A_X=o(\log\log x)$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. Neither the value $h=1$ nor that faster decay is proved.
 
 \newpage
 
-## Why a fixed constant would settle the conjecture
+## Three ways to test the open step
 
-A shortcut step halves an even input and sends an odd $n$ to $(3n+1)/2$. The odd branch takes two ordinary steps. A **balanced merger** occurs when paths reach the same integer after the same number of shortcut steps with the same count of odd inputs. From then on they have a common fate.
+A [formal reduction](CollatzFormalReduction.md) starts with the fact that every counterexample forces a positive limiting proportion of failures. At any fixed critical width, a positive fraction of binary prefixes cause all paths in a window to merge with the same count of odd inputs. Failure then spreads from an anchor to its entire window. The reduction uses the pinned predecessor-density proof and elementary merger estimates. It is independent of the Brownian calculation.
 
-[Lean proves](CollatzNaturalDensity.md) that the convergence density $h$ exists and $M_X(D)\to 1-h$ whenever $\log D=o(\sqrt{\log X})$. A [single counterexample](../formal/Collatz/Density.lean) would force $h<1$. The [formal proof](CollatzFormalReduction.md) transfers a positive proportion to every short binary prefix. For a fixed $A$, a positive fraction of those prefixes produce a balanced merger over the entire window. If the anchor fails, the whole merged window fails. This would force a positive missed fraction for every sufficiently large $X$, contradicting the desired fixed-$A$ estimate.
+For $j\ge2$ let $h_j$ be the visiting density of $(4^j-1)/3$. The [terminal branch theorem](CollatzTerminalBranches.md) gives $h=\sum_{j\ge2}h_j$. Showing that finite partial sums approach one would suffice. At most $2^R$ selected branches carry all but $K_r r^R$ of $h$ for each $r>0.969$. Their indices depend on the orbits of low starting values.
 
-## Arrival times and merger bounds
+A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible odd maximum $M$. Two upper bounds on these ratios, with a verified finite base, are equivalent to Collatz. At most $12(1.932)^k$ targets in $[2^k,2^{k+1})$ need testing. The bounds remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
 
-For a width $W$ with $w=\log_2 W$, put $L=\log_2 X$, $m=L-w$ and $\mu=3/(2-\log_2 3)$. If $m\to\infty$ and $w/\sqrt m\to\infty$, the [arrival-time argument](CollatzRotationClock.md) bounds the earliest ordinary first visit to 1 in almost every window starting in $[X,2X)$. Measured from $w+\mu m$, the lower error is $O(\sqrt{m\log m})$. The upper error is $O(J)$ for any prescribed integer $J$ with $\sqrt m=o(J)$ and $20J\le w$. Additional modular routing gives many disjoint runs with common first visits near prescribed times.
+## What a local search can detect
 
-For sufficiently large $D$ the minimum shortcut time for a balanced merger of $D$ consecutive starts satisfies
+At widths $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, the [variance](CollatzLocalFractions.md) of the fraction reaching 1 within a window tends to
 $$
-       8.63768\log_2 D\le t_{\min}(D)\le\lceil62\log D\rceil .
+                h(1-h)\frac2\pi\arcsin\sqrt{1-\lambda}.
 $$
-See the [stride bound](CollatzStrideBound.md) and [directed construction](CollatzDirectedMerger.md). Separately, [polynomial-length runs](CollatzPolynomialRuns.md) reach 1 by $1.1\log_2 X$ in every sufficiently large interval of length $CX/(\log X)^{0.296}$ at location $X$. That much earlier deadline is too restrictive for the new short-window result.
+Even when almost every window contains a witness, the proportion can vary substantially if $h<1$. At critical widths, nearby disjoint windows have asymptotically identical miss indicators for translations of size $X^{o(1)}$. A [sibling comparison](CollatzSiblingLoss.md) counts one success and one failure by late finite deadlines. Its leading term also contains $h(1-h)$.
 
-## Testing the density and possible maxima
+## Descent and mergers
 
-For $j\ge2$ let $h_j$ be the density of visits to $(4^j-1)/3$. The [terminal branch theorem](CollatzTerminalBranches.md) gives $h=\sum_{j\ge2}h_j$. Showing that finite partial sums approach one would settle Collatz. The proof controls how much of $h$ is captured by branches accessible from a low starting value.
+[Lean proves](CollatzUniformPassage.md) that at most $KXB^{-0.045}$ starts through $X$ miss $[1,B]$ by $256(\lfloor\log_2X\rfloor+1)$ ordinary steps, with one constant for all $B,X\ge1$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between $8.63768\log_2D$ and $\lceil62\log D\rceil$ on paper. See the [stride bound](CollatzStrideBound.md), [construction](CollatzDirectedMerger.md) and [first arrivals](CollatzRotationClock.md).
 
-A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible odd maximum $M$. Lean proves that two upper bounds on these ratios, with a verified finite base, are equivalent to Collatz. At most $12(1.932)^k$ targets in $[2^k,2^{k+1})$ need testing. The upper bounds are open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test for bases as large as $2^{68}$.
-
-## What has been verified
-
-[Lean proves](CollatzUniformPassage.md) that at most $KXB^{-0.045}$ starts through $X$ miss $[1,B]$ by $256(\lfloor\log_2 X\rfloor+1)$ ordinary steps. The same $K$ works for all $B,X\ge1$. The [audit](../formal/Audit.lean) restates both equivalences and checks their axioms. The rotation, arrival-time and minimum-time estimates are paper arguments. [Pair checks](../checks/results/fair.txt) · [Gap checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)
+The [Lean audit](../formal/Audit.lean) checks the statements and dependencies of the formal results. The critical profile, rate, variance and minimum-time estimates are paper arguments. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
