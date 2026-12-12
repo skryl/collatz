@@ -177,8 +177,21 @@ def verify(path, page_count, toc, guide, starts):
         print(f"{path.name}: {len(doc)} pages, {count} links, {len(toc)} bookmarks")
 
 
-def assemble(paths, output, collection):
-    """Add the guide only in the collection. Standalone references open on GitHub."""
+def standalone(path, output):
+    """Keep the original section bookmarks and redirect local files to GitHub."""
+    with pdf.open(path) as doc:
+        page_count, toc = len(doc), doc.get_toc()
+        for page in doc:
+            for link in page.get_links():
+                if link.get("file") or link.get("uri", "").startswith("file:"):
+                    page.delete_link(link)
+                    restore_link(page, link, 0, {})
+        doc.save(output, garbage=4, deflate=True)
+    verify(output, page_count, toc, None, [])
+
+
+def assemble(paths, output):
+    """Keep the guide on the page immediately after the opening summary."""
     chapters, starts, toc, pending = {}, [], [], []
     guide = None
     with pdf.open() as doc:
@@ -188,28 +201,26 @@ def assemble(paths, output, collection):
             "keywords": "Collatz, stopping times, synchronization, coverage",
         })
         for (key, title), path in zip(PAPERS, paths):
-            if collection and len(starts) == 1:
+            if len(starts) == 1:
                 guide = len(doc)
                 doc.new_page(width=612, height=792)
                 toc.append([1, "Guide to the proofs", guide + 1])
             start = len(doc)
             starts.append(start)
-            if collection:
-                chapters[NOTES / f"Collatz{key}.md"] = start
-                toc.append([1, title, start + 1])
+            chapters[NOTES / f"Collatz{key}.md"] = start
+            toc.append([1, title, start + 1])
             with pdf.open(path) as src:
                 for page in src:
                     for link in page.get_links():
                         pending.append((start + page.number, link, start))
                 doc.insert_pdf(src, links=False)
         # All page numbers must be known before inserting cross-paper links.
-        if collection:
-            draw_guide(doc[guide], starts)
-            for (_, title), lo, hi in zip(PAPERS, starts, starts[1:] + [len(doc)]):
-                for index in range(lo, hi):
-                    if index != guide:
-                        heading(doc[index], title, guide)
-            doc.set_toc(toc)
+        draw_guide(doc[guide], starts)
+        for (_, title), lo, hi in zip(PAPERS, starts, starts[1:] + [len(doc)]):
+            for index in range(lo, hi):
+                if index != guide:
+                    heading(doc[index], title, guide)
+        doc.set_toc(toc)
         for index, link, source_start in pending:
             restore_link(doc[index], link, source_start, chapters)
         page_count = len(doc)
@@ -228,8 +239,8 @@ def build(reports):
             paths = list(pool.map(lambda paper: render(paper[0], work), PAPERS))
         summary = work / "CollatzProgress.pdf"
         collection = work / "CollatzCollectedProofs.pdf"
-        assemble(paths[:1], summary, collection=False)
-        assemble(paths, collection, collection=True)
+        standalone(paths[0], summary)
+        assemble(paths, collection)
         reports.mkdir(parents=True, exist_ok=True)
         for report in (summary, collection):
             shutil.copyfile(report, reports / report.name)
