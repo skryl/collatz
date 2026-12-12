@@ -1014,6 +1014,19 @@ example :
 #print axioms Collatz.Cut.forced_three_fifths
 #print axioms Collatz.Cut.moving_excess_iff
 
+#print axioms Collatz.Cut.reduce_exact
+#print axioms Collatz.Cut.endpoint_offset
+#print axioms Collatz.Cut.moving_endpoint
+#print axioms Collatz.Cut.residual_of_shared
+#print axioms Collatz.Cut.resolved_endpoint
+#print axioms Collatz.Cut.persistent
+#print axioms Collatz.Cut.clean_interval
+#print axioms Collatz.Cut.dirty_interval
+#print axioms Collatz.Cut.slice_iff
+#print axioms Collatz.Cut.schedule_iff
+#print axioms Collatz.Cut.family_one
+#print axioms Collatz.Cut.family_two
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

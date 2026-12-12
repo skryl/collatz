@@ -16,7 +16,7 @@ open Carry
 /-- A least positive failure supplies the same slope and the same
 binary progression for every finer cut. -/
 theorem failed_start (hf : ¬ Conjecture) :
-    ∃ x a : ℕ, Small a x ∧ x%3 ≠ 2 ∧ ∀ t : ℕ, 147*t ≤ 233*oddInputs t x := by
+    ∃ x a : ℕ, Small a x ∧ x%3 ≠ 2 ∧ Fails x ∧ ∀ t : ℕ, 147*t ≤ 233*oddInputs t x := by
   have h : ∃ x : ℕ, 0 < x ∧ Fails x := by
     unfold Conjecture at hf
     push Not at hf
@@ -27,7 +27,7 @@ theorem failed_start (hf : ¬ Conjecture) :
   have hmin (y : ℕ) (hy : 0 < y) (hf : Fails y) : x ≤ y :=
     Nat.find_min' h ⟨hy,hf⟩
   obtain ⟨a,ha⟩ := small_at_some_cut hs.1
-  refine ⟨x,a,ha,?_,?_⟩
+  refine ⟨x,a,ha,?_,hs.2,?_⟩
   · intro he
     let y := 2*(x/3)+1
     have hy : shortcut y = x := by rw [show y = 2*(x/3)+1 from rfl, shortcut_odd]; omega
@@ -53,19 +53,17 @@ theorem failed_start (hf : ¬ Conjecture) :
   exact (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp
     (Nat.le_of_mul_le_mul_right hi (by positivity))
 
-/-- Recover the odd count of a fixed start at any cut, with a cost
-linear in the cut depth and an additive constant independent of it. -/
-theorem moving_recover {b : ℝ} {C L x d m : ℕ} (hb : 0 < b)
-    (ho : InverseBudget b C L) (hd : 0 < d) (hm : 0 < m) (hu : 2*m < 3^d)
-    (hr : m%3 ≠ 0) (he : m+3^d = 2^d*(x+1)) :
-    ∃ D : ℕ, ∀ a k r : ℕ, d < a → b*a+D+r ≤ (k:ℝ) →
-      ∃ p ∈ shared k (ternary a k),
-        a + oddInputs r x ≤ p.2 ∧ p.2 ≤ a + oddInputs r x + stepSize d := by
-  refine ⟨C+reserve L d+d+stepSize d, ?_⟩
-  intro a k r ha hk
+theorem recover_endpoint {b : ℝ} {C L x d m r h y : ℕ} (hb : 0 < b)
+    (ho : InverseBudget b C L) (hm : 0 < m) (hu : 2*m < 3^d)
+    (he : m+3^d = 2^d*(x+1)) (hh : h ≤ stepSize d) (hy : y%9 = 2)
+    (hz : 3^d*y = 2^(d+(r+h))+m) :
+    ∀ a k : ℕ, d < a →
+      b*a+((C+reserve L d+d+stepSize d:ℕ):ℝ)+r ≤ (k:ℝ) →
+      (3^oddInputs (r+h) x+shortcut^[r+h] x, a+oddInputs (r+h) x) ∈
+        shared k (ternary a k) := by
+  intro a k ha hk
   let q := a-d-1
   have hq : a = q+1+d := by unfold q; omega
-  obtain ⟨h,y,hh,hy,hz⟩ := near_power hd hr hu r
   have hq' : b*q ≤ b*a := mul_le_mul_of_nonneg_left (by exact_mod_cast (show q ≤ a by omega)) hb.le
   have hh' : (h:ℝ) ≤ stepSize d := by exact_mod_cast hh
   push_cast at hk
@@ -82,11 +80,37 @@ theorem moving_recover {b : ℝ} {C L x d m : ℕ} (hb : 0 < b)
     linarith only [h₂,hq',hk,hh']
   obtain ⟨i,rfl⟩ := Nat.exists_eq_add_of_le' (show d+(r+h) ≤ k by omega)
   rw [hq]
-  obtain ⟨p,hp,hc⟩ := charge_offset ht hy hz hm hu he
-    (show t + reserve L d ≤ i by unfold t; omega)
-  rw [oddInputs_add_steps] at hc
-  have := count_bound h (shortcut^[r] x)
-  exact ⟨p,hp,by omega,by omega⟩
+  exact endpoint_offset ht hy hz hm hu he (show t + reserve L d ≤ i by unfold t; omega)
+
+/-- Recover the odd count of a fixed start at any cut, with a cost
+linear in the cut depth and an additive constant independent of it. -/
+theorem moving_endpoint {b : ℝ} {C L x d m : ℕ} (hb : 0 < b)
+    (ho : InverseBudget b C L) (hd : 0 < d) (hm : 0 < m) (hu : 2*m < 3^d)
+    (hr : m%3 ≠ 0) (he : m+3^d = 2^d*(x+1)) :
+    ∃ D : ℕ, ∀ r : ℕ, ∃ t ∈ Icc r (r+stepSize d), ∀ a k : ℕ,
+      d < a → b*a+D+r ≤ (k:ℝ) →
+      (3^oddInputs t x+shortcut^[t] x, a+oddInputs t x) ∈ shared k (ternary a k) := by
+  refine ⟨C+reserve L d+d+stepSize d, ?_⟩
+  intro r
+  obtain ⟨h,y,hh,hy,hz⟩ := near_power hd hr hu r
+  refine ⟨r+h,mem_Icc.mpr ⟨by omega,by omega⟩,?_⟩
+  exact recover_endpoint hb ho hm hu he hh hy hz
+
+theorem moving_recover {b : ℝ} {C L x d m : ℕ} (hb : 0 < b)
+    (ho : InverseBudget b C L) (hd : 0 < d) (hm : 0 < m) (hu : 2*m < 3^d)
+    (hr : m%3 ≠ 0) (he : m+3^d = 2^d*(x+1)) :
+    ∃ D : ℕ, ∀ a k r : ℕ, d < a → b*a+D+r ≤ (k:ℝ) →
+      ∃ p ∈ shared k (ternary a k),
+        a + oddInputs r x ≤ p.2 ∧ p.2 ≤ a + oddInputs r x + stepSize d := by
+  obtain ⟨D,h⟩ := moving_endpoint hb ho hd hm hu hr he
+  refine ⟨D,?_⟩
+  intro a k r ha hk
+  obtain ⟨t,ht,hp⟩ := h r
+  obtain ⟨hl,hu⟩ := mem_Icc.mp ht
+  obtain ⟨ht₁,ht₂⟩ := count_step_bound hl x
+  refine ⟨_,hp a k ha hk,?_⟩
+  simp only
+  omega
 
 /-- A bounded interval of odd counts contains a label on both sides. -/
 def Band (a k s P : ℕ) : Prop :=
@@ -116,7 +140,7 @@ theorem moving_band (hf : ¬ Conjecture) :
     ∃ A P : ℕ, ∀ {κ b : ℝ}, 1 < κ → entropy κ = Real.log 3 → κ < b →
       ∃ D : ℕ, ∀ a k s : ℕ, A ≤ a → a ≤ s →
         b*a+(233/147)*((s:ℝ)-a)+D ≤ (k:ℝ) → Band a k s P := by
-  obtain ⟨x,a₀,hx,hr,hq⟩ := failed_start hf
+  obtain ⟨x,a₀,hx,hr,_,hq⟩ := failed_start hf
   obtain ⟨d,m,hd,_,hm,hu,hr,he⟩ := place hx hr
   refine ⟨d+1,stepSize d,?_⟩
   intro κ b hκ hent hb

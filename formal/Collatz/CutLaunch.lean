@@ -178,20 +178,31 @@ private theorem odd_suffix {d y z : ℕ} (h : 3^d*(y+1) = 2^d*(z+1)) :
 
 /-- A binary congruence produces not just any shared label but one
 whose final charge records the orbit of a prescribed start. -/
-theorem charge_offset {x y d q i m r t L : ℕ} (ho : HasOffset q t L)
+theorem endpoint_offset {x y d q i m r t L : ℕ} (ho : HasOffset q t L)
     (hy : y%9 = 2)
     (he : 3^d*y = 2^(d+r)+m) (hm : 0 < m) (hu : 2*m < 3^d)
     (hx : m+3^d = 2^d*(x+1)) (hi : t + reserve L d ≤ i) :
-    ∃ p ∈ shared (i+(d+r)) (ternary (q+1+d) (i+(d+r))),
-      p.2 = q+1+d + oddInputs r x := by
-  refine ⟨_, shared_offset ho hy he hm hu hi, ?_⟩
+    (3^(oddInputs r x)+shortcut^[r] x,q+1+d+oddInputs r x) ∈
+      shared (i+(d+r)) (ternary (q+1+d) (i+(d+r))) := by
+  have h := shared_offset ho hy he hm hu hi
   have hs : 3^d*(y+1) = 2^d*((x+2^r)+1) := by
     rw [mul_add, he, mul_one, add_assoc, hx, pow_add]
     ring
   have hc : oddInputs (d+r) y = d + oddInputs r x := by
     rw [oddInputs_add_steps, (odd_suffix hs).1, (odd_suffix hs).2, ← mul_one (2^r),
       oddInputs_lift]
-  simp only [hc, add_assoc]
+  have ht : shortcut^[d+r] y = 3^(oddInputs r x)+shortcut^[r] x := by
+    rw [Nat.add_comm d, iterate_add_apply, (odd_suffix hs).1, ← mul_one (2^r),
+      shortcut_lift,mul_one,add_comm]
+  rwa [ht,hc,← add_assoc (q+1)] at h
+
+theorem charge_offset {x y d q i m r t L : ℕ} (ho : HasOffset q t L)
+    (hy : y%9 = 2)
+    (he : 3^d*y = 2^(d+r)+m) (hm : 0 < m) (hu : 2*m < 3^d)
+    (hx : m+3^d = 2^d*(x+1)) (hi : t + reserve L d ≤ i) :
+    ∃ p ∈ shared (i+(d+r)) (ternary (q+1+d) (i+(d+r))),
+      p.2 = q+1+d + oddInputs r x := by
+  exact ⟨_,endpoint_offset ho hy he hm hu hx hi,rfl⟩
 
 /-- A binary congruence produces not just any shared label but one
 whose final charge records the orbit of a prescribed start. -/

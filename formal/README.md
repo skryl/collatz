@@ -203,3 +203,7 @@ For a separate replay of all imported and project declarations into an empty ker
 [CutGrid](Collatz/CutGrid.lean) checks a potential on 864 refinements and proves the bound $k(k+61)/12$ for every translation and odd-count filter. The [second certificate](../checks/verify_clock_grid.py) for the $1/22$ leading coefficient is separate from the Lean audit.
 
 [CutOffset](Collatz/CutOffset.lean) makes the inverse offset bounded at every cost above the entropy slope. [CutMoving](Collatz/CutMoving.lean) gives shared labels with bounded gaps across a uniform region. [CutPrescribed](Collatz/CutPrescribed.lean) proves the single-count criterion, including its integer version at three fifths. [CutUniform](Collatz/CutUniform.lean) gives the uniform linear bounds and the unconditional obstruction for depths from 56 to 60 percent of the bit length. See the [moving-cut proof](../notes/CollatzMovingCuts.md).
+
+## Residual endpoints
+
+[CutResidual](Collatz/CutResidual.lean) recovers an orbit value from a shared label and proves the one-length test with arbitrarily slowly growing odd counts. [CutExamples](Collatz/CutExamples.lean) verifies arithmetic progressions for both allowed endpoints. The [residual proof](../notes/CollatzResidualEndpoints.md) gives the full quantifiers and explains the cost dependence.

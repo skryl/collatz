@@ -219,3 +219,7 @@ At $x$ bits, the [three-endpoint test](CollatzSingleClock.md) compares $T^{8x+3}
 ## Moving the cut and testing a single count
 
 The [grid argument](CollatzCutGrid.md) improves the leading coefficient of the uniform translation bound to $1/12$ in Lean and $1/22$ with a separate integer certificate. The [moving-cut theorem](CollatzMovingCuts.md) makes the lower bound under failure uniform through depths of $3k/5$. A single-count version tests $\lfloor3k/5\rfloor$ odd departures. For every $A,P,K$ we need some $k\ge K$ and $A\le a\le3k/5$ with no hit at depth $a$ at any length $j\in[k,k+P]$, using the count at $j$. The criterion is proved in Lean. Producing these gaps unconditionally is open. Depths from $14k/25$ through $3k/5$ necessarily give a hit within 31 lengths for large $k$.
+
+## A single length with arbitrarily slow count growth
+
+At a ternary cut of depth $a$, any shared endpoint at odd count $s\ge a$ equals $3^{s-a}$ plus a value of an orbit from a finite initial interval. The [residual test](CollatzResidualEndpoints.md) allows the two endpoints $3^{s-a}+1$ and $3^{s-a}+2$. Testing consecutive depths at one length and one count suffices. The prescribed count can diverge arbitrarily slowly, subject to the upper slope bound. This is an equivalence in Lean. The unconditional estimate needed to pass the test remains open.

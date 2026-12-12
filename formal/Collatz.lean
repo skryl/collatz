@@ -33,6 +33,7 @@ import Collatz.IntersectionScan
 import Collatz.CutProfile
 import Collatz.CutGrid
 import Collatz.CutUniform
+import Collatz.CutExamples
 import Collatz.PhaseTrioTest
 import Collatz.PhasePredCorrection
 

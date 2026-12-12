@@ -35,6 +35,7 @@ PAPERS = [
     ("CutGrid", "A uniform grid bound for translated Collatz labels"),
     ("TernaryCost", "The full translation cost at ternary cuts"),
     ("MovingCuts", "Moving ternary cuts and a prescribed odd count"),
+    ("ResidualEndpoints", "Residual endpoints and a single sample length"),
     ("RationalCuts", "Rational cuts and sign-changing orbits"),
     ("TerminalBranches", "Terminal branches and the mass of each component"),
     ("NaturalDensity", "Natural density and the subcritical window law"),
@@ -150,7 +151,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

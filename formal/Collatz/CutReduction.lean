@@ -90,7 +90,8 @@ private theorem above_step {a q l y : ℕ} (ha : Above a q (l+1) y) :
 
 private theorem above_count {a q l y : ℕ} (ha : Above a q l y) (hq : q ≤ a) :
     q + oddInputs l y < a ∨
-      ∃ z j : ℕ, Small a z ∧ j ≤ l ∧ q + oddInputs l y = a + oddInputs j z := by
+      ∃ z j : ℕ, Small a z ∧ j ≤ l ∧ q + oddInputs l y = a + oddInputs j z ∧
+        shortcut^[l] y = 3^oddInputs j z + shortcut^[j] z := by
   induction l using Nat.strong_induction_on generalizing q y with
   | h l ih =>
     rcases hq.eq_or_lt with rfl | hq
@@ -101,16 +102,18 @@ private theorem above_count {a q l y : ℕ} (ha : Above a q l y) (hq : q ≤ a) 
       have hd' : D + 3^q = 3^q * (z+1) := by rw [mul_add, mul_one]; omega
       rw [hd', mul_left_comm] at hb
       refine Or.inr ⟨z,l,⟨by omega,Nat.lt_of_mul_lt_mul_left hb⟩,le_rfl,?_⟩
-      rw [hz, add_comm (2^l), ← mul_one (2^l), oddInputs_lift]
+      rw [hz, add_comm (2^l), ← mul_one (2^l), oddInputs_lift, shortcut_lift, mul_one,
+        add_comm (shortcut^[l] z)]
+      exact ⟨rfl,rfl⟩
     · cases l with
       | zero => exact Or.inl (by simpa [oddInputs])
       | succ l =>
         have hq' : q+y%2 ≤ a := by omega
         have ht := ih l (by omega) (above_step ha) hq'
-        rw [oddInputs]
-        rcases ht with h | ⟨z,j,hz,hj,he⟩
+        rw [oddInputs,iterate_succ_apply]
+        rcases ht with h | ⟨z,j,hz,hj,he,hs⟩
         · exact Or.inl (by omega)
-        · exact Or.inr ⟨z,j,hz,by omega,by omega⟩
+        · exact Or.inr ⟨z,j,hz,by omega,by omega,hs⟩
 
 private theorem no_equal {a q l y : ℕ} (h : 3^a*y = 3^q*2^l) :
     3^a*shortcut^[l] y = 3^(q+oddInputs l y) := by
@@ -236,15 +239,22 @@ theorem linear_bound_pairs {a : ℕ} (ha : 0 < a) (k : ℕ) :
 
 /-- A shared charge reaching the a-th odd input is a fixed shift by a
 of the charge from one of the bounded starts. -/
-theorem reduce {a k : ℕ} (ha : 0 < a) {p : ℕ × ℕ} (hp : p ∈ shared k (ternary a k)) :
-    p.2 < a ∨ ∃ z j : ℕ, Small a z ∧ j ≤ k ∧ p.2 = a + oddInputs j z := by
+theorem reduce_exact {a k : ℕ} (ha : 0 < a) {p : ℕ × ℕ} (hp : p ∈ shared k (ternary a k)) :
+    p.2 < a ∨ ∃ z j : ℕ, Small a z ∧ j ≤ k ∧ p.2 = a + oddInputs j z ∧
+      p.1 = 3^oddInputs j z + shortcut^[j] z := by
   obtain ⟨i,q,u,hi,hq,hc,hl,hu⟩ := ternary_cross ha hp
   rw [hc.final]
   simp only
   have ht := above_start (Nat.succ_pos q) hl hu
-  rcases above_count ht hq.le with h | ⟨z,j,hz,hj,h⟩
+  rcases above_count ht hq.le with h | ⟨z,j,hz,hj,h,hs⟩
   · exact Or.inl h
-  · exact Or.inr ⟨z,j,hz,by omega,h⟩
+  · exact Or.inr ⟨z,j,hz,by omega,h,hs⟩
+
+theorem reduce {a k : ℕ} (ha : 0 < a) {p : ℕ × ℕ} (hp : p ∈ shared k (ternary a k)) :
+    p.2 < a ∨ ∃ z j : ℕ, Small a z ∧ j ≤ k ∧ p.2 = a + oddInputs j z := by
+  rcases reduce_exact ha hp with h | ⟨z,j,hz,hj,h,_⟩
+  · exact Or.inl h
+  · exact Or.inr ⟨z,j,hz,hj,h⟩
 
 theorem Small.lt {a x : ℕ} (h : Small a x) : x < 3^a :=
   lt_of_lt_of_le (Nat.lt_succ_self _) ((Nat.le_mul_of_pos_left _ (Nat.two_pow_pos a)).trans h.2.le)

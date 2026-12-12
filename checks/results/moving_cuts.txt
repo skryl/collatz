@@ -27,3 +27,7 @@ odd_count_minus_depth largest_witness_length_for_depths_2_through_128
 65 514
 74 538
 83 556
+residual_two_relative_count largest_witness_length_for_depths_6_through_32
+123 342
+852 1786
+1581 3253
