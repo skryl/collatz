@@ -2,7 +2,7 @@
 
 *Research update, 12 December 2026*
 
-**The conjecture remains open.** Lean verifies four routes to universal convergence through window coverage, terminal branch densities, parity counts and finite inverse tests. A paper argument identifies the limiting chance that a window contains no start reaching 1, in terms of the still unknown convergence density $h$.
+**The conjecture remains open.** Lean verifies equivalent tests using window coverage, branch densities, parity, inverse paths, meetings and ternary cuts. A paper argument identifies the limiting chance that a window contains no start reaching 1, in terms of the still unknown convergence density $h$.
 
 ## How wide must a window be?
 
@@ -29,9 +29,11 @@ The [rotation argument](CollatzRotationProfile.md) identifies the limiting searc
 
 If there is a counterexample, [the rate estimate](CollatzSupercritical.md) gives $-\log M_X(D)\sim c A_X$ for a finite $c>0$ whenever $A_X\to\infty$ and $A_X=o(\log\log x)$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. [Lean also gives a power-width test](CollatzQuadratic.md). For any sufficiently small fixed $p>0$, it suffices to prove $M_X(\lfloor X^p\rfloor)\le X^{-p/100}$ for arbitrarily large $X$. Both upper bounds remain open.
 
+The [Lean audit](../formal/Audit.lean) checks the statements and dependencies of the formal results. The critical profile, supercritical rate, local variance and merger time estimates are paper arguments. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
+
 \newpage
 
-## Five ways to test the open step
+## Six ways to test the open step
 
 [Lean proves](CollatzFormalReduction.md) that a counterexample forces a positive limiting density of failures. At critical widths, mergers spread failure from the anchor to a whole window. At $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, allowing $3L$ odd inputs suffices for the [equivalence](CollatzWindowClocks.md).
 
@@ -42,6 +44,8 @@ A [parity test](CollatzParityTest.md) uses $k=1+\lfloor\log_2 X\rfloor$. The fra
 Two bounds on a [finite recurrence](CollatzFiniteTraces.md) at candidate odd maxima are equivalent to Collatz with a verified base. On $[2^k,2^{k+1})$, both the target count and depth in the [compressed test](../formal/Collatz/TraceCompressed.lean) are [bounded in Lean](CollatzImages.md) by $192\cdot2^{Hk}$ for $H=H_2(\log_3 2)$. Both comparisons remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
 
 A [pair test](CollatzPhases.md) runs two starts for $5k$ steps and allows the second one more. Agreement for almost every pair is equivalent to Collatz. [Separate tests](CollatzPairTests.md) detect cycles and escape. With [two deadlines](CollatzTimedPairs.md) at the Gaussian centers, a limiting intersection probability of $1/4$ is equivalent to Collatz.
+
+At each [ternary cut](CollatzCleanRuns.md) of depth $a$, test shared labels at odd count $a+u$. Lean proves that 735 consecutive $u$ allow only endpoints $3^u+1,3^u+2$, simultaneously for every length and all $1\le a\le A$, arbitrarily far out for each fixed $A$. Extending 735 to every run length is equivalent to Collatz.
 
 ## What a local search can detect
 
@@ -56,5 +60,3 @@ For $a=\log_2D\to\infty$ and $a=o(\sqrt x)$, if $h<1$, seeing [both outcomes](Co
 The [Gaussian law in Lean](CollatzGaussianClocks.md) gives the limiting probability of reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps. It is $h$ times the centered normal distribution function at $t$ with variance $(1+\alpha)^2/(4d^3)$. For critical or shorter windows the missed fraction tends to zero exactly when Collatz holds and the normalized deadline $t$ tends to $+\infty$. At subcritical widths and $t=0$, it tends to $1-h/2$. On paper, the [finite-time profile](CollatzWindowProfile.md) counts marked survivors to the left of a deadline and the [short-window gain](CollatzShortDeadlines.md) includes a term that persists even if $h=1$.
 
 [Lean proves](CollatzAdaptiveDescent.md) that at most $KXB^{-0.050044}$ starts through $X$ miss $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps, with one constant for all $B,X\ge1$. The [paper bound](CollatzDeadline.md) improves the exponent to $0.06917$ and controls the first landing site. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between $8.63768\log_2D$ and $\lceil62\log D\rceil$ on paper. See the [stride bound](CollatzStrideBound.md), [construction](CollatzDirectedMerger.md) and [first arrivals](CollatzRotationClock.md).
-
-The [Lean audit](../formal/Audit.lean) checks the statements and dependencies of the formal results. The critical profile, supercritical rate, local variance and merger time estimates are paper arguments. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)

@@ -20,6 +20,11 @@ check:
 	$(PYTHON) checks/verify_cuts.py
 	$(PYTHON) checks/verify_clock_grid.py
 	$(PYTHON) checks/verify_moving_cuts.py
+	$(PYTHON) checks/verify_residual_bounds.py
+	$(PYTHON) checks/verify_inverse_correction.py
+	@set -eu; binary=$$(mktemp); trap 'unlink "$$binary"' EXIT; \
+	  $(CXX) -std=c++17 -O3 checks/verify_inverse_descent.cpp -o "$$binary"; \
+	  "$$binary"
 	CXX="$(CXX)" $(PYTHON) checks/verify_harmonic.py
 	$(PYTHON) checks/verify_quadratic.py
 	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \

@@ -207,3 +207,5 @@ For a separate replay of all imported and project declarations into an empty ker
 ## Residual endpoints
 
 [CutResidual](Collatz/CutResidual.lean) recovers an orbit value from a shared label and proves the one-length test with arbitrarily slowly growing odd counts. [CutExamples](Collatz/CutExamples.lean) verifies arithmetic progressions for both allowed endpoints. The [residual proof](../notes/CollatzResidualEndpoints.md) gives the full quantifiers and explains the cost dependence.
+
+[CutTailScalar](Collatz/CutTailScalar.lean) and [CutTailRoots](Collatz/CutTailRoots.lean) bound the frequency of large inverse offsets. [CutTailPath](Collatz/CutTailPath.lean) extracts the first inverse gap from a shared label. The [period](Collatz/CutTailPeriod.lean) and [time bound](Collatz/CutTailClock.lean) give a [finite estimate](Collatz/CutTailCount.lean) for distinct exceptional pairs across every bit length. [CutTailLimit](Collatz/CutTailLimit.lean) allows growing cut depth. [CutTailGaps](Collatz/CutTailGaps.lean) proves 735 consecutive clean relative counts and `all_gaps_iff`. See the [proof guide](../notes/CollatzCleanRuns.md) for definitions and scope.

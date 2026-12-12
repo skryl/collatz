@@ -2,7 +2,7 @@
 
 *Research update, 12 December 2026*
 
-**The conjecture remains open.** Lean verifies four routes to universal convergence through window coverage, terminal branch densities, parity counts and finite inverse tests. A paper argument identifies the limiting chance that a window contains no start reaching 1, in terms of the still unknown convergence density $h$.
+**The conjecture remains open.** Lean verifies equivalent tests using window coverage, branch densities, parity, inverse paths, meetings and ternary cuts. A paper argument identifies the limiting chance that a window contains no start reaching 1, in terms of the still unknown convergence density $h$.
 
 ## How wide must a window be?
 
@@ -29,7 +29,7 @@ The [rotation argument](CollatzRotationProfile.md) identifies the limiting searc
 
 If there is a counterexample, [the rate estimate](CollatzSupercritical.md) gives $-\log M_X(D)\sim c A_X$ for a finite $c>0$ whenever $A_X\to\infty$ and $A_X=o(\log\log x)$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. [Lean also gives a power-width test](CollatzQuadratic.md). For any sufficiently small fixed $p>0$, it suffices to prove $M_X(\lfloor X^p\rfloor)\le X^{-p/100}$ for arbitrarily large $X$. Both upper bounds remain open.
 
-## Five ways to test the open step
+## Six ways to test the open step
 
 [Lean proves](CollatzFormalReduction.md) that a counterexample forces a positive limiting density of failures. At critical widths, mergers spread failure from the anchor to a whole window. At $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, allowing $3L$ odd inputs suffices for the [equivalence](CollatzWindowClocks.md).
 
@@ -40,6 +40,8 @@ A [parity test](CollatzParityTest.md) uses $k=1+\lfloor\log_2 X\rfloor$. The fra
 Two bounds on a [finite recurrence](CollatzFiniteTraces.md) at candidate odd maxima are equivalent to Collatz with a verified base. On $[2^k,2^{k+1})$, both the target count and depth in the [compressed test](../formal/Collatz/TraceCompressed.lean) are [bounded in Lean](CollatzImages.md) by $192\cdot2^{Hk}$ for $H=H_2(\log_3 2)$. Both comparisons remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
 
 A [pair test](CollatzPhases.md) runs two starts for $5k$ steps and allows the second one more. Agreement for almost every pair is equivalent to Collatz. [Separate tests](CollatzPairTests.md) detect cycles and escape. With [two deadlines](CollatzTimedPairs.md) at the Gaussian centers, a limiting intersection probability of $1/4$ is equivalent to Collatz.
+
+At each [ternary cut](CollatzCleanRuns.md) of depth $a$, test shared labels at odd count $a+u$. Lean proves that 735 consecutive $u$ allow only endpoints $3^u+1,3^u+2$, simultaneously for every length and all $1\le a\le A$, arbitrarily far out for each fixed $A$. Extending 735 to every run length is equivalent to Collatz.
 
 ## What a local search can detect
 
@@ -223,3 +225,7 @@ The [grid argument](CollatzCutGrid.md) improves the leading coefficient of the u
 ## A single length with arbitrarily slow count growth
 
 At a ternary cut of depth $a$, any shared endpoint at odd count $s\ge a$ equals $3^{s-a}$ plus a value of an orbit from a finite initial interval. The [residual test](CollatzResidualEndpoints.md) allows the two endpoints $3^{s-a}+1$ and $3^{s-a}+2$. Testing consecutive depths at one length and one count suffices. The prescribed count can diverge arbitrarily slowly, subject to the upper slope bound. This is an equivalence in Lean. The unconditional estimate needed to pass the test remains open.
+
+## How often can other residuals occur?
+
+For $1\le a\le A$ and all bit lengths, count distinct pairs $(u,w)$ from shared labels $(3^u+w,a+u)$ with $0\le u\le U$, $w>2$. Given convergence below $M$, the [Lean bound](CollatzCleanRuns.md) is $(233/147)\cdot225U/(32M+44)+O_M(3^A)$. It gives runs of 735 clean counts with all inputs verified in Lean. The [separate range check](CollatzSimpleCorrection.md) improves the run length to $3\,083\,130\,983$ using Python and C++. The [inverse estimate](CollatzResidualBounds.md) is sharp in its exponent before testing the subsequent trajectory. The same paper bounds the escaping part above and below in terms of the sum of inverse squares of escaping starts.

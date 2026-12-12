@@ -33,7 +33,7 @@ theorem Observed.origin {a k u z : ℕ} (ha : 0 < a) (hp : Observed a k u z) :
 theorem Observed.pad {a k u z j : ℕ} (hp : Observed a k u z) (hj : k ≤ j) :
     Observed a j u z := pad_shared hp hj
 
-private theorem low_cycle (j : ℕ) : shortcut^[j] 1 = 1 ∨ shortcut^[j] 1 = 2 := by
+theorem low_cycle (j : ℕ) : shortcut^[j] 1 = 1 ∨ shortcut^[j] 1 = 2 := by
   induction j with
   | zero => exact .inl rfl
   | succ j ih =>

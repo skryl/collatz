@@ -34,6 +34,7 @@ import Collatz.CutProfile
 import Collatz.CutGrid
 import Collatz.CutUniform
 import Collatz.CutExamples
+import Collatz.CutTailGaps
 import Collatz.PhaseTrioTest
 import Collatz.PhasePredCorrection
 

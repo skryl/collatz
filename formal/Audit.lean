@@ -1027,6 +1027,22 @@ example :
 #print axioms Collatz.Cut.family_one
 #print axioms Collatz.Cut.family_two
 
+#print axioms Collatz.Cut.Tail.scalar
+#print axioms Collatz.Cut.Tail.roots_bound
+#print axioms Collatz.Cut.Tail.necessary
+#print axioms Collatz.Cut.Tail.binary_inj
+#print axioms Collatz.Cut.Tail.sum_bound
+#print axioms Collatz.Cut.Tail.time_bound
+#print axioms Collatz.Cut.Tail.count_bound_of_check
+#print axioms Collatz.Cut.Tail.verified_count
+#print axioms Collatz.Cut.Tail.density_bound
+#print axioms Collatz.Cut.Tail.verified_density
+#print axioms Collatz.Cut.Tail.density_clear
+#print axioms Collatz.Cut.Tail.verified_clear
+#print axioms Collatz.Cut.Tail.long_gaps
+#print axioms Collatz.Cut.Tail.verified_gaps
+#print axioms Collatz.Cut.Tail.all_gaps_iff
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
