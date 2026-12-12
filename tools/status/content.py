@@ -2,7 +2,7 @@
 
 UPDATED = "2026-12-12"
 # The last successful full axiom audit, as a dated snapshot.
-AUDIT = ("53018c114e6434b98eb42178e0ce1f4ae791d274", 26603, 1730)
+AUDIT = ("2d22b03a9564a6b36de7d1e7fc199cb8736bb776", 26698, 1735)
 
 STATES = {
     "lean": "Lean verified",
@@ -188,6 +188,15 @@ TRACKS = [
 
 # Keep the most recent substantive result first. Link each to its exact revision.
 UPDATES = [
+    ("2026-12-12", "paper", "2d22b03a9564a6b36de7d1e7fc199cb8736bb776", "The cubic test beats every fixed inverse power of m",
+     "Both the window and list tests now have missed fraction below m⁻ᴬ for every fixed A and all sufficiently large m. Beating 2⁻ᵐ at arbitrarily large m is still open.",
+     "notes/CollatzShorter.md"),
+    ("2026-12-12", "paper", "2d22b03a9564a6b36de7d1e7fc199cb8736bb776", "Two translations control shorter rotation lists",
+     "A comparison on two samples from the same exceptional set handles dependence on later labels. The argument applies from √x (ln x)²⁰ rotation indices, with x the binary height.",
+     "notes/CollatzPolyheight.md"),
+    ("2026-12-12", "lean", "2d22b03a9564a6b36de7d1e7fc199cb8736bb776", "Finite identities for parity counts pass the audit",
+     "Lean verifies the frequency split, total squared mass and a bound on the contribution from large frequencies using the chance that neighboring starts have yet to merge.",
+     "notes/CollatzModeProof.md"),
     ("2026-12-12", "paper", "106a8bbc31b7a2c49eb47c6f45e483afe957be6d", "The miss bound now beats every fixed inverse power of ln X",
      "At any fixed positive power width, the exponent on x = log₂ X reaches exp(0.154 √ln ln x). A bound by a negative power of X is still open.",
      "notes/CollatzOutlierRate.md"),
