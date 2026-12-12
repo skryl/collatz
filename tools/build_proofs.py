@@ -130,6 +130,12 @@ PAPERS = [
     ("AngularVariance", "The conditional variance estimate for wider windows"),
     ("LocalFractions", "The distribution of local densities at power widths"),
     ("SiblingLoss", "The leading constant for a late sibling loss"),
+    ("CountSpectra", "Exponential spectral tails for parity counts"),
+    ("SparseTail", "Sparse Fourier lists at full resolution"),
+    ("RotationSamples", "Exponential phases on a normalized rotation"),
+    ("AnyLog", "Fast visits in every interval at any fixed logarithmic power"),
+    ("Highpass", "Angular concentration by sparse frequencies"),
+    ("Replicas", "A logarithmic range for the sharp coverage rate"),
     ("LinearForms", "Independence on systems of linear forms"),
     ("AffineTests", "Moving affine forms and sums of two starts"),
     ("Resonance", "When real dilations can remain correlated"),
@@ -223,6 +229,8 @@ SECTIONS = {
     "RotationProfile": "SPATIAL LIMIT LAWS",
     "CriticalProbes": "SPARSE SEARCH AND LOCAL FRACTIONS",
     "Supercritical": "LARGER WINDOWS",
+    "CountSpectra": "SPECTRAL ESTIMATES AND UNIFORM LOCATIONS",
+    "Highpass": "CONCENTRATION AND THE MISS RATE",
     "LinearForms": "DILATIONS AND SUMS",
     "Curves": "LOCAL AND CONDITIONAL FREQUENCIES",
     "AllShifts": "TRANSLATIONS AND DILATIONS",
@@ -250,6 +258,7 @@ GUIDES = [
     ("Overview", "Critical coverage and inverse paths"),
     ("Passage", "Passage and first landings"),
     ("RotationProfile", "Critical windows and their limits"),
+    ("CountSpectra", "Fourier bounds and spatial coverage"),
     ("LinearForms", "Dilation, addition and frequency tests"),
     ("ShortWindows", "Short windows and rotations"),
     ("ForcedPaths", "Uniform preimages and mergers"),
@@ -282,7 +291,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "Additive", "LinearForms", "AffineTests", "Resonance", "Curves", "LocalForms", "PrefixPatterns", "Walsh", "Spectrum", "ClockPairs", "AllShifts", "Dilation", "CountReset", "TranslationPowers", "GroupedClocks", "Passage", "Grid", "LandingVariation", "ExactClock", "TernaryResidue", "ParityWindows", "TwoTerms", "MixedBarrier", "Projection", "ConditionalBarrier", "ConditionalCompression", "BalancedStopping", "SortedFragments", "FractionalBarrier", "Endpoint", "WeightedBudget", "TritCubic", "StoppedBlocks", "FiniteTrit", "CriticalProbes", "ModerateProbes", "WindowBand", "Synchronous", "SampledAtom", "RecordRuns", "RankedLandings", "LandingSizes", "LandingShifts", "Subwindows", "SymmetricDivisor", "SymmetricSlide", "PadeDivisor", "ChargedSlide", "SymmetricDescent", "SymmetricClocks", "ForcedPaths", "ForcedCounts", "Excursions", "InverseQuantiles", "InverseError", "FactorialClocks", "EuclideanSlide", "FactorialSlide", "PowerList", "PowerTest", "SparseSpectrum", "RecordSpectrum", "RecordEntropy", "CountSpectrum", "UniformResidue", "BiasedMerger", "PrefixCoverage", "SteeredPreparation", "TripleEntropy", "StationaryOffsets", "CompatibleGaps", "ThreeBits", "MergerCounts", "SparseMergers", "PairConditioning", "OrderedPauses", "PolynomialWindows", "Collective", "PolynomialMiss", "CoverageRate", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "Additive", "LinearForms", "AffineTests", "Resonance", "Curves", "LocalForms", "PrefixPatterns", "Walsh", "Spectrum", "ClockPairs", "AllShifts", "Dilation", "CountReset", "TranslationPowers", "GroupedClocks", "Passage", "Grid", "LandingVariation", "ExactClock", "TernaryResidue", "ParityWindows", "TwoTerms", "MixedBarrier", "Projection", "ConditionalBarrier", "ConditionalCompression", "BalancedStopping", "SortedFragments", "FractionalBarrier", "Endpoint", "WeightedBudget", "TritCubic", "StoppedBlocks", "FiniteTrit", "CriticalProbes", "ModerateProbes", "WindowBand", "Synchronous", "SampledAtom", "RecordRuns", "RankedLandings", "LandingSizes", "LandingShifts", "Subwindows", "SymmetricDivisor", "SymmetricSlide", "PadeDivisor", "ChargedSlide", "SymmetricDescent", "SymmetricClocks", "ForcedPaths", "ForcedCounts", "Excursions", "InverseQuantiles", "InverseError", "FactorialClocks", "EuclideanSlide", "FactorialSlide", "PowerList", "PowerTest", "SparseSpectrum", "RecordSpectrum", "RecordEntropy", "CountSpectrum", "UniformResidue", "BiasedMerger", "PrefixCoverage", "SteeredPreparation", "TripleEntropy", "StationaryOffsets", "CompatibleGaps", "ThreeBits", "MergerCounts", "SparseMergers", "PairConditioning", "OrderedPauses", "PolynomialWindows", "Collective", "PolynomialMiss", "CoverageRate", "CountSpectra", "SparseTail", "RotationSamples", "AnyLog", "Highpass", "Replicas", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

@@ -240,6 +240,8 @@ summary:hover .heading, summary:hover .icon:last-child, .plan summary:hover { co
 .label .icon { width: 19px; height: 19px; }
 .focus h2 { font-size: 30px; margin: 19px 0 11px; }
 .focus p, .audit p { font-size: 14px; line-height: 1.68; color: #394c6a; }
+.focus .comparison { border-top: 1px solid #d6e1fa; padding-top: 14px; margin-top: 14px; }
+.focus .comparison a { font-weight: 580; }
 .focus .text-link { margin-top: 17px; }
 .equation {
   display: flex;

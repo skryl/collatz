@@ -50,12 +50,12 @@ $$
   \qquad
   (1-h)e^{-\rho_h B}\le\Psi_h(B)\le e^{-\rho_h B}.
 $$
-Here $\rho_h$ is the finite positive limiting exponential rate of the Brownian miss probability. The [simultaneous estimate](CollatzSupercritical.md) connects this rate to misses in the original integer problem. Using [angular concentration](CollatzAngularConcentration.md), [finer grids](CollatzAngularLayers.md) and a [conditional variance estimate](CollatzAngularVariance.md), the following holds for every fixed $0<\zeta<1/14$
+Here $\rho_h$ is the finite positive limiting exponential rate of the Brownian miss probability. The [simultaneous estimate](CollatzSupercritical.md) connects this rate to misses in the original integer problem. The [conditional variance estimate](CollatzAngularVariance.md) reached $A_X\le(\log x)^\zeta$ for $0<\zeta<1/14$. The [new estimate](CollatzReplicas.md) replaces that range by a fixed small multiple of $\log x$, using [sparse Fourier lists](CollatzSparseTail.md) to control [rotation averages](CollatzHighpass.md). For some $b_h>0$ one has
 $$
   -\log M_X(D)\sim\frac{\rho_h}{\kappa-\alpha} A_X
-       \quad\text{if } A_X\to\infty,\quad A_X\le(\log x)^\zeta .
+       \quad\text{if } A_X\to\infty,\quad A_X\le b_h\log x .
 $$
-In particular, a proof of $-\log M_X(D)/A_X\to\infty$ along even one sequence with $A_X\to\infty$ and $A_X\le(\log x)^\zeta$ would suffice for Collatz. This estimate remains open. At fixed $A$, translating a window by any $X^{o(1)}$ changes its miss indicator with probability tending to zero, even when the two windows are disjoint. Repeating a nearby search therefore gives little independent information.
+In particular, a proof of $-\log M_X(D)/A_X\to\infty$ along even one sequence with $A_X\to\infty$ and $A_X=o(\log x)$ would suffice for Collatz. This estimate remains open. At fixed $A$, translating a window by any $X^{o(1)}$ changes its miss indicator with probability tending to zero, even when the two windows are disjoint. Repeating a nearby search therefore gives little independent information.
 
 At power widths $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, the [local fractions proof](CollatzLocalFractions.md) gives the limiting variance of the fraction of successes within a window,
 $$

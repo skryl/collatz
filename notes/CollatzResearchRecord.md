@@ -29,7 +29,7 @@ Can we search fewer starts? With $A_X\to A>0$ finite and $h<1$, the [best choice
 
 ## What remains to be shown?
 
-Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficiently small fixed $p>0$, $M_X(\lfloor X^p\rfloor)=X^{-o(1)}$. Thus **any** fixed power saving on a subsequence would suffice. [Lean](CollatzQuadratic.md) proves sufficiency for $X^{-p/100}$. For $A_X\to\infty$ with $A_X\le(\log x)^\zeta$ and fixed $0<\zeta<1/14$, the [paper rate](CollatzAngularVariance.md) is $-\log M_X(D)\sim c A_X$, $0<c<\infty$. Beating either obstruction remains open.
+Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficiently small fixed $p>0$, $M_X(\lfloor X^p\rfloor)=X^{-o(1)}$. Thus **any** fixed power saving on a subsequence would suffice. [Lean](CollatzQuadratic.md) proves sufficiency for $X^{-p/100}$. The [paper upper bound](CollatzReplicas.md) saves a power of $\log X$. For $1\ll A_X\le b_h\log x$ with $A_X\to\infty$ it gives $-\log M_X(D)\sim c_h A_X$ for some $b_h,c_h>0$.
 
 ## Eight ways to test the open step
 
@@ -55,7 +55,7 @@ At $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, almost every interval h
 $$
                 h(1-h)\frac2\pi\arcsin\sqrt{1-\lambda}.
 $$
-If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](CollatzShortWindows.md) occur with probability of order $a/\sqrt x$, a [roughly even split](CollatzShortMoments.md) with order $\sqrt{a/x}$. Width 16 allows [10,307 mixed patterns](CollatzPatterns.md) up to exchanging outcomes. Lean excludes `010010`.
+If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](CollatzShortWindows.md) occur with probability of order $a/\sqrt x$, a [roughly even split](CollatzShortMoments.md) with order $\sqrt{a/x}$. For every fixed $B,\epsilon>0$ and all large $X$, [some start](CollatzAnyLog.md) in $(X,X+X/(\log X)^B]$ reaches 1 by $(1+\epsilon)\log_2 X$ ordinary steps.
 
 ## First visits, descent and mergers
 
@@ -404,3 +404,13 @@ The [new paper reduction](CollatzCoverageRate.md) shows that a counterexample fo
 For a complete binary period of length $2^N$ and $\sqrt N\ll a=\log_2D\ll N$ with both ratios tending to zero, the [cost of at most $k$ surviving classes](CollatzSparseMergers.md) in negative natural log probability is asymptotic to $(d/(\kappa-\alpha))^2a^2/(kN)$ for fixed $k$. A class here means a state and an odd count at the common date $N$. With $a/N$ fixed sufficiently small, [repeated partial mergers](CollatzPolynomialMiss.md) cost $O(a^2/(kN))$ for at most $2k$ classes, with an absolute coefficient in the limit. [Joint terminal failure](CollatzPolynomialWindows.md) has positive conditional probability with $k$ fixed. Only after taking the sample limit do we let $k$ grow. This removes the positive quadratic coefficient.
 
 At $X=2^{m^3}$ and $D=2^{m^2}$ one may now ask for a missed fraction below $2^{-m}$ for arbitrarily large $m$, using a finite deadline of one's choice. The same criterion works with only $1+m^2$ normalized power probes at each anchor. The [two tests](CollatzCoverageRate.md) use no unspecified constants. Their required upper estimates are open.
+
+## A power of the logarithm in the coverage estimate
+
+Let $x=\log_2 X$ and $A=\log_2 D/\sqrt x$. For $A\ge1$ the [simultaneous comparison](CollatzReplicas.md) gives $M_X(D)\le C\exp(-c\min(A,\log x))$ for some $c,C>0$. The result is unconditional on paper. If $h=1$, the formal density argument gives no misses at all. If $h<1$, the same paper gives the sharp rate $-\log M_X(D)\sim \rho_h A/(\kappa-\log_2 3)$ along all sequences with $A\to\infty$ and $A\le b_h\log x$ for a sufficiently small $b_h>0$. The [previous range](CollatzAngularVariance.md) ended at $(\log x)^\zeta$, $\zeta<1/14$. At the integer scale $X=2^{m^3}$, $D=2^{m^2}$ the new upper bound is a negative power of $m$. The [sufficient condition](CollatzCoverageRate.md) asks for a bound below $2^{-m}$ along a subsequence.
+
+The argument couples polynomially many copies of the rotation list and uses a [bound on the angular error](CollatzHighpass.md) at the last height. An [exponential estimate for parity counts](CollatzCountSpectra.md) and a [sparse approximation](CollatzSparseTail.md) control the frequencies of that error. On any interval of $X$ consecutive integers, invariant labels have all but $X^{-c_\epsilon}$ of their Fourier energy on a common list of at most $X^\epsilon$ intervals of width $1/X$. This holds for each fixed $\epsilon>0$, with a positive exponent depending on $\epsilon$.
+
+## Fast visits at every location
+
+For every fixed $B>0$, [the location theorem](CollatzAnyLog.md) gives a first visit to 1 by $(1+\epsilon)\log_2 X$ ordinary steps somewhere in $(X,X+X/(\log X)^B]$ for all sufficiently large $X$, for each fixed $\epsilon>0$. The quantifier is uniform in the location. The argument combines [rotation samples](CollatzRotationSamples.md), [sparse operators](CollatzSparseTail.md), the [Gaussian clock](CollatzGaussianClocks.md) and [inverse error bounds](CollatzInverseError.md). At a common deadline of $1.1\log_2 X$, [the earlier routing and word count](CollatzPolynomialRuns.md) give at least $X^{0.178301915}$ disjoint runs of length $\lfloor X^\gamma\rfloor$ for some fixed $\gamma>0$ in this same interval, with the same first arrival time throughout. The interval is larger than $X^{1-\delta}$ for every fixed $\delta>0$ at sufficiently large $X$.

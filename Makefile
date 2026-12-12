@@ -53,7 +53,7 @@ check: check-status
 	  $(PYTHON) checks/verify_power_list.py > "$$report"; \
 	  diff -u checks/results/power_list.txt "$$report"; cat "$$report"
 	@set -eu; report=$$(mktemp); trap 'rm -f "$$report"' EXIT; \
-	  for name in inverse_gap three_bits; do \
+	  for name in inverse_gap three_bits sparse_samples; do \
 	    $(PYTHON) checks/verify_$$name.py > "$$report"; \
 	    diff -u checks/results/$$name.txt "$$report"; cat "$$report"; \
 	  done
