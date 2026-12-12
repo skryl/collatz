@@ -16,6 +16,8 @@ Section 6 gives a
 [Lean equivalence](../formal/Collatz/CutEquivalence.lean) with the
 Collatz conjecture using a filter on odd counts. The typical-cut
 distribution and concentration bounds in §§2–5 are paper results.
+The [grid proof](CollatzCutGrid.md) improves the finite bound for large $k$.
+The [moving-cut test](CollatzMovingCuts.md) uses a single odd count at each length.
 
 **Theorem.** For every $k$,
 $$

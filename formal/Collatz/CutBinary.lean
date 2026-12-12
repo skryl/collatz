@@ -36,7 +36,7 @@ private theorem power_in_range (d b z : ℕ) (hz : z%3 ≠ 0) :
   rw [mul_left_comm, ← mul_pow]
   simpa using (hb.pow b).mul_left z
 
-private theorem near_power {m d : ℕ} (hd : 0 < d) (hm : m%3 ≠ 0) (hu : 2*m < 3^d) (r : ℕ) :
+theorem near_power {m d : ℕ} (hd : 0 < d) (hm : m%3 ≠ 0) (hu : 2*m < 3^d) (r : ℕ) :
     ∃ h y : ℕ, h ≤ stepSize d ∧ y%9 = 2 ∧ 3^d*y = 2^(d+(r+h))+m := by
   have h₃ : 3^d%3 = 0 := Nat.mod_eq_zero_of_dvd (dvd_pow_self _ hd.ne')
   have hi : (2*3^d-m)%3 ≠ 0 := by omega

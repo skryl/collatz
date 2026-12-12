@@ -197,3 +197,9 @@ For a separate replay of all imported and project declarations into an empty ker
 ## Comparing clocks on one start
 
 [PhaseCoincidence](Collatz/PhaseCoincidence.lean) gives the exact-index correction to the uniform formula. [PhaseTrioTest](Collatz/PhaseTrioTest.lean) splits the three-endpoint test according to repetition. [PhasePredLimit](Collatz/PhasePredLimit.lean) bounds the optimum for lists of guesses of the odd count using only the endpoint. [PhasePredCorrection](Collatz/PhasePredCorrection.lean) gives a second criterion for no escape with one integer inequality. See [proofs](../notes/CollatzSingleClock.md) and [examples](../checks/results/single_clock.txt).
+
+## Moving cuts and grid bounds
+
+[CutGrid](Collatz/CutGrid.lean) checks a potential on 864 refinements and proves the bound $k(k+61)/12$ for every translation and odd-count filter. The [second certificate](../checks/verify_clock_grid.py) for the $1/22$ leading coefficient is separate from the Lean audit.
+
+[CutOffset](Collatz/CutOffset.lean) makes the inverse offset bounded at every cost above the entropy slope. [CutMoving](Collatz/CutMoving.lean) gives shared labels with bounded gaps across a uniform region. [CutPrescribed](Collatz/CutPrescribed.lean) proves the single-count criterion, including its integer version at three fifths. [CutUniform](Collatz/CutUniform.lean) gives the uniform linear bounds and the unconditional obstruction for depths from 56 to 60 percent of the bit length. See the [moving-cut proof](../notes/CollatzMovingCuts.md).

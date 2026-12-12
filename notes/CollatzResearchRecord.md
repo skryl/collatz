@@ -215,3 +215,7 @@ The [typical-shift law](CollatzTranslationCost.md), [unfiltered ternary test](Co
 ## Two clocks on one start
 
 At $x$ bits, the [three-endpoint test](CollatzSingleClock.md) compares $T^{8x+3}n$ with three ordinary states starting at time $8x$. The limiting miss probability lies between $(514/517)(1-h)$ and $1-h$. Counting misses separately with and without a shortcut repeat by step $16x+6$ separates extra cycles from escape. The same note gives two tests for escape based on predicting the number of odd steps from the shortcut endpoint at $5x$. All three criteria are proved in Lean.
+
+## Moving the cut and testing a single count
+
+The [grid argument](CollatzCutGrid.md) improves the leading coefficient of the uniform translation bound to $1/12$ in Lean and $1/22$ with a separate integer certificate. The [moving-cut theorem](CollatzMovingCuts.md) makes the lower bound under failure uniform through depths of $3k/5$. A single-count version tests $\lfloor3k/5\rfloor$ odd departures. For every $A,P,K$ we need some $k\ge K$ and $A\le a\le3k/5$ with no hit at depth $a$ at any length $j\in[k,k+P]$, using the count at $j$. The criterion is proved in Lean. Producing these gaps unconditionally is open. Depths from $14k/25$ through $3k/5$ necessarily give a hit within 31 lengths for large $k$.

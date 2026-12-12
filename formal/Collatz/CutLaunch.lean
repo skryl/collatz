@@ -13,7 +13,7 @@ namespace Collatz.Cut
 
 open Function
 
-private theorem coast (n e : ℕ) :
+theorem coast (n e : ℕ) :
     shortcut^[e] (2^e*n) = n ∧ oddInputs e (2^e*n) = 0 := by
   induction e with
   | zero => simp [oddInputs]
@@ -22,7 +22,7 @@ private theorem coast (n e : ℕ) :
       Nat.mul_mod_right, add_zero]
     exact ih
 
-private theorem gap_step {e x y : ℕ} (he : 0 < e) (h : 2^e*y = 3*x+1) :
+theorem gap_step {e x y : ℕ} (he : 0 < e) (h : 2^e*y = 3*x+1) :
     shortcut^[e] x = y ∧ oddInputs e x = 1 := by
   cases e with
   | zero => omega
@@ -33,7 +33,7 @@ private theorem gap_step {e x y : ℕ} (he : 0 < e) (h : 2^e*y = 3*x+1) :
     rw [iterate_succ_apply, oddInputs, hs, (coast y e).1, (coast y e).2, ho]
     simp
 
-private theorem bounded_word {q i v : ℕ} (hv : v%3 ≠ 0) (hi : 4*q ≤ i) :
+theorem bounded_word {q i v : ℕ} (hv : v%3 ≠ 0) (hi : 4*q ≤ i) :
     ∃ x, shortcut^[i] x = v ∧ oddInputs i x = q := by
   induction q generalizing i v with
   | zero => exact ⟨_,coast v i⟩
@@ -53,24 +53,38 @@ private theorem gap_choice {y : ℕ} (hy : y%9 = 2) (r : ℕ) :
     norm_num
   refine ⟨(2^(6*r+1)*y-1)/3, ?_, ?_⟩ <;> omega
 
-private theorem launch {y j m d : ℕ} (hy : y%9 = 2) (he : 3^d*y = 2^j+m)
-    {q i : ℕ} (r : ℕ) (hi : 4*q+(6*r+1) ≤ i) :
+/-- A bound on the cost and the homogeneous error of an inverse word. -/
+def HasOffset (q t L : ℕ) : Prop :=
+  ∀ {i v : ℕ}, v%3 ≠ 0 → t ≤ i →
+    ∃ y : ℕ, shortcut^[i] y = v ∧ oddInputs i y = q ∧ 2^i*v ≤ 3^q*y + 2^i*L
+
+private theorem plain_offset (q : ℕ) : HasOffset q (4*q) (3^q) := by
+  intro i v hv hi
+  obtain ⟨x,hx,ho⟩ := bounded_word hv hi
+  refine ⟨x,hx,ho,?_⟩
+  have h := Trace.endpoint_scaled i x
+  rwa [hx,ho,mul_add,mul_comm (3^q) (2^i)] at h
+
+def reserve (L d : ℕ) := 6*(3^d+3*3^d*L)+1
+
+private theorem launch {y j m d q t L : ℕ} (ho : HasOffset q t L)
+    (hy : y%9 = 2) (he : 3^d*y = 2^j+m)
+    {i : ℕ} (r : ℕ) (hi : t+(6*r+1) ≤ i) :
     ∃ x, shortcut^[i] x = y ∧ oddInputs i x = q+1 ∧
       3^(q+1+d)*x + 2^(i-(6*r+1))*3^d ≤ 2^(i+j) + 2^(i-(6*r+1))*2^(6*r+1)*m ∧
       2^(i+j) + 2^(i-(6*r+1))*2^(6*r+1)*m ≤
-        3^(q+1+d)*x + 2^(i-(6*r+1))*(3^d + 3^(q+1+d)) := by
+        3^(q+1+d)*x + 2^(i-(6*r+1))*(3^d + 3*3^d*L) := by
   obtain ⟨v,hv,hv'⟩ := gap_choice hy r
   let e := 6*r+1
   obtain ⟨l,hl⟩ := Nat.exists_eq_add_of_le' (show e ≤ i by omega)
-  obtain ⟨x,hx,hq⟩ := bounded_word (q:=q) (i:=l) hv' (by omega)
+  obtain ⟨x,hx,hq,hupper⟩ := ho (i:=l) hv' (by omega)
   have hg := gap_step (by omega : 0 < 6*r+1) hv
   refine ⟨x, ?_, ?_, ?_⟩
   · rw [hl, add_comm l, iterate_add_apply, hx]
     exact hg.1
   · rw [hl, oddInputs_add_steps, hx, hq, hg.2]
   · have hlower := Digit.homogeneous_le l x
-    have hupper := Trace.endpoint_scaled l x
-    rw [hx, hq] at hlower hupper
+    rw [hx, hq] at hlower
     have heq :
         2^(i+j) + 2^(i-(6*r+1))*2^(6*r+1)*m =
           3*3^d*(2^l*v) + 2^l*3^d := by
@@ -94,14 +108,14 @@ def launchTime (q d : ℕ) : ℕ := 4*q + (6*(3^d + 3^(q+1+d))+1)
 
 /-- Any suitable binary exponent and intermediate endpoint give a
 shared label at every sufficiently large step number. -/
-theorem shared_launch {y j m d q i : ℕ} (hy : y%9 = 2) (he : 3^d*y = 2^j+m)
-    (hm : 0 < m) (hu : 2*m < 3^d) (hi : launchTime q d ≤ i) :
+theorem shared_offset {y j m d q i t L : ℕ} (ho : HasOffset q t L)
+    (hy : y%9 = 2) (he : 3^d*y = 2^j+m)
+    (hm : 0 < m) (hu : 2*m < 3^d) (hi : t + reserve L d ≤ i) :
     (shortcut^[j] y, q+1+oddInputs j y) ∈ shared (i+j) (ternary (q+1+d) (i+j)) := by
-  let a := q+1+d
-  let r := 3^d + 3^a
-  change 4*q+(6*r+1) ≤ i at hi
-  obtain ⟨x,hx,hq,hl,_⟩ := launch hy he (q:=q) (i:=i) 0 (by omega)
-  obtain ⟨z,hz,ht,_,hr⟩ := launch hy he (q:=q) (i:=i) r hi
+  let r := 3^d + 3*3^d*L
+  change t+(6*r+1) ≤ i at hi
+  obtain ⟨x,hx,hq,hl,_⟩ := launch ho hy he (i:=i) 0 (by omega)
+  obtain ⟨z,hz,ht,_,hr⟩ := launch ho hy he (i:=i) r hi
   have label_eq (w : ℕ) (hw : shortcut^[i] w = y) (hc : oddInputs i w = q+1) :
       label (i+j) w = (shortcut^[j] y, q+1+oddInputs j y) := by
     rw [label, oddInputs_add_steps, add_comm i j, iterate_add_apply, hw, hc]
@@ -113,8 +127,8 @@ theorem shared_launch {y j m d q i : ℕ} (hy : y%9 = 2) (he : 3^d*y = 2^j+m)
     omega
   · have hp : r < 2^(6*r+1) := Nat.lt_two_pow_self.trans_le
       (Nat.pow_le_pow_right (by decide) (show r ≤ 6*r+1 by omega))
-    have hs : 2^(i-(6*r+1))*(3^d+3^(q+1+d)) ≤ 2^(i-(6*r+1))*2^(6*r+1)*m := by
-      rw [mul_assoc]
+    have hs : 2^(i-(6*r+1))*(3^d+3*3^d*L) ≤ 2^(i-(6*r+1))*2^(6*r+1)*m := by
+      rw [mul_assoc _ _ m]
       exact Nat.mul_le_mul_left _ (hp.le.trans (Nat.le_mul_of_pos_right _ hm))
     omega
   · have hsmall : y < 3*2^j := by
@@ -131,6 +145,18 @@ theorem shared_launch {y j m d q i : ℕ} (hy : y%9 = 2) (he : 3^d*y = 2^j+m)
     apply lt_of_le_of_lt hs
     rw [pow_add (2:ℕ), mul_left_comm]
     exact Nat.mul_lt_mul_of_pos_left hsmall' (by positivity)
+
+private theorem plain_time (q d : ℕ) : launchTime q d = 4*q + reserve (3^q) d := by
+  rw [launchTime,reserve,pow_add,pow_succ]
+  ring
+
+/-- Any suitable binary exponent and intermediate endpoint give a
+shared label at every sufficiently large step number. -/
+theorem shared_launch {y j m d q i : ℕ} (hy : y%9 = 2) (he : 3^d*y = 2^j+m)
+    (hm : 0 < m) (hu : 2*m < 3^d) (hi : launchTime q d ≤ i) :
+    (shortcut^[j] y, q+1+oddInputs j y) ∈ shared (i+j) (ternary (q+1+d) (i+j)) := by
+  rw [plain_time] at hi
+  exact shared_offset (plain_offset _) hy he hm hu hi
 
 private theorem odd_suffix {d y z : ℕ} (h : 3^d*(y+1) = 2^d*(z+1)) :
     shortcut^[d] y = z ∧ oddInputs d y = d := by
@@ -152,12 +178,13 @@ private theorem odd_suffix {d y z : ℕ} (h : 3^d*(y+1) = 2^d*(z+1)) :
 
 /-- A binary congruence produces not just any shared label but one
 whose final charge records the orbit of a prescribed start. -/
-theorem shared_charge {x y d q i m r : ℕ} (hy : y%9 = 2)
+theorem charge_offset {x y d q i m r t L : ℕ} (ho : HasOffset q t L)
+    (hy : y%9 = 2)
     (he : 3^d*y = 2^(d+r)+m) (hm : 0 < m) (hu : 2*m < 3^d)
-    (hx : m+3^d = 2^d*(x+1)) (hi : launchTime q d ≤ i) :
+    (hx : m+3^d = 2^d*(x+1)) (hi : t + reserve L d ≤ i) :
     ∃ p ∈ shared (i+(d+r)) (ternary (q+1+d) (i+(d+r))),
       p.2 = q+1+d + oddInputs r x := by
-  refine ⟨_, shared_launch hy he hm hu hi, ?_⟩
+  refine ⟨_, shared_offset ho hy he hm hu hi, ?_⟩
   have hs : 3^d*(y+1) = 2^d*((x+2^r)+1) := by
     rw [mul_add, he, mul_one, add_assoc, hx, pow_add]
     ring
@@ -165,5 +192,15 @@ theorem shared_charge {x y d q i m r : ℕ} (hy : y%9 = 2)
     rw [oddInputs_add_steps, (odd_suffix hs).1, (odd_suffix hs).2, ← mul_one (2^r),
       oddInputs_lift]
   simp only [hc, add_assoc]
+
+/-- A binary congruence produces not just any shared label but one
+whose final charge records the orbit of a prescribed start. -/
+theorem shared_charge {x y d q i m r : ℕ} (hy : y%9 = 2)
+    (he : 3^d*y = 2^(d+r)+m) (hm : 0 < m) (hu : 2*m < 3^d)
+    (hx : m+3^d = 2^d*(x+1)) (hi : launchTime q d ≤ i) :
+    ∃ p ∈ shared (i+(d+r)) (ternary (q+1+d) (i+(d+r))),
+      p.2 = q+1+d + oddInputs r x := by
+  rw [plain_time] at hi
+  exact charge_offset (plain_offset _) hy he hm hu hx hi
 
 end Collatz.Cut

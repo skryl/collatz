@@ -994,6 +994,26 @@ example :
 #print axioms Collatz.Phase.correction_profile
 #print axioms Collatz.Phase.correction_iff
 
+#print axioms Collatz.Cut.shared_twelfth
+#print axioms Collatz.Cut.translated_twelfth
+#print axioms Collatz.Cut.joint_image_twelfth
+#print axioms Collatz.Cut.inverse_budget
+#print axioms Collatz.Cut.failed_start
+#print axioms Collatz.Cut.moving_recover
+#print axioms Collatz.Cut.moving_band
+#print axioms Collatz.Cut.unconditional_band
+#print axioms Collatz.Cut.subcritical_band
+#print axioms Collatz.Cut.pad_shared
+#print axioms Collatz.Cut.atCount_iff
+#print axioms Collatz.Cut.prescribed_iff
+#print axioms Collatz.Cut.three_fifths_iff
+
+#print axioms Collatz.Cut.empty_when_short
+#print axioms Collatz.Cut.uniform_excess
+#print axioms Collatz.Cut.forced_excess
+#print axioms Collatz.Cut.forced_three_fifths
+#print axioms Collatz.Cut.moving_excess_iff
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

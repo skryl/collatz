@@ -18,6 +18,8 @@ check:
 	$(PYTHON) checks/verify_timed_pairs.py
 	$(PYTHON) checks/verify_single_clock.py
 	$(PYTHON) checks/verify_cuts.py
+	$(PYTHON) checks/verify_clock_grid.py
+	$(PYTHON) checks/verify_moving_cuts.py
 	CXX="$(CXX)" $(PYTHON) checks/verify_harmonic.py
 	$(PYTHON) checks/verify_quadratic.py
 	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \

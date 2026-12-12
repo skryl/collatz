@@ -13,7 +13,7 @@ namespace Collatz.Phase
 
 open Function
 
-private theorem odd_upper (B t n : ℕ) (ha : ∀ i < t, B ≤ shortcut^[i] n) :
+theorem odd_upper (B t n : ℕ) (ha : ∀ i < t, B ≤ shortcut^[i] n) :
     2^t * B^(oddInputs t n) * shortcut^[t] n ≤ (3*B+1)^(oddInputs t n) * n := by
   induction t generalizing n with
   | zero => simp [oddInputs]
