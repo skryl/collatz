@@ -64,6 +64,10 @@ check:
 check-passage:
 	$(PYTHON) checks/verify_binary_barrier.py
 	$(PYTHON) checks/verify_ternary_fourth.py
+	$(PYTHON) checks/verify_barrier_shifts.py
+	$(PYTHON) checks/verify_modulation.py
+	$(PYTHON) checks/verify_barrier_rates.py
+	$(PYTHON) checks/verify_compression.py
 
 .PHONY: check-profile
 check-profile:

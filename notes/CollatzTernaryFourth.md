@@ -8,6 +8,8 @@ $$
 $$
 All inverse powers of two are modular.
 
+The [gap correlation argument](CollatzModulation.md) improves the loss at $\theta=9/14$ to $.00198$ at the same depth.
+
 **Theorem.** For each fixed $\theta$ in the table in §1 use the indicated value of $\gamma$. For any four coefficients $h_i$
 prime to three, independent copies of $Y_n$, and any target $r$,
 $$

@@ -1,0 +1,23 @@
+intercept and final binary comparison passed
+target .965385 stages 0 binary True time 0.9999844000745329 < 1
+target .945193 stages 1 binary True time 1.99996282650698 < 2
+target .936277 stages 2 binary True time 2.9999705236218674 < 3
+target .933125 stages 3 binary False time 3.9997296522236176 < 4
+target .932 stages 3 binary True time 4.654241844314216 < 4.655
+target .931661 stages 3 binary True time 4.9990296141075605 < 5
+target .930918 stages 4 binary True time 5.999337013091179 < 6
+target .93061 stages 5 binary False time 6.997111429460575 < 7
+target .9305 stages 5 binary True time 7.971811885709476 < 7.972
+target .930434 stages 6 binary True time 8.98559446417858 < 9
+target .930405 stages 7 binary True time 9.94585452441938 < 10
+target .9304 stages 7 binary True time 10.462421774803982 < 10.463
+target .930395 stages 8 binary False time 10.979257025859111 < 11
+target .93039 stages 8 binary True time 11.805978432622696 < 11.806
+target .930387 stages 9 binary True time 12.803775621202679 < 13
+target .930386 stages 10 binary False time 13.841460827160185 < 13.842
+target .9303855 stages 10 binary True time 14.686063708352622 < 15
+target .9303852 stages 11 binary True time 15.746325640930753 < 16
+target .93038508 stages 12 binary False time 16.996597277589274 < 17
+target .93038505 stages 12 binary True time 17.833759375641126 < 17.834
+suffix entropy exponent at most 0.9304754402117477
+refined candidate barrier exponent 0.9304863542167857 < 0.930487

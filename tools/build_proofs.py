@@ -45,6 +45,7 @@ PAPERS = [
     ("ResidualRange", "A longer range of ternary cuts by reading the last inverse gaps"),
     ("ResidualSurvival", "Explicit bounds for surviving Collatz residuals"),
     ("ResidualLimit", "The limit when residuals are counted through a binary depth"),
+    ("ResidualCoding", "Coding the equal-count meeting relation"),
     ("RationalCuts", "Rational cuts and sign-changing orbits"),
     ("TerminalBranches", "Terminal branches and the mass of each component"),
     ("NaturalDensity", "Natural density and the subcritical window law"),
@@ -60,9 +61,12 @@ PAPERS = [
     ("AdaptiveDescent", "Improving the verified descent exponent to 0.050044"),
     ("UniformPassage", "Uniform descent and the first landing distribution"),
     ("FiniteDescent", "Counting late first passages in Lean"),
-    ("Deadline", "Descent with exponent 0.06917 and the distribution of first landings"),
+    ("Deadline", "Descent with exponent 0.06961 and the distribution of first landings"),
     ("StrongBarrier", "Counting exceptional paths in translated intervals"),
     ("TernaryFourth", "A certified fourth moment for ternary residues"),
+    ("BarrierShifts", "Sharper counting by summing over shifts"),
+    ("Modulation", "Improving the ternary estimate using gap sums"),
+    ("Compression", "Fewer possible images, even with the count retained"),
     ("Overview", "The critical window formula and what it leaves open"),
     ("DensityClocks", "A direct proof of density and Gaussian first-hit clocks"),
     ("SyracuseDigits", "Finite entropy and the ternary transfer"),
@@ -165,7 +169,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

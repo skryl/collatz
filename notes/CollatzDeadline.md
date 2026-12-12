@@ -3,7 +3,7 @@
 Write $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. Put
 $$
  \alpha=\log_2 3,\qquad d=1-\alpha/2,\qquad
- \kappa=1-H_2(1/\alpha),\qquad \beta=.06917 ,
+ \kappa=1-H_2(1/\alpha),\qquad \beta=.06961 ,
 $$
 where $H_2$ is binary entropy. Unmarked logarithms are natural.
 Write $H_B(n)=\inf\{k\ge0:T^k(n)\le B\}$ with the value infinity
@@ -55,11 +55,13 @@ satisfy the following, where $N_i(v)$ counts odd inputs through $i$ steps.
 $$
                  \alpha N_i(v)-i\ge-\eta q-1\quad(0\le i\le2q).
 $$
-Indeed the [barrier count](CollatzStrongBarrier.md), applies
+Indeed the [gap estimate](CollatzModulation.md), built on the
+[shift argument](CollatzBarrierShifts.md) and the
+[barrier count](CollatzStrongBarrier.md), applies
 with $G=\eta q+1$, $\eta=10^{-7}$, and
 $P=3\lfloor(q-G-20)/7\rfloor$. Its exponent is at most
-$(1-\kappa-.01913)q+.423G$, with $\kappa>.050044$.
-Thus one may take $\gamma=.069172$ even after the polynomial factor. Constants below may depend on this input.
+$.930385q+.429019G$.
+Thus one may take $\gamma=.069614$ even after the polynomial factor. Constants below may depend on this input.
 
 ## 1. Initial transport on translated samples
 
