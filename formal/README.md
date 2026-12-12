@@ -26,11 +26,27 @@ This condition is open. The proof covers both directions, including all the depe
 | Survival of a pair | [Valuation](Collatz/Valuation.lean), [holding times](Collatz/PairHolding.lean), [moments](Collatz/PairMoments.lean) and [visits](Collatz/PairVisits.lean) yield the [uniform tail](Collatz/PairTail.lean). [PairSmall](Collatz/PairSmall.lean) gives logarithmic dependence on the offset at equal initial counts. |
 | Prefix transfer | [UniformTransfer](Collatz/UniformTransfer.lean) compares each progression to nearby translates. The [application](Collatz/Coverage.lean) proves `uniformPrefixTransfer` without assumptions. |
 | Pair merger at critical scale | [Exit estimates](Collatz/PairExit.lean), [descent](Collatz/PairDescent.lean) and a [finite schedule](Collatz/PairSchedule.lean) give [positive probability](Collatz/PairPositive.lean) for each fixed multiple of the square root of the time. |
-| Whole block | [Initial compression](Collatz/BlockCompression.lean), [cardinality](Collatz/BlockPairs.lean), [count range](Collatz/BlockSpread.lean), [moments](Collatz/BlockWeight.lean) and [successive stages](Collatz/BlockStages.lean) bound the surviving family. The [block tail](Collatz/BlockTail.lean) is an independent consequence. |
+| Whole block | [Initial compression](Collatz/BlockCompression.lean), [cardinality](Collatz/BlockPairs.lean), [count range](Collatz/BlockSpread.lean), [moments](Collatz/BlockWeight.lean) and [successive stages](Collatz/BlockStages.lean) bound the surviving family. The [upper](Collatz/BlockTail.lean) and [lower](Collatz/BlockTailLower.lean) bounds give the order of the probability that the block has yet to merge. |
 | Critical merger abundance | [Size reduction](Collatz/BlockDrop.lean) and [positive probability for a family](Collatz/BlockPositive.lean) combine with the [prefix schedule](Collatz/CriticalSchedule.lean) and [positive-anchor identity](Collatz/BlockLifting.lean) in [CriticalMerger](Collatz/CriticalMerger.lean). |
 | Final implication | [Coverage](Collatz/Coverage.lean) proves `counterexample_forces_critical_misses`, `conjecture_of_critical_windows` and the equivalence. A version using certified finite gap sums is `conjecture_of_critical_gaps`. |
 
 [Reduction](Collatz/Reduction.lean) defines all three estimates used in the general argument. The critical-width application discharges `UniformPrefixTransfer` and `MergerAbundance` and leaves only `SparseWindows (criticalWidth A)`. Varying the width outside this application requires checking the corresponding merger hypothesis again.
+
+## Probability bounds in Lean
+
+Write $P_{N,D}$ for the proportion of positive binary representatives $1,\ldots,2^N$ whose $D$ paths have merged by shortcut time $N$ with equal odd counts. For all $N,D\ge1$, put $k=\lfloor\log_2 D\rfloor$. Lean proves, with one absolute constant $C$,
+
+$$
+ \tfrac14\min(1,k/\sqrt N)\ \le\ 1-P_{N,D}\ \le\ C(1+k)/\sqrt N .
+$$
+
+It also proves $P_{N,D}=0$ for $k\ge N$, and otherwise
+
+$$
+ P_{N,D}\le \exp\!\left(-\frac{k^2}{2(N-k)}\right).
+$$
+
+See [BlockTailLower](Collatz/BlockTailLower.lean) for the comparison with a pair whose initial counts differ by $k$, following Weaver. Each estimate concerns synchronized paths. The event does not specify which integer they reach.
 
 ## Reproduce
 

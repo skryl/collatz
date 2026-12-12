@@ -46,6 +46,8 @@ example {A : ℝ} (hA : 0 < A) :
 #print axioms Collatz.Pair.tailBound
 #print axioms Collatz.uniformPrefixTransfer
 #print axioms Collatz.balancedMerger_tail
+#print axioms Collatz.balancedMerger_tail_lower
+#print axioms Collatz.balancedMerger_exp
 #print axioms Collatz.critical_merger_abundance
 #print axioms Collatz.counterexample_forces_critical_misses
 #print axioms Collatz.conjecture_of_critical_windows
