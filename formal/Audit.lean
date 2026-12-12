@@ -676,6 +676,38 @@ example :
 #print axioms Collatz.Carry.long_octaves
 #print axioms Collatz.Carry.long_starts
 
+open Filter Topology in
+example {h : ℝ} (hd : Collatz.Mean.HasDensity Collatz.Reaches h)
+    (m : ℕ → ℕ)
+    (hm : Tendsto (fun N : ℕ => (m N:ℝ) / Real.sqrt (↑(N.log2+1):ℝ)) atTop atTop)
+    (ε : ℝ) (he : 0 < ε) :
+    ∀ᶠ N : ℕ in atTop, ∀ t ≥ m N, Collatz.Bias.average Collatz.Bias.pairs N t ∈
+      Set.Icc ((1-h)/4-ε) (1-h+ε) :=
+  Collatz.Bias.pairs_observable.interval hd hm ε he
+
+example :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    let k := fun N : ℕ => N.log2+1
+    let s := fun N => Nat.findGreatest (fun j => 4^j ≤ 4^(k N)*3^j) (5*k N)
+    let l := fun N => ((k N).sqrt+1) * ((k N).log2+1)
+    (∀ d K : ℕ, ∃ N ≥ K, d * (∑ n ∈ Finset.Icc 1 N,
+      ((Finset.range (l N)).filter fun i => T^[s N + i] n % 4 = 3).card) < l N * N) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m%2 = 0 then m/2 else 3*m+1)^[k] n = 1) := by
+  have ht := Collatz.Bias.scan_iff
+  simp only [Collatz.Bias.scan_exact] at ht
+  exact ht
+
+#print axioms Collatz.Bias.block_law
+#print axioms Collatz.Bias.block_observable
+#print axioms Collatz.Bias.pairs_observable
+#print axioms Collatz.Bias.Observable.separate
+#print axioms Collatz.Bias.Observable.interval
+#print axioms Collatz.Bias.Observable.sparse_iff
+#print axioms Collatz.Bias.Observable.zero_iff
+#print axioms Collatz.Bias.scanStart_eq
+#print axioms Collatz.Bias.scan_iff
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

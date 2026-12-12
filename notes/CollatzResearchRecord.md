@@ -183,3 +183,7 @@ For $2^k$ consecutive starts, [Lean bounds](CollatzImages.md) the number of dist
 ## Simultaneous lower bounds for long first visits
 
 [Lean proves](../formal/Collatz/CarryClocks.lean) that for all sufficiently large $X$ there are terminating odd starts in $(X/2,X]$ with both first-visit times exceeding $41.677647\log X$ shortcut and $67.063075\log X$ ordinary steps. The [construction](CollatzLongClocks.md) works with common exact times for $2^d$ starts per unit class modulo $3^g$ if $d=o(\log X)$ and $3^g=o(\log X)$. It also allows polynomially many with a tradeoff in the two constants. The [typical-root result](CollatzFiniteSlope.md) gives almost sure convergence to $\kappa$ under bounded unit marginals. Neither result bounds the time required for every start.
+
+## Short parity observations
+
+Let $s=\lfloor ck\rfloor$ and $m/\sqrt k\to\infty$. In the block starting at time $s$ the average excess of odd over even inputs and the average frequency of visits to 3 modulo 4 both lie between $(1-h)/4-o(1)$ and $1-h+o(1)$ uniformly over all lengths at least $m$. The [integer scan](CollatzParityTest.md#5-observing-only-a-short-block) has length of order $\sqrt k\log k$. Its starting position remains linear in $k$.

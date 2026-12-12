@@ -138,6 +138,8 @@ The [formal proof guide](../notes/CollatzGaussianClocks.md) gives the constants 
 
 [BiasCertificate](Collatz/BiasCertificate.lean) supplies the $9k$ test, its one-sided guarantee and the limiting proportion of rejections. [BiasWords](Collatz/BiasWords.lean) removes forward iteration from the count and proves that an upper bound along a subsequence is equivalent to the ordinary conjecture. The upper bound is open. See the [proof](../notes/CollatzParityTest.md) and [numerical checks](../checks/results/bias.txt).
 
+[BiasBlock](Collatz/BiasBlock.lean) and [BiasDoubles](Collatz/BiasDoubles.lean) reduce the observation to a block near the typical shortcut visit. [BiasAverage](Collatz/BiasAverage.lean) proves the density bounds and simultaneous decisions for all lengths above a given scale. [BiasScan](Collatz/BiasScan.lean) gives the integer-only comparison using visits to 3 modulo 4. See [§5](../notes/CollatzParityTest.md#5-observing-only-a-short-block).
+
 ## Sharp deadlines across windows
 
 The [window theorem](../notes/CollatzWindowClocks.md) uses the following steps.

@@ -19,7 +19,7 @@ import Collatz.BranchDefect
 import Collatz.Pattern
 import Collatz.DeadlineCheck
 import Collatz.ClockCoverage
-import Collatz.BiasWords
+import Collatz.BiasScan
 
 /-!
 # Collatz research

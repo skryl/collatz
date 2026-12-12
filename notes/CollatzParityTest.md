@@ -82,3 +82,44 @@ $$
 A binomial upper tail for *all* $2^{9k}$ words would be too large compared with $2^k$. The restriction (5) is essential.
 
 The [independent decoder](../checks/verify_bias.py) recovers the representative by modular inversion and compares with forward iteration for all 524,287 words of lengths 0 through 18. It also checks selected larger samples and the finite change at 5. See the [recorded counts](../checks/results/bias.txt).
+
+\newpage
+
+## 5. Observing only a short block
+
+Let $s=\lfloor ck\rfloor$. For a positive integer $t$ use either of two local statistics,
+$$
+ \begin{aligned}
+ B_t(n)&=2Q_t(T^s n)-t,\\
+ P_t(n)&=\#\{0\le j<t:T^{s+j} n\equiv3\bmod4\}.
+ \end{aligned}
+$$
+The first counts the excess of odd over even inputs. The second counts consecutive odd pairs by their starting positions. It is nonnegative and uses one residue test per observation. Both are computed at the same deterministic times for all starts in the sample.
+
+**Theorem.** Let $m=m(X)$ be an integer with $m/\sqrt k\to\infty$. For either $F=B$ or $F=P$, uniformly over all integers $t\ge m$,
+$$
+       \frac{1-h}{4}-o(1)\ \le\
+       \frac{1}{tX}\sum_{n=1}^X F_t(n)\
+       \le\ 1-h+o(1).                                          \tag{6}
+$$
+Moreover, for all but $o(X)$ starts the test $8F_t(n)>t$ gives the correct answer to whether $n$ fails, simultaneously for every $t\ge m$. The decision guarantee is asymptotic. The one-sided certificate in §1 remains useful for individual starts.
+
+**Proof.** Fix $w/\sqrt k\to\infty$ as before. Since $S_j$ changes by one in absolute increment, (3) at any fixed visited target gives $|S_s|\le 5w$ off a negligible set. Apply the reduction in §2. Now, for $t\ge2w$,
+$$
+ B_t=S_{s+t}-S_s,\qquad
+ |B_t|\le9w\ \text{on success},\qquad 4B_t>t-39w\ \text{on failure},
+$$
+outside one negligible set. Here §3 applies because $s+t\ge ck+w$. See [the block estimate](../formal/Collatz/BiasBlock.lean).
+
+A run of $r$ ones in a binary word gives $r-1$ internal pairs. The number of runs is at most the number of zeros plus one. Consequently $P_t\ge B_t-1$. On a successful path there are no such pairs after hitting 1. By (3) at 1 this gives $P_t\le2w$ off a negligible set. [Lean verifies](../formal/Collatz/BiasDoubles.lean) these counts including the possible pair crossing the last position.
+
+For both statistics $|F_t|\le t$ everywhere. Outside the exceptional set, $|F_t|\le11w$ on success and $4F_t\ge t-44w$ on failure. Taking $w=m/100$ proves the decision claim. For (6) take $w=\eta m$ with small fixed $\eta>0$, average using the exceptional proportion and then let $\eta$ decrease to zero. [The checked proof](../formal/Collatz/BiasAverage.lean) gives the uniform bounds for every prescribed error.
+
+### 5.1. A scan using integers only
+
+Set $t=(\lfloor\sqrt k\rfloor+1)(1+\lfloor\log_2 k\rfloor)$, so $t=o(k)$. Choose the greatest integer $s\le5k$ with $4^s\le4^k3^s$. Taking logarithms gives $s=\lfloor ck\rfloor$. [Lean proves](../formal/Collatz/BiasScan.lean)
+$$
+ \text{Collatz}\quad\Longleftrightarrow\quad
+ \forall d,K\in\mathbb N\ \exists X\ge K:\ d\sum_{n=1}^X P_t(n)<tX.
+$$
+Only the observed block is short. Computing its first state by direct iteration still takes $s$ steps. The [checker](../checks/verify_short_bias.py) compares the integer rule with 70-digit logarithms at 256 bit lengths. It checks the count against packed parity words and records three lengths for each [example](../checks/results/short_bias.txt).
