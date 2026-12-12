@@ -35,7 +35,7 @@ $$
         554\,\#\{1\le j\le N:r_j\le w_j+6\}>N.                     \tag{3}
 $$
 
-Both theorems and the following implication for failed intervals have [Lean proofs](../formal/Audit.lean). A separate [paper argument](CollatzInverseQuantiles.md) treats the number of preimages, error quantiles and a bound outside an exceptional set of arbitrarily small density.
+Both theorems and the following implication for failed intervals have [Lean proofs](../formal/Audit.lean). A separate [paper argument](CollatzInverseQuantiles.md) treats the number of preimages, error quantiles and a bound outside an exceptional set of arbitrarily small density. The [four-bit](CollatzCompatibleGaps.md) and [three-bit](CollatzThreeBits.md) theorems sharpen (3) using additional constraints at adjacent depths.
 
 ## 1. An exact finite test
 

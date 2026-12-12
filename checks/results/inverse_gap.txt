@@ -1,0 +1,6 @@
+depth 1 cost 4
+depth 2 cost 7
+depth 3 cost 10
+depth 4 cost 12
+depth 5 cost 14
+growth tests passed, final value 20397238872739723526417794757

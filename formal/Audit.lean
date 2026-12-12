@@ -1570,6 +1570,55 @@ example (A : ℕ) : (∀ d N : ℕ, ∃ L ≥ N,
 #print axioms Collatz.PowerList.list_iff
 #print axioms Collatz.PowerList.integer_iff
 
+open Collatz Collatz.Carry Collatz.Carry.Forced in
+example (N : ℕ) (hN : 0 < N) :
+    N < 59 * count (fun j => bitsNeeded j ≤ worst j + 4) N ∧
+    N < 2373 * count (fun j => bitsNeeded j ≤ worst j + 3) N :=
+  ⟨four_bits_count hN,three_bits hN⟩
+
+open Collatz Collatz.Carry Collatz.Carry.Forced in
+example (N : ℕ) (hN : 0 < N) :
+    N < 2373 * count (fun j => ∀ t : ℕ, worst j + 3 ≤ t →
+      ∀ y : ℕ, y%3 ≠ 0 → ∃ x : ℕ, x%3 ≠ 0 ∧ shortcut^[t] x = y ∧
+        oddInputs t x = j ∧ Barrier.offset t x < 2^(worst j+3)) N :=
+  three_uniform hN
+
+#print axioms Collatz.Carry.Forced.short_tail
+#print axioms Collatz.Carry.Forced.controlled_twice
+#print axioms Collatz.Carry.Forced.bits_of_envelope
+#print axioms Collatz.Carry.Forced.four_of_small
+#print axioms Collatz.Carry.Forced.cost_strict
+#print axioms Collatz.Carry.Forced.cost_one
+#print axioms Collatz.Carry.Forced.cost_lower
+#print axioms Collatz.Carry.Forced.save_one
+#print axioms Collatz.Carry.Forced.save_two
+#print axioms Collatz.Carry.Forced.save_three
+#print axioms Collatz.Carry.Forced.paired_two
+#print axioms Collatz.Carry.Forced.paired_one
+#print axioms Collatz.Carry.Forced.cost_three
+#print axioms Collatz.Carry.Forced.path_sound
+#print axioms Collatz.Carry.Forced.cost_five
+#print axioms Collatz.Carry.Forced.cost_rate
+#print axioms Collatz.Carry.Forced.dyadic_step
+#print axioms Collatz.Carry.Forced.dyadic_mono
+#print axioms Collatz.Carry.Forced.dyadic_scale
+#print axioms Collatz.Carry.Forced.dyadic_iter
+#print axioms Collatz.Carry.Forced.dyadic_count
+#print axioms Collatz.Carry.Forced.four_price
+#print axioms Collatz.Carry.Forced.four_bits
+#print axioms Collatz.Carry.Forced.four_bits_count
+#print axioms Collatz.Carry.Forced.compatible_gap
+#print axioms Collatz.Carry.Forced.adjacent_slack
+#print axioms Collatz.Carry.Forced.controlled_pair
+#print axioms Collatz.Carry.Forced.three_of_small
+#print axioms Collatz.Carry.Forced.Three.checked_prefix
+#print axioms Collatz.Carry.Forced.Three.restart
+#print axioms Collatz.Carry.Forced.Three.step_bad
+#print axioms Collatz.Carry.Forced.Three.step_good
+#print axioms Collatz.Carry.Forced.Three.upper
+#print axioms Collatz.Carry.Forced.three_bits
+#print axioms Collatz.Carry.Forced.three_uniform
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

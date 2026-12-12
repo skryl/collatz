@@ -52,6 +52,11 @@ check:
 	@set -eu; report=$$(mktemp); trap 'rm -f "$$report"' EXIT; \
 	  $(PYTHON) checks/verify_power_list.py > "$$report"; \
 	  diff -u checks/results/power_list.txt "$$report"; cat "$$report"
+	@set -eu; report=$$(mktemp); trap 'rm -f "$$report"' EXIT; \
+	  for name in inverse_gap three_bits; do \
+	    $(PYTHON) checks/verify_$$name.py > "$$report"; \
+	    diff -u checks/results/$$name.txt "$$report"; cat "$$report"; \
+	  done
 	$(PYTHON) checks/verify_finite_slope.py
 	$(PYTHON) checks/verify_carry_return.py
 	$(PYTHON) checks/verify_long_clocks.py

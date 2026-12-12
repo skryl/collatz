@@ -53,6 +53,7 @@ import Collatz.FactorTightOrders
 import Collatz.ForcedDelete
 import Collatz.ForcedInterior
 import Collatz.ForcedSix
+import Collatz.ForcedThree
 import Collatz.PowerFinite
 import Collatz.AdditiveCompare
 import Collatz.AdditivePairBasis
