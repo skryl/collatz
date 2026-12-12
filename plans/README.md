@@ -13,6 +13,7 @@ Each plan has its own numbered Markdown file. The index records progress and lin
 | [007 · Natural density and local coverage](007-natural-density-and-local-coverage.md) | 2026-12-12 | Prove natural means and the subcritical window law in Lean | Proved in Lean, including uniformity over invariant labels and first-landing tests. | [Proof](../notes/CollatzNaturalDensity.md) · [Checks](../checks/results/means.txt) |
 | [008 · Critical windows and basin mass](008-critical-profile-and-basin-mass.md) | 2026-12-12 | Review the critical profile and formalize the terminal branch decomposition | Terminal branches, components and perturbation verified in Lean. Paper profile and rate derived in terms of the open density. | [Window law](../notes/CollatzOverview.md) · [Proof](../notes/CollatzTerminalBranches.md) · [Checks](../checks/results/branches.txt) |
 | [009 · Short windows and hitting times](009-short-windows-and-hitting-times.md) | 2026-12-12 | Find the first correction to subcritical coverage and prove finite deadlines in Lean | Short-window gain and local fractions derived on paper. Pairing rule verified in Lean. Finite deadlines in progress. | [Gain](../notes/CollatzShortWindows.md) · [Moments](../notes/CollatzShortMoments.md) · [Pattern table](../notes/CollatzPatterns.md) |
+| [010 · Sharp clocks in Lean](010-lean-clocks-and-critical-deadlines.md) | 2026-12-12 | Improve the ordinary deadline and formalize the Gaussian first-hit limit | In progress | [Clock baseline](../notes/CollatzDensityClocks.md) |
 
 ## Progress on plan 001
 
