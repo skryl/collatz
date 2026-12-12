@@ -65,6 +65,9 @@ check:
 	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \
 	  $(CXX) -std=c++17 -O2 checks/verify_short.cpp -o "$$binary"; \
 	  "$$binary"
+	@set -eu; binary=$$(mktemp); report=$$(mktemp); trap 'rm -f "$$binary" "$$report"' EXIT; \
+	  $(CXX) -std=c++17 -O3 -pedantic -Wall -Wextra -Werror checks/verify_biased_motion.cpp -o "$$binary"; \
+	  "$$binary" > "$$report"; diff -u checks/results/biased_motion.txt "$$report"; cat "$$report"
 	$(PYTHON) checks/verify_four_levels.py
 	$(PYTHON) checks/verify_fusion_bounds.py
 	$(PYTHON) checks/verify_fast_count.py
