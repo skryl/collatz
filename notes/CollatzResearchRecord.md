@@ -2,7 +2,7 @@
 
 *Research update, 12 December 2026*
 
-**The conjecture remains open.** Lean verifies three routes to universal convergence through window coverage, the sum of terminal branch densities and finite inverse tests. A paper argument identifies the limiting chance that a window contains no start reaching 1, in terms of the still unknown convergence density $h$.
+**The conjecture remains open.** Lean verifies four routes to universal convergence through window coverage, terminal branch densities, parity counts and finite inverse tests. A paper argument identifies the limiting chance that a window contains no start reaching 1, in terms of the still unknown convergence density $h$.
 
 ## How wide must a window be?
 
@@ -29,11 +29,13 @@ The [rotation argument](CollatzRotationProfile.md) identifies the limiting searc
 
 If there is a counterexample, [the rate estimate](CollatzSupercritical.md) gives $-\log M_X(D)\sim c A_X$ for a finite $c>0$ whenever $A_X\to\infty$ and $A_X=o(\log\log x)$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. [Lean also gives a power-width test](CollatzQuadratic.md). For any sufficiently small fixed $p>0$, it suffices to prove $M_X(\lfloor X^p\rfloor)\le X^{-p/100}$ for arbitrarily large $X$. Both upper bounds remain open.
 
-## Three ways to test the open step
+## Four ways to test the open step
 
 A [formal reduction](CollatzFormalReduction.md) starts with the fact that every counterexample forces a positive limiting proportion of failures. At any fixed critical width, a positive fraction of binary prefixes cause all paths in a window to merge with the same count of odd inputs. Failure then spreads from an anchor to its entire window. At $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, it suffices to allow $3L$ odd inputs. [Lean also determines](CollatzWindowClocks.md) the necessary time allowance at this scale.
 
 For $j\ge2$ let $h_j$ be the visiting density of $(4^j-1)/3$. The [terminal branch theorem](CollatzTerminalBranches.md) gives $h=\sum_{j\ge2}h_j$. Showing that finite partial sums approach one would suffice. At most $2^R$ selected branches carry all but $K_r r^R$ of $h$ for each $r>0.9659067$. Their indices depend on the orbits of low starting values.
+
+A [parity test](CollatzParityTest.md) uses $k=1+\lfloor\log_2 X\rfloor$. The fraction of starts through $X$ with more than $5k$ odd inputs in $9k$ shortcut steps tends to $1-h$. All other starts reach 1 within $9k+70$ steps. A congruence selects the same words without forward iteration.
 
 A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible odd maximum $M$. Two upper bounds on these ratios, with a verified finite base, are equivalent to Collatz. On $[2^k,2^{k+1})$, both the target count and depth in the [compressed test](../formal/Collatz/TraceCompressed.lean) are [bounded in Lean](CollatzImages.md) by $192\cdot2^{Hk}$ for $H=H_2(\log_3 2)$. Both comparisons remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
 
@@ -173,3 +175,7 @@ The [finite proof](CollatzFiniteSlope.md) obtains the worst-root slope with fini
 ## Images on translated intervals
 
 For $2^k$ consecutive starts, [Lean bounds](CollatzImages.md) the number of distinct pairs of endpoint and total odd count by $64\cdot2^{Hk}$, $H=H_2(\log_3 2)$. It suffices to take $bk$ steps with $8\cdot 2^b\ge k+8$. This controls all periodic points together, simple trajectory segments, finite searches with intersecting paths and both sizes in the compressed inverse criterion. [Finite calculations](../checks/results/images.txt) agree with the interval placement and label counts. The time is shorter than the quadratic allowance in plan 014. Stronger exponents using additional arithmetic remain paper results.
+
+## A finite parity criterion
+
+[Uniform separation](CollatzParityTest.md) proves a simultaneous test at every shortcut horizon $t$ beyond $ck$, where $c=(1-\tfrac12\log_2 3)^{-1}$ and $k$ is the bit length of the sample endpoint. For $w/\sqrt k\to\infty$, outside one set of density zero, $2Q_t-t>q$ detects failure whenever $4w\le q$ and $4q+18w\le t-ck$. The integer test $Q_{9k}>5k$ therefore has limiting frequency $1-h$. A weight restriction and a single binary congruence give the same finite count. The open upper bound concerns a short selection of residues, so a binomial tail on the full binary period is insufficient.

@@ -1,0 +1,16 @@
+complete parity words checked 524287
+k starts rejected no_hit_by_9k rejected_after_hit
+1 1 0 0 0
+2 3 0 0 0
+3 7 0 0 0
+4 15 0 0 0
+5 31 2 2 0
+6 63 8 8 0
+8 255 39 17 22
+9 511 48 13 35
+10 1023 44 22 22
+12 4095 118 79 39
+14 16383 342 158 184
+16 65535 1207 784 423
+18 262143 4905 3071 1834
+modified 5,10 cycle agrees with the 1,2 parity prefix for 1000 steps

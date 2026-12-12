@@ -567,6 +567,66 @@ example {x : ℝ} (hx : 1 < x)
 
 #print axioms Collatz.Carry.root_bounds
 
+example (k n : ℕ) (hn : 0 < n) (hu : n < 2^k)
+    (hq : Collatz.oddInputs (9*k) n ≤ 5*k) :
+    ∃ i ≤ 9*k+70, (fun m : ℕ => if m%2=0 then m/2 else (3*m+1)/2)^[i] n = 1 :=
+  Collatz.Bias.short_certificate k n hn hu hq
+
+open Filter Topology in
+example {w : ℕ → ℝ}
+    (hw : Tendsto (fun X => w X / Real.sqrt (↑(X.log2 + 1):ℝ)) atTop atTop) :
+    let c := 1 / (1 - (Real.log 3 / Real.log 2) / 2)
+    Tendsto (fun X : ℕ => (Collatz.count (fun n => ∃ (t : ℕ) (q : ℝ),
+      4*w X ≤ q ∧ 4*q + 18*w X ≤ (t:ℝ) - c * (↑(X.log2+1):ℝ) ∧
+      ¬ (q < 2*(Collatz.oddInputs t n:ℝ)-t ↔
+        ¬ ∃ i : ℕ, (fun m : ℕ => if m%2 = 0 then m/2 else 3*m+1)^[i] n = 1)) X : ℝ) / X)
+      atTop (𝓝 0) := by
+  have h := Collatz.Bias.uniform_separation hw
+  unfold Collatz.Bias.Rare Collatz.Clock.rate at h
+  rw [zero_div,add_zero] at h
+  exact h
+
+open Filter Topology in
+example {h : ℝ} (hd : Collatz.Mean.HasDensity Collatz.Reaches h) :
+    Tendsto (fun X : ℕ => (Collatz.count
+      (fun n => 5*(X.log2+1) < Collatz.oddInputs (9*(X.log2+1)) n) X : ℝ)/X)
+      atTop (𝓝 (1-h)) :=
+  Collatz.Bias.nine_limit hd
+
+open scoped Classical in
+example :
+    (∀ d K : ℕ, ∃ k ≥ K,
+      d * ((Finset.range (2^(9*k))).filter fun w =>
+        5*k < Collatz.Digit.ones (9*k) w ∧
+          ∃ y, 1 ≤ y ∧ y ≤ 2^k-1 ∧
+            2^(9*k) ∣ 3^(Collatz.Digit.ones (9*k) w) * y +
+              Collatz.Digit.num (9*k) w).card < 2^k-1) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m%2 = 0 then m/2 else 3*m+1)^[k] n = 1) :=
+by
+  have he (k : ℕ) : Collatz.Bias.heavy k =
+      ((Finset.range (2^(9*k))).filter fun w =>
+        5*k < Collatz.Digit.ones (9*k) w ∧
+          ∃ y, 1 ≤ y ∧ y ≤ 2^k-1 ∧
+            2^(9*k) ∣ 3^(Collatz.Digit.ones (9*k) w) * y +
+              Collatz.Digit.num (9*k) w).card := by
+    unfold Collatz.Bias.heavy Collatz.Bias.wordCount Collatz.Bias.Selected
+    congr 2
+  simp only [← he]
+  exact Collatz.Bias.heavy_iff
+
+#print axioms Collatz.Bias.Rare.of_targets
+#print axioms Collatz.Bias.uniform_separation
+#print axioms Collatz.Bias.late
+#print axioms Collatz.Bias.visit_of_accept
+#print axioms Collatz.Bias.short_certificate
+#print axioms Collatz.Bias.certificate_limit
+#print axioms Collatz.Bias.nine_limit
+#print axioms Collatz.Bias.nine_iff
+#print axioms Collatz.Bias.wordCount_eq
+#print axioms Collatz.Bias.heavy_limit
+#print axioms Collatz.Bias.heavy_iff
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

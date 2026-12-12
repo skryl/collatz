@@ -124,6 +124,12 @@ The [formal proof guide](../notes/CollatzGaussianClocks.md) gives the constants 
 * [Lévy convergence](Collatz/ClockDistribution.lean) and the [endpoint correction](Collatz/ClockScale.lean) yield a [law for moving integer cutoffs](Collatz/ClockLaw.lean). The [visit identities](Collatz/ClockVisits.lean) give the [three first-visit laws](Collatz/ClockApplication.lean), including ordinary targets skipped by shortcut steps.
 * The [ordinary test](Collatz/ClockDeadline.lean) works with 7.23 steps per bit, rounded down. The [dyadic gap criterion](Collatz/ClockGaps.lean) works both with the initial budget of $3L$ and with $\lfloor2.41(L+1)\rfloor$ odd inputs. The estimate on those gaps remains open.
 
+## Reading failure density from parity counts
+
+[BiasPower](Collatz/BiasPower.lean) verifies the small cases by kernel computation and proves the growth inequality for all remaining inputs. [BiasRates](Collatz/BiasRates.lean) and [BiasTargets](Collatz/BiasTargets.lean) turn the fixed-target clock laws into a statement for arbitrary varying events. [BiasLimit](Collatz/BiasLimit.lean) proves that one exceptional set works simultaneously for every later observation time and every threshold in the stated band.
+
+[BiasCertificate](Collatz/BiasCertificate.lean) supplies the $9k$ test, its one-sided guarantee and the limiting proportion of rejections. [BiasWords](Collatz/BiasWords.lean) removes forward iteration from the count and proves that an upper bound along a subsequence is equivalent to the ordinary conjecture. The upper bound is open. See the [proof](../notes/CollatzParityTest.md) and [numerical checks](../checks/results/bias.txt).
+
 ## Sharp deadlines across windows
 
 The [window theorem](../notes/CollatzWindowClocks.md) uses the following steps.
