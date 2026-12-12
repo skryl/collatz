@@ -2,7 +2,7 @@
 
 *Research update, 12 December 2026*
 
-**The conjecture remains open.** Lean verifies equivalent tests using window coverage, branch densities, parity, inverse paths, meetings, ternary cuts and sums. A paper argument identifies the limiting chance that a window contains no start reaching 1, in terms of the still unknown convergence density $h$.
+**The conjecture remains open.** A paper proof expresses the limiting chance that a window contains no start reaching 1 in terms of the unknown convergence density $h$.
 
 ## How wide must a window be?
 
@@ -21,15 +21,17 @@ The first line is verified in Lean. The other two have paper proofs. The last li
 
 ## What happens at the critical width?
 
-Put $\alpha=\log_2 3$ and $d=1-\alpha/2$. The [early count argument](CollatzEarlyRange.md) determines how the possible counts of odd inputs spread out. Lean shows the [worst inverse cost](CollatzFiniteSlope.md) per odd step tends to $\kappa=1.64179412\ldots$, solving $\kappa\log\kappa-(\kappa-1)\log(\kappa-1)=\log3$. This converts $A$ into an interval of length $B=A/(\kappa-\alpha)\approx17.59584 A$. The same $\kappa$ gives [slow terminating starts](CollatzLongClocks.md). In every sufficiently large $(X/2,X]$ some odd start takes more than $67.063075\ln X$ ordinary steps to reach 1.
+Write $\alpha=\log_2 3$, $d=1-\alpha/2$. The [early counts](CollatzEarlyRange.md) depend on the [limiting inverse cost](CollatzFiniteSlope.md) $\kappa=1.64179412\ldots$ per odd step. Lean verifies $\kappa\log\kappa-(\kappa-1)\log(\kappa-1)=\log3$. Put $B=A/(\kappa-\alpha)\approx17.59584 A$.
 
-The [rotation argument](CollatzRotationProfile.md) identifies the limiting search on that interval. Start particles on a fine grid, moving as independent Brownian motions of variance rate $1/(4d^3)$ until they meet. Particles that meet stay together. At time 1 mark each survivor independently with probability $h$. The probability of no marks tends to $\Psi_h(B)$ as the mesh tends to zero. The limit is positive for every finite $B$ if $h<1$.
+Start independent Brownian motions of variance rate $1/(4d^3)$ on a grid in $[0,B]$. They stay together after meeting. At time 1 mark each survivor independently with probability $h$. As the mesh tends to zero, the [chance of no marks](CollatzRotationProfile.md) tends to $\Psi_h(B)$, positive for finite $B$ if $h<1$.
+
+Can we search fewer starts? With $A_X\to A>0$ finite and $h<1$, the [best choice of $D^{\eta+o(1)}$ offsets](CollatzCriticalProbes.md) has a strictly larger limiting miss probability than the full window for $0\le\eta<1$. The offsets must be chosen before seeing the anchor. At [larger widths](CollatzModerateProbes.md) with $\sqrt{x}=o(\log D)$ and $\log D=o(x)$, the optimum for $M$ probes tends to zero exactly when $\log M\log D/\log X\to\infty$.
 
 ## What remains to be shown?
 
 Given a counterexample, [the rate estimate](CollatzAngularVariance.md) gives $-\log M_X(D)\sim c A_X$ with $0<c<\infty$ when $A_X\to\infty$ and $A_X\le(\log x)^\zeta$ for fixed $0<\zeta<1/14$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. [Lean also gives a power-width test](CollatzQuadratic.md). For any sufficiently small fixed $p>0$, it suffices to prove $M_X(\lfloor X^p\rfloor)\le X^{-p/100}$ for arbitrarily large $X$. Both upper bounds remain open.
 
-The [Lean audit](../formal/Audit.lean) checks the statements and dependencies of the formal results. The critical profile, supercritical rate, local variance and merger time estimates are paper arguments. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
+The [Lean audit](../formal/Audit.lean) checks formal statements and dependencies. The critical profile and rate remain paper results. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
 \newpage
 

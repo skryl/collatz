@@ -2,7 +2,7 @@
 
 *Research update, 12 December 2026*
 
-**The conjecture remains open.** Lean verifies equivalent tests using window coverage, branch densities, parity, inverse paths, meetings, ternary cuts and sums. A paper argument identifies the limiting chance that a window contains no start reaching 1, in terms of the still unknown convergence density $h$.
+**The conjecture remains open.** A paper proof expresses the limiting chance that a window contains no start reaching 1 in terms of the unknown convergence density $h$.
 
 ## How wide must a window be?
 
@@ -21,9 +21,11 @@ The first line is verified in Lean. The other two have paper proofs. The last li
 
 ## What happens at the critical width?
 
-Put $\alpha=\log_2 3$ and $d=1-\alpha/2$. The [early count argument](CollatzEarlyRange.md) determines how the possible counts of odd inputs spread out. Lean shows the [worst inverse cost](CollatzFiniteSlope.md) per odd step tends to $\kappa=1.64179412\ldots$, solving $\kappa\log\kappa-(\kappa-1)\log(\kappa-1)=\log3$. This converts $A$ into an interval of length $B=A/(\kappa-\alpha)\approx17.59584 A$. The same $\kappa$ gives [slow terminating starts](CollatzLongClocks.md). In every sufficiently large $(X/2,X]$ some odd start takes more than $67.063075\ln X$ ordinary steps to reach 1.
+Write $\alpha=\log_2 3$, $d=1-\alpha/2$. The [early counts](CollatzEarlyRange.md) depend on the [limiting inverse cost](CollatzFiniteSlope.md) $\kappa=1.64179412\ldots$ per odd step. Lean verifies $\kappa\log\kappa-(\kappa-1)\log(\kappa-1)=\log3$. Put $B=A/(\kappa-\alpha)\approx17.59584 A$.
 
-The [rotation argument](CollatzRotationProfile.md) identifies the limiting search on that interval. Start particles on a fine grid, moving as independent Brownian motions of variance rate $1/(4d^3)$ until they meet. Particles that meet stay together. At time 1 mark each survivor independently with probability $h$. The probability of no marks tends to $\Psi_h(B)$ as the mesh tends to zero. The limit is positive for every finite $B$ if $h<1$.
+Start independent Brownian motions of variance rate $1/(4d^3)$ on a grid in $[0,B]$. They stay together after meeting. At time 1 mark each survivor independently with probability $h$. As the mesh tends to zero, the [chance of no marks](CollatzRotationProfile.md) tends to $\Psi_h(B)$, positive for finite $B$ if $h<1$.
+
+Can we search fewer starts? With $A_X\to A>0$ finite and $h<1$, the [best choice of $D^{\eta+o(1)}$ offsets](CollatzCriticalProbes.md) has a strictly larger limiting miss probability than the full window for $0\le\eta<1$. The offsets must be chosen before seeing the anchor. At [larger widths](CollatzModerateProbes.md) with $\sqrt{x}=o(\log D)$ and $\log D=o(x)$, the optimum for $M$ probes tends to zero exactly when $\log M\log D/\log X\to\infty$.
 
 ## What remains to be shown?
 
@@ -61,7 +63,7 @@ By [Lean's Gaussian law](CollatzGaussianClocks.md), the limiting fraction reachi
 
 Set $x=1+\lfloor\log_2 X\rfloor$. For all $B,X\ge1$, [Lean](CollatzStoppedBlocks.md) proves that at most $KXB^{-0.05084}$ starts through $X$ miss $[1,B]$ by $\lfloor8768x/84\rfloor$ ordinary steps. On paper the [exponent](CollatzDeadline.md) reaches $0.08027$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$8.63768\log_2D$](CollatzStrideBound.md) and [$\lceil62\log D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
 
-The [Lean audit](../formal/Audit.lean) checks the statements and dependencies of the formal results. The critical profile, supercritical rate, local variance and merger time estimates are paper arguments. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
+The [Lean audit](../formal/Audit.lean) checks formal statements and dependencies. The critical profile and rate remain paper results. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
 ## Formal milestones
 
@@ -333,3 +335,17 @@ The [coding proof](CollatzResidualCoding.md) now uses a relative error at each o
 ## Two stopped blocks and shorter deadlines in Lean
 
 The [finite ternary proof](CollatzFiniteTrit.md) gives shifted fourth moments at rate $0.34342$ per odd input. Two independently [stopped blocks](CollatzStoppedBlocks.md) improve the ordinary descent exponent from $0.0503155$ to $0.05084$ and the time coefficient from $3968/19$ to $8768/84$. The previous exponent also holds at $5480/84$. Keeping both endpoint and odd count costs $O(1.930748^k)$ after $\lceil998k/121\rceil$ shortcut steps on every interval of length $2^k$. The inverse comparison conditions and critical coverage remain open.
+
+## How much of the window must we test?
+
+There are two different choices of what to observe. For an anchor uniform in $[1,X]$ the [optimal probe law](CollatzCriticalProbes.md) takes a fixed list of offsets, independent of the anchor. At critical width the reachable part of the Brownian starting interval is the entropy level set $E(u)\ge1-\eta$ if we pay for $D^{\eta+o(1)}$ starts. Uniform sampling without replacement attains the optimum in the limit. Separately, at *every* anchor there is a set of at least $D^{E(u)-\delta}$ starts with equal states and odd counts at a common time, for fixed $0<u<1/(\kappa-\alpha)$ and $\delta>0$. The set can depend on the anchor. Its common state may fail to reach 1.
+
+For $\sqrt x=o(\log D)$ and $\log D=o(x)$ the [probe law](CollatzModerateProbes.md) uses a quadratic cost. A [simultaneous estimate](CollatzWindowBand.md) compares the logarithms of the fractions of starts satisfying arbitrary events on the exact first visit records, after scaling by $\log_2 D/x$ and clipping at a fixed level. In this estimate the event, width and location can depend on the data. The proof still requires the lower width to exceed the critical scale by a factor tending to infinity on the logarithmic scale.
+
+## What can two observations distinguish?
+
+The [meeting law](CollatzSynchronous.md) gives the chance of matching, uniformly over time lags, as the separation ranges from subpower to linear. A [sampled endpoint](CollatzSampledAtom.md) and a [sampled first landing](CollatzLandingSizes.md) can each have many preimages. For a landing threshold $\lfloor X^{\rho}\rfloor$ as specified in the [ranked law](CollatzRankedLandings.md) and window length $X^{\lambda+o(1)}$, with $\rho,\lambda>0$ and $\rho+\lambda<1$, two independent uniform draws from the same random window have identical first landing records with limiting probability
+$$
+          \frac2\pi\arcsin\sqrt{\frac{1-\lambda-\rho}{1-\rho}} .
+$$
+The records include both exact costs. Other comparisons cover [identical records at critical width](CollatzRecordRuns.md), [two random subwindows](CollatzSubwindows.md) and [prescribed shifts](CollatzLandingShifts.md). For the last comparison one must maximize over shifts *after* averaging the distance over anchors.
