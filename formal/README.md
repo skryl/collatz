@@ -57,6 +57,8 @@ See [BlockTailLower](Collatz/BlockTailLower.lean) for the comparison with a pair
 * [Chains](Collatz/TraceChain.lean), [dyadic packing](Collatz/TracePacking.lean) and [reciprocal sums](Collatz/TraceSum.lean) bound the [maximum chain sum](Collatz/TraceEnvelope.lean). This proves [necessity for general tests](Collatz/TraceEquivalence.lean).
 * [Candidates](Collatz/TraceCandidates.lean) limits both tests to a sparse set of possible peaks. [Optimality](Collatz/TraceOptimal.lean) eliminates the choice of functions. The recurrence uses real-valued finite maxima in Lean. The [numerical cross-check](../checks/verify_trace.py) implements the same operations with rational numbers.
 
+The [compressed criterion](Collatz/TraceCompressed.lean) gives `compressed_criterion_iff` for any schedule of shortcut lengths. It bounds both the recurrence depth and the number of target values by finite image counts. [Details in §13](../notes/CollatzFiniteTraces.md) · [Arithmetic checks](../checks/results/compressed.txt)
+
 The [cycle test](Collatz/TraceCycles.lean) gives a quantitative gap when the recurrence depth doubles. The theorem `optimal_stability_iff` combines stability with small ratios on sparse intervals and removes the need for a verified base. Both conditions remain open.
 
 ## First passages

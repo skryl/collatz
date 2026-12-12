@@ -9,6 +9,7 @@ check:
 	$(PYTHON) checks/verify_coverage.py
 	$(PYTHON) checks/verify_fair.py
 	$(PYTHON) checks/verify_trace.py
+	$(PYTHON) checks/verify_compressed.py
 	$(PYTHON) checks/verify_descent.py
 	$(PYTHON) checks/verify_adaptive.py
 	$(PYTHON) checks/verify_carries.py

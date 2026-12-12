@@ -411,6 +411,33 @@ example :
 #print axioms Collatz.Passage.ordinary_adaptive
 #print axioms Collatz.Deadline.barrier_adaptive
 
+example (L : ℕ → ℕ) :
+    let C := fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1
+    let T := fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2
+    let unit := fun M : ℕ => 0 < M ∧ M % 2 = 1 ∧ M % 3 ≠ 0
+    let arrive := fun M j x : ℕ =>
+      0 < x ∧ T^[j] x = M ∧ ∀ i ≤ j, T^[i] x ≤ 2*M
+    let retained := fun M : ℕ =>
+      (∃ x, arrive M (L M.log2) x) ∨
+      (∃ u j : ℕ, u^2 ≤ M ∧ 3*M.log2/2 ≤ j ∧ j < L M.log2 ∧ arrive M j u)
+    let depth := fun M : ℕ =>
+      let t := L M.log2
+      min M (t + ((Finset.Icc 1 M).image (T^[t])).card)
+    let q := fun M j : ℕ => Collatz.Trace.optimalRatio M j M
+    ((∀ M : ℕ, 7 ≤ M → unit M → retained M → q M (2 * depth M) = q M (depth M)) ∧
+      (∀ d : ℕ, 0 < d → ∃ R : ℕ, d ≤ R ∧
+        ∀ M : ℕ, R ≤ M → 2*M ≤ 3*R → 7 ≤ M → unit M → retained M →
+          q M (depth M) < 1/d)) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ, C^[k] n = 1) :=
+  Collatz.Trace.compressed_criterion_iff L
+
+example (L : ℕ → ℕ) (k : ℕ) :
+    (Collatz.Trace.retainedValues L k).card ≤
+      ((Finset.Icc 1 (2^(k+2))).image
+        ((fun m : ℕ => if m % 2 = 0 then m / 2 else (3*m+1)/2)^[L k])).card +
+          L k * Nat.sqrt (2^(k+1)) :=
+  Collatz.Trace.retainedValues_card L k
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

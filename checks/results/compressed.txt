@@ -1,0 +1,17 @@
+k  old  retained at lengths 0, k, floor(3k/2), 18(k+2)
+ 0    1 1 1 1 1
+ 1    2 2 2 2 1
+ 2    3 4 3 1 0
+ 3    3 8 3 3 0
+ 4    8 16 6 2 0
+ 5    7 32 6 3 0
+ 6   10 64 9 2 0
+ 7   32 128 15 9 0
+ 8   37 256 23 13 0
+ 9   37 512 28 17 1
+10  177 1024 55 20 3
+Exact rational checks passed for all 83 units in [7,256].
+M=511, smallest measured depth 86, same optimum at both depths.
+M=1021, smallest measured depth 98, same optimum at both depths.
+M=3077, smallest measured depth 120, same optimum at both depths.
+The short-source exception retains 3077 after the long test drops it.

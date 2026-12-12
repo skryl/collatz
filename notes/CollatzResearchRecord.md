@@ -35,7 +35,7 @@ A [formal reduction](CollatzFormalReduction.md) starts with the fact that every 
 
 For $j\ge2$ let $h_j$ be the visiting density of $(4^j-1)/3$. The [terminal branch theorem](CollatzTerminalBranches.md) gives $h=\sum_{j\ge2}h_j$. Showing that finite partial sums approach one would suffice. At most $2^R$ selected branches carry all but $K_r r^R$ of $h$ for each $r>0.9659067$. Their indices depend on the orbits of low starting values.
 
-A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible odd maximum $M$. Two upper bounds on these ratios, with a verified finite base, are equivalent to Collatz. At most $12(1.932)^k$ targets in $[2^k,2^{k+1})$ need testing. The bounds remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
+A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible odd maximum $M$. Two upper bounds on these ratios, with a verified finite base, are equivalent to Collatz. At most $12(1.932)^k$ targets in $[2^k,2^{k+1})$ need testing. A [sharper test](../formal/Collatz/TraceCompressed.lean) uses the number of distinct shortcut endpoints to reduce both the depth and the list. Both comparisons remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
 
 ## What a local search can detect
 
@@ -60,6 +60,8 @@ The [Lean project](../formal/README.md) now checks both the positive predecessor
 The exact gap identity, odd-budget recurrences, parity lifting, prefix-class counting and conditional moment inequality have Lean proofs. The [finite checker](../checks/verify_coverage.py) independently checks arbitrary hit sets and dyadic budget rows. Its [recorded output](../checks/results/coverage.txt) reports 395 budgeted misses for 262,144 anchors, width 16 and budget 54. These counts refer only to the specified budgets.
 
 The [upper tail](../formal/Collatz/BlockTail.lean) and [matching lower bound](../formal/Collatz/BlockTailLower.lean) give order $\min(1,(\log D)/\sqrt N)$ for the chance of failing to merge at time $N$ when $D\ge2$. A separate exponential upper bound on merger holds above the critical scale. These results formalize arguments about the fair binary model. See [the probability bounds and credits](../formal/README.md).
+
+The [compressed test](../formal/Collatz/TraceCompressed.lean) in §13 works for any length schedule and needs no verified base. The audit reached 16,517 declarations in 1,203 modules. The [independent arithmetic checks](../checks/results/compressed.txt) compare forward and backward filters and confirm the rational recurrence at all 83 eligible units from 7 through 256 and three larger targets.
 
 The [finite inverse test](CollatzFiniteTraces.md) gives an independent equivalence through an optimal recurrence. A [second version](../formal/Collatz/TraceCycles.lean) removes the finite base by detecting cycles with a depth comparison. The audit checked 14,935 declarations in 1,104 modules. The [finite checks](../checks/results/trace.txt) compare inverse sums and forward paths. At the peak 3,077 on the orbit of 31, the minimum ratio is $4445566500712539/108262312917336064$, larger than $1/\sqrt{3077}$ but less than $3/64$. An [excursion above $2^{68}$](../formal/Collatz/TraceCounterexample.lean) proves the square-root obstruction also occurs far above that cutoff. The constant comparison and the small-ratio intervals remain open.
 

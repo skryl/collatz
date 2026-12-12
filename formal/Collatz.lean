@@ -5,6 +5,7 @@ import Collatz.PairPositive
 import Collatz.DecideBudget
 import Collatz.Gains
 import Collatz.TraceApplication
+import Collatz.TraceCompressed
 import Collatz.TraceCounterexample
 import Collatz.PassageApplication
 import Collatz.MeanCoverage

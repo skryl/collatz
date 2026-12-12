@@ -240,3 +240,29 @@ $$
 $$
 
 Consequently [universal convergence is equivalent](../formal/Collatz/TraceApplication.lean) to stability at every odd unit $M\ge7$ together with comparison 3 of §11 at $B=0$. Stability alone would exclude all nontrivial cycles. Both required estimates remain open.
+
+## 13. Use distinct endpoints to shorten both tests
+
+The [compressed criterion](../formal/Collatz/TraceCompressed.lean) works with any schedule $L\colon\mathbb N\to\mathbb N$. For $2^k\le M<2^{k+1}$ put $t=L(k)$ and
+$$
+      I_t(M)=\{T^t x:1\le x\le M\},\qquad
+      m(M)=\min(M,t+|I_t(M)|).
+$$
+An arrival of length $j$ is a shortcut trajectory from a positive integer to $M$ with every state at most $2M$, including the starting value. **Retain** $M$ if there is an arrival of length $t$, or one of length $\lfloor3k/2\rfloor\le j<t$ from some $u$ with $u^2\le M$. This is a decidable finite test. If $t\ge k$, every retained value satisfies the old candidate test by taking the final $k$ steps. The number of retained values in the octave is at most
+$$
+              |I_t(2^{k+2})|+t\left\lfloor\sqrt{2^{k+1}}\right\rfloor .
+$$
+Indeed take the union of the image in the first test and the endpoints from every allowed source and duration in the second.
+
+For **every** schedule, universal convergence is equivalent to the conjunction of the following conditions. Both quantify only over retained odd units $M\ge7$.
+
+1. $q_{2m(M)}(M)=q_{m(M)}(M)$ for every such $M$.
+2. For every integer $d>0$ there is an integer $R\ge d$ such that $q_{m(M)}(M)<1/d$ for every such $M$ in $[R,3R/2]$.
+
+To prove this, consider an odd path of length $m=m(M)$ under the ceiling $M$ ending at $M$. At depth $m=M$ the repetition argument of §12 applies. Otherwise the first $m-t+1$ vertices outnumber $I_t(M)$. Two have equal images after $t$ shortcut steps. There are at least $t$ shortcut steps left from the later vertex. Follow the same remaining steps from the earlier image to obtain a strictly earlier visit to $M$. Since $M$ is odd, the earlier visit must itself be a vertex of the odd path. Thus a path this long forces a return to the maximum. Conversely a cycle at its maximum supplies a path of every length by repeating the cycle backward.
+
+In the absence of a return, the recurrence at $M$ stabilizes by depth $m$, giving $q_m(M)=q_M(M)$. In the presence of a return, one of length at most $m$ exists. Appending it to an optimal path increases the ratio strictly, since each update moves a value below $3/16$ strictly toward $3/16$. Every maximum of a nontrivial cycle is retained by following the cycle for $t$ shortcuts. This proves the stability part.
+
+In the absence of nontrivial cycles a failing odd path from a fixed odd unit $u$ would cross every sufficiently high threshold $R$ for the first time at a record $M\in[R,3R/2]$. If it has taken at least $t$ shortcuts, retain the last $t$. With fewer steps, $u^2\le M$ holds for large $R$. From $T(x)+1\le3(x+1)/2$, reaching $M$ in $j<\lfloor3k/2\rfloor$ steps would require $(32/27)^k\le(u+1)^2$. This fails for large $k$. All shortcut intermediates are at most $2M$ since odd vertices are at most $M$. Thus the short arrival is retained as well. Now the argument of §11 contradicts the second comparison by choosing $d$ large enough in terms of $u$. Conversely universal convergence gives both assertions by §§11–12. This proves the equivalence. The two assertions remain open.
+
+The [integer and rational checks](../checks/verify_compressed.py) compare forward and backward searches for every value through octave 10 at four schedules. For $k=10$ the old filter retains 177 values, the new one at $t=18(k+2)$ retains three, before checking oddness and divisibility by three. The second alternative is needed to keep the record 3077 for this schedule. At that record the smallest depth measured over $0\le t\le234$ is 120. It gives the same ratio as depth 3077. [Check output](../checks/results/compressed.txt)
