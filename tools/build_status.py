@@ -34,7 +34,7 @@ def source(ref, revision="main"):
     raw, _, declaration = ref.partition("::")
     path, _, fragment = raw.partition("#")
     file = (ROOT / path).resolve()
-    require(file.is_relative_to(ROOT) and file.exists(), f"Missing evidence {ref}")
+    require((file == ROOT or ROOT in file.parents) and file.exists(), f"Missing evidence {ref}")
     if declaration:
         lines = file.read_text().splitlines()
         search = re.compile(r"\b(theorem|lemma|def)\s+" + re.escape(declaration) + r"\b")

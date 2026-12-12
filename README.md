@@ -2,7 +2,7 @@
 
 This repository collects research on how quickly consecutive Collatz trajectories can merge and how often an interval contains a starting value that reaches 1. The latest research update is dated **12 December 2026**. The conjecture remains open. Lean verifies equivalent criteria using [critical windows](notes/CollatzFormalReduction.md), [terminal branch densities](notes/CollatzTerminalBranches.md), [finite inverse tests](notes/CollatzFiniteTraces.md) and [three-term sums](notes/CollatzAdditive.md).
 
-[Two-page summary](reports/CollatzProgress.pdf) · [Collected proofs](reports/CollatzCollectedProofs.pdf) · [Summary as Markdown](notes/CollatzProgress.md) · [Cited sources](SOURCES.md)
+[**Live proof tracker**](https://skryl.github.io/collatz/) · [Two-page summary](reports/CollatzProgress.pdf) · [Collected proofs](reports/CollatzCollectedProofs.pdf) · [Summary as Markdown](notes/CollatzProgress.md) · [Cited sources](SOURCES.md)
 
 ## Results and open question
 
@@ -85,6 +85,7 @@ The asymptotic bounds are research manuscripts. The notes identify which argumen
 
 | Location | Contents |
 | --- | --- |
+| [docs/](docs/) | [GitHub Pages tracker](https://skryl.github.io/collatz/) and its [publication guide](tools/status/README.md) |
 | [plans/](plans/) | Research plans, status and links to results |
 | [notes/](notes/) | Editable Markdown proofs, the research record and supporting notes |
 | [reports/](reports/) | Downloadable summary and collected proofs with a linked chapter guide |
@@ -111,7 +112,7 @@ A separate `make check-profile` runs the [walk and angular checks](checks/result
 
 ## Continue the research
 
-Use this repository for further work. Archive each new plan in the [plan index](plans/README.md) and verify the plan commit on GitHub before implementation. Edit the relevant manuscript in `notes/`, keep its citations and verification instructions with the result, and update the research record when a bound or dependency changes. To regenerate both PDFs, install Pandoc, XeLaTeX with the standard Pandoc LaTeX dependencies, and PyMuPDF. The December build used Pandoc 3.1.11.1 and PyMuPDF 1.26.6.
+Use this repository for further work. Keep the [proof steps and open estimates](https://skryl.github.io/collatz/#roadmap) current with `make status` and [publish the reviewed snapshot](tools/status/README.md#publish-a-snapshot). Archive each new plan in the [plan index](plans/README.md) and verify the plan commit on GitHub before implementation. Edit the relevant manuscript in `notes/`, keep its citations and verification instructions with the result, and update the research record when a bound or dependency changes. To regenerate both PDFs, install Pandoc, XeLaTeX with the standard Pandoc LaTeX dependencies, and PyMuPDF. The December build used Pandoc 3.1.11.1 and PyMuPDF 1.26.6.
 
 ~~~sh
 python3 tools/build_proofs.py

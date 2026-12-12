@@ -1,6 +1,6 @@
 # Research plans
 
-Each plan has its own numbered Markdown file. The index records progress and links to associated results. The research record tracks changes to the mathematical bounds.
+Each plan has its own numbered Markdown file. The index records progress and links to associated results. The research record tracks changes to the mathematical bounds. The [public tracker](https://skryl.github.io/collatz/#plans) includes this entire archive.
 
 | Plan | Date | Objective | Status | Results |
 | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Each plan has its own numbered Markdown file. The index records progress and lin
 | [033 · Inverse errors and rotation tests](033-inverse-errors-and-rotation-tests.md) | 2026-12-12 | Control the inverse numerator and replace wide windows with an explicit list of normalized powers of three | Inverse threshold, six-bit bound and finite rotation test proved in Lean. Joint law on paper. Coverage remains open. | [Test](../notes/CollatzPowerTest.md) · [Joint law](../notes/CollatzPowerList.md) · [Uniform error](../notes/CollatzInverseError.md) · [Quantiles](../notes/CollatzInverseQuantiles.md) · [Factorial divisors](../notes/CollatzEuclideanSlide.md) |
 | [034 · Polynomial coverage and inverse budgets](034-polynomial-coverage-and-inverse-budgets.md) | 2026-12-12 | Test the effect of any polynomial saving on misses and improve the excess inverse bit bound | Rare prefix estimates and sharp merger counts on paper. Three and four extra bits on positive fractions of depths proved in Lean. Any fixed power saving suffices on paper for sufficiently small polynomial widths. The upper estimate is open. | [Coverage](../notes/CollatzCoverageRate.md) · [Partial mergers](../notes/CollatzSparseMergers.md) · [Four bits](../notes/CollatzCompatibleGaps.md) · [Three bits](../notes/CollatzThreeBits.md) · [Rare prefixes](../notes/CollatzPrefixCoverage.md) · [Merger counts](../notes/CollatzStationaryOffsets.md) · [Previous reduction](../notes/CollatzPowerTest.md) |
 | [035 · Sparse lists and the cost of coverage](035-sparse-lists-and-the-cost-of-coverage.md) | 2026-12-12 | Improve coverage from above and formalize the cost of testing longer power lists | In progress | [Paper target](../notes/CollatzCoverageRate.md) |
-| [036 · GitHub Pages research status](036-github-pages-research-status.md) | 2026-12-12 | Publish a public status and evidence map for every step toward a full proof | Tracker built. Publication pending. | [Full program](001-full-collatz-conjecture.md) · [Tracker source](../tools/status/README.md) |
+| [036 · GitHub Pages research status](036-github-pages-research-status.md) | 2026-12-12 | Publish a public status and evidence map for every step toward a full proof | Published on GitHub Pages. Browser checks passed with and without scripts. | [Full program](001-full-collatz-conjecture.md) · [Tracker source](../tools/status/README.md) |
 
 ## Progress on plan 001
 
@@ -47,4 +47,4 @@ The [new estimate](../notes/CollatzRotation.md) goes beyond the widths in Phase 
 
 ## Maintaining the archive
 
-For each future plan, choose the next unused three-digit number and a descriptive lowercase filename. Preserve prior plans. Give revisions a new entry and link the previous version. Record the date, objective, status and result links here. Publish and verify the plan commit on GitHub before starting the work it describes. As research progresses, update the index and the research record. Refresh the [public status page](../tools/status/README.md) with `make status` and include `docs/index.html` in the same commit.
+For each future plan, choose the next unused three-digit number and a descriptive lowercase filename. Preserve prior plans. Give revisions a new entry and link the previous version. Record the date, objective, status and result links here. Publish and verify the plan commit on GitHub before starting the work it describes. As research progresses, update the index and the research record. Refresh the [public status page](../tools/status/README.md) with `make status` and include `docs/index.html` in the same commit. Publish updated snapshots to `gh-pages` as described in the tracker guide.
