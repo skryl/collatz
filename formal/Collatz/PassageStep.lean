@@ -22,7 +22,7 @@ private theorem small_ratio {a b k : ℕ} (hp : 0 < b) (h : a * 2^k ≤ b) :
   rw [div_le_div_iff₀ (by positivity) (by positivity), one_mul]
   exact_mod_cast h
 
-private theorem sample_bound (t g M b : ℕ) (f : ℕ → ℝ)
+theorem sample_bound (t g M b : ℕ) (f : ℕ → ℝ)
     (hf : ∀ n, f n ∈ Set.Icc (0:ℝ) 1) :
     Digit.sample t g M b f ∈ Set.Icc (0:ℝ) 1 := by
   have h := avg_bound (2^t*M) (fun i => f (shortcut^[t] (b+3^g*i))) (fun _ => hf _)
@@ -36,7 +36,7 @@ private theorem margin (k t R M g : ℕ) (hm : 2^(R+k) ≤ M) :
     exact (Nat.mul_le_mul_left _ hm).trans (Nat.le_mul_of_pos_left _ (by positivity))
   exact_mod_cast small_ratio (by positivity) h
 
-private theorem row_step (R : ℕ) (A : Finset ℕ) (s t k M g b : ℕ)
+theorem row_step (R : ℕ) (A : Finset ℕ) (s t k M g b : ℕ)
     (hm : 2^(R+k) ≤ M) (hg : g ≤ k) (hb : b < 3^g) :
     Digit.sample t g M b (loss R A s) ≤
     avg (3^g*(2^t*M)) (loss R A (s+t)) + 1 / (2:ℝ)^k +
@@ -49,7 +49,7 @@ private theorem row_step (R : ℕ) (A : Finset ℕ) (s t k M g b : ℕ)
     (fun i _ _ => Digit.total_nonneg t i)
   linarith only [ha, hc, hd]
 
-private theorem truncate (N R t k M : ℕ) (A : Finset ℕ) (s : ℕ)
+theorem truncate (N R t k M : ℕ) (A : Finset ℕ) (s : ℕ)
     (hm : 2^(R+k) ≤ M) (hl : 2^k*(2^t*M) ≤ N) (hu : N < 2^k*(2^t*(M+1))) :
     avg N (loss R A (s+(t+k))) ≤
       avg (2^k) (fun u => Digit.sample t (oddInputs k u) M

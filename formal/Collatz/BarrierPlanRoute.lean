@@ -52,7 +52,7 @@ noncomputable def spoiled (R Q : ℕ) : Finset ℕ :=
 noncomputable def lowerBad (R Q : ℕ) : Finset ℕ :=
   (Icc 1 (2^Q)).filter (Descent.Avoids R (P.budget R))
 
-private theorem advance {q p n t v s j : ℕ} (hq : 10000000 ≤ q) (he : p = q-P.drop q)
+theorem advance {q p n t v s j : ℕ} (hq : 10000000 ≤ q) (he : p = q-P.drop q)
     (hj : j ≤ P.duration q) (hp : ∀ i < j, 2^p < shortcut^[i] v)
     (ha : Near (q-1) n t v s) :
     ∃ s' : ℕ, Near (p-1) n (t+j) (shortcut^[j] v) s' := by

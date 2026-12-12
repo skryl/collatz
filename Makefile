@@ -39,6 +39,7 @@ check:
 	$(PYTHON) checks/verify_elementary_barrier.py
 	$(PYTHON) checks/verify_four_sharp.py
 	$(PYTHON) checks/verify_translated_barrier.py
+	$(PYTHON) checks/verify_trit_table.py
 	$(PYTHON) checks/verify_additive.py
 	$(PYTHON) checks/verify_clock_pairs.py
 	$(PYTHON) checks/verify_records.py

@@ -1315,6 +1315,47 @@ example :
 
 #print axioms Collatz.Additive.pair_boundary
 
+open scoped Classical in
+example : ∃ K : ℝ, 0 < K ∧ ∀ B : ℕ, 0 < B → ∀ X : ℕ,
+    (((Finset.Icc 1 X).filter fun n => ∀ j : ℕ, 84*j ≤ 8768*(X.log2+1) →
+      B < (fun m : ℕ => if m % 2 = 0 then m/2 else 3*m+1)^[j] n).card:ℝ) *
+      (B:ℝ)^(1271/25000:ℝ) ≤ K * X :=
+  Collatz.Barrier.Strong.Y.descent
+
+example : ∃ K : ℝ, 0 < K ∧ ∀ k s t : ℕ, 998*k ≤ 121*t →
+    (((Finset.Ico s (s+2^k)).image fun n =>
+      (Collatz.shortcut^[t] n, Collatz.oddInputs t n)).card:ℝ) ≤
+      K*(1930748/1000000:ℝ)^k :=
+  Collatz.Barrier.Strong.Y.images
+
+#print axioms Collatz.Trit.square_bound
+#print axioms Collatz.Trit.main_step
+#print axioms Collatz.Trit.aux_step
+#print axioms Collatz.Trit.all_lifts
+#print axioms Collatz.Trit.pair_square
+#print axioms Collatz.Trit.four_le
+#print axioms Collatz.Trit.energy
+#print axioms Collatz.Trit.cost
+
+#print axioms Collatz.Barrier.Strong.X.uniform
+#print axioms Collatz.Barrier.Strong.X.ordinary
+#print axioms Collatz.Barrier.Strong.X.earlier_clocks
+
+#print axioms Collatz.Barrier.Strong.Y.separated
+#print axioms Collatz.Barrier.Strong.Y.uniform
+#print axioms Collatz.Barrier.Strong.Y.descent
+#print axioms Collatz.Barrier.Strong.Y.deadlines
+#print axioms Collatz.Barrier.Strong.Y.avoidance
+#print axioms Collatz.Barrier.Strong.Y.landing
+#print axioms Collatz.Barrier.Strong.Y.images
+#print axioms Collatz.Barrier.Strong.Y.traces
+#print axioms Collatz.Barrier.Strong.Y.visits
+#print axioms Collatz.Barrier.Strong.Y.periodic
+#print axioms Collatz.Barrier.Strong.Y.strict_gain
+#print axioms Collatz.Barrier.Strong.Y.powers
+#print axioms Collatz.Barrier.Strong.Y.flight_control
+#print axioms Collatz.Barrier.Strong.Y.paired_control
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

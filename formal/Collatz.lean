@@ -41,6 +41,8 @@ import Collatz.CutTailChecked
 import Collatz.CutTailRecord
 import Collatz.BarrierTheorem
 import Collatz.StrongTheorem
+import Collatz.XStage
+import Collatz.YTheorem
 import Collatz.AdditiveCompare
 import Collatz.AdditivePairBasis
 import Collatz.AdditivePairCompare

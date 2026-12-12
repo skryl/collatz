@@ -38,7 +38,7 @@ private theorem successor (hc : Certificate P) {R x : ℕ} (hR : 10000000 ≤ R)
 noncomputable def factor (R : ℕ) (J : ℝ) : ℝ :=
   4480000 * (P.stage R+33:ℝ) * (1+J) * (9659067/10000000:ℝ)^P.stage R
 
-private theorem step_card {R r : ℕ} (hR : 10000000 ≤ R) (hr : P.liftRank R ≤ r)
+theorem step_card {R r : ℕ} (hR : 10000000 ≤ R) (hr : P.liftRank R ≤ r)
     {J : ℝ} (_hJ : 0 < J)
     (hb : ((lowerBad P R (P.liftRank R)).card:ℝ) ≤
       J * 2^P.liftRank R * (9659067/10000000:ℝ)^P.stage R) :

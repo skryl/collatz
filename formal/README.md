@@ -96,6 +96,15 @@ The [elementary improvement](../notes/CollatzElementaryBarrier.md) increases the
 
 The [translated proof](../notes/CollatzTranslatedBarrier.md) raises the ordinary exponent to $0.0503155$. The [joint tilt](Collatz/StrongTiltRate.lean), [asymmetric coefficient](Collatz/SharpPade.lean), [two lists of differences](Collatz/StrongCollision.lean) and [2048 transition inequalities](Collatz/BarrierFourSharpTable.lean) prove [the uniform slope bound](Collatz/StrongStage.lean). A [variable stopping rank](Collatz/StrongPassSharp.lean) preserves its base through the passage argument. [StrongTheorem](Collatz/StrongTheorem.lean) gives the descent, first landing, joint image, simple trajectory, periodic point, trace and mass estimates. [Empirical powers](Collatz/StrongEmpiricalPowers.lean) converge for every $0.9496845\le p<1$. [Terminal clocks](Collatz/StrongEmpiricalTerminal.lean) gives the Gaussian limit in summed $p$th powers of the errors uniformly over branch-dependent clocks and deadlines. [Interpolation](Collatz/StrongTransferMoment.lean) applies the moments to flight and paired-clock collision probabilities.
 
+## Stopping the two blocks independently
+
+The [endpoints](Collatz/YTheorem.lean) and [proof guide](../notes/CollatzStoppedBlocks.md) give the ordinary saving $0.05084$ by $8768/84$ steps per input bit. The earlier $0.0503155$ saving holds by $5480/84$ steps per bit. [Audit.lean](Audit.lean) checks the ordinary inequality with the map expanded and the joint endpoint count with its interval and odd count expanded.
+
+* [Finite ternary differences](../notes/CollatzFiniteTrit.md) use [91,854 integer inequalities](Collatz/TritChecks.lean) and [induction over all remaining digits](Collatz/TritTransfer.lean). Lean handles every shift. Run `python3 checks/verify_trit_table.py` for a second check with Python integers.
+* The [split](Collatz/BarrierSplit.lean) pairs a binary prefix with a ternary suffix. The [fixed-length proof](Collatz/XStage.lean) uses two tilts. In the [variable-length proof](Collatz/YStage.lean), [stopping at a prescribed count](Collatz/YSlide.lean) controls both active blocks.
+* The [schedule](Collatz/PacedY.lean) spends 64 shortcut steps per bit. [Earlier schedules](Collatz/PacedYTable.lean) exchange a small part of the power for time. The same input yields [first landings](Collatz/PacedYLanding.lean), [mass estimates](Collatz/PacedYMass.lean), [power sums](Collatz/PacedYPowers.lean) and [collision bounds](Collatz/PacedYMoment.lean).
+* [Translated images](Collatz/YImage.lean) have base $1.930748$ for $121t\ge998k$. The [inverse tests](Collatz/YTrace.lean) use $\lceil998(k+2)/121\rceil$ steps at octave $k$. The two comparisons remain hypotheses.
+
 ## Uniform bounds in the sample size
 
 For any $\eta>0$ satisfying $2^\eta(0.9659067)<1$, the number of starts through $X$ staying above $B$ through ordinary time $256(\lfloor\log_2 X\rfloor+1)$ is at most $K_\eta X B^{-\eta}$. The constant is independent of $B,X$. The [proof guide](../notes/CollatzUniformPassage.md) also covers arbitrary sets of first landings.

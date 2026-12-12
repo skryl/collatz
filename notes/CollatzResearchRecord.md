@@ -33,11 +33,11 @@ Given a counterexample, [the rate estimate](CollatzAngularVariance.md) gives $-\
 
 A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices.
 
-The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.9314502^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.9657251$. [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
+The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.930748^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.965374$ by the [tail bound](../formal/Collatz/PacedYMass.lean). [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
 
 With $k=1+\lfloor\log_2 X\rfloor$, the fraction through $X$ exceeding $5k$ odd inputs in $9k$ [shortcut steps](CollatzParityTest.md) tends to $1-h$. All others reach 1 within $9k+70$ steps. A [single parity](CollatzHarmonicParity.md) with harmonic weights also suffices.
 
-With a verified base, two [recurrence bounds](CollatzFiniteTraces.md) at candidate odd maxima suffice. On $[2^k,2^{k+1})$, [Lean](CollatzTranslatedBarrier.md) bounds the [test](../formal/Collatz/TraceCompressed.lean) count and depth by $O(1.9314502^k)=o(2^{(H_2(\log_3 2)-1/3700)k})$. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) refutes a square-root test even at base $2^{68}$.
+With a verified base, two [recurrence bounds](CollatzFiniteTraces.md) at candidate odd maxima suffice. On $[2^k,2^{k+1})$, [Lean](CollatzStoppedBlocks.md) bounds the [test](../formal/Collatz/YTrace.lean) count and depth by $O(1.930748^k)=o(2^{(H_2(\log_3 2)-1/1260)k})$. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) refutes a square-root test even at base $2^{68}$.
 
 [Pair agreement](CollatzPhases.md) with budgets $5k,5k+1$ detects failure. [Separate tests](CollatzPairTests.md) detect cycles and escape. At the [Gaussian centers](CollatzTimedPairs.md), a limiting intersection probability of $1/4$ is equivalent to Collatz.
 
@@ -59,7 +59,7 @@ If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](Coll
 
 By [Lean's Gaussian law](CollatzGaussianClocks.md), the limiting fraction reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps is $h$ times the centered normal CDF at $t$ with variance $(1+\alpha)^2/(4d^3)$. At critical or shorter widths, misses vanish iff Collatz holds and $t\to+\infty$. See the [finite-time profile](CollatzWindowProfile.md) and [short-window gain](CollatzShortDeadlines.md), which persists even if $h=1$.
 
-[Lean](CollatzTranslatedBarrier.md) bounds the number through $X$ missing $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps by $KXB^{-0.0503155}$ for all $B,X\ge1$. On paper the [exponent](CollatzDeadline.md) reaches $0.08027$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$8.63768\log_2D$](CollatzStrideBound.md) and [$\lceil62\log D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
+Set $x=1+\lfloor\log_2 X\rfloor$. For all $B,X\ge1$, [Lean](CollatzStoppedBlocks.md) proves that at most $KXB^{-0.05084}$ starts through $X$ miss $[1,B]$ by $\lfloor8768x/84\rfloor$ ordinary steps. On paper the [exponent](CollatzDeadline.md) reaches $0.08027$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$8.63768\log_2D$](CollatzStrideBound.md) and [$\lceil62\log D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
 
 The [Lean audit](../formal/Audit.lean) checks the statements and dependencies of the formal results. The critical profile, supercritical rate, local variance and merger time estimates are paper arguments. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
@@ -329,3 +329,7 @@ The third moment uses six independent copies of the gap series. A floating-point
 The [earlier image schedule](CollatzConditionalCompression.md) and [its checks](../checks/results/conditional_compression.txt) treat the conditional count. The latest schedule gives at most $O(m^{.91982})$ distinct pairs of state and count in an interval of length $m$ at $9\lceil\log_2 m\rceil$ steps and $O(m^{.91972015})$ at $18\lceil\log_2 m\rceil$ or later. The latter applies to both the number and depth of [the reduced tests](CollatzCompression.md) in §7. The two remaining trace comparisons are open.
 
 The [coding proof](CollatzResidualCoding.md) now uses a relative error at each odd input before the descent. This permits the longer horizon in the new count. It reduces the prefix-free description bound for $n$ bits of the residual rate to $.45986n+O(\log n)$.
+
+## Two stopped blocks and shorter deadlines in Lean
+
+The [finite ternary proof](CollatzFiniteTrit.md) gives shifted fourth moments at rate $0.34342$ per odd input. Two independently [stopped blocks](CollatzStoppedBlocks.md) improve the ordinary descent exponent from $0.0503155$ to $0.05084$ and the time coefficient from $3968/19$ to $8768/84$. The previous exponent also holds at $5480/84$. Keeping both endpoint and odd count costs $O(1.930748^k)$ after $\lceil998k/121\rceil$ shortcut steps on every interval of length $2^k$. The inverse comparison conditions and critical coverage remain open.
