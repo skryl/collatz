@@ -40,6 +40,9 @@ import Collatz.DropPhase
 import Collatz.CutTailChecked
 import Collatz.CutTailRecord
 import Collatz.BarrierTheorem
+import Collatz.StrongTheorem
+import Collatz.StrongEmpiricalTerminal
+import Collatz.StrongTransferMoment
 import Collatz.PhaseTrioTest
 import Collatz.PhasePredCorrection
 

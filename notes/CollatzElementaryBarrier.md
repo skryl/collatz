@@ -2,6 +2,8 @@
 
 [Theorems](../formal/Collatz/BarrierTheorem.lean) · [Stage](../formal/Collatz/BarrierStage.lean) · [Independent checks](../checks/results/elementary_barrier.txt) · [Plan 026](../plans/026-elementary-barrier-in-lean.md)
 
+The [two-segment refinement](CollatzTranslatedBarrier.md) raises the verified exponent to $0.0503155$ and also compresses the joint image on translated intervals.
+
 **Theorem.** Write $C$ for ordinary Collatz, $T$ for the shortcut and $x=1+\lfloor\log_2 X\rfloor$. There is an absolute $K$ such that for all positive integers $B,X$,
 $$
  \#\{1\le n\le X:\ C^t(n)>B\text{ for all }19t\le3968x\}
@@ -170,6 +172,6 @@ For $X\ge2^R$, fix any finite set $A$ of landing sites. Count a failure if no sh
 $$
  O_{c_0}\!\left(c_0^R\left(0.96588952^R+\frac{|A|}{2^R}\right)\right).
 $$
-Without the deadline the base can be reduced to $0.9658895$. To see this, include among the exceptional starting points below $2^Q$ those first hitting $A$ within $24R$ while staying above the target before the hit. [Transport over 25 pieces](../formal/Collatz/BarrierPassSites.lean) of length at most $R-25$ controls each such fiber. The resulting fraction below $2^Q$ is $O((R+1)^4(0.9658895^R+|A|2^{-R}))$. Apply the [earlier landing bound at rank $Q$](../formal/Collatz/BarrierPassHit.lean) when $X\ge2^Q$, using $z_0^Q\le2(0.9658895)^R$. For $2^R\le X<2^Q$, use the same fiber estimate up to the first binary rank containing $X$. Finally add the probability of missing the deadline from §7.
+Without the deadline the base can be reduced to $0.9658895$. To see this, include among the exceptional starting points below $2^Q$ those first hitting $A$ within $24R$ while staying above the target before the hit. [Transport over 25 pieces](../formal/Collatz/BarrierPlanSites.lean) of length at most $R-25$ controls each such fiber. The shared Lean argument also allows 129 pieces of length at most $R-129$. The resulting fraction below $2^Q$ is $O((R+1)^4(0.9658895^R+|A|2^{-R}))$. Apply the [earlier landing bound at rank $Q$](../formal/Collatz/BarrierPassHit.lean) when $X\ge2^Q$, using $z_0^Q\le2(0.9658895)^R$. For $2^R\le X<2^Q$, use the same fiber estimate up to the first binary rank containing $X$. Finally add the probability of missing the deadline from §7.
 
 The [tail estimates](../formal/Collatz/BarrierTransferMass.lean) in the [terminal branch decomposition](CollatzTerminalBranches.md) therefore hold at every base $z>0.9658895$, for branches and for components. None of these estimates forces convergence. At fixed $B=1$ the factor $B^{-0.0500699}$ is one. A separate argument must still eliminate positive density outside the basin of 1.

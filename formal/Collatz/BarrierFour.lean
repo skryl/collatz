@@ -45,7 +45,7 @@ private theorem one (a : ℝ) (ha : 17/10 ≤ a) (ha' : a ≤ 171/100) (j : ℤ)
     apply le_of_eq
     ring
 
-private theorem piece (a : ℝ) (ha : 0 ≤ a) (u : ℕ) (A B C D j : ℤ)
+theorem piece (a : ℝ) (ha : 0 ≤ a) (u : ℕ) (A B C D j : ℤ)
     (ha₁ : A%2=1) (hb : B%2=1) (hc : C%2=1) (hd : D%2=1)
     (e f g h x y z w : ℕ) (he : e < 2) (hf : f < 2) (hg : g < 2) (hh : h < 2) :
     test a (u+1) A B C D j (e+2*x) (f+2*y) (g+2*z) (h+2*w) ≤
@@ -66,18 +66,18 @@ private theorem piece (a : ℝ) (ha : 0 ≤ a) (u : ℕ) (A B C D j : ℤ)
 
 
 
-private theorem sum4_mono (m : ℕ) (F G : ℕ → ℕ → ℕ → ℕ → ℝ)
+theorem sum4_mono (m : ℕ) (F G : ℕ → ℕ → ℕ → ℕ → ℝ)
     (h : ∀ e f g h : ℕ, e < m → f < m → g < m → h < m → F e f g h ≤ G e f g h) :
     sum4 m F ≤ sum4 m G :=
   sum_le_sum fun e he => sum_le_sum fun f hf => sum_le_sum fun g hg =>
     sum_le_sum fun i hi => h e f g i (mem_range.mp he) (mem_range.mp hf)
       (mem_range.mp hg) (mem_range.mp hi)
 
-private theorem mul_sum4 (m : ℕ) (a : ℝ) (F : ℕ → ℕ → ℕ → ℕ → ℝ) :
+theorem mul_sum4 (m : ℕ) (a : ℝ) (F : ℕ → ℕ → ℕ → ℕ → ℝ) :
     a * sum4 m F = sum4 m (fun x y z w => a * F x y z w) := by
   simp only [sum4, mul_sum]
 
-private theorem sum4_mul (m : ℕ) (F : ℕ → ℕ → ℕ → ℕ → ℝ) (a : ℝ) :
+theorem sum4_mul (m : ℕ) (F : ℕ → ℕ → ℕ → ℕ → ℝ) (a : ℝ) :
     sum4 m F * a = sum4 m (fun x y z w => F x y z w * a) := by
   simp only [sum4, sum_mul]
 

@@ -42,21 +42,23 @@ private theorem grid_weight (a : ℝ) (ha : 0 ≤ a) (l h : ℕ) (f : ℕ → �
         (mul_le_mul (hs l) (hs h) (sum_nonneg fun _ _ => by positivity) (by positivity))
         (hf v w)
 
-private theorem outer_mass (a : ℝ) (ha : 0 ≤ a)
-    (P r₁ r₂ s₁ s₂ s₃ u t₁ t₂ e l h t : ℕ)
+theorem outer_mass_of (a : ℝ) (ha : 0 ≤ a)
+    (P r₁ r₂ s₁ s₂ s₃ u e l h t : ℕ) (A B : Finset ℕ)
     (S : Finset ℕ) (x y z v w : ℕ → ℕ) (j : ℕ → ℕ → ℕ)
     (hinj : Set.InjOn (fun n => (v n, w n, x n, y n, z n)) (S : Set ℕ))
-    (hmem : ∀ n ∈ S, v n < 2^l ∧ w n < 2^h ∧ x n ∈ slab P u t₁ ∧
-      y n ∈ slab P u t₂ ∧ z n ∈ ending P e)
+    (hmem : ∀ n ∈ S, v n < 2^l ∧ w n < 2^h ∧ x n ∈ A ∧
+      y n ∈ B ∧ z n ∈ ending P e)
     (hct : ∀ n ∈ S, oddInputs l (v n) + oddInputs h (w n) + oddInputs u (x n) +
       oddInputs u (y n) + oddInputs P (z n) = t+e)
     (hsum : ∀ n ∈ S, high P r₁ s₁ u (x n) + high P r₂ s₂ u (y n) +
       high P P s₃ P (z n) = j (v n) (w n)) :
     ∃ d : ℕ, (S.card:ℝ) * a^(t+e) ≤
-      (1+a)^(l+h) * tripleMass a P r₁ r₂ s₁ s₂ s₃ u t₁ t₂ e d := by
+      (1+a)^(l+h) * (∑ X ∈ A, ∑ Y ∈ B, ∑ Z ∈ ending P e,
+        if high P r₁ s₁ u X + high P r₂ s₂ u Y + high P P s₃ P Z = d then
+          a^oddInputs u X * a^oddInputs u Y * a^oddInputs P Z else 0) := by
   let F := fun n => (v n, w n, x n, y n, z n)
   let V := range (2^l) ×ˢ (range (2^h) ×ˢ
-    (slab P u t₁ ×ˢ (slab P u t₂ ×ˢ ending P e)))
+    (A ×ˢ (B ×ˢ ending P e)))
   have hsub : S.image F ⊆ V := by
     intro p hp
     obtain ⟨n, hn, rfl⟩ := mem_image.mp hp
@@ -70,7 +72,7 @@ private theorem outer_mass (a : ℝ) (ha : 0 ≤ a)
   let W := fun p : ℕ × ℕ × ℕ × ℕ × ℕ =>
     (a ^ oddInputs l p.1 * a ^ oddInputs h p.2.1) *
     H p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2
-  let M := fun i r => tripleMass a P r₁ r₂ s₁ s₂ s₃ u t₁ t₂ e (j i r)
+  let M := fun i r => ∑ X ∈ A, ∑ Y ∈ B, ∑ Z ∈ ending P e, H i r X Y Z
   have hM (i r : ℕ) : 0 ≤ M i r :=
     sum_nonneg fun X _ => sum_nonneg fun Y _ => sum_nonneg fun Z _ => hH i r X Y Z
   obtain ⟨i, r, hbound⟩ := grid_weight a ha l h M hM
@@ -86,7 +88,7 @@ private theorem outer_mass (a : ℝ) (ha : 0 ≤ a)
       intro p _ _
       exact mul_nonneg (by positivity) (hH _ _ _ _ _)
     _ = _ := by
-      simp only [W, V, M, H, tripleMass, sum_product, mul_sum]
+      simp only [W, V, M, H, sum_product, mul_sum]
 
 /-- The three-block bound, with the weights on the two intervening words
 summed out. The cost of the free words is included in the full length `k`. -/
@@ -105,7 +107,8 @@ theorem outer (a : ℝ) (ha : 17/10 ≤ a) (ha' : a ≤ 171/100)
     ((S.card:ℝ) * a^(t+e))^4 ≤ (2:ℝ)^(29*m) * (5024/10000:ℝ)^(2*u) *
       (1+a)^(4*k+2*P) * (a^e)^2 := by
   have ha₀ : 0 ≤ a := (by norm_num : (0:ℝ) ≤ 17/10).trans ha
-  obtain ⟨d, hd⟩ := outer_mass a ha₀ P r₁ r₂ s₁ s₂ s₃ u t₁ t₂ e l h t
+  obtain ⟨d, hd⟩ := outer_mass_of a ha₀ P r₁ r₂ s₁ s₂ s₃ u e l h t
+    (slab P u t₁) (slab P u t₂)
     S x y z v w j hinj hmem hct hsum
   have hb := triple_bound a ha ha' P r₁ r₂ s₁ s₂ s₃ u t₁ t₂ e d m h₁ h₂
   apply (pow_le_pow_left₀ (by positivity) hd 4).trans

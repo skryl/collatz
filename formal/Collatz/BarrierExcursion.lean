@@ -18,7 +18,7 @@ namespace Collatz.Barrier
 
 open Finset Function
 
-private theorem first_offset (i x : ℕ) :
+theorem first_offset (i x : ℕ) :
     offset (i+1) x = 3^oddInputs i (shortcut x) * (x%2) + 2*offset i (shortcut x) := by
   have h : 2 * shortcut x = 3^(x%2) * x + x%2 := by
     rcases Nat.mod_two_eq_zero_or_one x with h|h <;> simp [shortcut, h] <;> omega
@@ -26,7 +26,7 @@ private theorem first_offset (i x : ℕ) :
   rw [offset_eq, iterate_succ_apply, oddInputs, pow_add, pow_succ]
   linear_combination 3^oddInputs i (shortcut x) * h - 2 * offset_eq i (shortcut x)
 
-private theorem short_offset (i x : ℕ) : offset i x < 3^i := by
+theorem short_offset (i x : ℕ) : offset i x < 3^i := by
   have count (j y : ℕ) : oddInputs j y ≤ j := by
     induction j generalizing y with
     | zero => simp [oddInputs]
@@ -41,7 +41,7 @@ private theorem short_offset (i x : ℕ) : offset i x < 3^i := by
     specialize ih (shortcut x)
     omega
 
-private theorem three_pow {i j : ℕ} (h : 8*i ≤ 5*j) : 3^i ≤ 2^j := by
+theorem three_pow {i j : ℕ} (h : 8*i ≤ 5*j) : 3^i ≤ 2^j := by
   apply (Nat.pow_le_pow_iff_left (show 5 ≠ 0 by decide)).mp
   rw [← pow_mul, ← pow_mul, Nat.mul_comm i 5, Nat.mul_comm j 5, pow_mul]
   calc

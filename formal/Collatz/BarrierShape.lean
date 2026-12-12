@@ -34,7 +34,7 @@ theorem shapes_card (k : ℕ) : (shapes k).card ≤ 30 * (k+1)^6 := by
   simp only [card_product, card_range]
   exact le_of_eq (by ring)
 
-structure Shape.Fits (a : Shape) (k P u n : ℕ) : Prop where
+structure Shape.Fits (a : Shape) (k P u n : ℕ) (H : ℕ := 1) : Prop where
   left : u ≤ a.b
   right : a.b + u ≤ k
   f : oddInputs u n = a.f
@@ -42,7 +42,7 @@ structure Shape.Fits (a : Shape) (k P u n : ℕ) : Prop where
   s : oddInputs (a.b+u) n = a.s
   t : oddInputs k n = a.t
   e : oddInputs P (shortcut^[k] n) = a.e
-  sum : rounded k P a.b u n + a.d = 2^P * a.q + 1
+  sum : rounded k P a.b u n + a.d = 2^P * a.q + H
 
 private theorem count_le (i n : ℕ) : oddInputs i n ≤ i := by
   induction i generalizing n with
@@ -52,10 +52,10 @@ private theorem count_le (i n : ℕ) : oddInputs i n ≤ i := by
     have := ih (shortcut n)
     omega
 
-theorem exists_shape (k P b u n : ℕ) (hu : u ≤ b) (hb : b+u ≤ k)
-    (hp : 0 < P) (hpk : P ≤ k) (hn : n ≤ 2^k) :
-    ∃ a ∈ shapes k, a.b = b ∧ a.Fits k P u n := by
-  obtain ⟨q,hq,d,hd,h⟩ := rounded_pair k P b u n hu hb hp hn
+theorem shape_of_sum (k P b u n H : ℕ) (hu : u ≤ b) (hb : b+u ≤ k)
+    (hpk : P ≤ k) (hs : ∃ q < 5, ∃ d < 6, rounded k P b u n + d = 2^P * q + H) :
+    ∃ a ∈ shapes k, a.b = b ∧ a.Fits k P u n H := by
+  obtain ⟨q,hq,d,hd,h⟩ := hs
   let e := oddInputs P (shortcut^[k] n)
   let f := oddInputs u n
   let g := oddInputs b n
@@ -71,6 +71,11 @@ theorem exists_shape (k P b u n : ℕ) (hu : u ≤ b) (hb : b+u ≤ k)
   have he : e ≤ P := count_le _ _
   omega
 
+theorem exists_shape (k P b u n : ℕ) (hu : u ≤ b) (hb : b+u ≤ k)
+    (hp : 0 < P) (hpk : P ≤ k) (hn : n ≤ 2^k) :
+    ∃ a ∈ shapes k, a.b = b ∧ a.Fits k P u n := by
+  exact shape_of_sum k P b u n 1 hu hb hpk (rounded_pair k P b u n hu hb hp hn)
+
 namespace Shape
 
 def x (u n : ℕ) : ℕ := piece 0 u n
@@ -81,28 +86,31 @@ def w (a : Shape) (k u n : ℕ) : ℕ := piece (a.b+u) (k-(a.b+u)) n
 
 /-- The right-hand side for the three active blocks once both intervening
 words are known. -/
-noncomputable def target (a : Shape) (k P u i j : ℕ) : ℕ :=
-  2^P * a.q + 1 - (a.d + high P (k+P-u) a.g (a.b-u) i +
+noncomputable def targetAt (a : Shape) (k P u H i j : ℕ) : ℕ :=
+  2^P * a.q + H - (a.d + high P (k+P-u) a.g (a.b-u) i +
     high P (k+P-(a.b+u)) a.t (k-(a.b+u)) j)
 
-variable {a : Shape} {k P u n : ℕ}
+noncomputable def target (a : Shape) (k P u : ℕ) : ℕ → ℕ → ℕ :=
+  a.targetAt k P u 1
 
-theorem Fits.last (h : a.Fits k P u n) : oddInputs (k+P) n = a.t+a.e := by
+variable {a : Shape} {k P u n H : ℕ}
+
+theorem Fits.last (h : a.Fits k P u n H) : oddInputs (k+P) n = a.t+a.e := by
   rw [oddInputs_add_steps, h.t, h.e]
 
-theorem Fits.first_count (h : a.Fits k P u n) : oddInputs u (x u n) = a.f := by
+theorem Fits.first_count (h : a.Fits k P u n H) : oddInputs u (x u n) = a.f := by
   simp only [x, piece, iterate_zero_apply, odd_mod, h.f]
 
-theorem Fits.middle_count (h : a.Fits k P u n) : oddInputs u (a.y u n) = a.s-a.g := by
+theorem Fits.middle_count (h : a.Fits k P u n H) : oddInputs u (a.y u n) = a.s-a.g := by
   have hs := piece_count a.b u n
   rw [h.g, h.s] at hs
   unfold y
   omega
 
-theorem Fits.last_count (h : a.Fits k P u n) : oddInputs P (z k P n) = a.e := by
+theorem Fits.last_count (h : a.Fits k P u n H) : oddInputs P (z k P n) = a.e := by
   rw [z, piece, odd_mod, h.e]
 
-theorem Fits.count (h : a.Fits k P u n) :
+theorem Fits.count (h : a.Fits k P u n H) :
     oddInputs (a.b-u) (a.v u n) + oddInputs (k-(a.b+u)) (a.w k u n) +
       oddInputs u (x u n) + oddInputs u (a.y u n) + oddInputs P (z k P n) = a.t + a.e := by
   have h₁ := piece_count u (a.b-u) n
@@ -114,20 +122,26 @@ theorem Fits.count (h : a.Fits k P u n) :
   unfold v w y
   omega
 
-theorem Fits.target (h : a.Fits k P u n) :
+theorem Fits.targetAt (h : a.Fits k P u n H) :
     high P (k+P) a.f u (x u n) + high P (k+P-a.b) a.s u (a.y u n) +
-      high P P (a.t+a.e) P (z k P n) = a.target k P u (a.v u n) (a.w k u n) := by
+      high P P (a.t+a.e) P (z k P n) = a.targetAt k P u H (a.v u n) (a.w k u n) := by
   have hs := h.sum
   unfold rounded mark at hs
   rw [Nat.sub_zero, Nat.zero_add, Nat.add_sub_of_le h.left, Nat.add_sub_of_le h.right,
       Nat.add_sub_cancel_left, h.f, h.g, h.s, h.t, h.last] at hs
-  unfold Shape.target x y z v w
+  unfold Shape.targetAt x y z v w
   omega
+
+theorem Fits.target (h : a.Fits k P u n) :
+    high P (k+P) a.f u (x u n) + high P (k+P-a.b) a.s u (a.y u n) +
+      high P P (a.t+a.e) P (z k P n) = a.target k P u (a.v u n) (a.w k u n) := by
+  exact h.targetAt
 
 /-- Five equal local residues with the same shape give equal starts.
 This argument uses the full unrounded sum before counting rounded sums. -/
-theorem inputs_inj {S : Finset ℕ} (hp : 0 < P) (hn : ∀ n ∈ S, n ≤ 2^k)
-    (hs : ∀ n ∈ S, a.Fits k P u n) :
+theorem inputs_inj_of_mod {S : Finset ℕ}
+    (hinj : ∀ i ∈ S, ∀ j ∈ S, i ≡ j [MOD 2^(k+P)] → i = j)
+    (hs : ∀ n ∈ S, a.Fits k P u n H) :
     Set.InjOn (fun n => (a.v u n, a.w k u n, x u n, a.y u n, z k P n)) (S : Set ℕ) := by
   intro i hi j hj he
   simp only [Prod.mk.injEq, v, w, x, y, z] at he
@@ -140,9 +154,15 @@ theorem inputs_inj {S : Finset ℕ} (hp : 0 < P) (hn : ∀ n ∈ S, n ≤ 2^k)
       h.f, h.g, h.s, h.t, h.last, h'.f, h'.g, h'.s, h'.t, h'.last, hv, hw, hx, hy, hz]
   have hm := total_mod k P a.b u i h.left h.right
   rw [ht] at hm
+  exact hinj i hi j hj (hm.symm.trans (total_mod k P a.b u j h.left h.right))
+
+theorem inputs_inj {S : Finset ℕ} (hp : 0 < P) (hn : ∀ n ∈ S, n ≤ 2^k)
+    (hs : ∀ n ∈ S, a.Fits k P u n) :
+    Set.InjOn (fun n => (a.v u n, a.w k u n, x u n, a.y u n, z k P n)) (S : Set ℕ) := by
+  apply inputs_inj_of_mod _ hs
+  intro i hi j hj he
   have ht' : (2:ℕ)^k < 2^(k+P) := Nat.pow_lt_pow_right (by decide) (by omega)
-  exact (hm.symm.trans (total_mod k P a.b u j h.left h.right)).eq_of_lt_of_lt
-    ((hn i hi).trans_lt ht') ((hn j hj).trans_lt ht')
+  exact he.eq_of_lt_of_lt ((hn i hi).trans_lt ht') ((hn j hj).trans_lt ht')
 
 end Shape
 

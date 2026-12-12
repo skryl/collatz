@@ -1,0 +1,4 @@
+Both joint tilt and regular fourth-moment comparisons passed
+Clock, slope iteration, power sums and entropy gain passed
+Asymmetric Pade identity and size bounds passed at scales 1 to 16
+Checked 23424 translated start and cut pairs, including 2162 changes of high digits

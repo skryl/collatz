@@ -1157,6 +1157,71 @@ example :
 #print axioms Collatz.Barrier.landing
 #print axioms Collatz.Barrier.invariant
 
+open scoped Classical in
+example :
+    ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ,
+      (((Finset.Icc 1 X).filter (fun n =>
+        ∀ t, 19*t ≤ 3968 * (X.log2 + 1) → B <
+          (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t] n)).card : ℝ) *
+        (B:ℝ)^(100631/2000000:ℝ) ≤ K * X :=
+  Collatz.Barrier.Strong.ordinary
+
+example :
+    ∃ K : ℝ, 0 < K ∧ ∀ k s t : ℕ, 158*k ≤ 14*t →
+      (((Finset.Ico s (s+2^k)).image fun n =>
+        ((fun m : ℕ => if m % 2 = 0 then m/2 else (3*m+1)/2)^[t] n,
+          Collatz.oddInputs t n)).card : ℝ) ≤ K*(19314502/10000000:ℝ)^k :=
+  Collatz.Barrier.Strong.images
+
+example :
+    1 - Real.binEntropy (Real.log 2 / Real.log 3) / Real.log 2 + 1/3700 < 100631/2000000 :=
+  Collatz.Barrier.Strong.strict_gain
+
+#print axioms Collatz.Barrier.slide_general
+#print axioms Collatz.Barrier.four_bits_sharp
+
+#print axioms Collatz.Barrier.Strong.obstruction
+#print axioms Collatz.Barrier.Strong.slide
+#print axioms Collatz.Barrier.Strong.tall_of_blocked
+#print axioms Collatz.Barrier.Strong.separated
+#print axioms Collatz.Barrier.Strong.heights
+#print axioms Collatz.Barrier.Strong.Tall.numerator
+#print axioms Collatz.Barrier.Strong.middle_list
+#print axioms Collatz.Barrier.Strong.first_list
+#print axioms Collatz.Barrier.Strong.outer
+#print axioms Collatz.Barrier.Strong.atypical
+#print axioms Collatz.Barrier.Strong.regular_rate
+#print axioms Collatz.Barrier.Strong.rounded_at
+#print axioms Collatz.Barrier.Strong.Admissible.lists
+#print axioms Collatz.Barrier.Strong.card_one
+#print axioms Collatz.Barrier.Strong.regular_card
+#print axioms Collatz.Barrier.Strong.uniform
+#print axioms Collatz.Barrier.Strong.stage
+#print axioms Collatz.Barrier.Strong.image_fast_rate
+#print axioms Collatz.Barrier.Strong.entropy_upper
+#print axioms Collatz.Barrier.Strong.image_gap
+#print axioms Collatz.Barrier.Strong.trace_test
+#print axioms Collatz.Barrier.Strong.Sharp.uniform_avoidance
+#print axioms Collatz.Barrier.Strong.Sharp.uniform_landing
+#print axioms Collatz.Barrier.Strong.terminal_compressed
+#print axioms Collatz.Barrier.Strong.submass_compressed
+#print axioms Collatz.Barrier.Strong.terminal_power_sum_of_order
+#print axioms Collatz.Barrier.Strong.component_power_sum_of_order
+#print axioms Collatz.Barrier.Strong.ordinary
+#print axioms Collatz.Barrier.Strong.strict_gain
+#print axioms Collatz.Barrier.Strong.landing
+#print axioms Collatz.Barrier.Strong.images
+#print axioms Collatz.Barrier.Strong.visits
+#print axioms Collatz.Barrier.Strong.periodic
+#print axioms Collatz.Barrier.Strong.traces
+#print axioms Collatz.Barrier.Strong.mass_powers
+
+#print axioms Collatz.Barrier.Strong.terminal_empirical
+#print axioms Collatz.Barrier.Strong.component_empirical
+#print axioms Collatz.Barrier.Strong.terminal_clocks
+#print axioms Collatz.Barrier.Strong.flight_control
+#print axioms Collatz.Barrier.Strong.paired_control
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

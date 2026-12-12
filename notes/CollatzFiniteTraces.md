@@ -1,5 +1,7 @@
 # Finite inverse tests for cycles and divergence
 
+The [shorter schedule](CollatzTranslatedBarrier.md) uses $12(k+2)$ shortcut steps and gives a common bound $O(1.9314502^k)$ on the number of tests and their depth in Lean.
+
 **Main result.** The [Lean theorem](../formal/Collatz/TraceApplication.lean) reduces universal convergence to two bounds on a finite recurrence. Section 9 gives the recurrence and §11 states the exact tests. One comparison concerns large possible maxima. The second asks for smaller values on a sequence of intervals. Both comparisons together, with a verified finite base, are necessary and sufficient. Proving them remains open. Section 13 [reduces the list and the depth](CollatzImages.md) using the distinct images of a common iterate.
 
 **A failed strengthening.** A square-root bound would give a single sufficient comparison. Section 7 exhibits a convergent trajectory on which it fails. The obstruction applies to every proposed base smaller than the displayed peak, including $2^{68}$.

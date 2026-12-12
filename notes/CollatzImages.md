@@ -1,5 +1,7 @@
 # Counting endpoints and odd inputs on every interval
 
+A [stronger bound](CollatzTranslatedBarrier.md) gives $O(1.9314502^k)$ joint images for every $14t\ge158k$ in Lean, uniformly in the translate. The explicit estimates below are also useful at finite ranks.
+
 [Finite inverse tests, §13](CollatzFiniteTraces.md) · [Translated intervals in Lean](../formal/Collatz/TraceTranslated.lean) · [Initial intervals in Lean](../formal/Collatz/TraceEntropy.lean) · [Audit](../formal/Audit.lean)
 
 ## 1. What the estimate controls

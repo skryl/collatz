@@ -58,6 +58,7 @@ PAPERS = [
     ("TimedPairs", "Meetings with two deadlines"),
     ("SingleClock", "Comparing two clocks on one input"),
     ("WindowClocks", "Sharp deadlines across Collatz windows"),
+    ("TranslatedBarrier", "Translated slopes and the verified exponent 0.0503155"),
     ("ElementaryBarrier", "Beyond binary entropy at the same ordinary deadline"),
     ("AdaptiveDescent", "Improving the verified descent exponent to 0.050044"),
     ("UniformPassage", "Uniform descent and the first landing distribution"),
@@ -128,7 +129,7 @@ SECTIONS = {
     "CleanRuns": "RESIDUAL COUNTS AND FIRST DROPS",
     "TerminalBranches": "DENSITIES, CLOCKS AND PARITY",
     "Phases": "CYCLES, TRANSIENT STATES AND MEETINGS",
-    "ElementaryBarrier": "DESCENT IN LEAN",
+    "TranslatedBarrier": "DESCENT IN LEAN",
     "Deadline": "FIRST PASSAGE AND BARRIER ESTIMATES",
     "Overview": "THE CRITICAL PROFILE",
     "EarlyRange": "INVERSE PATHS AND EARLY COUNTS",
@@ -175,7 +176,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

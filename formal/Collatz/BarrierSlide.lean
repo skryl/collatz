@@ -97,10 +97,10 @@ private theorem adjacent {P m s X Y m' s' X' Y' : ℕ}
   exact hdist.not_ge (Nat.le_of_dvd (Nat.dist_pos_of_ne hn)
     (Nat.dvd_add (Nat.dvd_sub dx dy) (Nat.dvd_sub dy dx)))
 
-private theorem factor {P p b x D : ℕ} (pp : Nat.Prime p)
+private theorem factor {P B p b x D : ℕ} (pp : Nat.Prime p)
     (hx : 0 < x) (hd : 0 < D) (hD : D ≤ 2^P)
-    (hv : p^b ∣ x*D) (hu : x*D ≤ p^b * 2^(P+10)) :
-    ∃ a u : ℕ, x = p^a * u ∧ b ≤ P+a ∧ 0 < u ∧ u ≤ 2^(P+10) := by
+    (hv : p^b ∣ x*D) (hu : x*D ≤ p^b * 2^(B+10)) :
+    ∃ a u : ℕ, x = p^a * u ∧ b ≤ P+a ∧ 0 < u ∧ u ≤ 2^(B+10) := by
   obtain ⟨W,hw⟩ := hv
   have hW : 0 < W := Nat.pos_of_ne_zero (fun he => by
     rw [he, mul_zero] at hw
@@ -134,28 +134,28 @@ private theorem primitive_scale {P x y D : ℕ} (hn : x ≠ y)
     _ ≤ 2^(P-12) := hc
     _ ≤ 2^P := Nat.pow_le_pow_right (by decide) (by omega)
 
-private theorem first_bound {P m s X Y : ℕ}
-    (h : NearPair P m s X Y) (hm : P ≤ m) (hs : 3^s ≤ 2^(2*P)) :
-    X ≤ 2^m * 2^(P+10) := by
-  have hb : Y ≤ 4 * 2^(m+P) := by
+private theorem first_bound {P B m s X Y : ℕ}
+    (h : NearPair P m s X Y) (hm : P ≤ m) (hs : 3^s ≤ 2^(P+B)) :
+    X ≤ 2^m * 2^(B+10) := by
+  have hb : Y ≤ 4 * 2^(m+B) := by
     calc
-      _ ≤ 2^(2*P) * (4 * 2^(m-P)) := h.boundY.trans (Nat.mul_le_mul_right _ hs)
-      _ = 4 * (2^(2*P)*2^(m-P)) := by ring
-      _ = _ := by rw [← pow_add, show 2*P+(m-P) = m+P by omega]
-  have hp : 2^(P-12) ≤ 2^(m+P) := Nat.pow_le_pow_right (by decide) (by omega)
+      _ ≤ 2^(P+B) * (4 * 2^(m-P)) := h.boundY.trans (Nat.mul_le_mul_right _ hs)
+      _ = 4 * (2^(P+B)*2^(m-P)) := by ring
+      _ = _ := by rw [← pow_add, show P+B+(m-P) = m+B by omega]
+  have hp : 2^(P-12) ≤ 2^(m+B) := Nat.pow_le_pow_right (by decide) (by omega)
   have hsum := (Nat.dist_tri_left' X Y).trans (Nat.add_le_add h.close hb)
   rw [← pow_add, ← Nat.add_assoc, pow_add]
   rw [show (2:ℕ)^10 = 1024 from rfl]
   omega
 
-private theorem endpoints {P m s X Y m' s' X' Y' : ℕ}
+private theorem endpoints {P B A C m s X Y m' s' X' Y' : ℕ}
     (h : NearPair P m s X Y) (h' : NearPair P m' s' X' Y')
-    (hm : 18*P ≤ m) (hm' : m' ≤ 2*P)
-    (hs : 3^s ≤ 2^(2*P)) (hs' : 12*P ≤ s')
+    (hb : P ≤ B) (hm : P+A ≤ m) (hm' : m' ≤ P+B)
+    (hs : 3^s ≤ 2^(P+B)) (hs' : P+C ≤ s')
     (heq : X * Y' = X' * Y) :
-    ∃ a c u v : ℕ, 17*P ≤ a ∧ 11*P ≤ c ∧ 0 < u ∧ 0 < v ∧
-      u ≤ 2^(P+10) ∧ v ≤ 2^(P+10) ∧ 2^a*u ≠ 3^c*v ∧
-      Nat.dist (2^a*u) (3^c*v) ≤ 2^(P+10) := by
+    ∃ a c u v : ℕ, A ≤ a ∧ C ≤ c ∧ 0 < u ∧ 0 < v ∧
+      u ≤ 2^(B+10) ∧ v ≤ 2^(B+10) ∧ 2^a*u ≠ 3^c*v ∧
+      Nat.dist (2^a*u) (3^c*v) ≤ 2^(B+10) := by
   obtain ⟨x,y,hxy,ex,ey⟩ := Nat.exists_coprime X Y
   let D := Nat.gcd X Y
   change X = x*D at ex
@@ -199,7 +199,7 @@ private theorem endpoints {P m s X Y m' s' X' Y' : ℕ}
   have hdX := h.divX
   have hdY := h'.divY
   have hbX := first_bound h (by omega) hs
-  have hbY : Y' ≤ 3^s' * 2^(P+10) := by
+  have hbY : Y' ≤ 3^s' * 2^(B+10) := by
     apply h'.boundY.trans
     apply Nat.mul_le_mul_left
     rw [show (4:ℕ) = 2^2 from rfl, ← pow_add]
@@ -221,15 +221,18 @@ private theorem endpoints {P m s X Y m' s' X' Y' : ℕ}
     calc
       Nat.dist x y ≤ Nat.dist x y * D := Nat.le_mul_of_pos_right _ hd
       _ ≤ 2^(P-12) := hc
-      _ ≤ 2^(P+10) := Nat.pow_le_pow_right (by decide) (by omega)
+      _ ≤ 2^(B+10) := Nat.pow_le_pow_right (by decide) (by omega)
 
-/-- Some admissible cut has no small nonzero difference, provided the
-large powers in the primitive endpoint pair satisfy the stated obstruction. -/
-theorem slide (hobs : ∀ {P a c u v : ℕ}, 10000 ≤ P → 17*P ≤ a → 11*P ≤ c →
-    0 < u → 0 < v → u ≤ 2^(P+10) → v ≤ 2^(P+10) → (2:ℕ)^a*u ≠ 3^c*v →
-    2^(P+10) < Nat.dist (2^a*u) (3^c*v))
-    {P k U : ℕ} (s : ℕ → ℕ) (hP : 10000 ≤ P) (hk : 20*P ≤ k) (hu : U ≤ P)
-    (hlo : 2^P ≤ 3^(s U)) (hhi : 3^(s U) ≤ 2^(2*P)) (hend : 12*P ≤ s (k-U))
+/-- The sliding argument with a separate bound `B` on the binary size
+of the cofactors. The obstruction thresholds `A` and `C` depend only on
+the binary order at the first cut and the ternary order at the last. -/
+theorem slide_general {P B A C k U : ℕ}
+    (hobs : ∀ {a c u v : ℕ}, A ≤ a → C ≤ c →
+      0 < u → 0 < v → u ≤ 2^(B+10) → v ≤ 2^(B+10) → (2:ℕ)^a*u ≠ 3^c*v →
+      2^(B+10) < Nat.dist (2^a*u) (3^c*v))
+    (s : ℕ → ℕ) (hP : 12 ≤ P) (hb : P ≤ B) (hk : A+U ≤ k)
+    (hu : U ≤ P) (hu' : U+U ≤ k)
+    (hlo : 2^P ≤ 3^(s U)) (hhi : 3^(s U) ≤ 2^(P+B)) (hend : P+C ≤ s (k-U))
     (hs : ∀ b, s b ≤ s (b+1) ∧ s (b+1) ≤ s b+1) :
     ∃ b, U ≤ b ∧ b+U ≤ k ∧ NoSmall P (k+P-b) (s b) := by
   by_contra! h
@@ -258,7 +261,20 @@ theorem slide (hobs : ∀ {P a c u v : ℕ}, 10000 ≤ P → 17*P ≤ a → 11*P
         _ = w*Y*v := by ring
   obtain ⟨X',Y',h₁,he⟩ := chain (k-U) (by omega) (by omega)
   obtain ⟨a,c,u,v,ha,hc,hU,hV,hx,hy,hn,hb⟩ :=
-    endpoints h₀ h₁ (by omega) (by omega) hhi hend he
-  exact (hobs hP ha hc hU hV hx hy hn).not_ge hb
+    endpoints (A := A) (C := C) h₀ h₁ hb (by omega) (by omega) hhi hend he
+  exact (hobs ha hc hU hV hx hy hn).not_ge hb
+
+/-- Some admissible cut has no small nonzero difference, provided the
+large powers in the primitive endpoint pair satisfy the stated obstruction. -/
+theorem slide (hobs : ∀ {P a c u v : ℕ}, 10000 ≤ P → 17*P ≤ a → 11*P ≤ c →
+    0 < u → 0 < v → u ≤ 2^(P+10) → v ≤ 2^(P+10) → (2:ℕ)^a*u ≠ 3^c*v →
+    2^(P+10) < Nat.dist (2^a*u) (3^c*v))
+    {P k U : ℕ} (s : ℕ → ℕ) (hP : 10000 ≤ P) (hk : 20*P ≤ k) (hu : U ≤ P)
+    (hlo : 2^P ≤ 3^(s U)) (hhi : 3^(s U) ≤ 2^(2*P)) (hend : 12*P ≤ s (k-U))
+    (hs : ∀ b, s b ≤ s (b+1) ∧ s (b+1) ≤ s b+1) :
+    ∃ b, U ≤ b ∧ b+U ≤ k ∧ NoSmall P (k+P-b) (s b) := by
+  exact slide_general (B := P) (A := 17*P) (C := 11*P)
+    (hobs hP) s (by omega) le_rfl (by omega) hu (by omega) hlo
+    (by rwa [← two_mul]) (by rwa [show P+11*P = 12*P by omega]) hs
 
 end Collatz.Barrier

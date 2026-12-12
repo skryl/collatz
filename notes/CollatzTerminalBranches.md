@@ -1,5 +1,7 @@
 # Terminal branches, invariant components and a single changed input
 
+The [two-segment estimate](CollatzTranslatedBarrier.md) gives stronger tail and label bounds. It also proves convergence of power sums and uniform Gaussian approximations with a separate deadline and clock for each root.
+
 Write $C$ for the ordinary Collatz map and $T$ for the shortcut. Either may be iterated after reaching 1. A visit includes time zero. For $j\ge2$ set
 $$
      u_j=\frac{4^j-1}{3},\qquad
