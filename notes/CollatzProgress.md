@@ -37,7 +37,7 @@ The [Lean audit](../formal/Audit.lean) checks formal statements and dependencies
 
 ## Eight ways to test the open step
 
-A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices.
+A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices. A [list of normalized powers of three](CollatzPowerTest.md) uses just $1+\lfloor\sqrt L\rfloor$ tests per anchor.
 
 The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.928814^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.964407$ by the [tail bound](../formal/Collatz/FactorTightMass.lean). [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
 

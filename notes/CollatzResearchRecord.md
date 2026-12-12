@@ -33,7 +33,7 @@ Given a counterexample, [the rate estimate](CollatzAngularVariance.md) gives $-\
 
 ## Eight ways to test the open step
 
-A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices.
+A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices. A [list of normalized powers of three](CollatzPowerTest.md) uses just $1+\lfloor\sqrt L\rfloor$ tests per anchor.
 
 The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.928814^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.964407$ by the [tail bound](../formal/Collatz/FactorTightMass.lean). [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
 
@@ -374,3 +374,9 @@ The [factorial quotient](CollatzFactorialSlide.md) improves the required separat
 Put $x=1+\lfloor\log_2 X\rfloor$. The [25 schedules](CollatzFactorialClocks.md) give a bound $KXB^{-\eta}$ for the number of starts missing $[1,B]$ by $Ux$ shortcut or $\lfloor137Ux/84\rfloor$ ordinary steps. At $U=55$ the exponent increases from $.05155$ to $.051975$. Increasing $U$ to 56 gives $.05201$, and at 112 the exponent is $.05228$. The first and last deadlines in the table are 33 and 112. The two longest schedules also handle arbitrary prescribed sets at first landing.
 
 For a translated interval of length $2^k$ the number of joint endpoints and counts is $O(1.929178^k)$ for $503t\ge3821k$ and $O(1.928814^k)$ for $503t\ge6333k$. The latter base controls [both finite tests](../formal/Collatz/FactorTightTrace.lean), visits by a simple orbit and the number of periodic points in the interval. For every $r>.964407$, a list of $O(1.928814^R)$ components accounts for all but $O_r(r^R)$ of their total mass, with an analogous bound on terminal branches. This sharpens the summability and collision estimates in [the proof of the schedules](CollatzFactorialClocks.md) §3.1. Neither schedule controls all starts at $B=1$.
+
+## An explicit coverage test
+
+At each $b\le2^L$ try the integers $\lfloor4b\,3^j/2^{\lfloor j\log_2 3\rfloor}\rfloor$ plus two, adding one more if needed to avoid a multiple of three. For $0\le j\le A\lfloor\sqrt L\rfloor$ and ordinary deadline $\lfloor7.23(L+5)\rfloor$, Lean proves that [arbitrarily small miss fractions](CollatzPowerTest.md) along unbounded ranks are equivalent to the full conjecture for any fixed integer $A\ge0$. At $L=18$ and $A=4$ there are [687 deadline misses](../checks/results/power_list.txt) among 262144 anchors.
+
+On paper the [limiting miss probability](CollatzPowerList.md) equals $\Psi_h(A)$, including for adaptive nets with mesh $o(\sqrt L)$. The probes depend on the anchor, so bounds for a predetermined set of offsets in a short interval do not apply. A single interval of matched width and location gives the same set of states with adjusted odd counts with probability tending to one. Restricting to multiples of $2^{\lfloor B\sqrt L\rfloor}$ with $B>A\log_2 3$ gives a further criterion. Flipping one specified, slowly growing bit changes the outcome with vanishing probability exactly when Collatz holds. At the boundary $B=A\log_2 3$, agreement at each fixed bit on the list starting at $j=1$ is equivalent to subexponential growth of every orbit.

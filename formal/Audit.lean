@@ -1544,6 +1544,32 @@ example : ∃ K : ℝ, 0 < K ∧ ∀ k s t : ℕ, 6333*k ≤ 503*t →
 #print axioms Collatz.Barrier.Strong.Factor.Tight.submass_compressed
 #print axioms Collatz.Barrier.Strong.Factor.Tight.power_sums
 
+example (A : ℕ) : (∀ d N : ℕ, ∃ L ≥ N,
+    d * Collatz.PowerList.tally (723*(L+5)/100) (List.range (A*Nat.sqrt L+1)) (2^L) < 2^L) ↔
+    ∀ n : ℕ, 0 < n → ∃ k : ℕ, (fun m : ℕ => if m % 2 = 0 then m/2 else 3*m+1)^[k] n = 1 :=
+  Collatz.PowerList.integer_iff A
+
+#print axioms Collatz.PowerList.all_bits
+#print axioms Collatz.PowerList.bounds
+#print axioms Collatz.PowerList.size
+#print axioms Collatz.PowerList.strict
+#print axioms Collatz.PowerList.scaled
+#print axioms Collatz.PowerList.preimage
+#print axioms Collatz.PowerList.aligned
+#print axioms Collatz.PowerList.transfer
+#print axioms Collatz.PowerList.fixed_span
+#print axioms Collatz.PowerList.block_le
+#print axioms Collatz.PowerList.critical_transfer
+#print axioms Collatz.PowerList.conjecture
+#print axioms Collatz.PowerList.test_iff
+#print axioms Collatz.PowerList.tally_eq
+#print axioms Collatz.PowerList.none_le
+#print axioms Collatz.PowerList.tally_le
+#print axioms Collatz.PowerList.steps_eq
+#print axioms Collatz.PowerList.eventual
+#print axioms Collatz.PowerList.list_iff
+#print axioms Collatz.PowerList.integer_iff
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

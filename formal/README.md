@@ -86,6 +86,10 @@ The [cycle test](Collatz/TraceCycles.lean) gives a quantitative gap when the rec
 
 [Cutting an orbit](Collatz/ForcedCut.lean) shows that $2^t y-3^j x<2^m$ precludes odd inputs at all positions $i\ge m$. The [upper bound](Collatz/ForcedApprox.lean) works at every sufficiently large odd count $j$ with $m=\lfloor cj\rfloor$ for $c>\kappa$ and all $t\ge m$. The [finite test](Collatz/ForcedTable.lean) checks only $t=m$ and a complete set of unit targets modulo $3^{j+1}$. It is equivalent to existence at some common time on all sufficiently large targets coprime to three. The [remainder calculation](Collatz/ForcedRemainder.lean) and [two successive depths](Collatz/ForcedSix.lean) prove the six-bit bound. [Failure propagates](Collatz/ForcedInterior.lean) onto every unit in an explicit interval for each pair of costs. See the [mathematical statements](../notes/CollatzInverseError.md).
 
+## Testing normalized powers of three
+
+[PowerUnit](Collatz/PowerUnit.lean) puts unit preimages for a whole list of prescribed odd counts inside one aligned block. [PowerTransfer](Collatz/PowerTransfer.lean) counts such blocks inside failed windows. [PowerFinite](Collatz/PowerFinite.lean) proves the [integer criterion](../notes/CollatzPowerTest.md) with ordinary deadline $\lfloor7.23(L+5)\rfloor$ for $2^L$ anchors. The audit instantiates the equivalence with the ordinary map written out. The proof leaves a limiting estimate open. It does not rely on the marked limit law.
+
 ## Prescribed inverse paths and long stopping times
 
 [CarryTypical](Collatz/CarryTypical.lean) bounds the lower tail of the optimum by counting. [CarryAlmost](Collatz/CarryAlmost.lean) gives almost sure convergence for random starting units with marginals dominated by a constant times uniform. No sampling assumption enters the remaining construction.

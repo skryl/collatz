@@ -1,0 +1,13 @@
+aligned width 32768 w 13 last time 41
+unit preimages at prescribed times and counts 152
+L anchors deadline missed_A0 missed_A1 missed_A2 missed_A4
+1 2 43 0 0 0 0
+2 4 50 0 0 0 0
+4 16 65 3 0 0 0
+6 64 79 23 5 0 0
+8 256 93 72 16 3 0
+10 1024 108 312 46 17 1
+12 4096 122 1272 237 83 14
+14 16384 137 4836 1041 401 79
+16 65536 151 19457 3674 1030 147
+18 262144 166 77897 15333 4648 687

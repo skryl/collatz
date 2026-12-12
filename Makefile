@@ -49,6 +49,9 @@ check:
 	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \
 	  $(CXX) -std=c++17 -O2 checks/verify_inverse_error.cpp -o "$$binary"; \
 	  "$$binary" 12
+	@set -eu; report=$$(mktemp); trap 'rm -f "$$report"' EXIT; \
+	  $(PYTHON) checks/verify_power_list.py > "$$report"; \
+	  diff -u checks/results/power_list.txt "$$report"; cat "$$report"
 	$(PYTHON) checks/verify_finite_slope.py
 	$(PYTHON) checks/verify_carry_return.py
 	$(PYTHON) checks/verify_long_clocks.py
