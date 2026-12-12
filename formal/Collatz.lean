@@ -43,6 +43,8 @@ import Collatz.BarrierTheorem
 import Collatz.StrongTheorem
 import Collatz.XStage
 import Collatz.YTheorem
+import Collatz.ZSlide
+import Collatz.SymTheorem
 import Collatz.AdditiveCompare
 import Collatz.AdditivePairBasis
 import Collatz.AdditivePairCompare

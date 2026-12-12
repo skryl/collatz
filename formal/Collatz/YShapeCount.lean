@@ -13,9 +13,9 @@ variable {a : Shape} {H L J u v k m G n : ℕ}
 
 /-- The product of the two collision costs uses the actual split lengths.
 The binary and ternary charges are kept separate for the rate estimate. -/
-theorem Admissible.weighted {A C : ℝ} (ha : Admissible a H L J u v k m G n)
+theorem Admissible.weighted_of_length {A C : ℝ} (ha : Admissible a H L J u v k m G n)
     (hA : A = 1709000051/1000000000) (hC : 0 < C) (hM : TritEnergy A C)
-    (hm : 1000 ≤ m) (hk : 12100*m ≤ k)
+    (hm : 1000 ≤ m) (hk : 1000*m ≤ k)
     {lo : ℕ} (S : Finset ℕ) (hs : ∀ n ∈ S, lo ≤ n ∧ n < lo+2^k)
     (hS : ∀ n ∈ S, Admissible a H L J u v k m G n) :
     ((S.card:ℝ) * A^(a.t+a.e))^4 ≤
@@ -34,5 +34,16 @@ theorem Admissible.weighted {A C : ℝ} (ha : Admissible a H L J u v k m G n)
     (fun i hi => (hS i hi).fits.targetAt)
   exact inputs_inj_of_mod (fun i hi j hj => interval_inj (hs i hi) (hs j hj))
     (fun i hi => (hS i hi).fits)
+
+theorem Admissible.weighted {A C : ℝ} (ha : Admissible a H L J u v k m G n)
+    (hA : A = 1709000051/1000000000) (hC : 0 < C) (hM : TritEnergy A C)
+    (hm : 1000 ≤ m) (hk : 12100*m ≤ k)
+    {lo : ℕ} (S : Finset ℕ) (hs : ∀ n ∈ S, lo ≤ n ∧ n < lo+2^k)
+    (hS : ∀ n ∈ S, Admissible a H L J u v k m G n) :
+    ((S.card:ℝ) * A^(a.t+a.e))^4 ≤
+      (40000*(1000*m:ℕ)*C)^2 * 2^(11*m/5+G) * (1001/1000:ℝ)^u *
+        (103026/100000:ℝ)^(a.f+v) * (1+A)^(4*k+2*(1000*m)) *
+          (A^a.e)^2 / 2^(2*(1000*m)) := by
+  exact ha.weighted_of_length hA hC hM hm (by omega) S hs hS
 
 end Collatz.Barrier.Strong.Y

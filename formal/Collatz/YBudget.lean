@@ -10,7 +10,7 @@ open Finset Function
 open scoped Classical
 
 
-private theorem hold :
+theorem hold :
     (1235/1000000:ℝ) ≤ (999448/1000000:ℝ)^12120 := by
   have h : (945759/1000000:ℝ) ≤ (999448/1000000:ℝ)^101 := by norm_num
   rw [show (12120:ℕ) = 101*120 by decide, pow_mul]
@@ -30,12 +30,13 @@ private theorem combine {b c : ℝ} (hb : 1 ≤ b) (hc : b ≤ c)
       field_simp
     _ ≤ _ := by have := hb.trans hc; gcongr
 
-theorem budget {k m u f v : ℕ} (hk : k ≤ 12120*m)
+theorem budget_of {k m u f v N : ℕ} {r : ℝ} (hr : 0 ≤ r) (hr' : r ≤ 1)
+    (hR : (1235/1000000:ℝ) ≤ r^N) (hk : k ≤ N*m)
     (hu : u+v ≤ 1000*m) (hf : f ≤ 631*m) (hv : v ≤ 631*m) :
     98^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^(f+v) * (Trit.z/2)^(2*(1000*m)) ≤
-      ((999448/1000000:ℝ)^k)^4 := by
-  refine Trit.comparison (T := (35153/100)^6 * (6156/1000)) hk (by norm_num)
-    (by norm_num) (by positivity) (by norm_num) ?_ (by norm_num) hold
+      (r^k)^4 := by
+  refine Trit.comparison (T := (35153/100)^6 * (6156/1000)) hk hr hr'
+    (by positivity) (by norm_num) ?_ (by norm_num) hR
   apply (combine (by norm_num : (1:ℝ) ≤ 1001/1000)
     (by norm_num : (1001/1000:ℝ) ≤ 103026/100000) hu hf hv).trans
   apply mul_le_mul_of_nonneg_left _ (by positivity)
@@ -48,5 +49,11 @@ theorem budget {k m u f v : ℕ} (hk : k ≤ 12120*m)
   rw [show (631:ℕ) = 100*6+31 by decide, pow_add, pow_mul]
   have hp : 0 < q := by unfold q; norm_num
   exact mul_le_mul (pow_le_pow_left₀ (by positivity) h₁ _) h₂ (by positivity) (by positivity)
+
+theorem budget {k m u f v : ℕ} (hk : k ≤ 12120*m)
+    (hu : u+v ≤ 1000*m) (hf : f ≤ 631*m) (hv : v ≤ 631*m) :
+    98^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^(f+v) * (Trit.z/2)^(2*(1000*m)) ≤
+      ((999448/1000000:ℝ)^k)^4 :=
+  budget_of (by norm_num) (by norm_num) hold hk hu hf hv
 
 end Collatz.Barrier.Strong.Y

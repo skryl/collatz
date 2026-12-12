@@ -71,18 +71,36 @@ private theorem budget_upper (m : ℕ) : 3^(1262*m) ≤ 2^(2002*m) := by
   rw [pow_mul, pow_mul]
   exact Nat.pow_le_pow_left (by decide) _
 
-set_option exponentiation.threshold 2048 in
-private theorem end_lower {k m G n : ℕ} (hk : 12100*m ≤ k)
-    (hg : G ≤ 70*m) (ht : Tall k m G n) : 7570*m ≤ oddInputs k n := by
-  have hl := ht k (by omega)
-  have hu := Nat.pow_le_pow_left hl 200
-  rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul, Nat.mul_comm (oddInputs k n) 200, pow_mul 3] at hu
-  have hp := hu.trans (Nat.mul_le_mul_right _
-    (Nat.pow_le_pow_left (by decide : 3^200 ≤ (2:ℕ)^317) (oddInputs k n)))
-  rw [← pow_mul, ← pow_add, Nat.pow_le_pow_iff_right (by decide : 1 < 2)] at hp
-  omega
+/-- Arithmetic separation needed for the variable-length argument.
+The translated length j and the common endpoint parameter U represent
+the two possibly distinct lengths of the stopped outer blocks. -/
+def Slide (k m G : ℕ) : Prop :=
+  ∀ {j U : ℕ}, ∀ s : ℕ → ℕ, k ≤ j+1000*m-U → U ≤ 1000*m → U+U ≤ j →
+    2^(1000*m) ≤ 3^(s U) → 3^(s U) ≤ 2^(1000*m+1002*m) →
+    2^k ≤ 3^(s (j-U))*2^(11*m/5+G) →
+    (∀ i, s i ≤ s (i+1) ∧ s (i+1) ≤ s i+1) →
+    ∃ i, U ≤ i ∧ i+U ≤ j ∧ NoSmall (1000*m) (j+1000*m-i) (s i)
 
-private theorem moving {k m G n L R : ℕ} (hm : 1000 ≤ m) (hk : 12100*m ≤ k)
+set_option exponentiation.threshold 2048 in
+/-- The original Padé parameters supply separation at rank 12100m. -/
+theorem slide {k m G : ℕ} (hm : 1000 ≤ m) (hk : 12100*m ≤ k) (hg : G ≤ 70*m) :
+    Slide k m G := by
+  intro j U s hj hu hu' h₀ h₁ ht hs
+  have h₂ : 1000*m+6570*m ≤ s (j-U) := by
+    have h := Nat.pow_le_pow_left ht 200
+    rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul, Nat.mul_comm (s (j-U)) 200, pow_mul 3] at h
+    have hp := h.trans (Nat.mul_le_mul_right _
+      (Nat.pow_le_pow_left (by decide : 3^200 ≤ (2:ℕ)^317) (s (j-U))))
+    rw [← pow_mul, ← pow_add, Nat.pow_le_pow_iff_right (by decide : 1 < 2)] at hp
+    omega
+  exact slide_general (P := 1000*m) (B := 1002*m) (A := 11000*m) (C := 6570*m)
+    (fun {a c u v} ha hcc =>
+      obstruction_of_bounds 57 21 19 38 36 229 144 11 (min (a/114) (c/72))
+        (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+        Pade.main_small Pade.rem_small (by omega) (by intros; omega))
+    s (by omega) (by omega) (by omega) hu hu' h₀ h₁ h₂ hs
+
+private theorem moving {k m G n L R : ℕ} (hslide : Slide k m G) (hk : 2000*m ≤ k)
     (hg : G ≤ 70*m) (ht : Tall k m G n)
     (hl : 631*m ≤ L) (hu : L ≤ 1000*m) (hc : oddInputs L n ≤ 631*m)
     (hr : R ≤ 1000*m) (he : oddInputs k n ≤ oddInputs (k-R) n + 631*m) :
@@ -107,9 +125,11 @@ private theorem moving {k m G n L R : ℕ} (hm : 1000 ≤ m) (hk : 12100*m ≤ k
     refine le_trans ?_ (budget_upper m)
     simp only [t, s, Nat.sub_self, add_zero]
     exact Nat.pow_le_pow_right (by decide) (by omega)
-  have h₂ : 1000*m+6570*m ≤ t (k+R-L-R) := by
+  have h₂ : 2^k ≤ 3^(t (k+R-L-R))*2^(11*m/5+G) := by
     have hj : oddInputs k n ≤ oddInputs (k-R+1000*m) n := counts_mono n (show k ≤ k-R+1000*m by omega)
-    have hl' := end_lower hk hg ht
+    apply (ht k (by omega)).trans
+    apply Nat.mul_le_mul_right
+    apply Nat.pow_le_pow_right (by decide)
     unfold t s
     rw [show L+(k+R-L-R-R) = k-R by omega]
     omega
@@ -127,13 +147,8 @@ private theorem moving {k m G n L R : ℕ} (hm : 1000 ≤ m) (hk : 12100*m ≤ k
     change min (oddInputs (b+1000*m) n) (oddInputs b n+631*m) ≤ _ ∧
       _ ≤ min (oddInputs (b+1000*m) n) (oddInputs b n+631*m)+1
     omega
-  obtain ⟨i,hi,hi',hs⟩ := slide_general (P := 1000*m) (B := 1002*m)
-    (A := 11000*m) (C := 6570*m) (k := k+R-L) (U := R)
-    (fun {a c u v} ha hcc =>
-      obstruction_of_bounds 57 21 19 38 36 229 144 11 (min (a/114) (c/72))
-        (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-        Pade.main_small Pade.rem_small (by omega) (by intros; omega))
-    t (by omega) (by omega) (by omega) hr (by omega) h₀ h₁ h₂ h₃
+  obtain ⟨i,hi,hi',hs⟩ := hslide (j := k+R-L) (U := R) t (by omega) hr (by omega)
+    h₀ h₁ h₂ h₃
   refine ⟨L+(i-R), by omega, by omega, ?_⟩
   rw [show k+1000*m-(L+(i-R)) = k+R-L+1000*m-i by omega]
   exact hs
@@ -163,7 +178,7 @@ private theorem choose_middle {k b R m n : ℕ} (hb : b ≤ k-R) (hr : R ≤ 100
 
 /-- No regularity exclusion is required. Both active counts are at most
 631 m, and the shorter active words still supply the needed height. -/
-theorem separated {k m G n : ℕ} (hm : 1000 ≤ m) (hk : 12100*m ≤ k)
+theorem separated_of_slide {k m G n : ℕ} (hslide : Slide k m G) (hk : 2000*m ≤ k)
     (hg : G ≤ 70*m) (ht : Tall k m G n) :
     ∃ L b J, L ≤ 1000*m ∧ L ≤ b ∧ J ≤ 1000*m ∧ b+J ≤ k ∧
       oddInputs L n ≤ 631*m ∧ 2^(1000*m) ≤ 3^oddInputs L n * 2^(11*m/5+G) ∧
@@ -172,7 +187,7 @@ theorem separated {k m G n : ℕ} (hm : 1000 ≤ m) (hk : 12100*m ≤ k)
       NoSmall (1000*m) (k+1000*m-b) (oddInputs (b+J) n) := by
   obtain ⟨L,hL,hL',hc,hd⟩ := left_length n m
   obtain ⟨R,hr,he,he'⟩ := right_length n k m (by omega)
-  obtain ⟨b,hb,hb',hs⟩ := moving hm hk hg ht hL hL' hc hr he
+  obtain ⟨b,hb,hb',hs⟩ := moving hslide hk hg ht hL hL' hc hr he
   obtain ⟨J,hj,hj',h₁,h₂⟩ := choose_middle hb' hr (by omega) he'
   refine ⟨L,b,J,hL',hb,hj,hj',hc,?_,by omega,?_,by rw [h₁]; exact hs⟩
   · rcases hd with h|h
@@ -184,5 +199,14 @@ theorem separated {k m G n : ℕ} (hm : 1000 ≤ m) (hk : 12100*m ≤ k)
     · right
       rw [h, Nat.add_sub_cancel_left]
       exact budget_lower m
+
+theorem separated {k m G n : ℕ} (hm : 1000 ≤ m) (hk : 12100*m ≤ k)
+    (hg : G ≤ 70*m) (ht : Tall k m G n) :
+    ∃ L b J, L ≤ 1000*m ∧ L ≤ b ∧ J ≤ 1000*m ∧ b+J ≤ k ∧
+      oddInputs L n ≤ 631*m ∧ 2^(1000*m) ≤ 3^oddInputs L n * 2^(11*m/5+G) ∧
+      oddInputs (b+J) n - oddInputs b n ≤ 631*m ∧
+      (J = 1000*m ∨ 2^(1000*m) ≤ 3^(oddInputs (b+J) n - oddInputs b n)) ∧
+      NoSmall (1000*m) (k+1000*m-b) (oddInputs (b+J) n) := by
+  exact separated_of_slide (slide hm hk hg) (by omega) hg ht
 
 end Collatz.Barrier.Strong.Y

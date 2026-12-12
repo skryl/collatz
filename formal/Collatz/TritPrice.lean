@@ -58,8 +58,11 @@ private theorem remove {k t e P D : ℕ} {C M : ℝ}
       mul_le_mul_of_nonneg_left hw (by positivity)
     _ = _ := by simp only [mul_assoc]; rfl
 
+/-- The additional allowance costs three quarters of a bit per unit. -/
+def charge (G : ℕ) := G - G/4
+
 private theorem deficit (m G : ℕ) :
-    (((1403/1000:ℝ)^(11*m/5+G))^4 * 2^(11*m/5+G)) ≤ 98^m * (2^G)^4 := by
+    (((1403/1000:ℝ)^(11*m/5+G))^4 * 2^(11*m/5+G)) ≤ 98^m * (2^(charge G))^4 := by
   rw [pow_right_comm, ← mul_pow, pow_add]
   apply mul_le_mul _ _ (by positivity) (by positivity)
   · apply le_of_pow_le_pow_left₀ (by decide : 5 ≠ (0:ℕ)) (by positivity)
@@ -68,8 +71,11 @@ private theorem deficit (m G : ℕ) :
       _ ≤ (8:ℝ)^(11*m/5*5) := pow_le_pow_left₀ (by positivity) (by norm_num) _
       _ ≤ (8:ℝ)^(11*m) := pow_le_pow_right₀ (by norm_num) (by omega)
       _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
-  · rw [pow_right_comm (2:ℝ)]
-    exact pow_le_pow_left₀ (by positivity) (by norm_num) _
+  · rw [← pow_mul (2:ℝ)]
+    apply (pow_le_pow_left₀ (by positivity)
+      (by norm_num : (1403/1000:ℝ)^4 * 2 ≤ 2^3) G).trans
+    rw [← pow_mul]
+    exact pow_le_pow_right₀ (by norm_num) (by unfold charge; omega)
 
 /-- A common estimate for the fixed and variable block layouts. -/
 theorem unweight {k t e m G u f : ℕ} {C B : ℝ}
@@ -77,7 +83,7 @@ theorem unweight {k t e m G u f : ℕ} {C B : ℝ}
     (he : 2^(k+1000*m) ≤ 3^(t+e) * 2^(11*m/5+G))
     (hw : (C*odds^(t+e))^4 ≤ B^2 * 2^(11*m/5+G) * (1001/1000:ℝ)^u *
       (103026/100000:ℝ)^f * (1+odds)^(4*k+2*(1000*m)) * (odds^e)^2 / 2^(2*(1000*m))) :
-    C^4 ≤ B^2 * (2^G)^4 * (z^k)^4 *
+    C^4 ≤ B^2 * (2^(charge G))^4 * (z^k)^4 *
       (98^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^f * (z/2)^(2*(1000*m))) := by
   have hz := z_pos
   have h := remove (M := B^2 * 2^(11*m/5+G) * (1001/1000:ℝ)^u *
@@ -91,7 +97,7 @@ theorem unweight {k t e m G u f : ℕ} {C B : ℝ}
       unfold Q
       rw [div_pow z]
       ring
-    _ ≤ (98^m * (2^G)^4) * Q := mul_le_mul_of_nonneg_right (deficit ..) (by unfold Q; positivity)
+    _ ≤ (98^m * (2^(charge G))^4) * Q := mul_le_mul_of_nonneg_right (deficit ..) (by unfold Q; positivity)
     _ = _ := by unfold Q; ring
 
 /-- Remove the fourth power and retain a polynomial factor for the list size. -/
@@ -103,7 +109,7 @@ theorem cost {k t e m G u f : ℕ} {C R r : ℝ} (hk : 1000*m ≤ k)
       (40000*(1000*m:ℕ)*(10:ℝ)^25)^2 * 2^(11*m/5+G) * (1001/1000:ℝ)^u *
       (103026/100000:ℝ)^f * (1+odds)^(4*k+2*(1000*m)) * (odds^e)^2 / 2^(2*(1000*m)))
     (h : 98^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^f * (z/2)^(2*(1000*m)) ≤ (r^k)^4) :
-    C ≤ 10^30 * ((k:ℝ)+1) * (2^k * 2^G * R^k) := by
+    C ≤ 10^30 * ((k:ℝ)+1) * (2^k * 2^(charge G) * R^k) := by
   have hz := z_pos
   have hR' : 0 < R := by nlinarith only [hR, mul_pos hz hr]
   let D : ℝ := 10^30*((k:ℝ)+1)
@@ -117,9 +123,9 @@ theorem cost {k t e m G u f : ℕ} {C R r : ℝ} (hk : 1000*m ≤ k)
   apply (pow_le_pow_iff_left₀ hc (by positivity) (by decide : 4 ≠ (0:ℕ))).mp
   apply (unweight ht he hw).trans
   calc
-    _ ≤ D^4 * (2^G)^4 * (z^k)^4 * (r^k)^4 := by gcongr
-    _ = (D * 2^G * (z*r)^k)^4 := by simp only [mul_pow, mul_assoc]
-    _ ≤ (D * 2^G * (2*R)^k)^4 := by have := hd; gcongr
+    _ ≤ D^4 * (2^(charge G))^4 * (z^k)^4 * (r^k)^4 := by gcongr
+    _ = (D * 2^(charge G) * (z*r)^k)^4 := by simp only [mul_pow, mul_assoc]
+    _ ≤ (D * 2^(charge G) * (2*R)^k)^4 := by have := hd; gcongr
     _ = _ := by rw [mul_pow (2:ℝ) R]; unfold D; ring
 
 end Collatz.Trit

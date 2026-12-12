@@ -58,21 +58,28 @@ private theorem certificate {p q N r s U x y : ℕ}
   dsimp [A, W] at hd
   exact_mod_cast hd
 
-private theorem small_certificate {A W p q B U x d K : ℕ}
-    (ha : 2^B * A ≤ 9^q) (hw : 2^B * W ≤ 8^p) (hx : x = 8^p*U)
-    (hd : d ≤ K) (hk : 2*K < 2^B) (hb : x ≤ 9^q*K) :
-    d * A + U * W < 9^q := by
-  apply Nat.lt_of_mul_lt_mul_left
-  calc
-    2^B * (d*A + U*W) = d * (2^B*A) + U * (2^B*W) := by ring
-    _ ≤ K * 9^q + U * 8^p :=
-      Nat.add_le_add (Nat.mul_le_mul hd ha)
-        (Nat.mul_le_mul_left _ hw)
-    _ ≤ K * 9^q + 9^q*K := by
-      rw [mul_comm U, ← hx]
-      exact Nat.add_le_add_left hb _
-    _ = 2*K * 9^q := by ring
-    _ < 2^B * 9^q := Nat.mul_lt_mul_of_pos_right hk (by positivity)
+private theorem small_certificate {A W p q M E U x d K G : ℕ}
+    (ha : 2^M * A ≤ 9^q) (hw : 2^E * W ≤ 8^p) (hx : x = 8^p*U)
+    (hd : 2*d < G*2^M) (hk : 2*K < G*2^E) (hb : x ≤ 9^q*K) :
+    d * A + U * W < G*9^q := by
+  have h₁ : 2*(d*A) < G*9^q := by
+    apply Nat.lt_of_mul_lt_mul_left
+    calc
+      2^M * (2*(d*A)) = 2*d*(2^M*A) := by ring
+      _ ≤ 2*d*9^q := Nat.mul_le_mul_left _ ha
+      _ < G*2^M*9^q := Nat.mul_lt_mul_of_pos_right hd (by positivity)
+      _ = 2^M*(G*9^q) := by ring
+  have h₂ : 2*(U*W) < G*9^q := by
+    apply Nat.lt_of_mul_lt_mul_left
+    calc
+      2^E * (2*(U*W)) = 2*U*(2^E*W) := by ring
+      _ ≤ 2*U*8^p := Nat.mul_le_mul_left _ hw
+      _ = 2*x := by rw [hx]; ring
+      _ ≤ 2*(9^q*K) := Nat.mul_le_mul_left _ hb
+      _ = 2*K*9^q := by ring
+      _ < G*2^E*9^q := Nat.mul_lt_mul_of_pos_right hk (by positivity)
+      _ = 2^E*(G*9^q) := by ring
+  omega
 
 private theorem size_bound {p q T R a c u v P : ℕ}
     (hxy : 8^p ≤ 9^q)
@@ -108,6 +115,55 @@ private theorem size_bound {p q T R a c u v P : ℕ}
     unfold Nat.dist at h
     omega
 
+/-- The main coefficient and the remainder may have different size bounds.
+A common factor prime to three improves both bounds at once. `H` budgets
+the discrepancy and `P+10` budgets the two multipliers. -/
+theorem split_obstruction {P a c u v : ℕ} (N r s p q T R M E H k : ℕ)
+    (hn : s ≤ N) (hp : N-s = p) (hq : N-r = q)
+    (hs : (-1:ℤ)^r = -1) (hxy : 8^p ≤ 9^q) (ht : 3^R ≤ 2^T)
+    (hM : ∀ l : ℕ, 2^(M*l) * mainPart (N*l) (r*l) (s*l) ≤ 9^(q*l))
+    (hE : ∀ l : ℕ, 2^(E*l) * remainder (N*l) (r*l) (s*l) ≤ 8^(p*l))
+    (hk : 0 < k) (hH : H ≤ P+10)
+    (hscale : ∀ l, l ≤ k → k ≤ l+1 →
+      3*(p*l) ≤ a ∧ 2*(q*l) ≤ c ∧ (a ≤ 3*(p*l)+T ∨ c ≤ 2*(q*l)+R) ∧
+      ∃ j G : ℕ, 2^j ≤ G ∧ Nat.Coprime G 3 ∧
+        G ∣ mainPart (N*l) (r*l) (s*l) ∧ G ∣ remainder (N*l) (r*l) (s*l) ∧
+        H+1 < j+M*l ∧ T+P+12 < j+E*l)
+    (hu : u ≤ 2^(P+10)) (hv : v ≤ 2^(P+10)) (hd : (2:ℕ)^a*u ≠ 3^c*v) :
+    2^H < Nat.dist (2^a*u) (3^c*v) := by
+  by_contra! h
+  obtain ⟨l, hle, hge, hsign⟩ := select_sign (2^a*u) (3^c*v) k r hs hk
+  obtain ⟨ha, hc, hh, j, G, hG, hcop, hA, hW, hl, hl'⟩ := hscale l hle hge
+  have h2 : 8^(p*l) ∣ 2^a*u := by
+    rw [show (8:ℕ) = 2^3 by decide, ← pow_mul]
+    exact dvd_mul_of_dvd_left (pow_dvd_pow 2 ha) _
+  have h3 : 9^(q*l) ∣ 3^c*v := by
+    rw [show (9:ℕ) = 3^2 by decide, ← pow_mul]
+    exact dvd_mul_of_dvd_left (pow_dvd_pow 3 hc) _
+  obtain ⟨U,hx⟩ := h2
+  have hb := size_bound (p := p*l) (q := q*l)
+    (by rw [pow_mul, pow_mul]; exact Nat.pow_le_pow_left hxy _) hh ht hu hv
+    (h.trans (Nat.pow_le_pow_right (by decide) hH))
+  have hd' : 2*Nat.dist (2^a*u) (3^c*v) < G*2^(M*l) := by
+    apply lt_of_le_of_lt (Nat.mul_le_mul_left _ h)
+    rw [← pow_succ']
+    apply lt_of_lt_of_le (Nat.pow_lt_pow_right (by decide) hl)
+    rw [pow_add]
+    exact Nat.mul_le_mul_right _ hG
+  have hK : 2*2^(T+P+11) < G*2^(E*l) := by
+    rw [← pow_succ']
+    apply lt_of_lt_of_le (Nat.pow_lt_pow_right (by decide) hl')
+    rw [pow_add _ j]
+    exact Nat.mul_le_mul_right _ hG
+  have hp' : N*l-s*l = p*l := by rw [← Nat.sub_mul, hp]
+  have hq' : N*l-r*l = q*l := by rw [← Nat.sub_mul, hq]
+  have hpos := Nat.mul_pos (Nat.dist_pos_of_ne hd) (Pade.main_pos (N*l) (r*l) (s*l))
+  have hcop' : Nat.Coprime G (9^(q*l)) := (hcop.pow_right 2).pow_right _
+  exact (Nat.not_le_of_lt (small_certificate (hM l) (hE l) hx hd' hK hb))
+    (Nat.le_of_dvd (Nat.add_pos_left hpos _) (hcop'.mul_dvd_of_dvd_of_dvd
+      (dvd_add (dvd_mul_of_dvd_right hA _) (dvd_mul_of_dvd_right hW _))
+      (certificate hp' hq' (Nat.mul_le_mul_right _ hn) hx h3 hsign)))
+
 /-- Parameterized separation via a signed coefficient and two scale estimates.
 At the chosen scale, the binary and ternary exponents cover `8^(p*l)` and
 `9^(q*l)`. One excess is small, bounding the size of the other multiple. -/
@@ -123,29 +179,11 @@ theorem obstruction_of_bounds {P a c u v : ℕ} (N r s p q T R B k : ℕ)
     (_hu : 0 < u) (_hv : 0 < v)
     (hu : u ≤ 2^(P+10)) (hv : v ≤ 2^(P+10)) (hd : (2:ℕ)^a*u ≠ 3^c*v) :
     2^(P+10) < Nat.dist (2^a*u) (3^c*v) := by
-  by_contra! h
-  obtain ⟨l, hle, hge, hsign⟩ := select_sign (2^a*u) (3^c*v) k r hs hk
-  obtain ⟨ha, hc, hh, hl⟩ := hscale l hle hge
-  have h2 : 8^(p*l) ∣ 2^a*u := by
-    rw [show (8:ℕ) = 2^3 by decide, ← pow_mul]
-    exact dvd_mul_of_dvd_left (pow_dvd_pow 2 ha) _
-  have h3 : 9^(q*l) ∣ 3^c*v := by
-    rw [show (9:ℕ) = 3^2 by decide, ← pow_mul]
-    exact dvd_mul_of_dvd_left (pow_dvd_pow 3 hc) _
-  obtain ⟨U,hx⟩ := h2
-  have hb := size_bound (p := p*l) (q := q*l)
-    (by rw [pow_mul, pow_mul]; exact Nat.pow_le_pow_left hxy _) hh ht hu hv h
-  have hd' : Nat.dist (2^a*u) (3^c*v) ≤ 2^(T+P+11) :=
-    h.trans (Nat.pow_le_pow_right (by decide) (by omega))
-  have hK : 2*2^(T+P+11) < 2^(B*l) := by
-    rw [← pow_succ']
-    exact Nat.pow_lt_pow_right (by decide) hl
-  have hp' : N*l-s*l = p*l := by rw [← Nat.sub_mul, hp]
-  have hq' : N*l-r*l = q*l := by rw [← Nat.sub_mul, hq]
-  have hpos := Nat.mul_pos (Nat.dist_pos_of_ne hd) (Pade.main_pos (N*l) (r*l) (s*l))
-  exact (Nat.not_le_of_lt (small_certificate (hM l) (hE l) hx hd' hK hb))
-    (Nat.le_of_dvd (Nat.add_pos_left hpos _)
-      (certificate hp' hq' (Nat.mul_le_mul_right _ hn) hx h3 hsign))
+  refine split_obstruction N r s p q T R B B (P+10) k hn hp hq hs hxy ht hM hE hk
+    (le_refl _) ?_ hu hv hd
+  intro l hl hl'
+  obtain ⟨ha, hc, hh, hm⟩ := hscale l hl hl'
+  exact ⟨ha, hc, hh, 0, 1, le_refl _, by decide, one_dvd _, one_dvd _, by omega, by omega⟩
 
 /-- The asymmetric choice of degrees lowers both exponent thresholds. -/
 theorem obstruction {P a c u v : ℕ} (hP : 10000 ≤ P) (ha : 11*P ≤ a) (hc : 7*P ≤ c)

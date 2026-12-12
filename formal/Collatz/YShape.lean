@@ -17,7 +17,7 @@ def records (k m lo : ℕ) : Finset (Shape × ℕ × ℕ × ℕ × ℕ × ℕ) :
   let I := range (1000*m+1)
   shapes k ×ˢ heads k (1000*m) lo ×ˢ I ×ˢ I ×ˢ I ×ˢ I
 
-theorem records_card {k m lo : ℕ} (hk : 12100*m ≤ k) :
+theorem records_card_of_length {k m lo : ℕ} (hk : 1000*m ≤ k) :
     (records k m lo).card ≤ 60 * (k+1)^10 := by
   unfold records
   simp only [card_product, card_range]
@@ -26,6 +26,10 @@ theorem records_card {k m lo : ℕ} (hk : 12100*m ≤ k) :
     (Nat.mul_le_mul (heads_card _ _ _) (Nat.mul_le_mul h
       (Nat.mul_le_mul h (Nat.mul_le_mul h h))))).trans
   exact le_of_eq (by ring)
+
+theorem records_card {k m lo : ℕ} (hk : 12100*m ≤ k) :
+    (records k m lo).card ≤ 60 * (k+1)^10 := by
+  exact records_card_of_length (by omega)
 
 def initialBound (m f G : ℕ) : ℕ := 1000*m * 3^f * 2^(11*m/5+G)
 
@@ -47,11 +51,11 @@ structure Admissible (a : Shape) (H L J u v k m G n : ℕ) : Prop where
   last : v ≤ 631*m
   gap : u+v ≤ 1000*m
 
-theorem record_exists {k m G lo n : ℕ} (hm : 1000 ≤ m) (hk : 12100*m ≤ k)
+theorem record_exists_of_slide {k m G lo n : ℕ} (hs : Slide k m G) (hk : 2000*m ≤ k)
     (hg : G ≤ 70*m) (hn : lo ≤ n ∧ n < lo+2^k) (ht : Tall k m G n) :
     ∃ w ∈ records k m lo, Admissible w.1 w.2.1 w.2.2.1 w.2.2.2.1 w.2.2.2.2.1
       w.2.2.2.2.2 k m G n := by
-  obtain ⟨L,b,J,hL,hl,hJ,hb,hf,h₁,h₂,h₃,hs⟩ := separated hm hk hg ht
+  obtain ⟨L,b,J,hL,hl,hJ,hb,hf,h₁,h₂,h₃,hs⟩ := separated_of_slide hs hk hg ht
   obtain ⟨a,ha,he,h⟩ := shape_of_sum k (1000*m) b L J n _ hl hb (by omega)
     (rounded_at _ _ _ _ _ n hl hb)
   subst b
@@ -68,6 +72,12 @@ theorem record_exists {k m G lo n : ℕ} (hm : 1000 ≤ m) (hk : 12100*m ≤ k)
   · rcases h₃ with hj|hj
     · rwa [hj] at hp
     · exact hj.trans hq
+
+theorem record_exists {k m G lo n : ℕ} (hm : 1000 ≤ m) (hk : 12100*m ≤ k)
+    (hg : G ≤ 70*m) (hn : lo ≤ n ∧ n < lo+2^k) (ht : Tall k m G n) :
+    ∃ w ∈ records k m lo, Admissible w.1 w.2.1 w.2.2.1 w.2.2.2.1 w.2.2.2.2.1
+      w.2.2.2.2.2 k m G n := by
+  exact record_exists_of_slide (slide hm hk hg) (by omega) hg hn ht
 
 variable {a : Shape} {H L J u v k m G n : ℕ}
 

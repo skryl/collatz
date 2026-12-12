@@ -55,6 +55,8 @@ theorem card_one {a : Shape} {k m G H u v : ℕ} (hm : 1000 ≤ m) (hk : 14000*m
   have h₂ := ha.tall (k+1000*m) le_rfl
   rw [ha.fits.t] at h₁
   rw [ha.fits.last] at h₂
+  apply le_trans _ (show 10^30 * ((k:ℝ)+1) * (2^k * 2^(Trit.charge G) * (965499/1000000:ℝ)^k) ≤ _
+    by have : Trit.charge G ≤ G := Nat.sub_le ..; gcongr; norm_num)
   exact Trit.cost (by omega) (Nat.cast_nonneg _) (by positivity)
     (by linarith only [Trit.z_le]) h₁ h₂
     (ha.weighted rfl (by positivity) Trit.energy hm hk S hs hS)

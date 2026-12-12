@@ -53,7 +53,7 @@ theorem defects_bound (hcB : c.B ≤ 128) {z : ℝ} (hz : 0 < z) (ht : 2*z^20 �
   intro R hR Q hQ
   apply (Nat.cast_le (α := ℝ) |>.mpr (card_le_card (defects_cover c hR hQ))).trans
   unfold Budget.floorRank at hQ
-  have leR : 2*R/c.N ≤ 2*R/24 := Nat.div_le_div_left c.lift (by decide)
+  have leR : 2*R/c.N ≤ 2*R/30 := Nat.div_le_div_left c.lift.1 (by decide)
   have hp : 0 < c.price z := by unfold Budget.price; positivity
   unfold defects
   apply (Nat.cast_le (α := ℝ) |>.mpr card_biUnion_le).trans

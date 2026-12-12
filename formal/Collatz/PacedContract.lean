@@ -3,8 +3,8 @@ import Collatz.PacedMotion
 /-!
 # An affine contraction for the short stages
 
-At each step the excess over R decreases by its twentieth part
-and a fixed amount. Adding twenty times that fixed amount to the
+At each step the excess over R decreases by a fixed fraction
+and a fixed amount. Adding a multiple of that fixed amount to the
 excess makes the recurrence multiplicative.
 -/
 
@@ -25,26 +25,26 @@ noncomputable def defects (R Q : ℕ) : Finset ℕ :=
 
 private theorem shrink (R q p : ℕ) (hR : 10000000 ≤ R) (hp : R < p)
     (he : p = q-(motion c R).drop q) :
-    20*(p-R+reserve c.mode c.w R) ≤ 19*(q-R+reserve c.mode c.w R) := by
+    c.mode.pace*(p-R+reserve c.mode c.w R) ≤ (c.mode.pace-1)*(q-R+reserve c.mode c.w R) := by
   have hh : R < q := hp.trans_le (by rw [he]; exact Nat.sub_le _ _)
   simp only [motion,min_eq_right hh.le] at he
   unfold reserve
   have := Nat.zero_le (R / c.w)
-  cases em : c.mode <;> simp only [em,Mode.divisor] at he ⊢ <;> omega
+  cases em : c.mode <;> simp only [em,Mode.divisor,Mode.pace,Mode.bonus] at he ⊢ <;> omega
 
 private theorem contract {R q p b : ℕ} (hR : 10000000 ≤ R) (hp : R < p)
     (he : p = q-(motion c R).drop q)
-    (hg : 19^(b+1)*(q-R+reserve c.mode c.w R) ≤ 20^(b+1)*reserve c.mode c.w R) :
-    19^b*(p-R+reserve c.mode c.w R) ≤ 20^b*reserve c.mode c.w R := by
-  apply Nat.le_of_mul_le_mul_left _ (show 0 < 20 by decide)
+    (hg : (c.mode.pace-1)^(b+1)*(q-R+reserve c.mode c.w R) ≤ c.mode.pace^(b+1)*reserve c.mode c.w R) :
+    (c.mode.pace-1)^b*(p-R+reserve c.mode c.w R) ≤ c.mode.pace^b*reserve c.mode c.w R := by
+  apply Nat.le_of_mul_le_mul_left _ (show 0 < c.mode.pace by cases c.mode <;> decide)
   rw [pow_succ, pow_succ] at hg
-  linarith only [hg, Nat.mul_le_mul_left (19^b) (shrink c R q p hR hp he)]
+  linarith only [hg, Nat.mul_le_mul_left ((c.mode.pace-1)^b) (shrink c R q p hR hp he)]
 
 private theorem track {R Q n r : ℕ}
     (hR : 10000000 ≤ R) (hn : n ∈ octave r) (hr : r ≤ Q)
     (hm : Descent.Avoids R (c.B*R) n) (b : ℕ) {q t s : ℕ}
     (hq : R < q) (hu : q ≤ r)
-    (ht : t + b * (Q+Q/c.mode.extra) ≤ c.B*R) (hg : 19^b*(q-R+reserve c.mode c.w R) ≤ 20^b*reserve c.mode c.w R)
+    (ht : t + b * (Q+Q/c.mode.extra) ≤ c.B*R) (hg : (c.mode.pace-1)^b*(q-R+reserve c.mode c.w R) ≤ c.mode.pace^b*reserve c.mode c.w R)
     (hv : shortcut^[t] n ≤ 2^q) (ha : Near (q-1) n t (shortcut^[t] n) s) :
     n ∈ defects c R Q := by
   induction b generalizing q t s with

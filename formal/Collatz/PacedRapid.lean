@@ -66,7 +66,7 @@ private theorem comparison (R : ℕ) :
     exact le_of_not_ge hh
   let a : ℝ := 9659067/10000000
   have ha : 0 < a := by unfold a; norm_num
-  have hv : 0 < s.V := by have := s.c.lift; have := s.nesting; omega
+  have hv : 0 < s.V := by have := s.c.lift.1; have := s.nesting; omega
   have hpos := s.pos.trans_le s.cheap
   have ht : (s.V+1)*R ≤ (s.pivotRank R + 1)*s.V := by
     have he := Nat.lt_mul_div_succ R hv
@@ -94,13 +94,13 @@ noncomputable def tuned : Scheme where
   scales := by
     intro R
     obtain ⟨hl,hu⟩ := s.pivot_bounds R
-    have hN := s.c.lift
+    have hN := s.c.lift.1
     have hb := Nat.mul_le_mul_right R
       (show s.c.B ≤ 128 by have := s.room; have := s.hi; omega)
     have he : R/s.V ≤ 2*R/s.c.N := by
       rw [← Nat.mul_div_mul_left R s.V (by decide : 0 < 2)]
       exact Nat.div_le_div_left s.nesting (by omega)
-    have hs : 2*R/s.c.N ≤ 2*R/24 := Nat.div_le_div_left hN (by decide)
+    have hs : 2*R/s.c.N ≤ 2*R/30 := Nat.div_le_div_left hN (by decide)
     unfold Budget.floorRank
     omega
   duration_mono := by intro x y h; dsimp; omega
@@ -109,12 +109,12 @@ noncomputable def tuned : Scheme where
   rounds := by
     intro R hR Q hQ
     unfold Budget.floorRank at hQ
-    have ht : 2*R/s.c.N ≤ 2*R/24 := Nat.div_le_div_left s.c.lift (by decide)
+    have ht : 2*R/s.c.N ≤ 2*R/30 := Nat.div_le_div_left s.c.lift.1 (by decide)
     have hh := Nat.mul_le_mul_right R s.c.room
     exact ⟨1, by omega, by omega⟩
 
 theorem setup : Setup s.tuned s.C := by
-  have hN : 0 < s.c.N := by have := s.c.lift; omega
+  have hN : 0 < s.c.N := by have := s.c.lift.1; omega
   have hv := s.nesting
   have hV : 0 < s.V := by omega
   constructor

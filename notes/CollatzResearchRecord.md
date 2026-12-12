@@ -35,11 +35,11 @@ Given a counterexample, [the rate estimate](CollatzAngularVariance.md) gives $-\
 
 A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices.
 
-The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.930748^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.965374$ by the [tail bound](../formal/Collatz/PacedYMass.lean). [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
+The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.929796^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.964898$ by the [tail bound](../formal/Collatz/PacedSymMass.lean). [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
 
 With $k=1+\lfloor\log_2 X\rfloor$, the fraction through $X$ exceeding $5k$ odd inputs in $9k$ [shortcut steps](CollatzParityTest.md) tends to $1-h$. All others reach 1 within $9k+70$ steps. A [single parity](CollatzHarmonicParity.md) with harmonic weights also suffices.
 
-With a verified base, two [recurrence bounds](CollatzFiniteTraces.md) at candidate odd maxima suffice. On $[2^k,2^{k+1})$, [Lean](CollatzStoppedBlocks.md) bounds the [test](../formal/Collatz/YTrace.lean) count and depth by $O(1.930748^k)=o(2^{(H_2(\log_3 2)-1/1260)k})$. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) refutes a square-root test even at base $2^{68}$.
+With a verified base, two [recurrence bounds](CollatzFiniteTraces.md) at candidate odd maxima suffice. On $[2^k,2^{k+1})$, [Lean](CollatzSymmetricDescent.md) bounds the [test](../formal/Collatz/SymTrace.lean) count and depth by $O(1.929796^k)=o(2^{(H_2(\log_3 2)-1/665)k})$. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) refutes a square-root test even at base $2^{68}$.
 
 [Pair agreement](CollatzPhases.md) with budgets $5k,5k+1$ detects failure. [Separate tests](CollatzPairTests.md) detect cycles and escape. At the [Gaussian centers](CollatzTimedPairs.md), a limiting intersection probability of $1/4$ is equivalent to Collatz.
 
@@ -61,7 +61,7 @@ If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](Coll
 
 By [Lean's Gaussian law](CollatzGaussianClocks.md), the limiting fraction reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps is $h$ times the centered normal CDF at $t$ with variance $(1+\alpha)^2/(4d^3)$. At critical or shorter widths, misses vanish iff Collatz holds and $t\to+\infty$. See the [finite-time profile](CollatzWindowProfile.md) and [short-window gain](CollatzShortDeadlines.md), which persists even if $h=1$.
 
-Set $x=1+\lfloor\log_2 X\rfloor$. For all $B,X\ge1$, [Lean](CollatzStoppedBlocks.md) proves that at most $KXB^{-0.05084}$ starts through $X$ miss $[1,B]$ by $\lfloor8768x/84\rfloor$ ordinary steps. On paper the [exponent](CollatzDeadline.md) reaches $0.08027$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$8.63768\log_2D$](CollatzStrideBound.md) and [$\lceil62\log D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
+Set $x=1+\lfloor\log_2 X\rfloor$. For all $B,X\ge1$, [Lean](CollatzSymmetricDescent.md) proves that at most $KXB^{-0.05155}$ starts through $X$ miss $[1,B]$ by $\lfloor7535x/84\rfloor$ ordinary steps. On paper the [exponent](CollatzDeadline.md) reaches $0.08027$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$8.63768\log_2D$](CollatzStrideBound.md) and [$\lceil62\log D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
 
 The [Lean audit](../formal/Audit.lean) checks formal statements and dependencies. The critical profile and rate remain paper results. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
@@ -349,3 +349,7 @@ $$
           \frac2\pi\arcsin\sqrt{\frac{1-\lambda-\rho}{1-\rho}} .
 $$
 The records include both exact costs. Other comparisons cover [identical records at critical width](CollatzRecordRuns.md), [two random subwindows](CollatzSubwindows.md) and [prescribed shifts](CollatzLandingShifts.md). For the last comparison one must maximize over shifts *after* averaging the distance over anchors.
+
+## A common divisor and an earlier deadline
+
+The [new Lean proof](CollatzSymmetricDescent.md) replaces the separation step in [the stopped block argument](CollatzStoppedBlocks.md). A ratio of binomial coefficients gives a [symmetric common factor](CollatzSymmetricDivisor.md). There is an [independent asymmetric estimate](CollatzChargedSlide.md) using prime powers. The resulting ordinary exponent is $0.05155$ by $7535/84$ steps per bit, with [earlier alternatives](CollatzSymmetricClocks.md) down to $4521/84$. For every translated interval of length $2^k$, Lean bounds the joint image by $O(1.929796^k)$ from time $\lceil239k/32\rceil$ on. This reduces the size of the inverse tests. The proof of both comparisons is still missing.

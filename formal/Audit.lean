@@ -1356,6 +1356,48 @@ example : ∃ K : ℝ, 0 < K ∧ ∀ k s t : ℕ, 998*k ≤ 121*t →
 #print axioms Collatz.Barrier.Strong.Y.flight_control
 #print axioms Collatz.Barrier.Strong.Y.paired_control
 
+open scoped Classical in
+example : ∃ K : ℝ, 0 < K ∧ ∀ B : ℕ, 0 < B → ∀ X : ℕ,
+    (((Finset.Icc 1 X).filter fun n => ∀ j : ℕ, 84*j ≤ 7535*(X.log2+1) →
+      B < (fun m : ℕ => if m % 2 = 0 then m/2 else 3*m+1)^[j] n).card:ℝ) *
+      (B:ℝ)^(1031/20000:ℝ) ≤ K * X :=
+  Collatz.Barrier.Strong.Sym.descent
+
+example : ∃ K : ℝ, 0 < K ∧ ∀ k s t : ℕ, 239*k ≤ 32*t →
+    (((Finset.Ico s (s+2^k)).image fun n =>
+      (Collatz.shortcut^[t] n, Collatz.oddInputs t n)).card:ℝ) ≤
+      K*(1929796/1000000:ℝ)^k :=
+  Collatz.Barrier.Strong.Sym.images
+
+#print axioms Collatz.Barrier.Strong.Pade.large_divisor_general
+#print axioms Collatz.Barrier.Strong.Pade.symmetric_factor
+#print axioms Collatz.Barrier.Strong.Pade.symmetric_divisor
+
+#print axioms Collatz.Barrier.Strong.Z.full_slide
+
+#print axioms Collatz.Barrier.Strong.Sym.full_slide
+#print axioms Collatz.Barrier.Strong.Sym.separate
+#print axioms Collatz.Barrier.Strong.Sym.priced
+#print axioms Collatz.Barrier.Strong.Sym.uniform
+#print axioms Collatz.Barrier.Strong.Sym.descent
+#print axioms Collatz.Barrier.Strong.Sym.deadlines
+#print axioms Collatz.Barrier.Strong.Sym.avoidance
+#print axioms Collatz.Barrier.Strong.Sym.landing
+#print axioms Collatz.Barrier.Strong.Sym.images
+#print axioms Collatz.Barrier.Strong.Sym.traces
+#print axioms Collatz.Barrier.Strong.Sym.trace_saving
+#print axioms Collatz.Barrier.Strong.Sym.visits
+#print axioms Collatz.Barrier.Strong.Sym.periodic
+#print axioms Collatz.Barrier.Strong.Sym.strict_gain
+#print axioms Collatz.Barrier.Strong.Sym.powers
+#print axioms Collatz.Barrier.Strong.Sym.flight_control
+#print axioms Collatz.Barrier.Strong.Sym.paired_control
+
+#print axioms Collatz.Barrier.Strong.Sym.mass_tail
+#print axioms Collatz.Barrier.Strong.Sym.tags_card
+#print axioms Collatz.Barrier.Strong.Sym.component_tail
+#print axioms Collatz.Barrier.Strong.Sym.terminal_compressed
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
