@@ -3,7 +3,7 @@
 Write $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. Put
 $$
  \alpha=\log_2 3,\qquad d=1-\alpha/2,\qquad
- \kappa=1-H_2(1/\alpha),\qquad \beta=.06961 ,
+ \kappa=1-H_2(1/\alpha),\qquad \beta=.08027 ,
 $$
 where $H_2$ is binary entropy. Unmarked logarithms are natural.
 Write $H_B(n)=\inf\{k\ge0:T^k(n)\le B\}$ with the value infinity
@@ -55,13 +55,18 @@ satisfy the following, where $N_i(v)$ counts odd inputs through $i$ steps.
 $$
                  \alpha N_i(v)-i\ge-\eta q-1\quad(0\le i\le2q).
 $$
-Indeed the [gap estimate](CollatzModulation.md), built on the
-[shift argument](CollatzBarrierShifts.md) and the
-[barrier count](CollatzStrongBarrier.md), applies
-with $G=\eta q+1$, $\eta=10^{-7}$, and
-$P=3\lfloor(q-G-20)/7\rfloor$. Its exponent is at most
-$.930385q+.429019G$.
-Thus one may take $\gamma=.069614$ even after the polynomial factor. Constants below may depend on this input.
+Use the [third-moment estimate](CollatzTritCubic.md) (1) at the single
+date $\ell=\lfloor7q/4\rfloor\le2q$ with $y=-\eta q-1$ and
+$\eta=10^{-7}$. It gives an upper bound
+$$
+                  O(2^{.91972q+.347(\eta q+1)}).
+$$
+Since $.91972+.347\cdot10^{-7}<1-.080279$, we may take
+$\gamma=.080279$. This argument uses the [separation of disjoint
+pieces](CollatzSortedFragments.md), [weighted allocation](CollatzWeightedBudget.md)
+and the finite checks in those notes. The [earlier gap estimate](CollatzModulation.md)
+gives $\beta=.06961$ with the same first-passage proof. Constants below
+may depend on the barrier input.
 
 ## 1. Initial transport on translated samples
 

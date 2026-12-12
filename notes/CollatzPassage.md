@@ -19,7 +19,7 @@ $$
                             \le C_1(R+\log(2+x)+u).
 $$
 Here and below constants are independent of the location of the
-interval. We may take $\beta=.06961$ as in the
+interval. We may take $\beta=.08027$ as in the
 [finite deadline theorem](CollatzDeadline.md), abbreviated FD.
 In particular the exceptional probability is $O(F^{-\beta})$ for
 error $O(\sqrt{x\log_2 F})$ down to the strict threshold $nF/N$,

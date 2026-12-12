@@ -59,7 +59,7 @@ If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](Coll
 
 By [Lean's Gaussian law](CollatzGaussianClocks.md), the limiting fraction reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps is $h$ times the centered normal CDF at $t$ with variance $(1+\alpha)^2/(4d^3)$. At critical or shorter widths, misses vanish iff Collatz holds and $t\to+\infty$. See the [finite-time profile](CollatzWindowProfile.md) and [short-window gain](CollatzShortDeadlines.md), which persists even if $h=1$.
 
-[Lean](CollatzTranslatedBarrier.md) bounds the number through $X$ missing $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps by $KXB^{-0.0503155}$ for all $B,X\ge1$. On paper the [exponent](CollatzDeadline.md) reaches $0.06961$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$8.63768\log_2D$](CollatzStrideBound.md) and [$\lceil62\log D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
+[Lean](CollatzTranslatedBarrier.md) bounds the number through $X$ missing $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps by $KXB^{-0.0503155}$ for all $B,X\ge1$. On paper the [exponent](CollatzDeadline.md) reaches $0.08027$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$8.63768\log_2D$](CollatzStrideBound.md) and [$\lceil62\log D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
 
 The [Lean audit](../formal/Audit.lean) checks the statements and dependencies of the formal results. The critical profile, supercritical rate, local variance and merger time estimates are paper arguments. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
@@ -246,9 +246,9 @@ Counting instead through bit length $K$ gives a [limiting rate](CollatzResidualL
 
 ## Improved passage and image estimates
 
-The [shift calculation](CollatzBarrierShifts.md) uses Hölder's inequality over compatible differences of numerators. Keeping the [actual geometric gap sums](CollatzModulation.md) in the frequency calculation lowers the fourth moment loss at $9/14$ from $.004375$ to $.00198$. The new [descent exponent](CollatzDeadline.md) is $.06961$, with landing-set term $\delta(1+\min(\log B,\log(1/\delta)))^{1.93039}$. This proof still uses the Subspace Theorem. Its constants are ineffective.
+The [shift calculation](CollatzBarrierShifts.md) uses Hölder's inequality over compatible differences of numerators. Keeping the [actual geometric gap sums](CollatzModulation.md) in the frequency calculation lowers the fourth moment loss at $9/14$ from $.004375$ to $.00198$. At that stage the [descent exponent](CollatzDeadline.md) was $.06961$, with landing-set term $\delta(1+\min(\log B,\log(1/\delta)))^{1.93039}$. This proof still uses the Subspace Theorem. Its constants are ineffective.
 
-For intervals of $m$ starts the same argument gives [a bound on the number of distinct pairs](CollatzCompression.md) of endpoint and odd count after $9\lceil\log_2 m\rceil$ steps, namely $O(m^{.930434})$. A longer deadline lowers the exponent to $.93038505$. This applies to both the number of candidate maxima in an octave and the depth of the tests in §7. The [coding consequence](CollatzResidualCoding.md) bounds the prefix-free complexity of $n$ bits of the residual rate by $.4651925n+O(\log n)$. Neither result gives an algorithm for deciding the unknown tests.
+For intervals of $m$ starts the same argument gives [a bound on the number of distinct pairs](CollatzCompression.md) of endpoint and odd count after $9\lceil\log_2 m\rceil$ steps, namely $O(m^{.930434})$. A longer deadline lowers the exponent to $.93038505$. This applies to both the number of candidate maxima in an octave and the depth of the tests in §7. The [coding argument](CollatzResidualCoding.md) then bounded the prefix-free complexity of $n$ bits of the residual rate by $.4651925n+O(\log n)$. Neither result gives an algorithm for deciding the unknown tests.
 
 ## Beyond binary entropy in Lean
 
@@ -303,3 +303,29 @@ The [simultaneous passage theorem](CollatzPassage.md) covers every translated in
 ## A verified average over two-summand tests
 
 The [Lean proof](CollatzTwoTerms.md) permits the two deadlines to vary with the sum, using the order of the two families of tests. At $k$ let $R(k)$ count ordered positive pairs with sum $k$ whose first member reaches 1 by the central deadline and whose second misses by $7.23$ ordinary steps per bit of $k+1$. Lean proves convergence of $R(k)/(k+1)$ to $(h/2)(1-h)$ in mean absolute error. It suffices that for every $d\ge1$, the sums with $d R(k)<k+1$ have positive upper density. This is an open [integer criterion](../formal/Collatz/AdditivePairCompare.lean). The [pointwise law](CollatzClockPairs.md) uses a separate paper argument.
+
+## Improving the exceptional fraction from $B^{-.06961}$ to $B^{-.08027}$
+
+For any interval of length $2^r$ record the shortcut odd count $N_t$ at $t=\lfloor7r/4\rfloor$. The paper estimate at [this single time](CollatzTritCubic.md) gives, for every real $y$,
+$$
+       \#\{(\log_2 3)N_t-t\ge y\}
+          \ll 2^{.91972r+.347(-y)_+-.20(y)_+}.
+$$
+Passing to the [first-landing theorem](CollatzDeadline.md) gives $\beta=.08027$ and the term $\delta m^{1.91973}$ for a prescribed landing set. This also improves the [simultaneous clocks](CollatzPassage.md), [exact-clock bounds](CollatzExactClock.md) and the moving-site estimate in [Grid](CollatzGrid.md) §14. The Subspace Theorem makes the constants ineffective. The argument controls descent to growing thresholds.
+
+| Paper argument | Admissible $\beta$ | Numerical check |
+| --- | ---: | --- |
+| [Seven parts and two moments](CollatzMixedBarrier.md) | .07111 | [Mixed](../checks/results/mixed.txt) |
+| [Joint projections](CollatzProjection.md) and [conditional moments](CollatzConditionalBarrier.md) | .07148 | [Projections](../checks/results/projection.txt) · [Conditional](../checks/results/conditional_barrier.txt) |
+| [Adaptive stopping](CollatzBalancedStopping.md) | .07168 | [Stopping](../checks/results/balanced_stopping.txt) |
+| [Sorting fragments by count](CollatzSortedFragments.md) | .07303 | [Extra tilt](../checks/results/midpoint.txt) · [Fragments](../checks/results/sorted_fragments.txt) |
+| [Fractional allocation](CollatzFractionalBarrier.md) | .07744 | [Allocation](../checks/results/fractional_barrier.txt) |
+| [A single terminal count](CollatzEndpoint.md) | .07762 | [Fixed time](../checks/results/endpoint.txt) |
+| [Local height budget](CollatzWeightedBudget.md) | .07886 | [Budget](../checks/results/weighted_budget.txt) |
+| [A third moment of ternary differences](CollatzTritCubic.md) | .08027 | [Cubic](../checks/results/trit_cubic.txt) · [Final rates](../checks/results/trit_rates.txt) |
+
+The third moment uses six independent copies of the gap series. A floating-point calculation proposes a table. The verifier checks all $86\,093\,442$ inequalities using integer upper bounds, including the tails of the infinite series. Separate rational inequalities certify the choice of exponents. The remaining analytic steps are on paper.
+
+The [earlier image schedule](CollatzConditionalCompression.md) and [its checks](../checks/results/conditional_compression.txt) treat the conditional count. The latest schedule gives at most $O(m^{.91982})$ distinct pairs of state and count in an interval of length $m$ at $9\lceil\log_2 m\rceil$ steps and $O(m^{.91972015})$ at $18\lceil\log_2 m\rceil$ or later. The latter applies to both the number and depth of [the reduced tests](CollatzCompression.md) in §7. The two remaining trace comparisons are open.
+
+The [coding proof](CollatzResidualCoding.md) now uses a relative error at each odd input before the descent. This permits the longer horizon in the new count. It reduces the prefix-free description bound for $n$ bits of the residual rate to $.45986n+O(\log n)$.

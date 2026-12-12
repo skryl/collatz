@@ -16,7 +16,7 @@ $$
    \frac{B^{-\beta}+\delta m^{2-\beta}}{\sqrt{1+\log_2(X/B)}},
                                                                    \tag{1}
 $$
-where $\beta=.06961$, $\delta=|A|/B$ and
+where $\beta=.08027$, $\delta=|A|/B$ and
 $m=1+\min(\log B,\log(1/\delta))$. All unmarked logs are natural.
 
 The clock can be shortcut time, ordinary time, or the number of odd

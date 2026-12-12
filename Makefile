@@ -74,6 +74,20 @@ check-passage:
 	$(PYTHON) checks/verify_modulation.py
 	$(PYTHON) checks/verify_barrier_rates.py
 	$(PYTHON) checks/verify_compression.py
+	$(PYTHON) checks/verify_mixed.py
+	$(PYTHON) checks/verify_projection.py
+	$(PYTHON) checks/verify_midpoint.py
+	$(PYTHON) checks/verify_conditional_barrier.py
+	$(PYTHON) checks/verify_conditional_compression.py
+	$(PYTHON) checks/verify_balanced_stopping.py
+	$(PYTHON) checks/verify_sorted_fragments.py
+	$(PYTHON) checks/verify_fractional_barrier.py
+	$(PYTHON) checks/verify_endpoint.py
+	$(PYTHON) checks/verify_weighted_budget.py
+	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \
+	  $(CXX) -std=c++17 -O3 checks/verify_trit_cubic.cpp -o "$$binary"; \
+	  "$$binary"
+	$(PYTHON) checks/verify_trit_rates.py
 
 .PHONY: check-profile
 check-profile:

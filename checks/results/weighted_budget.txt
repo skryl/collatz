@@ -1,0 +1,16 @@
+L 19/11 gain 7887/100000 penalty 343/1000 intervals 104
+L 5/3 gain 3921/50000 penalty 369/1000 intervals 59
+L 3/2 gain 3701/50000 penalty 437/1000 intervals 25
+time 2 target .93887 stages 1
+time 3 target .93023 stages 2
+time 4 target .92518 stages 2
+time 5 target .92291 stages 3
+time 6 target .92205 stages 3
+time 7 target .92151 stages 4
+time 8 target .92134 stages 5
+time 9 target .92122 stages 5
+time 10 target .92118 stages 6
+time 12 target .921139 stages 7
+time 15 target .9211311 stages 9
+time 18 target .92113012 stages 10
+time 20 target .92113004 stages 11

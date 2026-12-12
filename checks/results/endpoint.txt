@@ -1,0 +1,15 @@
+verified 5/3 gain .07763 mixtures 3765
+verified 3/2 gain .07395 mixtures 5485
+time 2 target .94022 stages 1
+time 3 target .93110 stages 2
+time 4 target .92648 stages 2
+time 5 target .92403 stages 3
+time 6 target .92330 stages 4
+time 7 target .92278 stages 4
+time 8 target .92257 stages 5
+time 9 target .922465 stages 5
+time 10 target .922409 stages 6
+time 12 target .92238 stages 7
+time 15 target .922371 stages 9
+time 18 target .92237012 stages 11
+time 20 target .92237004 stages 12

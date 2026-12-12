@@ -1,0 +1,13 @@
+exponent .944329 stages 1 binary True time 1.9999949744493197 < 2
+exponent .934871 stages 2 binary True time 2.999709636958881 < 3
+exponent .931691 stages 3 binary False time 3.999864619754521 < 4
+exponent .93 stages 3 binary True time 4.971843407811145 < 5
+exponent .929119 stages 4 binary True time 5.999835275574497 < 6
+exponent .928805 stages 5 binary False time 6.996963033131354 < 7
+exponent .92865 stages 5 binary True time 7.997145325481267 < 8
+exponent .92857 stages 6 binary True time 8.9725197171183 < 9
+exponent .928538 stages 7 binary False time 9.983117727117104 < 10
+exponent .928516 stages 8 binary True time 11.923466217154804 < 12
+exponent .928511 stages 10 binary False time 14.290108317291558 < 15
+exponent .92851007 stages 12 binary True time 17.817484789743506 < 18
+candidate exponents 0.9288395748483462 0.9288395920463 both below .92884

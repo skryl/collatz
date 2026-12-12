@@ -1,0 +1,14 @@
+L 7/4 gain 2007/25000 penalty 347/1000 intervals 58
+time 2 target .93818 stages 1
+time 3 target .92944 stages 2
+time 4 target .92405 stages 2
+time 5 target .92173 stages 3
+time 6 target .92073 stages 3
+time 7 target .92013 stages 4
+time 8 target .91996 stages 5
+time 9 target .91982 stages 5
+time 10 target .91978 stages 6
+time 12 target .919732 stages 7
+time 15 target .9197214 stages 8
+time 18 target .91972015 stages 10
+time 20 target .91972005 stages 11

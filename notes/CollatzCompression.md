@@ -10,6 +10,8 @@ $$
       \mathcal I_t(I)=\{(T^t x,N_t(x)):x\in I\}.
 $$
 
+**Stronger bounds.** The [third-moment estimate](CollatzTritCubic.md) §4 improves the exponents on $|\mathcal I_t(I)|$ to $.91982$ after $9k$ steps and $.91972015$ after $18k$, with $k=\lceil\log_2 m\rceil$. Its proof uses the general compression argument here and the [weighted version](CollatzWeightedBudget.md). We give the earlier estimates with their original inputs for comparison.
+
 **Theorem.** Let $m=|I|\ge2$, $k=\lceil\log_2 m\rceil$. Uniformly in the location of $I$,
 $$
               |\mathcal I_t(I)|\ll m^{.930434}\qquad(t\ge9k).
@@ -188,16 +190,16 @@ $$
  k=\lfloor\log_2 M\rfloor,\qquad J=\lfloor3k/2\rfloor,\qquad
  L=18(k+2),\qquad m_M=\min\{M,L+|\{T^L x:1\le x\le M\}|\} .
 $$
-The last integer is computable directly and satisfies $m_M=O(M^{.93038505})$ by the last row of §3. Its definition uses no ineffective threshold. Retain $M$ when one of the following holds, requiring all intermediate shortcut states including the initial state to lie in $[1,2M]$.
+The last integer is computable directly and satisfies $m_M=O(M^{.91972015})$ by the $C=18$ row of [Trit cubic](CollatzTritCubic.md) §4. Its definition uses no ineffective threshold. Retain $M$ when one of the following holds, requiring all intermediate shortcut states including the initial state to lie in $[1,2M]$.
 
 1. $T^L(x)=M$ for some $1\le x\le2M$.
 2. $T^j(u)=M$ for some $1\le u$, $u^2\le M$, $J\le j<L$.
 
 These candidates form a subset of those in §5, by using the last $J$ steps. There are only
 $$
-                             O(2^{.93038505k})                      \tag{11}
+                             O(2^{.91972015k})                      \tag{11}
 $$
-per octave. In fact case 1 follows by applying the last row of §3 to $[0,2^{k+2})$, disregarding the intermediate bounds. Case 2 costs at most $O((k+1)2^{k/2})$ by direct counting.
+per octave. In fact case 1 follows by applying that same $C=18$ row to $[0,2^{k+2})$, disregarding the intermediate bounds. Case 2 costs at most $O((k+1)2^{k/2})$ by direct counting.
 
 Use the optimal recurrence $q_t$ of [finite traces, §9](CollatzFiniteTraces.md) with the ceiling fixed at $M$. **Every positive integer reaches one if and only if** there exists a positive integer $B$ with the following properties.
 
