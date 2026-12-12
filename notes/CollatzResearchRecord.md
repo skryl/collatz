@@ -29,7 +29,7 @@ The [rotation argument](CollatzRotationProfile.md) identifies the limiting searc
 
 Given a counterexample, [the rate estimate](CollatzAngularVariance.md) gives $-\log M_X(D)\sim c A_X$ with $0<c<\infty$ when $A_X\to\infty$ and $A_X\le(\log x)^\zeta$ for fixed $0<\zeta<1/14$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. [Lean also gives a power-width test](CollatzQuadratic.md). For any sufficiently small fixed $p>0$, it suffices to prove $M_X(\lfloor X^p\rfloor)\le X^{-p/100}$ for arbitrarily large $X$. Both upper bounds remain open.
 
-## Seven ways to test the open step
+## Eight ways to test the open step
 
 A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices.
 
@@ -44,6 +44,8 @@ With a verified base, two [recurrence bounds](CollatzFiniteTraces.md) at candida
 At [ternary cuts](CollatzCleanRuns.md) of depth $1\le a\le A$ and odd count $a+u$, [Lean](CollatzResidualWalk.md) gives arbitrarily late runs of $28\,397\,374$ consecutive $u$ with shared endpoints confined to $3^u+1,3^u+2$ for all lengths. Arbitrary run lengths for each $A$ are equivalent to Collatz.
 
 [Add three positive starts](CollatzAdditive.md) to a prescribed $N$. Put $x=1+\lfloor\log_2(N+1)\rfloor$ and $c=3/(2-\log_2 3)$. The fraction reaching 1 by $cx$ ordinary steps on the first two coordinates and missing by $7.23x$ on the third tends to $(h/2)^2(1-h)$. Vanishing along a subsequence is equivalent to Collatz.
+
+On paper [two early starts](CollatzClockPairs.md) suffice to represent every large sum. The disagreement rate for ultimate success at $n,5n$ or $n,N-n$ tends to $2h(1-h)$ even under [parity selection](CollatzPrefixPatterns.md) of positive density using a fixed fraction below one of the low bits. A [sparse Fourier test](CollatzSpectrum.md) also suffices.
 
 ## What a local search can detect
 
@@ -267,3 +269,15 @@ A [joint bound on two segments](CollatzTranslatedBarrier.md) and a table of 2048
 The [additive proof](CollatzAdditive.md) shows that every sufficiently large integer has a representation by three positive starts reaching 1 by the central ordinary clock, even after subtracting a fixed multiple of the square root of the bit length. A uniform Fourier estimate gives asymptotic products for the weighted counts on a three-term sum and on $ai+bj+r=ck+t$. The argument uses fixed-block merger, dilations, a geometric sum, Cauchy–Schwarz and finite Parseval. It applies to all labels invariant above a common threshold, to their empirical centers, and to arbitrary moving hit deadlines. The Gaussian centers use the existing verified clock law.
 
 The [integer comparison](../formal/Collatz/AdditiveCompare.lean) counts ordered triples with two central hits and one miss at a later deadline. Its limiting proportion is $(h/2)^2(1-h)$. A positive proportion is still possible unless one proves the open estimate. [Exact checks](../checks/results/additive.txt) cover the comparison through sum 65536 and the first deadline separation at 35 bits.
+
+## Pairs, conditions on digits and Fourier tests
+
+For this part of [plan 028](../plans/028-dilations-sums-and-coverage.md) the proofs are on paper. Take $f$ to be the indicator of reaching 1. The [linear](CollatzLinearForms.md) and [affine](CollatzAffineTests.md) results give the same limiting disagreement $2h(1-h)$ at $n,5n$ and $n,N-n$. For the second pair the limit is pointwise as $N\to\infty$. In particular if there were a counterexample, every large sum would have all four ordered patterns in positive limiting proportions. This is consistent with the current bounds on $h$. Vanishing disagreement along a subsequence remains open.
+
+For bounded invariant labels, fixed nonproportional linear forms give independent limiting samples. Proportional forms with positive ratio $2^u3^v$ and subpower offsets agree in density at fixed slopes. Other fixed rational ratios give independence. The proof also gives vanishing Gowers norms of all fixed orders for centered labels and orthogonality to bounded multiplicative functions. The [inverse theorem](CollatzResonance.md) and [exact transition](CollatzDilation.md) identify the exceptional real ratios for a nonconstant binary label of positive limiting variance.
+
+The [smooth curve law](CollatzCurves.md) gives independent random limiting frequencies for the different components of a pattern even when restricted to cells of width $X^\lambda$, $0<\lambda<1$. [Local forms](CollatzLocalForms.md) include arithmetic progressions for almost every common difference. The [one-sided estimate](CollatzAllShifts.md) applies to every fixed-length list of prescribed shifts of size $O(X^\lambda)$ for $\lambda\le d$. In this range the maximum disagreement over shifts in $[0,X^\lambda)$ tends to $(4/\pi)h(1-h)\arcsin\sqrt\lambda$. If all shifts are divisible by a large power of two the upper bound improves.
+
+[Conditioning on digits](CollatzPrefixPatterns.md) preserves the limiting disagreement even after a selection of positive proportion based on any fixed fraction below one of the initial shortcut parities. This statement concerns eventual success. At an ordinary deadline $cx+t\sqrt x$, revealing $\gamma x$ low bits gives a random change in success frequency described in [the two-summand proof](CollatzClockPairs.md). This proof covers complete critical windows with deadlines. For finite normalized thresholds the limiting conditional hit probability is strictly between zero and one almost surely, even if Collatz holds. Thus testing all such patterns on a positive fraction of residues cannot remove the deadline effect.
+
+On the spectral side a nonconstant label would force the [Walsh sample](CollatzWalsh.md) to converge after rescaling to a random union of intervals obtained from Brownian zeros. The [ordinary spectrum](CollatzSpectrum.md) detects the power of three in accurate dyadic frequency approximants. The explicit short list in (5) there must carry a positive fraction of the squared Fourier mass. The Lean bound on individual coefficients is $o(X)$, which does not yet control that growing list.

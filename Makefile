@@ -40,6 +40,7 @@ check:
 	$(PYTHON) checks/verify_four_sharp.py
 	$(PYTHON) checks/verify_translated_barrier.py
 	$(PYTHON) checks/verify_additive.py
+	$(PYTHON) checks/verify_clock_pairs.py
 	$(PYTHON) checks/verify_carries.py
 	$(PYTHON) checks/verify_finite_slope.py
 	$(PYTHON) checks/verify_carry_return.py

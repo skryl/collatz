@@ -91,6 +91,17 @@ PAPERS = [
     ("AngularVariance", "The conditional variance estimate for wider windows"),
     ("LocalFractions", "The distribution of local densities at power widths"),
     ("SiblingLoss", "The leading constant for a late sibling loss"),
+    ("LinearForms", "Independence on systems of linear forms"),
+    ("AffineTests", "Moving affine forms and sums of two starts"),
+    ("Resonance", "When real dilations can remain correlated"),
+    ("Curves", "Smooth curves and frequencies in shorter intervals"),
+    ("LocalForms", "Local patterns for almost every common difference"),
+    ("PrefixPatterns", "Conditional frequencies after revealing binary digits"),
+    ("ClockPairs", "Sums of two early starts and joint deadline laws"),
+    ("AllShifts", "Sharp agreement bounds for arbitrary short shifts"),
+    ("Dilation", "The complete transition at a real dilation"),
+    ("Walsh", "A Brownian description of the Walsh spectrum"),
+    ("Spectrum", "Arithmetic structure in the ordinary Fourier spectrum"),
     ("ShortWindows", "The first correction to short-window coverage"),
     ("ShortDeadlines", "How a short window changes the deadline test"),
     ("ShortMoments", "Local fractions in windows of subpower width"),
@@ -135,6 +146,10 @@ SECTIONS = {
     "Overview": "THE CRITICAL PROFILE",
     "EarlyRange": "INVERSE PATHS AND EARLY COUNTS",
     "RotationProfile": "SPATIAL LIMIT LAWS",
+    "LinearForms": "DILATIONS AND SUMS",
+    "Curves": "LOCAL AND CONDITIONAL FREQUENCIES",
+    "AllShifts": "TRANSLATIONS AND DILATIONS",
+    "Walsh": "SPECTRAL TESTS FOR CONVERGENCE",
     "ShortWindows": "SHORT WINDOWS AND PATTERNS",
     "Rotation": "THE ROTATION ESTIMATE",
     "DirectedMerger": "BALANCED MERGERS",
@@ -148,6 +163,7 @@ GUIDES = [
     ("TerminalBranches", "Densities and clocks in Lean"),
     ("Deadline", "Descent and inverse paths"),
     ("RotationProfile", "Critical windows and their limits"),
+    ("LinearForms", "Dilation, addition and frequency tests"),
     ("ShortWindows", "Short windows, rotations and mergers"),
     ("UniformCoverage", "First arrivals and earlier results"),
 ]
@@ -177,7 +193,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "Additive", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "Additive", "LinearForms", "AffineTests", "Resonance", "Curves", "LocalForms", "PrefixPatterns", "Walsh", "Spectrum", "ClockPairs", "AllShifts", "Dilation", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

@@ -33,7 +33,7 @@ The [Lean audit](../formal/Audit.lean) checks the statements and dependencies of
 
 \newpage
 
-## Seven ways to test the open step
+## Eight ways to test the open step
 
 A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices.
 
@@ -48,6 +48,8 @@ With a verified base, two [recurrence bounds](CollatzFiniteTraces.md) at candida
 At [ternary cuts](CollatzCleanRuns.md) of depth $1\le a\le A$ and odd count $a+u$, [Lean](CollatzResidualWalk.md) gives arbitrarily late runs of $28\,397\,374$ consecutive $u$ with shared endpoints confined to $3^u+1,3^u+2$ for all lengths. Arbitrary run lengths for each $A$ are equivalent to Collatz.
 
 [Add three positive starts](CollatzAdditive.md) to a prescribed $N$. Put $x=1+\lfloor\log_2(N+1)\rfloor$ and $c=3/(2-\log_2 3)$. The fraction reaching 1 by $cx$ ordinary steps on the first two coordinates and missing by $7.23x$ on the third tends to $(h/2)^2(1-h)$. Vanishing along a subsequence is equivalent to Collatz.
+
+On paper [two early starts](CollatzClockPairs.md) suffice to represent every large sum. The disagreement rate for ultimate success at $n,5n$ or $n,N-n$ tends to $2h(1-h)$ even under [parity selection](CollatzPrefixPatterns.md) of positive density using a fixed fraction below one of the low bits. A [sparse Fourier test](CollatzSpectrum.md) also suffices.
 
 ## What a local search can detect
 
