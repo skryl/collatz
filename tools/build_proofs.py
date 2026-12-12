@@ -137,6 +137,13 @@ PAPERS = [
     ("Highpass", "Angular concentration by sparse frequencies"),
     ("Replicas", "A logarithmic range for the sharp coverage rate"),
     ("LogProbes", "The number of probes for a logarithmic saving"),
+    ("LogIntervals", "Visiting density and Gaussian clocks in every logarithmic interval"),
+    ("Growing", "Growing powers in every interval"),
+    ("SparseDeformation", "A sparse approximation with a smaller supremum norm"),
+    ("GrowingPowers", "A larger range of window exponents"),
+    ("Tandem", "Two consecutive groups in the uniform sampling theorem"),
+    ("AngularOutliers", "Angular errors outside sets of arbitrarily small power"),
+    ("OutlierRate", "A growing exponent in the averaged coverage bound"),
     ("LinearForms", "Independence on systems of linear forms"),
     ("AffineTests", "Moving affine forms and sums of two starts"),
     ("Resonance", "When real dilations can remain correlated"),
@@ -233,6 +240,8 @@ SECTIONS = {
     "Supercritical": "LARGER WINDOWS",
     "CountSpectra": "SPECTRAL ESTIMATES AND UNIFORM LOCATIONS",
     "Highpass": "CONCENTRATION AND THE MISS RATE",
+    "LogIntervals": "EVERY INTERVAL AND INCREASING EXPONENTS",
+    "AngularOutliers": "AVERAGE MISSES AND EXCEPTIONAL SETS",
     "LinearForms": "DILATIONS AND SUMS",
     "Curves": "LOCAL AND CONDITIONAL FREQUENCIES",
     "AllShifts": "TRANSLATIONS AND DILATIONS",
@@ -261,6 +270,7 @@ GUIDES = [
     ("Passage", "Passage and first landings"),
     ("RotationProfile", "Critical windows and their limits"),
     ("CountSpectra", "Fourier bounds and spatial coverage"),
+    ("LogIntervals", "Uniform intervals and rare exceptions"),
     ("LinearForms", "Dilation, addition and frequency tests"),
     ("ShortWindows", "Short windows and rotations"),
     ("ForcedPaths", "Uniform preimages and mergers"),
@@ -293,7 +303,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "Additive", "LinearForms", "AffineTests", "Resonance", "Curves", "LocalForms", "PrefixPatterns", "Walsh", "Spectrum", "ClockPairs", "AllShifts", "Dilation", "CountReset", "TranslationPowers", "GroupedClocks", "Passage", "Grid", "LandingVariation", "ExactClock", "TernaryResidue", "ParityWindows", "TwoTerms", "MixedBarrier", "Projection", "ConditionalBarrier", "ConditionalCompression", "BalancedStopping", "SortedFragments", "FractionalBarrier", "Endpoint", "WeightedBudget", "TritCubic", "StoppedBlocks", "FiniteTrit", "CriticalProbes", "ModerateProbes", "WindowBand", "Synchronous", "SampledAtom", "RecordRuns", "RankedLandings", "LandingSizes", "LandingShifts", "Subwindows", "SymmetricDivisor", "SymmetricSlide", "PadeDivisor", "ChargedSlide", "SymmetricDescent", "SymmetricClocks", "ForcedPaths", "ForcedCounts", "Excursions", "InverseQuantiles", "InverseError", "FactorialClocks", "EuclideanSlide", "FactorialSlide", "PowerList", "PowerTest", "SparseSpectrum", "RecordSpectrum", "RecordEntropy", "CountSpectrum", "UniformResidue", "BiasedMerger", "PrefixCoverage", "SteeredPreparation", "TripleEntropy", "StationaryOffsets", "CompatibleGaps", "ThreeBits", "MergerCounts", "SparseMergers", "PairConditioning", "OrderedPauses", "PolynomialWindows", "Collective", "PolynomialMiss", "CoverageRate", "CountSpectra", "SparseTail", "RotationSamples", "AnyLog", "Highpass", "Replicas", "LogProbes", "PowerCost", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "Additive", "LinearForms", "AffineTests", "Resonance", "Curves", "LocalForms", "PrefixPatterns", "Walsh", "Spectrum", "ClockPairs", "AllShifts", "Dilation", "CountReset", "TranslationPowers", "GroupedClocks", "Passage", "Grid", "LandingVariation", "ExactClock", "TernaryResidue", "ParityWindows", "TwoTerms", "MixedBarrier", "Projection", "ConditionalBarrier", "ConditionalCompression", "BalancedStopping", "SortedFragments", "FractionalBarrier", "Endpoint", "WeightedBudget", "TritCubic", "StoppedBlocks", "FiniteTrit", "CriticalProbes", "ModerateProbes", "WindowBand", "Synchronous", "SampledAtom", "RecordRuns", "RankedLandings", "LandingSizes", "LandingShifts", "Subwindows", "SymmetricDivisor", "SymmetricSlide", "PadeDivisor", "ChargedSlide", "SymmetricDescent", "SymmetricClocks", "ForcedPaths", "ForcedCounts", "Excursions", "InverseQuantiles", "InverseError", "FactorialClocks", "EuclideanSlide", "FactorialSlide", "PowerList", "PowerTest", "SparseSpectrum", "RecordSpectrum", "RecordEntropy", "CountSpectrum", "UniformResidue", "BiasedMerger", "PrefixCoverage", "SteeredPreparation", "TripleEntropy", "StationaryOffsets", "CompatibleGaps", "ThreeBits", "MergerCounts", "SparseMergers", "PairConditioning", "OrderedPauses", "PolynomialWindows", "Collective", "PolynomialMiss", "CoverageRate", "CountSpectra", "SparseTail", "RotationSamples", "AnyLog", "Highpass", "Replicas", "LogProbes", "PowerCost", "LogIntervals", "Growing", "SparseDeformation", "GrowingPowers", "Tandem", "AngularOutliers", "OutlierRate", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

@@ -62,3 +62,7 @@ $$
                          h(1-h)\frac2\pi\arcsin\sqrt{1-\lambda}.
 $$
 This is positive under the same assumption even though the probability of no successes tends to zero. A [sibling calculation](CollatzSiblingLoss.md) gives another statistic proportional to $h(1-h)$ using the two starts $t,3t-1$. These formulas explain why estimating $h$ itself remains central. The [branch criterion](CollatzTerminalBranches.md) expresses it by disjoint sets of predecessors at specific odd targets.
+
+## 4. Faster decay for polynomial widths
+
+For $\lambda>0$ fixed the [outlier estimate](CollatzAngularOutliers.md) gives $M_X(\lfloor X^\lambda\rfloor)\ll_{\lambda,C}(\log X)^{-C}$ for **all** fixed $C>0$. Even $x^{-\exp(.154\sqrt{\log\log x})}$ works up to a constant by the [quantitative version](CollatzOutlierRate.md). The [sufficient rate](CollatzCoverageRate.md) is a power of $X$ along a subsequence at one sufficiently small fixed $\lambda$. All three statements are paper arguments.

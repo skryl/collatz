@@ -29,7 +29,7 @@ Can we search fewer starts? With $A_X\to A>0$ finite and $h<1$, the [best choice
 
 ## What remains to be shown?
 
-Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficiently small fixed $p>0$, $M_X(\lfloor X^p\rfloor)=X^{-o(1)}$. Thus **any** fixed power saving on a subsequence would suffice. [Lean](CollatzQuadratic.md) proves sufficiency for $X^{-p/100}$. The [paper upper bound](CollatzReplicas.md) saves a power of $\log X$. For $1\ll A_X\le b_h\log x$ with $A_X\to\infty$ it gives $-\log M_X(D)\sim c_h A_X$ for some $b_h,c_h>0$.
+Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficiently small fixed $p>0$, $M_X(\lfloor X^p\rfloor)=X^{-o(1)}$. Thus **any** fixed power saving on a subsequence would suffice. [Lean](CollatzQuadratic.md) proves sufficiency for $X^{-p/100}$. The [upper bound](CollatzOutlierRate.md) saves every fixed power of $\log X$. For $A_X\to\infty$ with $A_X\le b_h\log x$, [on paper](CollatzReplicas.md) $-\log M_X(D)\sim c_h A_X$ for some $b_h,c_h>0$.
 
 ## Eight ways to test the open step
 
@@ -55,7 +55,7 @@ At $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, almost every interval h
 $$
                 h(1-h)\frac2\pi\arcsin\sqrt{1-\lambda}.
 $$
-If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](CollatzShortWindows.md) occur with probability of order $a/\sqrt x$, a [roughly even split](CollatzShortMoments.md) with order $\sqrt{a/x}$. For every fixed $B,\epsilon>0$ and all large $X$, [some start](CollatzAnyLog.md) in $(X,X+X/(\log X)^B]$ reaches 1 by $(1+\epsilon)\log_2 X$ ordinary steps.
+If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](CollatzShortWindows.md) occur with probability of order $a/\sqrt x$, a [roughly even split](CollatzShortMoments.md) with order $\sqrt{a/x}$. For $B=\exp(.155\sqrt{\ln\ln\ln X})$, [every interval](CollatzTandem.md) $(X,X+X/(\ln X)^B]$ eventually contains a hit by $(1+\epsilon)\log_2 X$ ordinary steps for each $\epsilon>0$.
 
 ## First visits, descent and mergers
 
@@ -420,3 +420,18 @@ For every fixed $B>0$, [the location theorem](CollatzAnyLog.md) gives a first vi
 For $2^L$ anchors and $0<h<1$, [a paper argument](CollatzLogProbes.md) shows that $\Theta(\log L)$ deterministic indices among $0\le j\le L^{.52}$ are necessary and sufficient for a power saving in $L$. At $r=\lfloor c\log L\rfloor$ indices, for sufficiently small fixed $c>0$, the optimum miss rate is $(1+o(1))(1-h)^r$. On the shorter span $0\le j\le A\sqrt L$ with $A$ tending to infinity up to $b_h\log L$, even a net with mesh $o(\sqrt L)$ has negative log miss rate asymptotic to $\rho_h A$ for the prescribed probes.
 
 [Lean](CollatzPowerCost.md) gives the least common arithmetic excess for all indices through $J$ under a uniform inverse numerator condition. It is asymptotic to $(\kappa-\log_2 3)J$. For $L=m^3$, the fixed multiplier $2^m$ now works with any cutoff $o(m^2)$, or with $\lfloor m^2/D\rfloor$ for all sufficiently large fixed $D$. The full $m^2$ cutoff has a Lean test with unbounded coefficients and a [paper test](CollatzCoverageRate.md) with fixed coefficient. The [finite search](../checks/results/power_cubic.txt) covers all anchors for each $m\le3$. The estimate at arbitrarily large ranks remains open.
+
+## A growing power saving on the logarithmic scale
+
+For every fixed $\lambda>0$ and $A>0$, the [angular exception estimate](CollatzAngularOutliers.md) gives $M_X(\lfloor X^\lambda\rfloor)\ll_{\lambda,A}(\ln X)^{-A}$. The [quantitative version](CollatzOutlierRate.md) has
+$$
+              M_X(\lfloor X^\lambda\rfloor)\ll_\lambda
+              x^{-\exp(.154\sqrt{\log\log x})},\qquad x=\log_2 X .
+$$
+These are paper proofs. Compare the [earlier estimate](CollatzReplicas.md) with a single fixed exponent. An exponent of order $x/\log x$ here would give a power of $X$ and suffice for the [coverage criterion](CollatzCoverageRate.md) at small enough fixed $\lambda$.
+
+The new argument considers two points chosen independently from an exceptional set. A rotation estimate for their difference survives arbitrary intercepts after taking second moments. On a suitable subinterval this lets us smooth the exceptional set before applying the [one-step estimate](CollatzHighpass.md). The proof uses [concentration at greater heights](CollatzAngularConcentration.md) and [uniform sampling at the last height](CollatzTandem.md).
+
+## Densities in every interval
+
+For fixed targets the visiting density and all three first-visit clocks have the [same limits on every sufficiently long interval](CollatzLogIntervals.md) of length $N$ beginning at $M$, for $1\le M/N\le(\log N)^B$. The theorem includes the fraction of starts of blocks of length $\exp(o(\sqrt{\log N}))$ with equal finite first visits. The first proof allows every fixed $B$. The [growing range](CollatzGrowing.md) and [its extension](CollatzGrowingPowers.md) use grouped replacements and [a complex parameter in the sparse approximation](CollatzSparseDeformation.md). A [second moment estimate on consecutive groups](CollatzTandem.md) permits $B=\exp(.155\sqrt{\log\log\log N})$. The latter exponent, using $X$ instead of $N$, also works for the fast visits and runs above.

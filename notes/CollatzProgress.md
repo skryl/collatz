@@ -29,7 +29,7 @@ Can we search fewer starts? With $A_X\to A>0$ finite and $h<1$, the [best choice
 
 ## What remains to be shown?
 
-Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficiently small fixed $p>0$, $M_X(\lfloor X^p\rfloor)=X^{-o(1)}$. Thus **any** fixed power saving on a subsequence would suffice. [Lean](CollatzQuadratic.md) proves sufficiency for $X^{-p/100}$. The [paper upper bound](CollatzReplicas.md) saves a power of $\log X$. For $1\ll A_X\le b_h\log x$ with $A_X\to\infty$ it gives $-\log M_X(D)\sim c_h A_X$ for some $b_h,c_h>0$.
+Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficiently small fixed $p>0$, $M_X(\lfloor X^p\rfloor)=X^{-o(1)}$. Thus **any** fixed power saving on a subsequence would suffice. [Lean](CollatzQuadratic.md) proves sufficiency for $X^{-p/100}$. The [upper bound](CollatzOutlierRate.md) saves every fixed power of $\log X$. For $A_X\to\infty$ with $A_X\le b_h\log x$, [on paper](CollatzReplicas.md) $-\log M_X(D)\sim c_h A_X$ for some $b_h,c_h>0$.
 
 The [Lean audit](../formal/Audit.lean) checks formal statements and dependencies. The critical profile and rate remain paper results. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
@@ -59,7 +59,7 @@ At $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, almost every interval h
 $$
                 h(1-h)\frac2\pi\arcsin\sqrt{1-\lambda}.
 $$
-If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](CollatzShortWindows.md) occur with probability of order $a/\sqrt x$, a [roughly even split](CollatzShortMoments.md) with order $\sqrt{a/x}$. For every fixed $B,\epsilon>0$ and all large $X$, [some start](CollatzAnyLog.md) in $(X,X+X/(\log X)^B]$ reaches 1 by $(1+\epsilon)\log_2 X$ ordinary steps.
+If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](CollatzShortWindows.md) occur with probability of order $a/\sqrt x$, a [roughly even split](CollatzShortMoments.md) with order $\sqrt{a/x}$. For $B=\exp(.155\sqrt{\ln\ln\ln X})$, [every interval](CollatzTandem.md) $(X,X+X/(\ln X)^B]$ eventually contains a hit by $(1+\epsilon)\log_2 X$ ordinary steps for each $\epsilon>0$.
 
 ## First visits, descent and mergers
 
