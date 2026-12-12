@@ -16,6 +16,10 @@ A **balanced merger** occurs when all trajectories reach the same integer after 
 
 The asymptotic bounds are research manuscripts. The notes identify which arguments use preprints, which finite inequalities have computational certificates, and which lemmas have Lean proofs. The literature comparison is preliminary. [Research record](notes/CollatzResearchRecord.md)
 
+## Lean status
+
+[Lean proves](formal/Collatz/Density.lean) that a single positive counterexample forces positive lower density of counterexamples. The [conditional reduction](formal/Collatz/Coverage.lean) still takes three estimates as hypotheses. [Proof map and reproduction instructions](formal/README.md)
+
 ## Repository layout
 
 | Location | Contents |
@@ -24,16 +28,17 @@ The asymptotic bounds are research manuscripts. The notes identify which argumen
 | [notes/](notes/) | Editable Markdown proofs, the research record and supporting notes |
 | [reports/](reports/) | Downloadable summary and collected proofs with a linked chapter guide |
 | [checks/](checks/) | Python and C++ verifiers, with [recorded output](checks/results/) |
-| [formal/](formal/) | Four Lean files for specific lemmas |
+| [formal/](formal/) | [Lean project, proof status and axiom audit](formal/README.md) |
 | [SOURCES.md](SOURCES.md) | Bibliography with the role of the main references |
 | [Original archive](archive/2026-12-12/CollatzProofsAndChecks.zip) | The 74-file research packet as delivered, including individual chapter PDFs |
 
 ## Reproduce the checks
 
-Run these commands from the repository root. The numerical checks use Python 3.8 or later with assertions enabled, and a C++17 compiler. The Lean checks use Lean 4.19.0 with its standard library. The recorded output includes all 512 four-level cases and 1,010,394 lifted residue comparisons.
+Run these commands from the repository root. The numerical checks use Python 3.8 or later with assertions enabled, and a C++17 compiler. The [Lean project](formal/README.md) uses Lean 4.35.0-rc2 and pins Mathlib and AxiomMath's predecessor-density proof. The first full build is substantial. The recorded output includes all 512 four-level cases and 1,010,394 lifted residue comparisons.
 
 ~~~sh
 make check
+lake exe cache get
 make check-lean
 ~~~
 

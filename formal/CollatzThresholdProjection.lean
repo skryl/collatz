@@ -65,7 +65,7 @@ theorem propagate {A B C D W K y z F : Nat} (hB : 0<B) (hC : 0<C) (hD : 0<D)
   · suffices C*A < (z+1)*(B*D) from Nat.le_of_lt_succ ((Nat.div_lt_iff_lt_mul posBD).mpr this)
     calc
       C*A < C*(B*(y+1)) := Nat.mul_lt_mul_of_pos_left hL hC
-      _ = B*(C*y)+B*C := by rw [Nat.mul_succ,Nat.mul_add]; simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
+      _ = B*(C*y)+B*C := by rw [Nat.mul_succ,Nat.mul_add]; simp only [Nat.mul_comm,Nat.mul_left_comm]
       _ ≤ B*(D*z)+B*D := Nat.add_le_add hcoef (Nat.mul_le_mul_left B slope)
       _ = (z+1)*(B*D) := by rw [Nat.succ_mul]; congr 1; ac_rfl
   · have hbound : (B*D)*z ≤ C*A+(B*D)*(K+2) := by
@@ -74,11 +74,11 @@ theorem propagate {A B C D W K y z F : Nat} (hB : 0<B) (hC : 0<C) (hD : 0<D)
         _ = C*(B*y)+B*F := by congr 1; ac_rfl
         _ ≤ C*(A+B*W)+B*(K*D) :=
           Nat.add_le_add (Nat.mul_le_mul_left C hU) (Nat.mul_le_mul_left B offset)
-        _ = C*A+B*(C*W)+B*(K*D) := by rw [Nat.mul_add]; simp only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]
+        _ = C*A+B*(C*W)+B*(K*D) := by rw [Nat.mul_add]; simp only [Nat.mul_left_comm,Nat.mul_comm]
         _ ≤ C*A+B*(2*D)+B*(K*D) :=
           Nat.add_le_add_right (Nat.add_le_add_left (Nat.mul_le_mul_left B width) _) _
         _ = C*A+(B*D)*(K+2) := by
-          rw [Nat.mul_add]; simp only [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
+          rw [Nat.mul_add]; simp only [Nat.add_comm,Nat.add_left_comm,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
     have hd : z ≤ (C*A+(B*D)*(K+2))/(B*D) :=
       (Nat.le_div_iff_mul_le posBD).mpr ((Nat.mul_comm z (B*D)) ▸ hbound)
     rw [Nat.add_mul_div_left _ _ posBD] at hd
@@ -93,7 +93,7 @@ theorem first_crossing {Q C D : Nat} {odd : Bool}
   cases odd with
   | false => simp; omega
   | true =>
-    simp only [if_true] at after
+    simp only [ite_true] at after
     have he : Q*(3*C) = 3*(Q*C) := by ac_rfl
     rw [he] at after
     omega

@@ -58,7 +58,7 @@ theorem intercept_mean (k : Nat) : 4*sumWords k numerator = k*4^k := by
       _ = 4*(k*4^k) + 4*4^k := by rw [Nat.mul_add,ih]
       _ = (k+1)*4^(k+1) := by
         rw [Nat.pow_succ, Nat.succ_mul k]
-        simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+        simp only [Nat.mul_comm, Nat.mul_left_comm]
 
 def step (n : Nat) : Nat := if n%2=0 then n/2 else (3*n+1)/2
 
@@ -78,13 +78,13 @@ theorem affine_on_orbit (k n : Nat) :
   | succ k ih =>
     have hs (v : Nat) : 2^(k+1)*v = 2^k*(2*v) := by rw [Nat.pow_succ, Nat.mul_assoc]
     by_cases h : state k n % 2 = 0
-    · simp only [parityWord, h, bne_self_eq_false, oddCount, Bool.false_eq_true, if_false,
+    · simp only [parityWord, h, bne_self_eq_false, oddCount, Bool.false_eq_true, ite_false,
         Nat.add_zero, numerator, state, hs]
       have he : 2*step (state k n) = state k n := by simp [step,h]; omega
       rw [he,ih]
     · have ho : (state k n % 2 != 0) = true := by simpa only [bne_iff_ne] using h
       have he : 2*step (state k n) = 3*state k n+1 := by simp [step,h]; omega
-      simp only [parityWord, ho, oddCount, if_true, numerator, state, hs, he]
+      simp only [parityWord, ho, oddCount, ite_true, numerator, state, hs, he]
       rw [Nat.mul_add, Nat.mul_one, Nat.pow_succ]
       have hleft : 2^k*(3*state k n) = 3*(2^k*state k n) := by ac_rfl
       have hright : 3^oddCount (parityWord k n)*3*n =
@@ -108,14 +108,14 @@ private theorem suffix_intercept {k : Nat} (w : Word k) (p d : Nat)
     have last := Nat.mul_le_mul_right (2*2^k) hpd
     have right : (k+1)*d*2^(k+1) = k*(2*d)*2^k + d*(2*2^k) := by
       rw [Nat.succ_mul,Nat.add_mul,Nat.pow_succ]
-      simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
+      simp only [Nat.mul_assoc,Nat.mul_comm]
     rw [right]
     cases e with
     | false =>
       simp at hu
       exact Nat.le_trans (ih p (2*d) hu) (Nat.le_add_right ..)
     | true =>
-      simp only [if_true] at hu
+      simp only [ite_true] at hu
       change 2*p*(3*numerator w + 2^k) ≤ _
       rw [Nat.mul_add]
       have h₁ : 2*p*(3*numerator w) = 2*(3*p)*numerator w := by ac_rfl
@@ -159,9 +159,9 @@ private theorem record_suffix {k : Nat} (w : Word k) (p d : Nat)
     have previous : recordFrom w ((if odd then 3 else 1)*p) (2*d) := by
       intro j hj
       have ht := h j (by omega)
-      simp only [initialOdds, hj, if_true, oddCount] at ht
+      simp only [initialOdds, hj, ite_true, oddCount] at ht
       rw [Nat.pow_succ 2 k, Nat.pow_add] at ht
-      cases odd <;> simp only [if_true, Bool.false_eq_true, if_false, Nat.pow_zero, Nat.pow_one,
+      cases odd <;> simp only [ite_true, Bool.false_eq_true, ite_false, Nat.pow_zero, Nat.pow_one,
         Nat.mul_one, Nat.one_mul] at *
       all_goals simpa only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using ht
     exact ih _ _ previous
@@ -188,13 +188,13 @@ private theorem suffix_odd_bound {k : Nat} (w : Word k) (p d : Nat)
       rw [Nat.pow_succ]; ac_rfl
     cases odd with
     | false =>
-      simp only [Bool.false_eq_true,if_false,Nat.one_mul] at hu
+      simp only [Bool.false_eq_true,ite_false,Nat.one_mul] at hu
       simpa [numerator,oddCount,← hr] using ih p (2*d) hu
     | true =>
-      simp only [if_true] at hu
+      simp only [ite_true] at hu
       have last := Nat.mul_le_mul_right (2^k) (suffix_ratio hu)
       have hp := ih (3*p) (2*d) hu
-      simp only [numerator,oddCount,if_true]
+      simp only [numerator,oddCount,ite_true]
       rw [Nat.mul_add,Nat.succ_mul (oddCount w),Nat.add_mul,← hr]
       have he : 3*p*(3*numerator w) = 3*(3*p)*numerator w := by ac_rfl
       have hd : d*2^(k+1) = (2*d)*2^k := by rw [Nat.pow_succ]; ac_rfl

@@ -4,8 +4,8 @@ Each approved plan has its own numbered Markdown file. The index records progres
 
 | Plan | Approved | Objective | Status | Results |
 | --- | --- | --- | --- | --- |
-| [001 · Full Collatz conjecture](001-full-collatz-conjecture.md) | 2026-12-12 | Prove universal convergence in Lean, leading with coverage | Open | [Starting results](../notes/CollatzResearchRecord.md) |
-| [002 · Implementation and archive](002-implementation-and-archive.md) | 2026-12-12 | Archive the plans, integrate formal dependencies and run parallel research | In progress | [Repository overview](../README.md) |
+| [001 · Full Collatz conjecture](001-full-collatz-conjecture.md) | 2026-12-12 | Prove universal convergence in Lean, leading with coverage | Density checked in Lean. Coverage open. | [Proof map](../formal/README.md) · [Research record](../notes/CollatzResearchRecord.md) |
+| [002 · Implementation and archive](002-implementation-and-archive.md) | 2026-12-12 | Archive the plans, integrate formal dependencies and run parallel research | Archive published. Initial Lean and finite checks passed. | [Axiom audit](../formal/Audit.lean) · [Finite checks](../checks/results/coverage.txt) |
 
 ## Maintaining the archive
 

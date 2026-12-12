@@ -1,0 +1,43 @@
+import Collatz
+import Lean.Util.CollectAxioms
+
+/-!
+# Verify the statement and the allowed axioms
+
+Re-state the ordinary dynamics and quantifiers without using the project's
+reachability notation. Check every declaration from the Collatz modules
+and the endpoint theorem, including dependencies of imported proofs.
+-/
+
+open Lean
+
+example : Collatz.Conjecture =
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k] n = 1) := rfl
+
+example (n : ℕ) (hn : 0 < n) (hf : ¬ ∃ k : ℕ, collatz^[k] n = 1) :
+    ∃ d N : ℕ, 0 < d ∧ ∀ X ≥ N, X ≤ d * Collatz.count Collatz.Fails X :=
+  Collatz.failure_positive_density hn hf
+
+#print axioms positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd
+#print axioms Collatz.failure_positive_density
+#print axioms Collatz.conjecture_of_critical_windows
+
+run_cmd do
+  let env ← getEnv
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  let mut n : Nat := 0
+  let mut modules : Nat := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if (`Challenge).isPrefixOf mod then
+      throwError "Unexpected challenge import {mod}"
+    if (`Collatz).isPrefixOf mod || (`CollatzPosDens).isPrefixOf mod then
+      modules := modules + 1
+      for decl in data.constNames do
+        n := n + 1
+        for ax in ← collectAxioms decl do
+          unless allowed.contains ax do
+            throwError "{decl} depends on unexpected axiom {ax}"
+  if n == 0 then
+    throwError "No project declarations checked"
+  logInfo m!"Audited {n} declarations in {modules} modules."

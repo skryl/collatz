@@ -1,10 +1,12 @@
 PYTHON ?= python3
 LEAN ?= lean
+LAKE ?= lake
 CXX ?= c++
 
-.PHONY: check check-lean
+.PHONY: check check-lean check-std replay-lean
 
 check:
+	$(PYTHON) checks/verify_coverage.py
 	$(PYTHON) checks/verify_four_levels.py
 	$(PYTHON) checks/verify_fusion_bounds.py
 	$(PYTHON) checks/verify_fast_count.py
@@ -15,8 +17,15 @@ check:
 	  $(CXX) -std=c++17 -O2 checks/verify_capacity_lower.cpp -o "$$binary"; \
 	  "$$binary"
 
-check-lean:
+check-std:
 	$(LEAN) --trust=0 -DwarningAsError=true formal/CollatzClockLift.lean
 	$(LEAN) --trust=0 -DwarningAsError=true formal/CollatzParityInterceptMean.lean
 	$(LEAN) --trust=0 -DwarningAsError=true formal/CollatzThresholdProjection.lean
 	$(LEAN) --trust=0 -DwarningAsError=true formal/WeightedBlock.lean
+
+check-lean: check-std
+	$(LAKE) build Collatz
+	$(LAKE) env $(LEAN) --trust=0 -DwarningAsError=true formal/Audit.lean
+
+replay-lean: check-lean
+	$(LAKE) env leanchecker --fresh Collatz

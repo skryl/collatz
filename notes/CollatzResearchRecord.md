@@ -54,6 +54,12 @@ The [coverage proof](CollatzUniformCoverage.md) uses Mazur's positive lower dens
 
 The exact fast-count checker passed 1,010,394 lifted residue comparisons and the accompanying rational inequalities. Separate checkers verified the merger and stride constants, all 512 four-level cases, and all binary residues through 16 shortcut steps. The earlier Lean and finite checks passed again. These checks cover the specified components. The asymptotic arguments are written mathematical proofs. The literature comparison is preliminary and priority has not been established.
 
+## Formal milestones
+
+The [Lean project](../formal/README.md) now checks both the positive predecessor-density input and its consequence for a counterexample. We built the pinned AxiomMath implementation from source using the Mathlib cache. The first full audit checked 13,855 declarations across 1,055 project and implementation modules and found only the three allowed foundations. The [window reduction](../formal/Collatz/Coverage.lean) remains conditional.
+
+The exact gap identity, odd-budget recurrences, parity lifting, prefix-class counting and conditional moment inequality have Lean proofs. The [finite checker](../checks/verify_coverage.py) independently checks arbitrary hit sets and dyadic budget rows. Its [recorded output](../checks/results/coverage.txt) reports 395 budgeted misses for 262,144 anchors, width 16 and budget 54. These counts refer only to the specified budgets.
+
 ## Guide to the files
 
 The [collected proofs](../reports/CollatzCollectedProofs.pdf) start with the faster construction, the four-level calculation and the stride bound. The next two chapters give the general probability argument and its elementary appendix. Later chapters on record depths and capacity document earlier, weaker estimates. The [earlier statements](CollatzCriticalCoverage.md) explain the transition to critical widths. The seed and phase arguments progress through [an initial power bound](CollatzPowerWindows.md), [an explicit gain](CollatzExplicitPowerWindows.md), [the mean-square refinement](CollatzPowerWindowRefinement.md) and [the two-denominator argument](CollatzAdjacentDenominator.md). Their strongest application is in [Polynomial-length runs](CollatzPolynomialRuns.md).
@@ -97,7 +103,7 @@ Write $a=\lfloor\log_2 D\rfloor$. The normalized fixed-family late-fusion coeffi
 
 ### Reproducing the checks
 
-The analytic estimates are written proofs. For the finite claims, run these commands from the repository root, using Lean 4.19, a C++17 compiler and Python 3.
+The analytic estimates are written proofs. For the finite claims, run these commands from the repository root, using the pinned Lean toolchain, a C++17 compiler and Python 3.
 
 ~~~sh
 lean --trust=0 -DwarningAsError=true formal/CollatzClockLift.lean

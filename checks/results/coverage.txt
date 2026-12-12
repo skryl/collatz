@@ -1,0 +1,9 @@
+Exact sentinel checks for 15841 arbitrary hit sets
+Ordinary and shortcut budgets agree on 133120 inputs, including the Lean examples
+Exact parity splits and moment inequalities passed on 840 small cases
+L   X      D   budget   initial misses   final misses   sum of moment bounds
+4   16       4       12                0              0               0.000000
+8   256      4       24                8              1               1.277778
+12  4096     8       36              107             24               1.853558
+16  65536   16       48              445            111               2.220664
+18  262144  16       54             1768            395               2.193254

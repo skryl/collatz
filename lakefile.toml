@@ -1,0 +1,15 @@
+name = "collatz"
+defaultTargets = ["Collatz"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "CollatzPosDens"
+git = "https://github.com/AxiomMath/CollatzPositiveDensity.git"
+rev = "c2e1f71e5ac8f54292d633cda70d23853c4e2c42"
+
+[[lean_lib]]
+name = "Collatz"
+srcDir = "formal"
