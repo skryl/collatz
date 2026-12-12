@@ -31,6 +31,8 @@ import Collatz.PhaseAdjacent
 import Collatz.ClockAllWidths
 import Collatz.IntersectionScan
 import Collatz.CutProfile
+import Collatz.PhaseTrioTest
+import Collatz.PhasePredCorrection
 
 /-!
 # Collatz research

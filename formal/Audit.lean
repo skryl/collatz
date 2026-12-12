@@ -977,6 +977,23 @@ example :
 #print axioms Collatz.Cut.peak_comparison
 #print axioms Collatz.Cut.peak_of_resolution
 
+#print axioms Collatz.Phase.same_uniform
+#print axioms Collatz.Phase.diagonal_formula_sum
+#print axioms Collatz.Phase.diagonal_deficit
+#print axioms Collatz.Phase.trio_late
+#print axioms Collatz.Phase.miss_split
+#print axioms Collatz.Phase.miss_limit
+#print axioms Collatz.Phase.miss_iff
+#print axioms Collatz.Phase.visible_miss_limit
+#print axioms Collatz.Phase.visible_miss_iff
+#print axioms Collatz.Phase.no_repeat_iff
+#print axioms Collatz.Phase.best_upper
+#print axioms Collatz.Phase.best_lower
+#print axioms Collatz.Phase.best_one_bounds
+#print axioms Collatz.Phase.prediction_iff
+#print axioms Collatz.Phase.correction_profile
+#print axioms Collatz.Phase.correction_iff
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

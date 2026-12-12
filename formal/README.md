@@ -193,3 +193,7 @@ The default project builds the [Collatz library](Collatz.lean). Four previous st
 [Audit.lean](Audit.lean) independently restates the target map and the entire window equivalence, checks the density implication's type and rejects imports of the upstream statement-only challenge. It collects transitive axiom dependencies for every declaration in the imported project and density modules. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. A conditional theorem can pass this audit while still having hypotheses. The audit does not discharge them.
 
 For a separate replay of all imported and project declarations into an empty kernel environment, run `make replay-lean`. This uses Lean's own kernel. It is a more expensive check than building the project and listing axioms.
+
+## Comparing clocks on one start
+
+[PhaseCoincidence](Collatz/PhaseCoincidence.lean) gives the exact-index correction to the uniform formula. [PhaseTrioTest](Collatz/PhaseTrioTest.lean) splits the three-endpoint test according to repetition. [PhasePredLimit](Collatz/PhasePredLimit.lean) bounds the optimum for lists of guesses of the odd count using only the endpoint. [PhasePredCorrection](Collatz/PhasePredCorrection.lean) gives a second criterion for no escape with one integer inequality. See [proofs](../notes/CollatzSingleClock.md) and [examples](../checks/results/single_clock.txt).
