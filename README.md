@@ -20,6 +20,8 @@ On paper the [optimal inverse cost](notes/CollatzFullEntropy.md) $\kappa=1.64179
 
 With a finite ordinary deadline $k(X)$ put $t_X=(k(X)-3x/(2-\log_2 3))/\sqrt{x}$. For any width with $A_X$ bounded, [Lean proves](notes/CollatzWindowClocks.md) that the missed fraction tends to zero **if and only if Collatz holds and $t_X\to+\infty$**. The same condition applies along any prescribed unbounded sequence tending to infinity. At $A_X\to0$ and $t_X\to0$, the missed fraction tends to $1-h/2$.
 
+The [finite-time profile](notes/CollatzWindowProfile.md) on paper starts the same Brownian family at $-A/(2-\log_2 3)$ and counts just the survivors ending at or below $t/(1+\log_2 3)$ for a finite ordinary deadline on this scale. If the first multiple of $2^{\lfloor\log_2 D\rfloor}$ in the window reaches 1, it ties or wins the race for all three clocks, except on a set of anchors of density tending to zero. The [short-window correction](notes/CollatzShortDeadlines.md) measures how often neighboring starts change the answer at a fixed deadline.
+
 A **balanced merger** occurs when all trajectories reach the same integer after the same number of shortcut steps and with the same number of odd inputs. A shortcut step halves an even integer or takes an odd integer $n$ to $(3n+1)/2$.
 
 | Question | Result in the research notes | Proof |
