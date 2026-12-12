@@ -3,9 +3,9 @@ LEAN ?= lean
 LAKE ?= lake
 CXX ?= c++
 
-.PHONY: check check-lean check-std replay-lean
+.PHONY: check check-lean check-std replay-lean status check-status
 
-check:
+check: check-status
 	$(PYTHON) checks/verify_coverage.py
 	$(PYTHON) checks/verify_fair.py
 	$(PYTHON) checks/verify_trace.py
@@ -136,3 +136,9 @@ check-lean: check-std
 
 replay-lean: check-lean
 	$(LAKE) env leanchecker --fresh Collatz
+
+status:
+	$(PYTHON) tools/build_status.py
+
+check-status:
+	$(PYTHON) tools/build_status.py --check
