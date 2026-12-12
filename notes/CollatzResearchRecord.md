@@ -29,7 +29,7 @@ Can we search fewer starts? With $A_X\to A>0$ finite and $h<1$, the [best choice
 
 ## What remains to be shown?
 
-Given a counterexample, [the rate estimate](CollatzAngularVariance.md) gives $-\log M_X(D)\sim c A_X$ with $0<c<\infty$ when $A_X\to\infty$ and $A_X\le(\log x)^\zeta$ for fixed $0<\zeta<1/14$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. [Lean also gives a power-width test](CollatzQuadratic.md). For any sufficiently small fixed $p>0$, it suffices to prove $M_X(\lfloor X^p\rfloor)\le X^{-p/100}$ for arbitrarily large $X$. Both upper bounds remain open.
+Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficiently small fixed $p>0$, $M_X(\lfloor X^p\rfloor)=X^{-o(1)}$. Thus **any** fixed power saving on a subsequence would suffice. [Lean](CollatzQuadratic.md) proves sufficiency for $X^{-p/100}$. For $A_X\to\infty$ with $A_X\le(\log x)^\zeta$ and fixed $0<\zeta<1/14$, the [paper rate](CollatzAngularVariance.md) is $-\log M_X(D)\sim c A_X$, $0<c<\infty$. Beating either obstruction remains open.
 
 ## Eight ways to test the open step
 
@@ -396,3 +396,11 @@ The [odd count approximation](CollatzCountSpectrum.md) allows [conditioning on e
 ## Sharper inverse error bounds
 
 For every positive $N$, [Lean](../formal/Collatz/ForcedThree.lean) proves $r_j\le w_j+4$ on more than $N/59$ of the first $N$ depths and $r_j\le w_j+3$ on more than $N/2373$. A [ternary residue argument](CollatzCompatibleGaps.md) bounds the increase in worst time by three after depth one. For the [second estimate](CollatzThreeBits.md), a jump of two precludes simultaneous maximal contributions at adjacent depths for a suitable choice of inverse gaps. Finite integer tables of lengths 55 and 131 bound the growth at the remaining depths. Equality of the two budgets at every depth is open.
+
+## Polynomial windows and a fixed exponent in the integer test
+
+The [new paper reduction](CollatzCoverageRate.md) shows that a counterexample forces $-\log M_X(D)=o(A_X^2)$ whenever $A_X=\log_2 D/\sqrt{\log_2 X}$ tends to infinity and $D\le X^{p_*}$ for one absolute $p_*>0$. At any fixed power width in this range the miss probability must go to zero more slowly than every negative power of $X$. The argument covers an octave and a prescribed smooth odd residue class as well, with a proportional restriction of the width exponent. The earlier [Lean theorem](CollatzQuadratic.md) gives a big-O estimate for the same logarithm.
+
+For a complete binary period of length $2^N$ and $\sqrt N\ll a=\log_2D\ll N$ with both ratios tending to zero, the [cost of at most $k$ surviving classes](CollatzSparseMergers.md) in negative natural log probability is asymptotic to $(d/(\kappa-\alpha))^2a^2/(kN)$ for fixed $k$. A class here means a state and an odd count at the common date $N$. With $a/N$ fixed sufficiently small, [repeated partial mergers](CollatzPolynomialMiss.md) cost $O(a^2/(kN))$ for at most $2k$ classes, with an absolute coefficient in the limit. [Joint terminal failure](CollatzPolynomialWindows.md) has positive conditional probability with $k$ fixed. Only after taking the sample limit do we let $k$ grow. This removes the positive quadratic coefficient.
+
+At $X=2^{m^3}$ and $D=2^{m^2}$ one may now ask for a missed fraction below $2^{-m}$ for arbitrarily large $m$, using a finite deadline of one's choice. The same criterion works with only $1+m^2$ normalized power probes at each anchor. The [two tests](CollatzCoverageRate.md) use no unspecified constants. Their required upper estimates are open.

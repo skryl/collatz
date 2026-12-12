@@ -29,7 +29,7 @@ Can we search fewer starts? With $A_X\to A>0$ finite and $h<1$, the [best choice
 
 ## What remains to be shown?
 
-Given a counterexample, [the rate estimate](CollatzAngularVariance.md) gives $-\log M_X(D)\sim c A_X$ with $0<c<\infty$ when $A_X\to\infty$ and $A_X\le(\log x)^\zeta$ for fixed $0<\zeta<1/14$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. [Lean also gives a power-width test](CollatzQuadratic.md). For any sufficiently small fixed $p>0$, it suffices to prove $M_X(\lfloor X^p\rfloor)\le X^{-p/100}$ for arbitrarily large $X$. Both upper bounds remain open.
+Suppose Collatz fails. Then [on paper](CollatzCoverageRate.md), for all sufficiently small fixed $p>0$, $M_X(\lfloor X^p\rfloor)=X^{-o(1)}$. Thus **any** fixed power saving on a subsequence would suffice. [Lean](CollatzQuadratic.md) proves sufficiency for $X^{-p/100}$. For $A_X\to\infty$ with $A_X\le(\log x)^\zeta$ and fixed $0<\zeta<1/14$, the [paper rate](CollatzAngularVariance.md) is $-\log M_X(D)\sim c A_X$, $0<c<\infty$. Beating either obstruction remains open.
 
 The [Lean audit](../formal/Audit.lean) checks formal statements and dependencies. The critical profile and rate remain paper results. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
