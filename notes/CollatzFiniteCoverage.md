@@ -2,6 +2,8 @@
 
 [Lean proof](../formal/Collatz/Deadline.lean) · [Windows](../formal/Collatz/DeadlineWindows.lean) · [Executable test](../formal/Collatz/DeadlineCheck.lean) · [Verification](../formal/Audit.lean)
 
+The [Gaussian first-visit theorem](CollatzGaussianClocks.md) also verifies the test below with 7.23 ordinary steps per bit, rounded down. The argument here gives a uniform power saving for descent to a variable barrier.
+
 ## 1. The integer test
 
 Write $C$ for the ordinary Collatz map, $T$ for its shortcut and $x=1+\lfloor\log_2 X\rfloor$ for the bit length of $X\ge1$. Set

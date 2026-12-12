@@ -264,6 +264,84 @@ example :
 #print axioms Collatz.Deadline.scan_eq
 #print axioms Collatz.Deadline.integer_209_iff
 
+example :
+    (∀ d N : ℕ, ∃ X ≥ N,
+      d * Collatz.Deadline.scan (723 * (X.log2 + 1) / 100)
+        (2^Nat.sqrt X.log2) X < X) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k] n = 1) :=
+  Collatz.Clock.integer_723_iff
+
+open scoped Classical in
+example :
+    (∀ d : ℕ, ∃ N, ∀ L ≥ N,
+      let X := 2^L
+      let D := 2^Nat.sqrt L
+      let T := fun m : ℕ => if m % 2 = 0 then m / 2 else (3*m+1)/2
+      d * Collatz.gapSum D 0 (X + D)
+        (Collatz.anchors (fun n => ∃ j, T^[j] n = 1 ∧ Collatz.oddInputs j n ≤ 3*L)
+          (X + D - 1)).sort < X) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k] n = 1) :=
+  Collatz.Clock.all_dyadic_gaps_iff
+
+open Filter Topology ProbabilityTheory in
+open scoped Classical in
+example :
+    let C := fun n : ℕ => if n % 2 = 0 then n/2 else 3*n+1
+    let α := Real.log 3 / Real.log 2
+    let d := 1 - α/2
+    let x := fun X : ℕ => ((X.log2 + 1 : ℕ) : ℝ)
+    ∃ h : ℝ, 0 < h ∧ h ≤ 1 ∧
+      (h = 1 ↔ ∀ n : ℕ, 0 < n → ∃ i : ℕ, C^[i] n = 1) ∧
+      ∀ (k : ℕ → ℕ) (t : ℝ),
+        Tendsto (fun X => ((k X : ℝ) - 3/(2*d) * x X)/Real.sqrt (x X)) atTop (𝓝 t) →
+        Tendsto (fun X => (((Finset.Icc 1 X).filter (fun n =>
+          ∃ j ≤ k X, C^[j] n = 1)).card : ℝ)/X)
+          atTop (𝓝 (h * (gaussianReal 0 ((1+α)^2/(4*d^3)).toNNReal).real (Set.Iic t))) := by
+  intro C α d x
+  obtain ⟨h,hp,hu,he,_,hl,_⟩ := Collatz.Clock.clocks
+  obtain ⟨hr,hv,_⟩ := Collatz.Clock.clock_constants
+  refine ⟨h,hp,hu,he,?_⟩
+  intro k t hk
+  have hc : Collatz.Clock.cutoff 1 1 k = fun X =>
+      ((k X : ℝ) - 3/(2*d) * x X)/Real.sqrt (x X) := by
+    unfold Collatz.Clock.cutoff
+    rw [hr]
+    rfl
+  rw [← hc] at hk
+  have hlim := hl.transition k hk
+  unfold Collatz.Clock.gaussian at hlim
+  rw [hv] at hlim
+  have hq (X : ℕ) : ((Finset.Icc 1 X).filter (fun n => ∃ j ≤ k X, C^[j] n = 1)) =
+      Collatz.anchors (Collatz.Deadline.By (k X) 1) X := by
+    ext n
+    rw [Finset.mem_filter, Collatz.mem_anchors, Finset.mem_Icc, and_assoc]
+    rfl
+  simp only [hq]
+  exact hlim
+
+#print axioms Collatz.Clock.clock_constants
+#print axioms Collatz.Clock.indexed_transfer
+#print axioms Collatz.Clock.clock_step
+#print axioms Collatz.Clock.oddInputs_cos_error
+#print axioms Collatz.Clock.model_step
+#print axioms Collatz.Clock.iteration
+#print axioms Collatz.Clock.Additive.cos_limit
+#print axioms Collatz.Clock.tendsto_cdf_of_cos_moving
+#print axioms Collatz.Clock.Additive.law
+#print axioms Collatz.Clock.clocks
+#print axioms Collatz.Clock.ordinary_targets
+#print axioms Collatz.Clock.shortcut_targets
+#print axioms Collatz.Clock.captures723
+#print axioms Collatz.Clock.integer_723_iff
+#print axioms Collatz.Clock.critical_723_iff
+#print axioms Collatz.Clock.short_723
+#print axioms Collatz.Clock.dyadic_241_iff
+#print axioms Collatz.Clock.dyadic_three_iff
+#print axioms Collatz.Clock.dyadic_gaps_iff
+#print axioms Collatz.Clock.all_dyadic_gaps_iff
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

@@ -243,7 +243,9 @@ def progressions(levels, reverse, total):
         steps = [3**(p+g) for p in range(t+1)]
         inverse = [pow(size, -1, step) for step in steps]
         # Direct simulation includes one extra representative per class.
-        ends = [orbit(x, t)[0] for x in range(q*(size*max(lengths)+1))]
+        joint = [(data[w][0], y) for x in range(q*(size*max(lengths)+1))
+                 for y, w in [orbit(x, t)]]
+        ends = [y for _, y in joint]
         projected = []
         union = Counter()
         for b in range(q):
@@ -260,15 +262,18 @@ def progressions(levels, reverse, total):
         for M in lengths:
             count = size*M
             whole = Counter(ends[:q*count])
+            joint_whole = Counter(joint[:q*count])
             rows, pooled = [], Counter()
             for b in range(q):
                 # Least-residue prediction before any endpoint simulation.
                 predicted = Counter()
+                joint_row = Counter()
                 for (p, z), multiplicity in projected[b].items():
                     start = (inverse[p]*z) % steps[p]
                     assert (size*start-z) % steps[p] == 0
                     for i in range(M):
                         predicted[start+steps[p]*i] += multiplicity
+                        joint_row[p, start+steps[p]*i] += multiplicity
                 rows.append(predicted)
                 pooled.update(predicted)
 
@@ -286,6 +291,9 @@ def progressions(levels, reverse, total):
                     lifted += 1
                     for i in range(M):
                         assert ends[x+q*size*i] == y+step*i
+                # The clock must retain the count together with the endpoint.
+                assert joint_row == Counter(joint[b:q*count:q])
+                assert tv_numerator(joint_row, joint_whole, q) <= q*M*dsum
                 actual = Counter(ends[b:q*count:q])
                 assert actual == predicted
                 # Both b and b+q occur, testing the entire allowed range.
@@ -311,6 +319,7 @@ def progressions(levels, reverse, total):
     first = Counter(orbit(3*i, 0)[0] for i in range(2))
     assert tv_numerator(outside, first, 1) == 2
     print(f"{tests} progression samples, {positive} nonempty, {lifted} exact row checks.")
+    print(f"{tests//2} joint odd-count and endpoint histograms with transfer bounds.")
     print(f"{nontrivial} nontrivial transfer bounds at strides greater than one.")
     for (t, g, M), tv in examples.items():
         den = 3**g*M*(1 << t)

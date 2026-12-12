@@ -94,6 +94,15 @@ The [proof guide](../notes/CollatzNaturalDensity.md) covers the following module
 
 The [deadline proof](Collatz/Deadline.lean) converts 128 shortcut steps per sample bit into at most $3968/19$ ordinary steps per bit for descent. The reserve up to 209 steps per bit covers eventual visits to every fixed finite target set outside a set of density zero. The [window transfer](Collatz/DeadlineWindows.lean) works for any deadline with this property at target 1. The [integer test](Collatz/DeadlineCheck.lean) includes a verified Boolean evaluator, finite examples and the equivalence with Collatz. See the [proof guide](../notes/CollatzFiniteCoverage.md).
 
+## Gaussian first-visit clocks
+
+The [formal proof guide](../notes/CollatzGaussianClocks.md) gives the constants and compares the [paper argument](../notes/CollatzDensityClocks.md). All three clocks include visits at time zero.
+
+* [Joint transfer](Collatz/ClockTransfer.lean) and the [one-step estimate](Collatz/ClockStep.lean) retain the odd count as well as the endpoint. The [rank error](Collatz/ClockRanks.lean) and [exact cosine bounds](Collatz/ClockCos.lean) control the [Gaussian approximation](Collatz/ClockModel.lean).
+* A [square-root budget](Collatz/ClockBudget.lean), [schedule](Collatz/ClockSchedule.lean), [base case](Collatz/ClockBase.lean), [one-step comparison](Collatz/ClockComparison.lean) and [induction](Collatz/ClockIteration.lean) give the [characteristic function limit](Collatz/ClockLimit.lean).
+* [Lévy convergence](Collatz/ClockDistribution.lean) and the [endpoint correction](Collatz/ClockScale.lean) yield a [law for moving integer cutoffs](Collatz/ClockLaw.lean). The [visit identities](Collatz/ClockVisits.lean) give the [three first-visit laws](Collatz/ClockApplication.lean), including ordinary targets skipped by shortcut steps.
+* The [ordinary test](Collatz/ClockDeadline.lean) works with 7.23 steps per bit, rounded down. The [dyadic gap criterion](Collatz/ClockGaps.lean) works both with the initial budget of $3L$ and with $\lfloor2.41(L+1)\rfloor$ odd inputs. The estimate on those gaps remains open.
+
 ## Reproduce
 
 With Git and [Elan](https://github.com/leanprover/elan) installed, run from the repository root. The Mathlib cache is optional. The first build compiles over a thousand files from the density project and can take significant time and disk space.

@@ -62,7 +62,7 @@ private theorem endpoint_mod (t g b u : ℕ) :
       rw [pow_add, Nat.add_assoc, Nat.mul_assoc, ← Nat.mul_add, he]
     _ ≡ _ [MOD 3^(p+g)] := Nat.add_mul_mod_self_left _ _ _
 
-private theorem sample_row (t g M b u : ℕ) (f : ℕ → ℝ)
+theorem sample_row (t g M b u : ℕ) (f : ℕ → ℝ)
     (hb : b < 3^g) (hu : u < 2^t) :
     (∑ z ∈ range M, f (shortcut^[t] (b+3^g*(u+2^t*z)))) / M =
       row t g M f (oddInputs t (b+3^g*u))

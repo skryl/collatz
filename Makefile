@@ -13,6 +13,7 @@ check:
 	$(PYTHON) checks/verify_digits.py
 	$(PYTHON) checks/verify_means.py
 	$(PYTHON) checks/verify_deadlines.py
+	$(PYTHON) checks/verify_clocks.py
 	$(PYTHON) checks/verify_branches.py
 	$(PYTHON) checks/verify_splits.py
 	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \

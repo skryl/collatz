@@ -11,6 +11,7 @@ Numerator tail at n=16 and L=21: 1/65536.
 Square-root means through 16 bits bounded above by 1703587827/1073741824.
 72 truncated second-moment checks at L=3, 3187 words removed overall.
 3212 progression samples, 2412 nonempty, 194400 exact row checks.
+1606 joint odd-count and endpoint histograms with transfer bounds.
 135 nontrivial transfer bounds at strides greater than one.
 t=11, g=1, M=16, maximum TV 17989/98304, one-term bound 34851/98304.
 t=13, g=1, M=8, maximum TV 32565/196608, one-term bound 63891/196608.

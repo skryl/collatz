@@ -32,6 +32,7 @@ PAPERS = [
     ("TerminalBranches", "Terminal branches and the mass of each component"),
     ("NaturalDensity", "Natural density and the subcritical window law"),
     ("FiniteCoverage", "A finite deadline for the coverage test"),
+    ("GaussianClocks", "Gaussian first visits and the odd-budget gap test in Lean"),
     ("UniformPassage", "Uniform descent and the first landing distribution"),
     ("FiniteDescent", "Counting late first passages in Lean"),
     ("Overview", "The critical window formula and what it leaves open"),
