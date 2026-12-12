@@ -23,6 +23,8 @@ $$
 $$
 In particular the fixed-$A$ exponential rate persists for every $A\to\infty$ with $A=o(\log\log x)$, with $x$ already the binary logarithm of $X$. This compares actual misses with the quadratic-in-$A$ exponent of the sufficient event of complete balanced fusion. No effective speed in the convergence defining $\kappa$ is needed.
 
+The [angular concentration argument](CollatzAngularConcentration.md), [finer grid](CollatzAngularLayers.md) and [conditional variance estimate](CollatzAngularVariance.md) extend (1) through $A\le(\log x)^\zeta$ for every fixed $0<\zeta<1/14$. The [gap bounds](CollatzNegativeGaps.md) also hold at fixed $A$.
+
 A second conclusion concerns joint trials. Fix finitely many anchors $3^{p_l}n+b_l$, where $p_l$ are nonnegative integers, $p_l/\sqrt x\to P_l$, and $|b_l|\le 2^{o(x)}$. Omit the negligible initial range where any anchor is nonpositive. Take full windows of lengths $D_l$ there with $\log_2D_l/\sqrt x\to A_l\in[0,\infty)$. Their simultaneous all-zero probability tends to
 $$
        Q_h\left(\bigcup_l I_l\right),\qquad

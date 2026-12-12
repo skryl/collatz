@@ -72,6 +72,7 @@ check-passage:
 
 .PHONY: check-profile
 check-profile:
+	$(PYTHON) checks/verify_angular.py
 	$(PYTHON) checks/verify_pair_constant.py
 	$(PYTHON) checks/verify_inverse_gain.py
 	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \

@@ -1,0 +1,5 @@
+6264 disjoint increasing-event comparisons passed on four grids at times 0 to 8
+Brownian coefficient lambda/(kappa-alpha) exceeds 1.87
+Rational margins passed at 99 choices approaching zeta = 1/20 from below
+Reversal count passed on 3492 rank lists with at most four classes
+Conditional variance margins passed for the open endpoint 1/14

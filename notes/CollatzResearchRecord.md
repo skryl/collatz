@@ -27,7 +27,7 @@ The [rotation argument](CollatzRotationProfile.md) identifies the limiting searc
 
 ## What remains to be shown?
 
-If there is a counterexample, [the rate estimate](CollatzSupercritical.md) gives $-\log M_X(D)\sim c A_X$ for a finite $c>0$ whenever $A_X\to\infty$ and $A_X=o(\log\log x)$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. [Lean also gives a power-width test](CollatzQuadratic.md). For any sufficiently small fixed $p>0$, it suffices to prove $M_X(\lfloor X^p\rfloor)\le X^{-p/100}$ for arbitrarily large $X$. Both upper bounds remain open.
+Given a counterexample, [the rate estimate](CollatzAngularVariance.md) gives $-\log M_X(D)\sim c A_X$ with $0<c<\infty$ when $A_X\to\infty$ and $A_X\le(\log x)^\zeta$ for fixed $0<\zeta<1/14$. Proving that this ratio to $A_X$ instead grows without bound along a single such sequence would settle Collatz. [Lean also gives a power-width test](CollatzQuadratic.md). For any sufficiently small fixed $p>0$, it suffices to prove $M_X(\lfloor X^p\rfloor)\le X^{-p/100}$ for arbitrarily large $X$. Both upper bounds remain open.
 
 ## Six ways to test the open step
 
@@ -249,3 +249,9 @@ For intervals of $m$ starts the same argument gives [a bound on the number of di
 ## Beyond binary entropy in Lean
 
 The [elementary proof](CollatzElementaryBarrier.md) raises the power saving from $0.050044$ to $0.0500699$ while retaining the $128x$ shortcut budget and $\lfloor3968x/19\rfloor$ ordinary deadline. A Padé identity for powers of 8 and 9 forces separation at a moving cut. Four independent weighted parity words then bound the number of starts surviving beyond the first period. The [Lean theorem](../formal/Collatz/BarrierTheorem.lean) includes the strict comparison with $1-H_2(\log_3 2)$, first landings and forward-invariant events. The [checks](../checks/results/elementary_barrier.txt) cover the rational comparisons, coefficients, signed sums and reconstruction. The threshold must grow for the bound to imply vanishing.
+
+## Simultaneous coverage at larger widths
+
+The [gap argument](CollatzNegativeGaps.md) gives negative association of the surviving gaps at a fixed time and bounds the critical miss probability within a factor $1/(1-h)$ using only its large-interval rate. The resulting lower bound on cumulative conditional gains is proportional to the number of tested doublings divided by $\sqrt{\log_2 X}$. This stays bounded through a fixed critical width.
+
+[Angular concentration](CollatzAngularConcentration.md) and [multiscale comparison](CollatzAngularLayers.md) extend the sharp large-width asymptotic to every $\zeta<1/20$ in $1\ll A_X\le(\log x)^\zeta$ with $A_X\to\infty$. The [conditional variance estimate](CollatzAngularVariance.md) raises the endpoint to $1/14$. These are paper proofs. The [finite tests](../checks/results/angular.txt) cover coalescing walks and the arithmetic margins. If $0<h<1$ the upper bound on the miss probability at every width is now $O(\exp(-c\min(A_X,(\log x)^\zeta)))$ for every fixed $0<c<\rho_h/(\kappa-\alpha)$ and $0<\zeta<1/14$. A proof of vanishing misses at even one fixed positive critical multiplier remains open.

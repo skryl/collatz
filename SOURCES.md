@@ -53,6 +53,8 @@ See the [window literature review](notes/CollatzWindowLiterature.md) for compari
 
 ### Coalescing Brownian motions
 
+- The [surviving gap inequality](notes/CollatzNegativeGaps.md) uses the finite-dimensional form of Donsker's invariance principle, the reflection principle and the strong Markov property. Its proof derives negative association directly by conditioning on first-step arrows. The [angular concentration](notes/CollatzAngularConcentration.md) and [multiscale bounds](notes/CollatzAngularLayers.md), including [the conditional variance refinement](notes/CollatzAngularVariance.md), use Hoeffding's and Azuma's inequalities, the rotation and pair results below, and the inputs for the [earlier simultaneous limit](notes/CollatzSupercritical.md). The [finite tests](checks/verify_angular.py) check lattice instances and arithmetic margins.
+
 - Roger Tribe and Oleg Zaboronski, [*Pfaffian formulae for one dimensional coalescing and annihilating systems*](https://arxiv.org/abs/1009.4565v4), §§2.2–2.3 and Theorem 2. Duality identifies the number of survivors from a fine interval grid with one plus the number of particles in that interval from the maximal entrance law.
 - Will FitzGerald, Roger Tribe and Oleg Zaboronski, [*Asymptotic expansions for a class of Fredholm Pfaffians and interacting particle systems*](https://arxiv.org/abs/2107.14504v2), §3.2 and Corollary 7, equation (32). Applied to independent thinning in the [local fractions note](notes/CollatzLocalFractions.md) to evaluate $\chi(t)$ in equation (28). The existence of the exponential rate is proved separately in the [rotation profile](notes/CollatzRotationProfile.md).
 
