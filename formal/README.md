@@ -72,6 +72,14 @@ For any $\eta>0$ satisfying $2^\eta(969/1000)<1$, the number of starts through $
 * [Digit averaging](Collatz/DigitMix.lean) and [projection](Collatz/DigitProjection.lean) combine with the [parity permutation](Collatz/DigitParity.lean), [least residues](Collatz/DigitRow.lean) and [exact sampling identity](Collatz/DigitSample.lean) to give [progression transfer](Collatz/DigitTransfer.lean).
 * The [one-step inequality](Collatz/PassageStep.lean) combines [clock shifting](Collatz/PassageShift.lean), [sample rows](Collatz/PassageRows.lean) and the [slope estimate](Collatz/PassageSlope.lean). The [base case](Collatz/PassageBase.lean), [error estimate](Collatz/PassagePower.lean), [budget](Collatz/PassageBudget.lean) and [choice of rank](Collatz/PassageBalance.lean) complete the [uniform bound](Collatz/PassageUniform.lean). The [ordinary-clock application](Collatz/PassageApplication.lean) includes the explicit exponent $9/200$.
 
+## Uniform means and subcritical windows
+
+The [proof guide](../notes/CollatzNaturalDensity.md) covers the following modules.
+
+* For every [bounded label](Collatz/Mean.lean) unchanged above a fixed cutoff, a [full period](Collatz/MeanPeriod.lean) yields an average over two scales. [Endpoint errors](Collatz/MeanEndpoint.lean) and a [schedule](Collatz/MeanSchedule.lean) give an [approximate recurrence](Collatz/MeanHarmonic.lean) with fourth-power decay in the binary rank.
+* [Pairs](Collatz/MeanPairs.lean), [close powers of 2 and 3](Collatz/MeanPowers.lean) and a [finite grid](Collatz/MeanFlat.lean) bound oscillation over one octave. The [maximum principle](Collatz/MeanMaximum.lean) extends this to a [uniform limit](Collatz/MeanLimit.lean) over all later sample sizes.
+* [Miss counts](Collatz/MeanWindows.lean) and [indicator densities](Collatz/MeanApplication.lean) yield the [subcritical coverage theorem](Collatz/MeanCoverage.lean). The target density exists for any fixed ordinary target. The [first-landing distributions](Collatz/MeanLanding.lean) give a uniform approximation to each invariant density.
+
 ## Reproduce
 
 With Git and [Elan](https://github.com/leanprover/elan) installed, run from the repository root. The Mathlib cache is optional. The first build compiles over a thousand files from the density project and can take significant time and disk space.

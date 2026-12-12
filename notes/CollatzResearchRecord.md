@@ -30,7 +30,7 @@ The main difficulty is that the sampled paths share binary digits. A [count of p
 
 A shortcut step halves an even input and sends an odd $n$ to $(3n+1)/2$. The odd branch takes two ordinary steps. A **balanced merger** occurs when paths reach the same integer after the same number of shortcut steps with the same count of odd inputs. From then on they have a common fate.
 
-[Lean proves](../formal/Collatz/Density.lean) that a single positive counterexample forces positive lower density of failures. The [formal proof](CollatzFormalReduction.md) transfers a positive proportion to every short binary prefix. For a fixed $A$, a positive fraction of those prefixes produce a balanced merger over the entire window. If the anchor fails, the whole merged window fails. This would force a positive missed fraction for every sufficiently large $X$, contradicting the desired fixed-$A$ estimate.
+[Lean proves](CollatzNaturalDensity.md) that the convergence density $h$ exists and $M_X(D)\to 1-h$ whenever $\log D=o(\sqrt{\log X})$. A [single counterexample](../formal/Collatz/Density.lean) would force $h<1$. The [formal proof](CollatzFormalReduction.md) transfers a positive proportion to every short binary prefix. For a fixed $A$, a positive fraction of those prefixes produce a balanced merger over the entire window. If the anchor fails, the whole merged window fails. This would force a positive missed fraction for every sufficiently large $X$, contradicting the desired fixed-$A$ estimate.
 
 ## Arrival times and merger bounds
 
@@ -63,6 +63,8 @@ The [finite inverse test](CollatzFiniteTraces.md) gives an independent equivalen
 The [finite descent proof](CollatzFiniteDescent.md) controls both the first crossing and any prescribed set of landings. Its decay factor is $0.969^R$ for the threshold $2^R$, with an explicit loss linear in the bit length of the sample. [Plan 006](../plans/006-binary-blocks-and-uniform-descent.md) addresses that loss. The audit reached 15,054 declarations in 1,113 modules. See [the independent enumeration](../checks/results/descent.txt).
 
 The [uniform estimate](CollatzUniformPassage.md) removes the bit-length loss. In Lean, $K X B^{-\eta}$ bounds the number still above $B$ after checking all ordinary iterates through $256(\lfloor\log_2 X\rfloor+1)$ for every $\eta>0$ with $2^\eta(969/1000)<1$. The [first-landing estimate](../formal/Collatz/PassageUniform.lean) holds uniformly for all sets of exceptional landing sites. It uses a [finite ternary digit estimate](../formal/Collatz/DigitIteration.lean). The [independent checks](../checks/results/digits.txt) include 194,400 exact progression rows. The audit checked 15,422 declarations in 1,144 modules.
+
+The [natural mean theorem](CollatzNaturalDensity.md) holds uniformly for bounded labels unchanged above a common threshold. For any fully invariant set its density is approximated by the density of first landings in its part below $2^R$, inclusive, within $K_r r^R$ for any $r>0.969$. The limiting miss fraction at subcritical widths is the natural density of failures. The [finite comparisons](../checks/results/means.txt) cover 150 distributions. The audit checked 15,600 declarations in 1,158 modules.
 
 ## Guide to the files
 

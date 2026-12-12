@@ -109,6 +109,39 @@ example (c : ℝ) (hc : 1 < c) :
     rw [he]
     exact h R hR X hX A
 
+open Filter Topology in
+open scoped Classical in
+example :
+    let C := fun m : ℕ => if m % 2 = 0 then m / 2 else 3*m+1
+    ∃ h : ℝ, 0 < h ∧ h ≤ 1 ∧
+      (h = 1 ↔ ∀ n : ℕ, 0 < n → ∃ k : ℕ, C^[k] n = 1) ∧
+      Tendsto (fun X : ℕ =>
+        (((Finset.Icc 1 X).filter (fun n => ∃ k : ℕ, C^[k] n = 1)).card : ℝ)/X)
+        atTop (𝓝 h) ∧
+      ∀ D : ℕ → ℕ, (∀ X, 1 ≤ D X) →
+        Tendsto (fun X => ((D X).log2 : ℝ) / Real.sqrt X.log2) atTop (𝓝 0) →
+        Tendsto (fun X : ℕ => (((Finset.Icc 1 X).filter (fun n =>
+          ∀ i < D X, ¬ ∃ k : ℕ, C^[k] (n+i) = 1)).card : ℝ)/X) atTop (𝓝 (1-h)) := by
+  intro C
+  obtain ⟨h,hp,hu,he,hc,hw⟩ := Collatz.Mean.subcritical_coverage
+  refine ⟨h,hp,hu,he,?_,?_⟩
+  · have ha (X : ℕ) : ((Finset.Icc 1 X).filter (fun n => ∃ k : ℕ, C^[k] n = 1)) =
+        Collatz.anchors Collatz.Reaches X := by
+      ext n
+      rw [Finset.mem_filter, Collatz.mem_anchors, Finset.mem_Icc, and_assoc]
+      rfl
+    simp only [ha]
+    exact hc
+  · intro D hd hs
+    have ha (X : ℕ) : ((Finset.Icc 1 X).filter (fun n =>
+        ∀ i < D X, ¬ ∃ k : ℕ, C^[k] (n+i) = 1)) =
+        Collatz.anchors (Collatz.Misses (D X)) X := by
+      ext n
+      rw [Finset.mem_filter, Collatz.mem_anchors, Finset.mem_Icc, and_assoc]
+      rfl
+    simp only [ha]
+    exact hw D hd hs
+
 #print axioms positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd
 #print axioms Collatz.failure_positive_density
 #print axioms Collatz.Pair.tailBound
@@ -147,6 +180,20 @@ example (c : ℝ) (hc : 1 < c) :
 #print axioms Collatz.Passage.all_endpoints
 #print axioms Collatz.Passage.growing
 #print axioms Collatz.Passage.forward
+
+#print axioms Collatz.Mean.harmonic
+#print axioms Collatz.Mean.tail_bound
+#print axioms Collatz.Mean.Label.hasMean
+#print axioms Collatz.Mean.uniform_density
+#print axioms Collatz.Mean.target_density
+#print axioms Collatz.Mean.misses_gap
+#print axioms Collatz.Mean.subcritical_law
+#print axioms Collatz.Mean.subcritical_coverage
+
+#print axioms Collatz.Mean.landing_uniform
+#print axioms Collatz.Mean.limiting_landing
+#print axioms Collatz.Mean.landsIn_density
+#print axioms Collatz.Mean.limiting_approx
 
 run_cmd do
   let env ← getEnv

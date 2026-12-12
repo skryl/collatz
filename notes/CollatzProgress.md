@@ -32,7 +32,7 @@ The main difficulty is that the sampled paths share binary digits. A [count of p
 
 A shortcut step halves an even input and sends an odd $n$ to $(3n+1)/2$. The odd branch takes two ordinary steps. A **balanced merger** occurs when paths reach the same integer after the same number of shortcut steps with the same count of odd inputs. From then on they have a common fate.
 
-[Lean proves](../formal/Collatz/Density.lean) that a single positive counterexample forces positive lower density of failures. The [formal proof](CollatzFormalReduction.md) transfers a positive proportion to every short binary prefix. For a fixed $A$, a positive fraction of those prefixes produce a balanced merger over the entire window. If the anchor fails, the whole merged window fails. This would force a positive missed fraction for every sufficiently large $X$, contradicting the desired fixed-$A$ estimate.
+[Lean proves](CollatzNaturalDensity.md) that the convergence density $h$ exists and $M_X(D)\to 1-h$ whenever $\log D=o(\sqrt{\log X})$. A [single counterexample](../formal/Collatz/Density.lean) would force $h<1$. The [formal proof](CollatzFormalReduction.md) transfers a positive proportion to every short binary prefix. For a fixed $A$, a positive fraction of those prefixes produce a balanced merger over the entire window. If the anchor fails, the whole merged window fails. This would force a positive missed fraction for every sufficiently large $X$, contradicting the desired fixed-$A$ estimate.
 
 ## Arrival times and merger bounds
 

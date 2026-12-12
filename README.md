@@ -19,6 +19,7 @@ A **balanced merger** occurs when all trajectories reach the same integer after 
 | Question | Result in the research notes | Proof |
 | --- | --- | --- |
 | Which windows almost always contain a visitor to 1? | All widths with $\log D/\sqrt{\log X}\to\infty$. The claim concerns almost every anchor and allows exceptional gaps. | [Rotation estimate](notes/CollatzRotation.md) and [arrival times](notes/CollatzRotationClock.md) |
+| What happens for shorter windows? | When $\log D=o(\sqrt{\log X})$, the missed fraction tends to $1-h$, where $h$ is the natural density of starts reaching 1. Lean proves this density exists and $h=1$ would imply Collatz. | [Proof](notes/CollatzNaturalDensity.md) · [Lean](formal/Collatz/MeanCoverage.lean) |
 | Which rate at polynomial widths would suffice? | $M_X(\lfloor X^\lambda\rfloor)=O(X^{-\lambda/100})$ along an unbounded sequence for one fixed $0<\lambda\le 0.0000157$ would imply Collatz. This rate is open. | [Progression estimates, §5](notes/CollatzProgressions.md) |
 | How soon can a block of $D$ consecutive starts merge? | For sufficiently large $D$, the minimum lies between $8.63768\log_2 D$ and $\lceil62\ln D\rceil$ shortcut steps. | [Lower bound](notes/CollatzStrideBound.md) and [construction](notes/CollatzDirectedMerger.md) |
 | How long can a block be if every member uses exactly $r$ odd inputs to merge? | For sufficiently large $r$, the maximum lies between $\lfloor e^{r/33}\rfloor$ and $2^{(1-\frac12\log_2 3+o(1))r}$. | [Construction](notes/CollatzDirectedMerger.md) and [upper bound](notes/CollatzStrideBound.md) |
@@ -30,7 +31,7 @@ The asymptotic bounds are research manuscripts. The notes identify which argumen
 
 ## Lean status
 
-[Lean proves](formal/Collatz/Density.lean) that a single positive counterexample forces positive lower density of counterexamples. The [formal reduction](formal/Collatz/Coverage.lean) then proves that the conjecture is equivalent to arbitrarily small missed fractions at arbitrarily large sample sizes for any one fixed positive multiplier. The only missing input for this route is the fixed-multiplier coverage estimate itself. The estimate at growing multipliers has a paper proof. [Proof map and reproduction instructions](formal/README.md)
+[Lean proves](formal/Collatz/Density.lean) that a single positive counterexample forces positive lower density of counterexamples. The [natural mean proof](formal/Collatz/MeanLimit.lean) establishes existence of the density. The [formal reduction](formal/Collatz/Coverage.lean) then proves that the conjecture is equivalent to arbitrarily small missed fractions at arbitrarily large sample sizes for any one fixed positive multiplier. The only missing input for this route is the fixed-multiplier coverage estimate itself. The estimate at growing multipliers has a paper proof. [Proof map and reproduction instructions](formal/README.md)
 
 ## Repository layout
 

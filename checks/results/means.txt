@@ -1,0 +1,13 @@
+Integer branch ranks through 65535, strict reciprocal gain through rank 10000.
+2 bins, repeated at exponents 0 and 2, ratio at most 1+1/2.
+4 bins, repeated at exponents 0 and 2, ratio at most 1+1/4.
+8 bins, repeated at exponents 0 and 7, ratio at most 1+1/8.
+16 bins, repeated at exponents 0 and 12, ratio at most 1+1/16.
+64 bins, repeated at exponents 0 and 12, ratio at most 1+1/64.
+4096 bins, repeated at exponents 0 and 665, ratio at most 1+1/4096.
+Threshold 3, t=11, M=64, worst error 1/393216, upper 50563/262144.
+Threshold 7, t=11, M=64, worst error 5/98304, upper 168085/786432.
+Threshold 16, t=11, M=64, worst error 79/262144, upper 12811/49152.
+Threshold 33, t=11, M=64, worst error 329/786432, upper 91553/262144.
+Threshold 97, t=11, M=64, worst error 211/196608, upper 536995/786432.
+150 first-landing distributions, 99 bounds below one.

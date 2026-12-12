@@ -7,6 +7,8 @@ import Collatz.Gains
 import Collatz.TraceApplication
 import Collatz.TraceCounterexample
 import Collatz.PassageApplication
+import Collatz.MeanCoverage
+import Collatz.MeanLanding
 
 /-!
 # Collatz research
