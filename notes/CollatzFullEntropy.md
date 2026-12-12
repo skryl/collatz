@@ -1,6 +1,6 @@
 # The exact inverse cost and entropy of Collatz paths
 
-[Transfer to every root](CollatzCarryTransfer.md) · [Critical windows](CollatzOverview.md) · [Integer checks](../checks/results/carries.txt)
+[Finite proof of the uniform slope](CollatzFiniteSlope.md) · [Transfer to every root](CollatzCarryTransfer.md) · [Critical windows](CollatzOverview.md) · [Integer checks](../checks/results/carries.txt)
 
 Let $U=\mathbb Z_3^\times$ be the ternary units. The positive integer $e$ is a legal inverse step at $x\in U$ when
 $$

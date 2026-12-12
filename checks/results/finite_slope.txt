@@ -1,0 +1,19 @@
+digit-window tests pass 3 2 27
+digit-window tests pass 9 1 81
+r=5 h= 6 U weight, LHS(7), LHS(8), E G: 5423/19296 250954105/5251136256 11627057/337487040 23186279/690314400
+r=5 h= 7 U weight, LHS(7), LHS(8), E G: 971/19296 4513/144720 45127/8437176 425071/16787520
+r=5 h= 8 U weight, LHS(7), LHS(8), E G: 11/804 197/26532 523/212256 497/44220
+r=5 h= 9 U weight, LHS(7), LHS(8), E G: 0 0 0 0
+regular lists, occupied digits, maximum fiber, reserve probability 8008 3670 8 5560/6561
+reserve lists checked 839808
+paired blocks and bridge checked 3600
+minimax 1 4 4 first worst residue 7 count 1
+minimax 2 7 7/2 first worst residue 25 count 1
+minimax 3 10 10/3 first worst residue 79 count 1
+minimax 4 12 3 first worst residue 79 count 3
+minimax 5 14 14/5 first worst residue 79 count 9
+minimax 6 17 17/6 first worst residue 2023 count 1
+minimax 7 19 19/7 first worst residue 565 count 3
+minimax 8 21 21/8 first worst residue 1654 count 6
+minimax 9 23 23/9 first worst residue 2023 count 9
+minimax 10 25 5/2 first worst residue 9475 count 19
