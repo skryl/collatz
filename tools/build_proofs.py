@@ -30,6 +30,7 @@ PAPERS = [
     ("FormalReduction", "The critical window equivalence in Lean"),
     ("Quadratic", "Quadratic coverage and polynomial windows in Lean"),
     ("FiniteTraces", "Finite inverse tests for cycles and divergence"),
+    ("Images", "Counting endpoints and odd inputs on every interval"),
     ("TerminalBranches", "Terminal branches and the mass of each component"),
     ("NaturalDensity", "Natural density and the subcritical window law"),
     ("FiniteCoverage", "A finite deadline for the coverage test"),

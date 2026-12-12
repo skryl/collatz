@@ -35,7 +35,7 @@ A [formal reduction](CollatzFormalReduction.md) starts with the fact that every 
 
 For $j\ge2$ let $h_j$ be the visiting density of $(4^j-1)/3$. The [terminal branch theorem](CollatzTerminalBranches.md) gives $h=\sum_{j\ge2}h_j$. Showing that finite partial sums approach one would suffice. At most $2^R$ selected branches carry all but $K_r r^R$ of $h$ for each $r>0.9659067$. Their indices depend on the orbits of low starting values.
 
-A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible odd maximum $M$. Two upper bounds on these ratios, with a verified finite base, are equivalent to Collatz. At most $12(1.932)^k$ targets in $[2^k,2^{k+1})$ need testing. A [sharper test](../formal/Collatz/TraceCompressed.lean) uses the number of distinct shortcut endpoints to reduce both the depth and the list. Both comparisons remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
+A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible odd maximum $M$. Two upper bounds on these ratios, with a verified finite base, are equivalent to Collatz. On $[2^k,2^{k+1})$, both the target count and depth in the [compressed test](../formal/Collatz/TraceCompressed.lean) are [bounded in Lean](CollatzImages.md) by $192\cdot2^{Hk}$ for $H=H_2(\log_3 2)$. Both comparisons remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
 
 ## What a local search can detect
 
@@ -169,3 +169,7 @@ A [stationary argument for ternary carries](CollatzFullEntropy.md) reaches Leen'
 From the supplied root five, the transfer gives one chain realizing the lower direction of the Lagarias–Weiss prediction for long finite shortcut clocks. The [finite calculations](../checks/results/carries.txt) check logarithm enclosures, edits, the output law in a two-block example and the reserve lists through seven positions. The limiting proofs remain on paper. The convergence density $h$ is still unknown.
 
 The [finite proof](CollatzFiniteSlope.md) obtains the worst-root slope with finite weighted lists and counting. The same digit lemma controls both the cost of correcting a sampled path and the cost of starting at an arbitrary supplied root. The [checker](../checks/results/finite_slope.txt) examines all corrective choices in an eight-step example and computes the worst minimum cost through ten steps. The asymptotic argument still requires formalization.
+
+## Images on translated intervals
+
+For $2^k$ consecutive starts, [Lean bounds](CollatzImages.md) the number of distinct pairs of endpoint and total odd count by $64\cdot2^{Hk}$, $H=H_2(\log_3 2)$. It suffices to take $bk$ steps with $8\cdot 2^b\ge k+8$. This controls all periodic points together, simple trajectory segments, finite searches with intersecting paths and both sizes in the compressed inverse criterion. [Finite calculations](../checks/results/images.txt) agree with the interval placement and label counts. The time is shorter than the quadratic allowance in plan 014. Stronger exponents using additional arithmetic remain paper results.

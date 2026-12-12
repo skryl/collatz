@@ -499,6 +499,34 @@ example :
 #print axioms Collatz.cubic_budget_iff
 #print axioms Collatz.cubic_gaps_iff
 
+example (s k t b : ℕ) (ht : b*k ≤ t) (hn : k+8 ≤ 8*2^b) :
+    let H := Real.binEntropy (Real.log 2 / Real.log 3) / Real.log 2
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    (((Finset.Ico s (s+2^k)).image (fun n => (T^[t] n, Collatz.oddInputs t n))).card : ℝ) ≤
+      64 * (2:ℝ)^(H*k) :=
+  Collatz.Trace.jointImage_entropy s k t b ht hn
+
+example (A : Finset ℕ) (s k : ℕ) (ha : A ⊆ Finset.Ico s (s+2^k))
+    (hp : ∀ x ∈ A, ∃ j : ℕ, 0 < j ∧
+      (fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2)^[j] x = x) :
+    (A.card : ℝ) ≤ 64 * (2:ℝ)^((Real.binEntropy (Real.log 2 / Real.log 3) / Real.log 2)*k) :=
+  Collatz.Trace.periodic_translated A s k ha hp
+
+example (k : ℕ) :
+    let t := ((k+2).log2+1)*(k+2)
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    ((((Finset.Icc 1 (2^(k+2))).image (T^[t])).card + t * Nat.sqrt (2^(k+1)) : ℕ):ℝ)
+      ≤ 192 * (2:ℝ)^((Real.binEntropy (Real.log 2 / Real.log 3) / Real.log 2)*k) :=
+  Collatz.Trace.octaveBudget_limit k
+
+#print axioms Collatz.Trace.octaveBudget_eighteen
+#print axioms Collatz.Trace.octaveBudget_limit
+#print axioms Collatz.Trace.explored_card_limit
+#print axioms Collatz.Trace.simple_visits_limit
+#print axioms Collatz.Trace.periodic_translated
+#print axioms Collatz.Trace.jointImage_entropy
+#print axioms Collatz.Trace.jointImage_linear
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

@@ -66,6 +66,8 @@ See [BlockTailLower](Collatz/BlockTailLower.lean) for the comparison with a pair
 
 The [compressed criterion](Collatz/TraceCompressed.lean) gives `compressed_criterion_iff` for any schedule of shortcut lengths. It bounds both the recurrence depth and the number of target values by finite image counts. [Details in §13](../notes/CollatzFiniteTraces.md) · [Arithmetic checks](../checks/results/compressed.txt)
 
+[TraceImage](Collatz/TraceImage.lean) bounds the number of distinct endpoints at linear times. [TraceEntropy](Collatz/TraceEntropy.lean) attains the upper exponent $H_2(\log_3 2)$ at time $k(1+\lfloor\log_2 k\rfloor)$ for $2^k$ starting values. [TraceTranslated](Collatz/TraceTranslated.lean) proves `jointImage_entropy` for arbitrary translates, including the odd count as a second output. These bounds control the compressed test and simple trajectories. [Proof](../notes/CollatzImages.md) · [Checks](../checks/results/images.txt)
+
 The [cycle test](Collatz/TraceCycles.lean) gives a quantitative gap when the recurrence depth doubles. The theorem `optimal_stability_iff` combines stability with small ratios on sparse intervals and removes the need for a verified base. Both conditions remain open.
 
 ## First passages

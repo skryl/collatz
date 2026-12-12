@@ -10,6 +10,7 @@ check:
 	$(PYTHON) checks/verify_fair.py
 	$(PYTHON) checks/verify_trace.py
 	$(PYTHON) checks/verify_compressed.py
+	$(PYTHON) checks/verify_images.py
 	$(PYTHON) checks/verify_quadratic.py
 	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \
 	  $(CXX) -std=c++17 -O3 checks/verify_cubic.cpp -o "$$binary"; \
