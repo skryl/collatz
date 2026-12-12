@@ -33,7 +33,7 @@ If there is a counterexample, [the rate estimate](CollatzSupercritical.md) gives
 
 ## Three ways to test the open step
 
-A [formal reduction](CollatzFormalReduction.md) starts with the fact that every counterexample forces a positive limiting proportion of failures. At any fixed critical width, a positive fraction of binary prefixes cause all paths in a window to merge with the same count of odd inputs. Failure then spreads from an anchor to its entire window. The reduction uses the pinned predecessor-density proof and elementary merger estimates. It is independent of the Brownian calculation.
+A [formal reduction](CollatzFormalReduction.md) starts with the fact that every counterexample forces a positive limiting proportion of failures. At any fixed critical width, a positive fraction of binary prefixes cause all paths in a window to merge with the same count of odd inputs. Failure then spreads from an anchor to its entire window. The [finite version](CollatzFiniteCoverage.md) allows $209$ ordinary steps per sample bit. Both proofs use the pinned predecessor-density result.
 
 For $j\ge2$ let $h_j$ be the visiting density of $(4^j-1)/3$. The [terminal branch theorem](CollatzTerminalBranches.md) gives $h=\sum_{j\ge2}h_j$. Showing that finite partial sums approach one would suffice. At most $2^R$ selected branches carry all but $K_r r^R$ of $h$ for each $r>0.969$. Their indices depend on the orbits of low starting values.
 
@@ -49,6 +49,6 @@ For $a=\log_2D\to\infty$ and $a=o(\sqrt x)$, if $h<1$, seeing [both outcomes](Co
 
 ## Descent and mergers
 
-[Lean proves](CollatzUniformPassage.md) that at most $KXB^{-0.045}$ starts through $X$ miss $[1,B]$ by $256(\lfloor\log_2X\rfloor+1)$ ordinary steps, with one constant for all $B,X\ge1$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between $8.63768\log_2D$ and $\lceil62\log D\rceil$ on paper. See the [stride bound](CollatzStrideBound.md), [construction](CollatzDirectedMerger.md) and [first arrivals](CollatzRotationClock.md).
+[Lean proves](CollatzFiniteCoverage.md) that at most $KXB^{-0.045}$ starts through $X$ miss $[1,B]$ by $209(\lfloor\log_2X\rfloor+1)$ ordinary steps, with one constant for all $B,X\ge1$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between $8.63768\log_2D$ and $\lceil62\log D\rceil$ on paper. See the [stride bound](CollatzStrideBound.md), [construction](CollatzDirectedMerger.md) and [first arrivals](CollatzRotationClock.md).
 
 The [Lean audit](../formal/Audit.lean) checks the statements and dependencies of the formal results. The critical profile, rate, variance and minimum-time estimates are paper arguments. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)

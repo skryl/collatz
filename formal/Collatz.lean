@@ -12,6 +12,7 @@ import Collatz.MeanLanding
 import Collatz.BranchComponents
 import Collatz.BranchDefect
 import Collatz.Pattern
+import Collatz.DeadlineCheck
 
 /-!
 # Collatz research

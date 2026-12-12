@@ -28,10 +28,12 @@ theorem late_subset {B X R : ℕ} (h : 2^R ≤ B) :
   rw [← he]
   exact h.trans_lt (hs t (by omega))
 
-/-- The bound is stated after multiplication by B^a to keep it valid
-even at the empty sample. -/
-theorem ordinary_power (a : ℝ) (ha : 0 < a) (hr : (969/1000:ℝ) * (2:ℝ)^a < 1) :
-    ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ, (late B X).card * (B:ℝ)^a ≤ K * X := by
+/-- A uniform bound for any test which requires avoiding the barrier. -/
+theorem power_of_subset (S : ℕ → ℕ → Finset ℕ)
+    (hs : ∀ {B X R : ℕ}, 2^R ≤ B →
+      S B X ⊆ (Icc 1 X).filter (Descent.Avoids R (128*(X.log2+1))))
+    (a : ℝ) (ha : 0 < a) (hr : (969/1000:ℝ) * (2:ℝ)^a < 1) :
+    ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ, (S B X).card * (B:ℝ)^a ≤ K * X := by
   let u := (2:ℝ)^a
   have hu : 0 < u := by unfold u; positivity
   obtain ⟨C,hC,h⟩ := uniform_avoidance (1/u) ((lt_div_iff₀ hu).mpr hr)
@@ -39,7 +41,7 @@ theorem ordinary_power (a : ℝ) (ha : 0 < a) (hr : (969/1000:ℝ) * (2:ℝ)^a <
   intro B hB X
   let R := B.log2
   have h₁ := (Nat.cast_le (α := ℝ) |>.mpr
-    (card_le_card (late_subset (X := X) (Nat.log2_self_le hB.ne')))).trans (h R X)
+    (card_le_card (hs (X := X) (Nat.log2_self_le hB.ne')))).trans (h R X)
   have h₂ : (B:ℝ)^a ≤ u^(R+1) := by
     have hb : (B:ℝ) ≤ 2^(R+1) := by
       exact_mod_cast ((Nat.log2_lt hB.ne').mp (Nat.lt_succ_self R)).le
@@ -50,6 +52,12 @@ theorem ordinary_power (a : ℝ) (ha : 0 < a) (hr : (969/1000:ℝ) * (2:ℝ)^a <
   apply (mul_le_mul h₁ h₂ (by positivity) (by positivity)).trans_eq
   rw [div_pow, one_pow, pow_succ]
   field_simp
+
+/-- The bound is stated after multiplication by B^a to keep it valid
+even at the empty sample. -/
+theorem ordinary_power (a : ℝ) (ha : 0 < a) (hr : (969/1000:ℝ) * (2:ℝ)^a < 1) :
+    ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ, (late B X).card * (B:ℝ)^a ≤ K * X :=
+  power_of_subset late late_subset a ha hr
 
 /-- An explicit admissible exponent for the ordinary Collatz map. -/
 theorem ordinary_nine_two_hundredths :

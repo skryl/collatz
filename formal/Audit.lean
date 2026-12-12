@@ -41,6 +41,22 @@ example {A : ℝ} (hA : 0 < A) :
     rw [Finset.mem_filter, Collatz.mem_anchors, Finset.mem_Icc, and_assoc]
     rfl
 
+open scoped Classical in
+example :
+    ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ,
+      (((Finset.Icc 1 X).filter (fun n =>
+        ∀ t, 19*t ≤ 3968 * (X.log2 + 1) → B <
+          (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t] n)).card : ℝ) *
+        (B:ℝ)^(9/200:ℝ) ≤ K * X :=
+  Collatz.Deadline.barrier_explicit
+
+example :
+    (∀ d N : ℕ, ∃ X ≥ N,
+      d * Collatz.Deadline.scan (209 * (X.log2 + 1)) (2^Nat.sqrt X.log2) X < X) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[k] n = 1) :=
+  Collatz.Deadline.integer_209_iff
+
 example :
     let C := fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1
     let T := fun m : ℕ => if m % 2 = 0 then m / 2 else (3 * m + 1) / 2
@@ -236,6 +252,17 @@ example :
 #print axioms Collatz.Pattern.compatible
 #print axioms Collatz.Pattern.paired8
 #print axioms Collatz.Pattern.six
+
+#print axioms Collatz.Deadline.exact_time
+#print axioms Collatz.Deadline.barrier_time
+#print axioms Collatz.Deadline.barrier_explicit
+
+#print axioms Collatz.Deadline.late_zero
+#print axioms Collatz.Deadline.visits
+#print axioms Collatz.Deadline.short_209
+#print axioms Collatz.Deadline.critical_209_iff
+#print axioms Collatz.Deadline.scan_eq
+#print axioms Collatz.Deadline.integer_209_iff
 
 run_cmd do
   let env ← getEnv

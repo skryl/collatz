@@ -1,0 +1,13 @@
+Through 65536 starts: 4521799 clock equalities, 4055471 descent bounds
+13824 window counts agree with the sorted gap formula
+X width misses_at_8_steps_per_bit misses_at_209_steps_per_bit
+1 1 0 0
+2 2 0 0
+4 2 0 0
+16 4 0 0
+64 4 0 0
+256 4 1 0
+1024 8 0 0
+4096 8 28 0
+16384 8 158 0
+65536 16 170 0

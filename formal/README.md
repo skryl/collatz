@@ -90,6 +90,10 @@ The [proof guide](../notes/CollatzNaturalDensity.md) covers the following module
 
 [Pattern](Collatz/Pattern.lean) proves the alternating equalities along columns of the form $3^j m-1$, a general necessary condition on finite patterns and the exclusion of $a,b,a,a,b,a$ whenever $a$ and $b$ differ. The [table through width sixteen](../notes/CollatzPatterns.md) is checked separately with integer arithmetic. The asymptotic claims in the [split measure proof](../notes/CollatzThreeSurvivors.md) are on paper.
 
+## Finite-time coverage
+
+The [deadline proof](Collatz/Deadline.lean) converts 128 shortcut steps per sample bit into at most $3968/19$ ordinary steps per bit for descent. The reserve up to 209 steps per bit covers eventual visits to every fixed finite target set outside a set of density zero. The [window transfer](Collatz/DeadlineWindows.lean) works for any deadline with this property at target 1. The [integer test](Collatz/DeadlineCheck.lean) includes a verified Boolean evaluator, finite examples and the equivalence with Collatz. See the [proof guide](../notes/CollatzFiniteCoverage.md).
+
 ## Reproduce
 
 With Git and [Elan](https://github.com/leanprover/elan) installed, run from the repository root. The Mathlib cache is optional. The first build compiles over a thousand files from the density project and can take significant time and disk space.
