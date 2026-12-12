@@ -187,8 +187,8 @@ aria-label="The ordinary Collatz orbit of 6171 reaches 1 after 261 steps and pea
           <a class="text-link" href="https://github.com/skryl/collatz/blob/main/notes/CollatzCoverageRate.md">Read the coverage reduction <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="audit">
-          <h3>Lean audit <a class="commit" href="https://github.com/skryl/collatz/commit/b15b0f57385e0a104f748e490bf2675b0470c0ef"><svg class="icon" aria-hidden="true"><use href="#i-commit"/></svg>b15b0f5</a></h3>
-          <p>26,502 declarations across 1,724 modules passed the axiom audit for the results so far. The final proof must include all external inputs.</p>
+          <h3>Lean audit <a class="commit" href="https://github.com/skryl/collatz/commit/53018c114e6434b98eb42178e0ce1f4ae791d274"><svg class="icon" aria-hidden="true"><use href="#i-commit"/></svg>53018c1</a></h3>
+          <p>26,603 declarations across 1,730 modules passed the axiom audit for the results so far. The final proof must include all external inputs.</p>
           <a href="https://github.com/skryl/collatz/blob/main/formal/README.md#reproduce">Reproduce the checks <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </div>
       </aside>
@@ -200,7 +200,7 @@ aria-label="The ordinary Collatz orbit of 6171 reaches 1 after 261 steps and pea
     <div class="tracks"><details class="route active-row" id="windows">
 <summary><span class="marker">A</span><span class="heading">Coverage and gaps</span>
 <span class="brief">Find a rate of decay for the fraction of missed windows.</span><svg aria-hidden="true" class="icon"><use href="#i-down"/></svg></summary>
-<ul class="tasks"><li><span class="badge lean"><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg>Lean verified</span><a href="https://github.com/skryl/collatz/blob/main/formal/Collatz/QuadraticCoverage.lean#L59">A sufficiently strong power saving at one small polynomial width implies Collatz. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li><li><span class="badge paper"><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Paper proof</span><a href="https://github.com/skryl/collatz/blob/main/notes/CollatzCoverageRate.md">Any positive power saving suffices at sufficiently small fixed polynomial widths. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li><li><span class="badge lean"><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg>Lean verified</span><a href="https://github.com/skryl/collatz/blob/main/formal/Collatz/PowerFinite.lean#L100">An explicit list of normalized powers of 3 gives an equivalent finite test at the critical scale. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li><li><span class="badge paper"><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Paper proof</span><a href="https://github.com/skryl/collatz/blob/main/notes/CollatzReplicas.md">Use sparse Fourier estimates to extend the sharp rate to a small multiple of ln x, where x is the number of bits. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li><li><span class="badge active"><svg aria-hidden="true" class="icon"><use href="#i-activity"/></svg>In progress</span><a href="https://github.com/skryl/collatz/blob/main/plans/035-sparse-lists-and-the-cost-of-coverage.md">Quantify the cost of using longer lists and improve the upper estimate for simultaneous misses. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li></ul></details>
+<ul class="tasks"><li><span class="badge lean"><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg>Lean verified</span><a href="https://github.com/skryl/collatz/blob/main/formal/Collatz/QuadraticCoverage.lean#L59">A sufficiently strong power saving at one small polynomial width implies Collatz. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li><li><span class="badge paper"><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Paper proof</span><a href="https://github.com/skryl/collatz/blob/main/notes/CollatzCoverageRate.md">Any positive power saving suffices at sufficiently small fixed polynomial widths. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li><li><span class="badge lean"><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg>Lean verified</span><a href="https://github.com/skryl/collatz/blob/main/formal/Collatz/PowerFinite.lean#L100">An explicit list of normalized powers of 3 gives an equivalent finite test at the critical scale. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li><li><span class="badge paper"><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Paper proof</span><a href="https://github.com/skryl/collatz/blob/main/notes/CollatzReplicas.md">Use sparse Fourier estimates to extend the sharp rate to a small multiple of ln x, where x is the number of bits. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li><li><span class="badge lean"><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg>Lean verified</span><a href="https://github.com/skryl/collatz/blob/main/notes/CollatzPowerCost.md">Determine the exact arithmetic cost of testing longer lists of powers. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li><li><span class="badge lean"><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg>Lean verified</span><a href="https://github.com/skryl/collatz/blob/main/formal/Collatz/PowerCutoff.lean#L76">Reduce Collatz to beating a missed fraction of 2⁻ᵐ along a subsequence using a fixed fraction of m² indices. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li><li><span class="badge paper"><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Paper proof</span><a href="https://github.com/skryl/collatz/blob/main/notes/CollatzLogProbes.md">Determine how few indices give a power saving in m when the sample has 2^(m³) anchors. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li><li><span class="badge active"><svg aria-hidden="true" class="icon"><use href="#i-activity"/></svg>In progress</span><a href="https://github.com/skryl/collatz/blob/main/plans/037-uniform-intervals-and-coverage-rates.md">Close the gap between a power saving in m and the target of fewer than one miss per 2ᵐ anchors. <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></li></ul></details>
 <details class="route active-row" id="descent">
 <summary><span class="marker">B</span><span class="heading">Direct descent</span>
 <span class="brief">Show that every start above 1 eventually drops below its initial value.</span><svg aria-hidden="true" class="icon"><use href="#i-down"/></svg></summary>
@@ -224,7 +224,25 @@ aria-label="The ordinary Collatz orbit of 6171 reaches 1 after 261 steps and pea
         <button data-filter="paper" aria-pressed="false">Paper</button>
       </div>
     </div>
-    <div class="timeline"><article class="update" data-kind="paper">
+    <div class="timeline"><article class="update" data-kind="lean">
+<div class="update-meta"><span class="badge lean"><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg>Lean verified</span><time datetime="2026-12-12">12 Dec 2026</time></div>
+<div><h3><a href="https://github.com/skryl/collatz/blob/53018c114e6434b98eb42178e0ce1f4ae791d274/notes/CollatzPowerCost.md">A fixed fraction of the power list suffices for the reduction <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></h3>
+<p>With 2^(m³) anchors, beating a missed fraction of 2⁻ᵐ along a subsequence would prove Collatz. Lean handles a sufficiently small fixed fraction of the m² indices. The estimate remains open.</p></div>
+<a class="commit" href="https://github.com/skryl/collatz/commit/53018c114e6434b98eb42178e0ce1f4ae791d274" aria-label="Commit 53018c114e6434b98eb42178e0ce1f4ae791d274"><svg aria-hidden="true" class="icon"><use href="#i-commit"/></svg>53018c1</a>
+</article>
+<article class="update" data-kind="paper">
+<div class="update-meta"><span class="badge paper"><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Paper proof</span><time datetime="2026-12-12">12 Dec 2026</time></div>
+<div><h3><a href="https://github.com/skryl/collatz/blob/53018c114e6434b98eb42178e0ce1f4ae791d274/notes/CollatzLogProbes.md">A logarithmic number of probes saves a power of m <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></h3>
+<p>The paper gives the optimal order of the number of deterministic indices in the stated range if a counterexample exists. The target of 2⁻ᵐ is much smaller.</p></div>
+<a class="commit" href="https://github.com/skryl/collatz/commit/53018c114e6434b98eb42178e0ce1f4ae791d274" aria-label="Commit 53018c114e6434b98eb42178e0ce1f4ae791d274"><svg aria-hidden="true" class="icon"><use href="#i-commit"/></svg>53018c1</a>
+</article>
+<article class="update" data-kind="test">
+<div class="update-meta"><span class="badge test"><svg aria-hidden="true" class="icon"><use href="#i-grid"/></svg>Finite check</span><time datetime="2026-12-12">12 Dec 2026</time></div>
+<div><h3><a href="https://github.com/skryl/collatz/blob/53018c114e6434b98eb42178e0ce1f4ae791d274/checks/results/power_cubic.txt">The first three cubic samples have exact deadlines <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></h3>
+<p>At m = 3 the missed count drops from 17,138,564 at 186 ordinary steps to 16,269,854 at 187, crossing the cutoff of 16,777,216. This tests a single finite sample.</p></div>
+<a class="commit" href="https://github.com/skryl/collatz/commit/53018c114e6434b98eb42178e0ce1f4ae791d274" aria-label="Commit 53018c114e6434b98eb42178e0ce1f4ae791d274"><svg aria-hidden="true" class="icon"><use href="#i-commit"/></svg>53018c1</a>
+</article>
+<article class="update" data-kind="paper">
 <div class="update-meta"><span class="badge paper"><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Paper proof</span><time datetime="2026-12-12">12 Dec 2026</time></div>
 <div><h3><a href="https://github.com/skryl/collatz/blob/9007a0e38be15b1873b7889b54b4e607b06e2135/notes/CollatzReplicas.md">Fewer missed windows at growing widths <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></h3>
 <p>At every fixed positive power of X, the missed fraction is bounded by a negative power of ln X. For the cubic test this gives a power of 1/m. The target is below 2<sup>−m</sup>.</p></div>
@@ -282,14 +300,21 @@ aria-label="The ordinary Collatz orbit of 6171 reaches 1 after 261 steps and pea
   </section>
   <section class="wrap section" id="plans" aria-labelledby="plans-title">
     <div class="section-head">
-      <h2 id="plans-title">Plan archive <span>36</span></h2>
+      <h2 id="plans-title">Plan archive <span>37</span></h2>
       <label class="search" hidden><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
         <input type="search" id="plan-filter" placeholder="Search plans" aria-label="Search by number, topic or status" autocomplete="off">
       </label>
     </div>
     <p class="sub">Select a plan for its objective, status and supporting work. Later plans may improve earlier bounds.</p>
     <p id="matches" class="note" aria-live="polite" hidden></p>
-    <div class="archive"><details class="plan" id="plan-036">
+    <div class="archive"><details class="plan" id="plan-037">
+<summary><span class="number">037</span><span>Every interval and coverage rates</span>
+<time datetime="2026-12-12">12 Dec 2026</time><svg aria-hidden="true" class="icon"><use href="#i-down"/></svg></summary>
+<div class="plan-body"><p>Control the true visiting density uniformly and extend the simultaneous coverage bounds</p>
+<p><strong>Status</strong> In progress</p>
+<a class="read-plan" href="https://github.com/skryl/collatz/blob/main/plans/037-uniform-intervals-and-coverage-rates.md">Read plan 037 <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+<div class="refs"><a href="https://github.com/skryl/collatz/blob/main/notes/CollatzAnyLog.md">Uniform visits</a> · <a href="https://github.com/skryl/collatz/blob/main/notes/CollatzReplicas.md">Miss rate</a></div></div></details>
+<details class="plan" id="plan-036">
 <summary><span class="number">036</span><span>GitHub Pages research status</span>
 <time datetime="2026-12-12">12 Dec 2026</time><svg aria-hidden="true" class="icon"><use href="#i-down"/></svg></summary>
 <div class="plan-body"><p>Publish a public status and evidence map for every step toward a full proof</p>
@@ -300,9 +325,9 @@ aria-label="The ordinary Collatz orbit of 6171 reaches 1 after 261 steps and pea
 <summary><span class="number">035</span><span>Sparse lists and the cost of coverage</span>
 <time datetime="2026-12-12">12 Dec 2026</time><svg aria-hidden="true" class="icon"><use href="#i-down"/></svg></summary>
 <div class="plan-body"><p>Improve coverage from above and formalize the cost of testing longer power lists</p>
-<p><strong>Status</strong> A power of the logarithm saved in the missed fraction and fast visits at every logarithmic width on paper. Lean list cost in progress.</p>
+<p><strong>Status</strong> Exact arithmetic cost and cubic list tests in Lean. Optimal number of probes for a logarithmic saving in the stated range on paper. The upper estimate needed for Collatz remains open.</p>
 <a class="read-plan" href="https://github.com/skryl/collatz/blob/main/plans/035-sparse-lists-and-the-cost-of-coverage.md">Read plan 035 <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
-<div class="refs"><a href="https://github.com/skryl/collatz/blob/main/notes/CollatzReplicas.md">Miss rate</a> · <a href="https://github.com/skryl/collatz/blob/main/notes/CollatzAnyLog.md">Every location</a> · <a href="https://github.com/skryl/collatz/blob/main/notes/CollatzSparseTail.md">Spectral estimate</a> · <a href="https://github.com/skryl/collatz/blob/main/checks/results/sparse_samples.txt">Examples</a> · <a href="https://github.com/skryl/collatz/blob/main/notes/CollatzCoverageRate.md">Paper target</a></div></div></details>
+<div class="refs"><a href="https://github.com/skryl/collatz/blob/main/notes/CollatzPowerCost.md">List tests</a> · <a href="https://github.com/skryl/collatz/blob/main/notes/CollatzLogProbes.md">Probe count</a> · <a href="https://github.com/skryl/collatz/blob/main/checks/results/power_cubic.txt">Finite cases</a> · <a href="https://github.com/skryl/collatz/blob/main/notes/CollatzReplicas.md">Miss rate</a> · <a href="https://github.com/skryl/collatz/blob/main/notes/CollatzAnyLog.md">Every location</a> · <a href="https://github.com/skryl/collatz/blob/main/notes/CollatzSparseTail.md">Spectral estimate</a> · <a href="https://github.com/skryl/collatz/blob/main/checks/results/sparse_samples.txt">Examples</a> · <a href="https://github.com/skryl/collatz/blob/main/notes/CollatzCoverageRate.md">Paper target</a></div></div></details>
 <details class="plan" id="plan-034">
 <summary><span class="number">034</span><span>Polynomial coverage and inverse budgets</span>
 <time datetime="2026-12-12">12 Dec 2026</time><svg aria-hidden="true" class="icon"><use href="#i-down"/></svg></summary>
@@ -541,7 +566,7 @@ aria-label="The ordinary Collatz orbit of 6171 reaches 1 after 261 steps and pea
 <p><strong>Status</strong> Phases 1 and 2 checked in Lean. Coverage at growing multipliers proved on paper. Fixed multipliers open.</p>
 <a class="read-plan" href="https://github.com/skryl/collatz/blob/main/plans/001-full-collatz-conjecture.md">Read plan 001 <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
 <div class="refs"><a href="https://github.com/skryl/collatz/blob/main/formal/README.md">Proof map</a> · <a href="https://github.com/skryl/collatz/blob/main/notes/CollatzResearchRecord.md">Research record</a></div></div></details></div>
-    <button class="action more" hidden>Show all 36 plans</button>
+    <button class="action more" hidden>Show all 37 plans</button>
   </section>
 </main>
 <footer><div class="wrap footer">
