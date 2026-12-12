@@ -42,6 +42,8 @@ import Collatz.CutTailRecord
 import Collatz.BarrierTheorem
 import Collatz.StrongTheorem
 import Collatz.AdditiveCompare
+import Collatz.AdditivePairBasis
+import Collatz.AdditivePairCompare
 import Collatz.StrongEmpiricalTerminal
 import Collatz.StrongTransferMoment
 import Collatz.PhaseTrioTest

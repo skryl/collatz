@@ -56,12 +56,18 @@ def main():
     first_mixed = None
     minimum = None
     count = 0
+    # Sums 0 and 1 have no decomposition into two positive starts.
+    few = {d: 2 for d in (1, 2, 3, 4, 5, 10, 29, 30, 100)}
     for entry in pair_counts(limit):
         n, u, v, both, mixed = entry
         count += 1
         assert count == n - 1
         if n <= max_direct or n in (4096, 16383, 65536, 131072, limit - 1, limit):
             assert entry == direct(n)
+        for d in few:
+            few[d] += d * mixed < n + 1
+        if n == 29:
+            assert mixed == 1 and few[29] == 29 and few[30] == 28
         if first_mixed is None and mixed:
             first_mixed = n
         if minimum is None or both * minimum[1] < minimum[0] * (n - 1):
@@ -73,6 +79,9 @@ def main():
     print("All sums from 2 through", limit, "checked by convolution")
     print("Complete direct comparison through", max_direct, "plus six larger samples")
     print("First mixed pair at", first_mixed)
+    print("N d number of sums k<N with d*mixed(k)<k+1")
+    for d, q in few.items():
+        print(limit + 1, d, q)
     print(
         "Minimum double-hit fraction",
         str(minimum[0]) + "/" + str(minimum[1]),

@@ -52,6 +52,7 @@ PAPERS = [
     ("FiniteCoverage", "A finite deadline for the coverage test"),
     ("GaussianClocks", "Gaussian first visits and the odd-budget gap test in Lean"),
     ("Additive", "Sums of three starts with finite deadlines"),
+    ("TwoTerms", "Two early summands for almost every sum"),
     ("ParityTest", "Reading the missing density from a binary word"),
     ("HarmonicParity", "One parity with harmonic weights"),
     ("Phases", "First visits and equal-time meetings"),
@@ -205,7 +206,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "Additive", "LinearForms", "AffineTests", "Resonance", "Curves", "LocalForms", "PrefixPatterns", "Walsh", "Spectrum", "ClockPairs", "AllShifts", "Dilation", "CountReset", "TranslationPowers", "GroupedClocks", "Passage", "Grid", "LandingVariation", "ExactClock", "TernaryResidue", "ParityWindows", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "Additive", "LinearForms", "AffineTests", "Resonance", "Curves", "LocalForms", "PrefixPatterns", "Walsh", "Spectrum", "ClockPairs", "AllShifts", "Dilation", "CountReset", "TranslationPowers", "GroupedClocks", "Passage", "Grid", "LandingVariation", "ExactClock", "TernaryResidue", "ParityWindows", "TwoTerms", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

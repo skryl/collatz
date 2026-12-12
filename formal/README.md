@@ -127,11 +127,13 @@ The [proof guide](../notes/CollatzNaturalDensity.md) covers the following module
 
 The [deadline proof](Collatz/Deadline.lean) converts 128 shortcut steps per sample bit into at most $3968/19$ ordinary steps per bit for descent. The reserve up to 209 steps per bit covers eventual visits to every fixed finite target set outside a set of density zero. The [window transfer](Collatz/DeadlineWindows.lean) works for any deadline with this property at target 1. The [integer test](Collatz/DeadlineCheck.lean) includes a verified Boolean evaluator, finite examples and the equivalence with Collatz. See the [proof guide](../notes/CollatzFiniteCoverage.md).
 
-## Fourier estimates and sums of three starts
+## Fourier estimates and sums of two or three starts
 
 [The proof guide](../notes/CollatzAdditive.md) explains the [dilation hypothesis](Collatz/AdditiveRegular.lean), [uniform cancellation](Collatz/AdditiveFourier.lean), [progression bounds](Collatz/AdditiveProgression.lean) and [pointwise estimates for sums and equations](Collatz/AdditiveCenters.lean). [Three fixed types](Collatz/AdditiveWays.lean) give the product of their densities. [Moving deadlines](Collatz/AdditiveDeadline.lean) give the product of the corresponding Gaussian limits. In particular every sufficiently large integer is a sum of three positive starts reaching 1 by the ordinary center minus any fixed multiple of the square root of the bit length.
 
 [The mixed limit](Collatz/AdditiveMixed.lean) is $(h/2)^2(1-h)$ for two central hits and a miss by $7.23$ ordinary steps per bit. [The exact integer test](Collatz/AdditiveCompare.lean) uses the bit length of $N+1$ for a prescribed sum $N$. It includes a kernel example where the center and the later deadline differ. Proving that the proportion has lower limit zero remains open.
+
+For two summands the [proof guide](../notes/CollatzTwoTerms.md) covers the [weighted equation](Collatz/AdditivePairForm.lean), [finite cover](Collatz/AdditivePacking.lean), [moving parameters](Collatz/AdditivePairDiagonal.lean) and [mean error estimate](Collatz/AdditivePairMean.lean). [Almost every sum](Collatz/AdditivePairBasis.lean) is a sum of two early starts. The [mixed count](Collatz/AdditivePairDeadline.lean) gives a [finite test](Collatz/AdditivePairCompare.lean) for which positive upper density at every tolerance suffices. The [pointwise two-term result](../notes/CollatzClockPairs.md) remains a paper proof.
 
 ## Gaussian first-visit clocks
 

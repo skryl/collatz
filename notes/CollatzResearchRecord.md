@@ -45,7 +45,7 @@ At [ternary cuts](CollatzCleanRuns.md) of depth $1\le a\le A$ and odd count $a+u
 
 [Add three positive starts](CollatzAdditive.md) to a prescribed $N$. Put $x=1+\lfloor\log_2(N+1)\rfloor$ and $c=3/(2-\log_2 3)$. The fraction reaching 1 by $cx$ ordinary steps on the first two coordinates and missing by $7.23x$ on the third tends to $(h/2)^2(1-h)$. Vanishing along a subsequence is equivalent to Collatz.
 
-[Two early starts](CollatzClockPairs.md) also suffice on paper. Ultimate outcomes at $n,5n$ or $n,N-n$ disagree at rate $2h(1-h)$ even under [parity selection](CollatzPrefixPatterns.md). See also the [Fourier test](CollatzSpectrum.md).
+[Two early starts](CollatzTwoTerms.md) suffice for almost every sum in Lean and [every large sum](CollatzClockPairs.md) on paper. Ultimate outcomes at $n,5n$ or $n,N-n$ disagree at rate $2h(1-h)$ even under [parity selection](CollatzPrefixPatterns.md). See also the [Fourier test](CollatzSpectrum.md).
 
 ## What a local search can detect
 
@@ -299,3 +299,7 @@ Take a start in a window of length $H$ at a uniform anchor in $[X,2X)$. Keep the
 The proof of the upper estimate uses the [fixed grid](CollatzGrid.md) to couple the counts, then the [fair block bound](CollatzFairPairProof.md) at the last new depth before the first failed comparison. For the converse, the record $(y,t,q)$ estimates the start by $y2^t/3^q$ to within a tight multiple of $X/R$. The affine intercept stays tight at first entry by the occupation estimate for a fair walk of positive drift.
 
 The [simultaneous passage theorem](CollatzPassage.md) covers every translated interval. The [exact clock bound](CollatzExactClock.md) controls every single atom of a first-visit clock, uniformly in the target. The [parity window law](CollatzParityWindows.md) gives the Gaussian transition for the length of a later block that looks fair, including its joint version with initial data via the [residue estimate](CollatzTernaryResidue.md). All are paper proofs.
+
+## A verified average over two-summand tests
+
+The [Lean proof](CollatzTwoTerms.md) permits the two deadlines to vary with the sum, using the order of the two families of tests. At $k$ let $R(k)$ count ordered positive pairs with sum $k$ whose first member reaches 1 by the central deadline and whose second misses by $7.23$ ordinary steps per bit of $k+1$. Lean proves convergence of $R(k)/(k+1)$ to $(h/2)(1-h)$ in mean absolute error. It suffices that for every $d\ge1$, the sums with $d R(k)<k+1$ have positive upper density. This is an open [integer criterion](../formal/Collatz/AdditivePairCompare.lean). The [pointwise law](CollatzClockPairs.md) uses a separate paper argument.

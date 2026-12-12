@@ -1,6 +1,6 @@
 # Sums of two early starts and joint deadline laws
 
-[Three starts in Lean](CollatzAdditive.md) · [Window clocks on paper](CollatzWindowProfile.md) · [Smooth curves](CollatzCurves.md) · [Conditioning on digits](CollatzPrefixPatterns.md)
+[Two starts in Lean for almost every sum](CollatzTwoTerms.md) · [Three starts in Lean](CollatzAdditive.md) · [Window clocks on paper](CollatzWindowProfile.md) · [Smooth curves](CollatzCurves.md) · [Conditioning on digits](CollatzPrefixPatterns.md)
 
 **Every sufficiently large integer is a sum of two positive starts that both reach 1 early.** The proof in this chapter is on paper. It gives the asymptotic count at every large sum, the distribution in shorter intervals and an explicit correction when we condition on a long initial parity word.
 

@@ -49,7 +49,7 @@ At [ternary cuts](CollatzCleanRuns.md) of depth $1\le a\le A$ and odd count $a+u
 
 [Add three positive starts](CollatzAdditive.md) to a prescribed $N$. Put $x=1+\lfloor\log_2(N+1)\rfloor$ and $c=3/(2-\log_2 3)$. The fraction reaching 1 by $cx$ ordinary steps on the first two coordinates and missing by $7.23x$ on the third tends to $(h/2)^2(1-h)$. Vanishing along a subsequence is equivalent to Collatz.
 
-[Two early starts](CollatzClockPairs.md) also suffice on paper. Ultimate outcomes at $n,5n$ or $n,N-n$ disagree at rate $2h(1-h)$ even under [parity selection](CollatzPrefixPatterns.md). See also the [Fourier test](CollatzSpectrum.md).
+[Two early starts](CollatzTwoTerms.md) suffice for almost every sum in Lean and [every large sum](CollatzClockPairs.md) on paper. Ultimate outcomes at $n,5n$ or $n,N-n$ disagree at rate $2h(1-h)$ even under [parity selection](CollatzPrefixPatterns.md). See also the [Fourier test](CollatzSpectrum.md).
 
 ## What a local search can detect
 

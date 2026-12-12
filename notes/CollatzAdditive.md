@@ -140,7 +140,7 @@ Take $X=N+1$. Before excluding zero coordinates, the number of triples with sum 
 * For the Gaussian transition use the [three clock centers](../formal/Collatz/AdditiveCenters.lean) evaluated at the prescribed deadlines. Since $(k_t-cx)/\sqrt x\to t$, each tends to $h\Phi(t/\sigma)$. The density and the Gaussian lower tail are both positive. This proves (1).
 * In (2) the first two factors each tend to $h/2$. For the third, $723/100>c$ so the centered offset tends to $+\infty$ and the hit probability approaches $h$. Complementing the hit event on positive inputs changes the centered Fourier sum to its negative with an endpoint correction bounded by one. The last factor therefore tends to $1-h$. This proves (2).
 
-The argument controls the three-term sum because after taking out one small Fourier factor there are two factors left for Cauchy–Schwarz. The corresponding pointwise two-term sum would require additional information about the phases.
+The argument controls the three-term sum because after taking out one small Fourier factor there are two factors left for Cauchy–Schwarz. The [two-term estimate in Lean](CollatzTwoTerms.md) uses the third weight to bound a mean absolute error. A [separate paper proof](CollatzClockPairs.md) treats the two-term sum pointwise.
 
 ## 6. Exact numerical checks
 

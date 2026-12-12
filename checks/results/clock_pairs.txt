@@ -25,4 +25,14 @@ N  center  late  both early  early and a miss  positive pairs
 All sums from 2 through 262144 checked by convolution
 Complete direct comparison through 1024 plus six larger samples
 First mixed pair at 28
+N d number of sums k<N with d*mixed(k)<k+1
+262145 1 262145
+262145 2 262145
+262145 3 262145
+262145 4 262088
+262145 5 310
+262145 10 64
+262145 29 31
+262145 30 30
+262145 100 28
 Minimum double-hit fraction 46376/130898 at 130899

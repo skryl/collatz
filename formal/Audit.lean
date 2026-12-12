@@ -1276,6 +1276,45 @@ example :
 
 #print axioms Collatz.Additive.boundary_example
 
+open Collatz.Clock in
+example (t z : ℝ) :
+    Collatz.Mean.HasDensity (fun k => ∃ i j, i+j=k ∧
+      (0 < i ∧ ∃ s ≤ rounded 1 1 t (k+1), collatz^[s] i = 1) ∧
+      (0 < j ∧ ∃ s ≤ rounded 1 1 z (k+1), collatz^[s] j = 1)) 1 :=
+  Collatz.Additive.early_pairs t z
+
+open Filter Topology Finset in
+example {h : ℝ} (hd : Collatz.Mean.HasDensity Collatz.Reaches h) :
+    Tendsto (fun N : ℕ => (∑ k ∈ range N,
+      |(Collatz.Additive.missedPairs k:ℝ) / ↑(k+1) - (h/2)*(1-h)|) / N) atTop (𝓝 0) :=
+  Collatz.Additive.pairTest_limit hd
+
+open Finset in
+example :
+    (∀ d : ℕ, ∃ D : ℕ, ∀ L : ℕ, ∃ N ≥ L,
+      N < D * ((range N).filter fun k => d * Collatz.Additive.missedPairs k < k+1).card) ↔
+      ∀ n : ℕ, 0 < n → ∃ t : ℕ, collatz^[t] n = 1 :=
+  Collatz.Additive.pair_integer_iff
+
+#print axioms Collatz.Additive.pair_form_factor
+#print axioms Collatz.Additive.packed_rows
+#print axioms Collatz.Additive.Nested.gap
+#print axioms Collatz.Additive.Regular.diagonal
+#print axioms Collatz.Additive.localGap_le
+#print axioms Collatz.Additive.Regular.pair_mean
+#print axioms Collatz.Additive.Regular.pair_limit
+#print axioms Collatz.Additive.Regular.pair_profile
+#print axioms Collatz.Additive.pair_clock
+#print axioms Collatz.Additive.pair_clock_mixed
+#print axioms Collatz.Additive.early_pairs
+#print axioms Collatz.Additive.pairTest_eq
+#print axioms Collatz.Additive.pairTest_limit
+#print axioms Collatz.Additive.fewPairs_dichotomy
+#print axioms Collatz.Additive.pair_integer_iff
+#print axioms Collatz.Additive.pair_example
+
+#print axioms Collatz.Additive.pair_boundary
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
