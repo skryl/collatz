@@ -37,7 +37,7 @@ $$
  \#\{1\le n\le X:C^j n>B\text{ for all }19j\le3968x\}
  \le K_\eta X B^{-\eta}
 $$
-for every $B,X\ge1$ and every $\eta>0$ with $0.969\cdot 2^\eta<1$, including $\eta=9/200$.
+for every $B,X\ge1$ and every $\eta>0$ with $0.9659067\cdot 2^\eta<1$, including [the improved exponent](CollatzAdaptiveDescent.md) $\eta=0.050044$.
 
 Fix $Z$ and hold $B$ fixed for now. Among $m\le B$ and $z\le Z$ for which $m$ ever visits $z$, take the maximum $H$ of the first ordinary visiting times, with zero adjoined. This is finite. No assumption is made about whether the other pairs have a visit.
 

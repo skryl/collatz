@@ -109,7 +109,7 @@ example (c : ℝ) (hc : 1 < c) :
       (((Finset.Icc 1 X).filter (fun n =>
         ∀ i ≤ 128*(X.log2+1), T^[i] n ≤ 2^R ∧ (∀ j < i, 2^R < T^[j] n) →
           T^[i] n ∈ A)).card : ℝ) ≤
-        K * X * c^R * ((969/1000:ℝ)^R + A.card / (2:ℝ)^R) :=
+        K * X * c^R * ((9659067/10000000:ℝ)^R + A.card / (2:ℝ)^R) :=
   by
     intro T
     obtain ⟨K,hK,h⟩ := Collatz.Passage.uniform_landing c hc
@@ -394,6 +394,22 @@ example {A : ℝ} (ha : 0 < A) (k D : ℕ → ℕ)
   exact he
 
 #print axioms Collatz.Clock.early_pair
+
+open scoped Classical in
+example :
+    ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ,
+      (((Finset.Icc 1 X).filter (fun n =>
+        ∀ t, 19*t ≤ 3968 * (X.log2 + 1) → B <
+          (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t] n)).card : ℝ) *
+        (B:ℝ)^(12511/250000:ℝ) ≤ K * X :=
+  Collatz.Deadline.barrier_adaptive
+
+#print axioms Collatz.Adaptive.advance
+#print axioms Collatz.Adaptive.blocked_card
+#print axioms Collatz.Adaptive.rejected_card
+#print axioms Collatz.Adaptive.gain
+#print axioms Collatz.Passage.ordinary_adaptive
+#print axioms Collatz.Deadline.barrier_adaptive
 
 run_cmd do
   let env ← getEnv

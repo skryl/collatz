@@ -102,7 +102,7 @@ theorem late_avoids (R Z : ℕ) :
   obtain ⟨l,hle,he⟩ := hM _ hh _ hz h
   exact ⟨l+j, by omega, by rw [Function.iterate_add_apply, he]⟩
 
-theorem late_estimate (r : ℝ) (hr : 969/1000 < r) :
+theorem late_estimate (r : ℝ) (hr : 9659067/10000000 < r) :
     ∃ K : ℝ, 0 < K ∧ ∀ R Z : ℕ, ∃ N, ∀ X ≥ N,
       (count (fun n => ∃ z ≤ Z, Late (time X) z n) X : ℝ) ≤ K * X * r^R := by
   obtain ⟨K,hK,h⟩ := Passage.uniform_avoidance r hr
@@ -183,7 +183,7 @@ noncomputable def stalled (B X : ℕ) : Finset ℕ :=
   (Icc 1 X).filter fun n => ∀ j, 19*j ≤ 3968*(X.log2+1) → B < collatz^[j] n
 
 theorem barrier_power (a : ℝ) (ha : 0 < a)
-    (hr : (969/1000:ℝ) * (2:ℝ)^a < 1) :
+    (hr : (9659067/10000000:ℝ) * (2:ℝ)^a < 1) :
     ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ, (stalled B X).card * (B:ℝ)^a ≤ K * X := by
   refine Passage.power_of_subset _ ?_ a ha hr
   intro B X R hb n hn
@@ -200,5 +200,11 @@ theorem barrier_explicit :
   apply lt_of_pow_lt_pow_left₀ 200 (by norm_num)
   rw [mul_pow, ← Real.rpow_natCast ((2:ℝ)^(9/200:ℝ)), ← Real.rpow_mul (by norm_num)]
   norm_num
+
+/-- Exponent 0.050044 with the sharper ordinary-time cutoff. -/
+theorem barrier_adaptive :
+    ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ,
+      (stalled B X).card * (B:ℝ)^(12511/250000:ℝ) ≤ K * X :=
+  barrier_power _ (by norm_num) Adaptive.gain
 
 end Collatz.Deadline

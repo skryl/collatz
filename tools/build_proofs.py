@@ -34,6 +34,7 @@ PAPERS = [
     ("FiniteCoverage", "A finite deadline for the coverage test"),
     ("GaussianClocks", "Gaussian first visits and the odd-budget gap test in Lean"),
     ("WindowClocks", "Sharp deadlines across Collatz windows"),
+    ("AdaptiveDescent", "Improving the verified descent exponent to 0.050044"),
     ("UniformPassage", "Uniform descent and the first landing distribution"),
     ("FiniteDescent", "Counting late first passages in Lean"),
     ("Deadline", "Descent with exponent 0.06917 and the distribution of first landings"),

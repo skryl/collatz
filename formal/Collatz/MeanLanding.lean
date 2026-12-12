@@ -51,7 +51,7 @@ the landing sites, even though the convergence cutoff may depend on R. -/
 theorem limiting_landing (c : ℝ) (hc : 1 < c) :
     ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 8, ∀ A : Finset ℕ, ∀ h : ℝ,
     HasDensity (BadLanding R A) h →
-      h ≤ K * c^R * ((969/1000:ℝ)^R + A.card / (2:ℝ)^R) := by
+      h ≤ K * c^R * ((9659067/10000000:ℝ)^R + A.card / (2:ℝ)^R) := by
   obtain ⟨K,hK,h⟩ := Passage.uniform_landing c hc
   refine ⟨K,hK,?_⟩
   intro R hR A l hl
@@ -83,7 +83,7 @@ theorem landsIn_density (R : ℕ) (A : Finset ℕ) :
 
 /-- For an invariant set, the limiting frequency of entering its
 low part approximates the entire density with a uniform error. -/
-theorem limiting_approx (r : ℝ) (hr : 969/1000 < r) :
+theorem limiting_approx (r : ℝ) (hr : 9659067/10000000 < r) :
     ∃ K : ℝ, 0 < K ∧ ∀ R : ℕ, ∀ P : ℕ → Prop, (∀ n, P (shortcut n) ↔ P n) →
       ∀ h l : ℝ, HasDensity P h → HasDensity (LandsIn R (anchors P (2^R))) l →
       h-l ∈ Set.Icc (0:ℝ) (K*r^R) := by

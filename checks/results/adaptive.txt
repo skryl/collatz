@@ -1,0 +1,5 @@
+Rational weights, rounding, sums and power 12511/250000 verified.
+36516 schedules, 947561 stages, 812 early final drops.
+Two-table count agrees with all 153 direct counts through q = 17.
+Rank 41 to 40, 95433511546 endpoints above 2^40 of 2199023255552.
+Theoretical upper count 2194789345213.

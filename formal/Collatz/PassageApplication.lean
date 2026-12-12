@@ -1,4 +1,5 @@
 import Collatz.PassageUniform
+import Collatz.AdaptivePower
 import Collatz.DescentDensity
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
@@ -32,7 +33,7 @@ theorem late_subset {B X R : ℕ} (h : 2^R ≤ B) :
 theorem power_of_subset (S : ℕ → ℕ → Finset ℕ)
     (hs : ∀ {B X R : ℕ}, 2^R ≤ B →
       S B X ⊆ (Icc 1 X).filter (Descent.Avoids R (128*(X.log2+1))))
-    (a : ℝ) (ha : 0 < a) (hr : (969/1000:ℝ) * (2:ℝ)^a < 1) :
+    (a : ℝ) (ha : 0 < a) (hr : (9659067/10000000:ℝ) * (2:ℝ)^a < 1) :
     ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ, (S B X).card * (B:ℝ)^a ≤ K * X := by
   let u := (2:ℝ)^a
   have hu : 0 < u := by unfold u; positivity
@@ -55,7 +56,7 @@ theorem power_of_subset (S : ℕ → ℕ → Finset ℕ)
 
 /-- The bound is stated after multiplication by B^a to keep it valid
 even at the empty sample. -/
-theorem ordinary_power (a : ℝ) (ha : 0 < a) (hr : (969/1000:ℝ) * (2:ℝ)^a < 1) :
+theorem ordinary_power (a : ℝ) (ha : 0 < a) (hr : (9659067/10000000:ℝ) * (2:ℝ)^a < 1) :
     ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ, (late B X).card * (B:ℝ)^a ≤ K * X :=
   power_of_subset late late_subset a ha hr
 
@@ -97,7 +98,7 @@ sample. No density or stochastic hypothesis is used here. -/
 theorem forward (c : ℝ) (hc : 1 < c) :
     ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 8, ∀ X ≥ 2^R, ∀ P : ℕ → Prop,
       (∀ n, P n → P (shortcut n)) → (count P X : ℝ) ≤
-        K * X * c^R * ((969/1000:ℝ)^R + count P (2^R) / (2:ℝ)^R) := by
+        K * X * c^R * ((9659067/10000000:ℝ)^R + count P (2^R) / (2:ℝ)^R) := by
   obtain ⟨K,hK,h⟩ := uniform_landing c hc
   refine ⟨K,hK,?_⟩
   intro R hR X hX P hp
@@ -114,5 +115,11 @@ theorem forward (c : ℝ) (hc : 1 < c) :
       exact ⟨shortcut_pos ih.1, hp _ ih.2⟩
   exact mem_filter.mpr ⟨mem_Icc.mpr ⟨hl, hu⟩, fun i _ hi =>
     mem_anchors.mpr ⟨(hs i).1, hi.1, (hs i).2⟩⟩
+
+/-- An explicit admissible exponent from the adaptive schedule. -/
+theorem ordinary_adaptive :
+    ∃ K : ℝ, 0 < K ∧ ∀ B > 0, ∀ X : ℕ,
+      (late B X).card * (B:ℝ)^(12511/250000:ℝ) ≤ K * X :=
+  ordinary_power _ (by norm_num) Adaptive.gain
 
 end Collatz.Passage

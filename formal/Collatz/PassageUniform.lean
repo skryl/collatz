@@ -9,7 +9,7 @@ import Collatz.PassageStep
 Iterate down the sample sizes. The error budget is a difference of
 reciprocals of powers of the binary rank. Its total cost is independent
 of the initial rank. A final choice of the transition scale gives an
-exponential estimate at every rate strictly weaker than 969/1000.
+exponential estimate at every rate strictly weaker than 9659067/10000000.
 -/
 
 namespace Collatz.Passage
@@ -100,7 +100,7 @@ positive integers, including X, and accepts a first hit at time zero. -/
 theorem uniform_landing (c : ℝ) (hc : 1 < c) :
     ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 8, ∀ X ≥ 2^R, ∀ A : Finset ℕ,
       (((Icc 1 X).filter (Descent.Rejected R A (128*(X.log2+1)))).card : ℝ) ≤
-        K * X * c^R * ((969/1000:ℝ)^R + A.card / (2:ℝ)^R) := by
+        K * X * c^R * ((9659067/10000000:ℝ)^R + A.card / (2:ℝ)^R) := by
   obtain ⟨d, H, hd, hH, h⟩ := absorb c hc
   obtain ⟨a, ha, hbal⟩ := balance d hd
   obtain ⟨D, hD, V₀, hpow⟩ := uniform_power a ha
@@ -117,7 +117,7 @@ theorem uniform_landing (c : ℝ) (hc : 1 < c) :
   have hc' : 0 < c := by linarith
   rw [avg_card]
   apply (mul_le_mul_of_nonneg_left hu (by positivity)).trans
-  let E := (969/1000:ℝ)^R + A.card / (2:ℝ)^R
+  let E := (9659067/10000000:ℝ)^R + A.card / (2:ℝ)^R
   calc
     _ = (X+1:ℝ) * K * ((R+33:ℝ)*d^R) * E := by unfold E; ring
     _ ≤ (2*X:ℝ) * K * (H*c^R) * E := by
@@ -126,14 +126,14 @@ theorem uniform_landing (c : ℝ) (hc : 1 < c) :
       gcongr
     _ = _ := by unfold E; ring
 
-/-- Avoidance alone has exponential decay at every rate above 969/1000.
+/-- Avoidance alone has exponential decay at every rate above 9659067/10000000.
 Small barriers are included by increasing the constant. -/
-theorem uniform_avoidance (r : ℝ) (hr : 969/1000 < r) :
+theorem uniform_avoidance (r : ℝ) (hr : 9659067/10000000 < r) :
     ∃ K : ℝ, 0 < K ∧ ∀ R X : ℕ,
       (((Icc 1 X).filter (Descent.Avoids R (128*(X.log2+1)))).card : ℝ) ≤
         K * X * r^R := by
-  let c := r / (969/1000)
-  have hc : 1 < c := (one_lt_div (by norm_num : (0:ℝ) < 969/1000)).mpr hr
+  let c := r / (9659067/10000000)
+  have hc : 1 < c := (one_lt_div (by norm_num : (0:ℝ) < 9659067/10000000)).mpr hr
   obtain ⟨K,hK,h⟩ := uniform_landing c hc
   have hp : 0 < r := by linarith
   refine ⟨K+256, by positivity, ?_⟩
@@ -144,7 +144,7 @@ theorem uniform_avoidance (r : ℝ) (hr : 969/1000 < r) :
       have he : Descent.Rejected R ∅ (128*(X.log2+1)) = Descent.Avoids R (128*(X.log2+1)) := by
         funext n
         simp only [Descent.rejected_iff, notMem_empty, and_false, exists_false, or_false]
-      have he' : c * (969/1000) = r := div_mul_cancel₀ _ (by norm_num)
+      have he' : c * (9659067/10000000) = r := div_mul_cancel₀ _ (by norm_num)
       simp only [he, card_empty, Nat.cast_zero, zero_div, add_zero,
         mul_assoc (K * (X:ℝ)), ← mul_pow, he'] at h₁
       apply h₁.trans

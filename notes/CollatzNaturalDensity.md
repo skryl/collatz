@@ -79,10 +79,10 @@ This proves the stated limit. [Positive predecessor density](CollatzFormalReduct
 
 For a second application, consider first entry into $[1,2^R]$ under $T$. For any set $A$ of landing sites the event of either never entering or first entering in $A$ is invariant above $2^R$. Its density $b_R(A)$ exists, with convergence uniform over $A$ for each fixed $R$. Taking limits in the [finite deadline bound](CollatzUniformPassage.md) gives, for any $c>1$,
 $$
-       b_R(A)\le K_c c^R\big(0.969^R+|A|2^{-R}\big)\qquad(R\ge8).
+       b_R(A)\le K_c c^R\big(0.9659067^R+|A|2^{-R}\big)\qquad(R\ge8).
 $$
 
-If $P$ is invariant under $T$ at every positive integer, let $h_P$ be its density and $\ell_R$ the density of first landing in $P\cap[1,2^R]$. Every such landing starts from $P$. A start in $P$ missed by this count must avoid the entire barrier forever. The [checked estimate](../formal/Collatz/MeanLanding.lean) for every $r>0.969$ is
+If $P$ is invariant under $T$ at every positive integer, let $h_P$ be its density and $\ell_R$ the density of first landing in $P\cap[1,2^R]$. Every such landing starts from $P$. A start in $P$ missed by this count must avoid the entire barrier forever. The [checked estimate](../formal/Collatz/MeanLanding.lean) for every $r>0.9659067$ is
 $$
            0\le h_P-\ell_R\le K_r r^R \qquad(R\ge0).
 $$

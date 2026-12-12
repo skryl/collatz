@@ -25,7 +25,7 @@ private theorem rank_bound {c : ℝ} (hc : 1 < c) (R V₀ : ℕ) :
 
 private theorem tail_bound {c D : ℝ} {a R V : ℕ} (hc : 1 < c) (ha : 2 ≤ c^a)
     (hD : 0 ≤ D) (hV : c^R ≤ (V:ℝ)) (A : Finset ℕ) :
-    D / (V:ℝ)^a ≤ D * (R+33:ℝ) * c^R * ((969/1000:ℝ)^R + A.card / (2:ℝ)^R) := by
+    D / (V:ℝ)^a ≤ D * (R+33:ℝ) * c^R * ((9659067/10000000:ℝ)^R + A.card / (2:ℝ)^R) := by
   have hc' : 0 < c := by linarith
   have hp : (2:ℝ)^R ≤ (V:ℝ)^a := by
     apply (pow_le_pow_left₀ (by norm_num) ha R).trans
@@ -48,7 +48,7 @@ theorem balance (c : ℝ) (hc : 1 < c) :
     ∃ a : ℕ, 0 < a ∧ ∀ D : ℝ, 0 ≤ D → ∀ V₀ : ℕ, ∃ K : ℝ, 0 < K ∧
       ∀ R : ℕ, ∀ A : Finset ℕ, ∃ V : ℕ, V₀ ≤ V ∧ R ≤ V ∧
         base (2*V) R A + D / (V:ℝ)^a ≤
-          K * (R+33:ℝ) * c^R * ((969/1000:ℝ)^R + A.card / (2:ℝ)^R) := by
+          K * (R+33:ℝ) * c^R * ((9659067/10000000:ℝ)^R + A.card / (2:ℝ)^R) := by
   obtain ⟨a, ha⟩ := pow_unbounded_of_one_lt 2 hc
   have hap : 0 < a := by
     by_contra! h
@@ -59,7 +59,7 @@ theorem balance (c : ℝ) (hc : 1 < c) :
   let B : ℝ := V₀ + 2 + 1/(c-1)
   have hd := sub_pos.mpr hc
   have hb : 0 < B := by unfold B; positivity
-  refine ⟨4224 * (256 * B + 1) + D, by positivity, ?_⟩
+  refine ⟨17920000 * (256 * B + 1) + D, by positivity, ?_⟩
   intro R A
   let V := V₀ + R + ⌈c^R⌉₊
   refine ⟨V, by unfold V; omega, by unfold V; omega, ?_⟩
@@ -73,7 +73,7 @@ theorem balance (c : ℝ) (hc : 1 < c) :
   rw [add_mul, add_mul, add_mul]
   apply add_le_add _ (tail_bound hc ha.le hD hlow A)
   unfold base
-  rw [mul_right_comm _ (R+33:ℝ) (c^R), mul_assoc (4224:ℝ) (256 * B + 1) (c^R)]
-  gcongr 4224 * ?_ * _ * _
+  rw [mul_right_comm _ (R+33:ℝ) (c^R), mul_assoc (17920000:ℝ) (256 * B + 1) (c^R)]
+  gcongr 17920000 * ?_ * _ * _
 
 end Collatz.Passage

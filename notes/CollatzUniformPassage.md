@@ -3,9 +3,9 @@
 **Theorem.** Let $C$ be the ordinary Collatz map and $T$ its shortcut, which includes the halving after an odd input. Let $x=\lfloor\log_2 X\rfloor+1$ for integers $X\ge1$. There is an absolute $K>0$ such that for **every** integer barrier $B\ge1$ and every $X\ge1$,
 $$
  \#\{1\le n\le X:C^t n>B\text{ for all }0\le t\le256x\}
-          \le K X B^{-9/200}.                                      \tag{1}
+          \le K X B^{-0.050044}.                                      \tag{1}
 $$
-The [ordinary-clock theorem](../formal/Collatz/PassageApplication.lean) allows any positive exponent $\eta$ with $2^\eta(969/1000)<1$, that is, $\eta<0.0454314292\ldots$. In particular for every $d>0$ there is a threshold $B_0$ such that, simultaneously for every $B\ge B_0$ and every $X\ge1$, the exceptional count multiplied by $d$ is strictly below $X$. This applies to arbitrarily slowly growing barriers.
+The [ordinary-clock theorem](../formal/Collatz/PassageApplication.lean) allows any positive exponent $\eta$ with $2^\eta(0.9659067)<1$, that is, $\eta<0.0500442535\ldots$. In particular for every $d>0$ there is a threshold $B_0$ such that, simultaneously for every $B\ge B_0$ and every $X\ge1$, the exceptional count multiplied by $d$ is strictly below $X$. This applies to arbitrarily slowly growing barriers.
 
 **First landings.** For $R\ge8$, $X\ge 2^R$, let $\tau$ be the first shortcut time at or below $2^R$, possibly zero or infinite. Fix any real $c>1$. For every finite set $A$,
 $$
@@ -13,12 +13,12 @@ $$
  &X^{-1}\#\{1\le n\le X:\tau>128x
           \text{ or }(\tau\le128x,\ T^\tau n\in A)\}\\
  &\hspace{25mm}\le K_c\, c^R\left(\rho^R+|A|2^{-R}\right),
-       \qquad \rho=969/1000.
+       \qquad \rho=0.9659067.
  \end{aligned} \tag{2}
 $$
 The [Lean proof](../formal/Collatz/PassageUniform.lean) is uniform in $A,R,X$. For any property preserved by forward iteration, take $A$ to consist of the positive integers through $2^R$ with this property. This bounds its frequency in every larger sample. Examples include failure to reach 1 and membership in the basin of a cycle.
 
-The earlier [finite estimate](CollatzFiniteDescent.md) loses a factor of order $x$. We remove it by comparing arithmetic progressions with ordinary samples after they have advanced together. The constants are very large. Neither estimate rules out an individual counterexample.
+The [adaptive estimate](CollatzAdaptiveDescent.md), which sharpens the [earlier finite bound](CollatzFiniteDescent.md), loses a factor of order $x$. We remove it by comparing arithmetic progressions with ordinary samples after they have advanced together. The constants are very large. Neither estimate rules out an individual counterexample.
 
 ## 1. Finite ternary digits
 
@@ -143,7 +143,7 @@ $$
 Indeed the difference is at least $x^{-a-1}$ for $a\ge1$. At ranks at most $2V$ the [finite bound](../formal/Collatz/PassageBase.lean) gives, for $2^R\le N\le2^x$,
 $$
       P_{128x}(N)\le
-      4224(256V+1)(R+33)(\rho^R+|A|2^{-R})=:B_V .
+      17\,920\,000(256V+1)(R+33)(\rho^R+|A|2^{-R})=:B_V .
 $$
 Here use the smallest binary prefix covering the sample, of size at most $2N$. Strong induction for $x\ge V$ gives
 $$
@@ -153,7 +153,7 @@ When $x>2V$ but $N<2^{x-1}$ use the previous rank directly, since the event decr
 
 Return to any prescribed $c>1$ from (2). Choose $1<d<c$, take $a$ with $d^a\ge2$ and set $V=V_0+R+\lceil d^R\rceil$, with $V_0$ sufficiently large in terms of $a$. Then $V=O_c(d^R)$, $V^{-a}\le2^{-R}$, and $(R+33)d^R=O_c(c^R)$. Taking $N=X+1$ and $x=\lfloor\log_2 X\rfloor+1$ costs at most a further factor two. This proves (2).
 
-Set $A=\varnothing$ to obtain an upper fraction $O_r(r^R)$ for every $r>\rho$. Ranks below eight cost only a change of constant, and for $X<2^R$ the exceptional set is empty. For any $\eta>0$ with $2^{-\eta}>\rho$, use $r=2^{-\eta}$ and $R=\lfloor\log_2 B\rfloor$. Each shortcut step takes at most two ordinary steps. This gives (1), with $9/200$ admitted by the integer inequality $969^{200}2^9<1000^{200}$.
+Set $A=\varnothing$ to obtain an upper fraction $O_r(r^R)$ for every $r>\rho$. Ranks below eight cost only a change of constant, and for $X<2^R$ the exceptional set is empty. For any $\eta>0$ with $2^{-\eta}>\rho$, use $r=2^{-\eta}$ and $R=\lfloor\log_2 B\rfloor$. Each shortcut step takes at most two ordinary steps. This gives (1), with $12511/250000=0.050044$ admitted by the [integer comparisons](../formal/Collatz/AdaptivePower.lean). The [finer conversion](CollatzFiniteCoverage.md) shortens the ordinary deadline to $\lfloor3968x/19\rfloor$.
 
 ## 7. Relation to prior work and verification
 

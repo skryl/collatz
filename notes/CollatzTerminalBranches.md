@@ -12,7 +12,7 @@ $$
      h_j>0\ \Longleftrightarrow\ 3\nmid j,\qquad
      \sum_{j\ge2} h_j=h .
 $$
-For every $r>0.969$ and integer $R\ge8$, let $J_R$ consist of the terminal indices seen from starts through $2^R$. Then
+For every $r>0.9659067$ and integer $R\ge8$, let $J_R$ consist of the terminal indices seen from starts through $2^R$. Then
 $$
           |J_R|\le2^R,\qquad
           0\le h-\sum_{j\in J_R}h_j\le K_r r^R.                    \tag{1}
@@ -31,10 +31,10 @@ If $3\nmid j$, the [predecessor theorem](../formal/Collatz/Density.lean) gives $
 
 Disjoint sets can each have density zero and still cover the integers. To exclude such a loss, look at the first landing in $[1,2^R]$. A convergent start whose landing is not a power of two belongs to the same terminal branch as its landing site. Its branch is in $J_R$. All omitted starts that reach 1 therefore first land at one of at most $R+1$ powers of two. This includes time-zero landings.
 
-With $c=r/0.969>1$, the [first-landing bound](../formal/Collatz/MeanLanding.lean) and $(R+1)2^{-R}\le2(0.969)^R$ give
+With $c=r/0.9659067>1$, the [first-landing bound](../formal/Collatz/MeanLanding.lean) and $(R+1)2^{-R}\le2(0.9659067)^R$ give
 $$
           h\le\sum_{j\in J_R} h_j+
-           K_c c^R\big(0.969^R+(R+1)2^{-R}\big)
+           K_c c^R\big(0.9659067^R+(R+1)2^{-R}\big)
             \le\sum_{j\in J_R} h_j+3K_c r^R .
 $$
 The finite sum is at most $h$. This proves [(1)](../formal/Collatz/BranchLanding.lean). In Lean, a low state having no terminal index receives the default index of 5, already present since $R\ge8$. The assignment of indices is noncomputable.
@@ -49,7 +49,7 @@ $$
     \sum_{m\ge1}p_m=1,\qquad
     0\le1-\sum_{m\le2^R}p_m\le K_r r^R .
 $$
-Here $m\ge1$, $R\ge8$ and $r>0.969$. The cutoff in this estimate is an actual bound on component minima.
+Here $m\ge1$, $R\ge8$ and $r>0.9659067$. The cutoff in this estimate is an actual bound on component minima.
 
 More generally, consider a countable disjoint family $P_i$ whose indicators are all unchanged by $T$ above the same threshold. The union has the same invariance. The [uniform density estimate](../formal/Collatz/MeanApplication.lean) supplies a common cutoff for the union and every finite subunion. For an accuracy $\varepsilon/3$ take one sample beyond this cutoff and retain just the finitely many indices represented in it. The sample means agree exactly, so the two limiting densities differ by at most $2\varepsilon/3$. This proves countable additivity for these families. In §2 the thresholds for the individual branches grow with $j$, which is why an extra estimate was needed.
 

@@ -73,16 +73,21 @@ private theorem rescale {q p n t v s : ℕ} (hp : p < q) (h : Near q n t v s) :
   rw [hg]
   linarith only [h'']
 
-theorem near_advance_to {q p n t v s j : ℕ} (hq : 8 ≤ q) (hl : lowerRank q ≤ p) (hu : p < q)
+theorem near_advance_wide {q p n t v s j : ℕ} (hq : 8 ≤ q) (hl : 9*q ≤ 10*p+9) (hu : p < q)
     (h : Near q n t v s) (hj : j ≤ q)
     (hp : ∀ i < j, 2 ^ p < shortcut^[i] v) :
     ∃ s' : ℕ, Near p n (t + j) (shortcut^[j] v) s' := by
   obtain ⟨r, hr, hcost⟩ :=
     transport_steps (s := s) (t := t) (n := n) ⟨h.1, rescale hu h⟩ hp
   have hbound : 2 * (q + 1) + j ≤ 4 * (p + 1) := by
-    unfold lowerRank at hl
     omega
   exact ⟨r, hr, hcost.trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ hbound) _)⟩
+
+theorem near_advance_to {q p n t v s j : ℕ} (hq : 8 ≤ q) (hl : lowerRank q ≤ p) (hu : p < q)
+    (h : Near q n t v s) (hj : j ≤ q)
+    (hp : ∀ i < j, 2 ^ p < shortcut^[i] v) :
+    ∃ s' : ℕ, Near p n (t + j) (shortcut^[j] v) s' :=
+  near_advance_wide hq (by unfold lowerRank at hl; omega) hu h hj hp
 
 theorem near_advance {q n t v s j : ℕ} (hq : 8 ≤ q)
     (h : Near q n t v s) (hj : j ≤ q)

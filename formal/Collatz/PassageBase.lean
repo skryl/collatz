@@ -1,4 +1,5 @@
 import Collatz.Passage
+import Collatz.AdaptiveCover
 
 /-!
 # Initial passage bound on a half-open sample
@@ -14,7 +15,7 @@ open Finset
 open scoped Classical
 
 noncomputable def base (x R : ℕ) (A : Finset ℕ) : ℝ :=
-  4224 * (128*(x:ℝ)+1) * (R+33 : ℝ) * ((969/1000 : ℝ)^R + A.card / (2:ℝ)^R)
+  17920000 * (128*(x:ℝ)+1) * (R+33 : ℝ) * ((9659067/10000000 : ℝ)^R + A.card / (2:ℝ)^R)
 
 private theorem sum_loss (R : ℕ) (A : Finset ℕ) (s N : ℕ) :
     ∑ n ∈ range N, loss R A s n =
@@ -72,10 +73,10 @@ private theorem rejected_le_base {x R N y : ℕ} (A : Finset ℕ)
   have hd : (2:ℝ)^(y-R) ≤ 2*N / 2^R := by
     apply (le_div_iff₀ (by positivity)).mpr
     rwa [← pow_add, Nat.sub_add_cancel hr]
-  apply (Descent.rejected_card y R hR A).trans
+  apply (Adaptive.rejected_card y R hR A).trans
   calc
-    _ ≤ 2112 * (128*x+1 : ℝ) * (R+33 : ℝ) * (969/1000 : ℝ)^R * (2*N) +
-        2112 * (128*x+1 : ℝ) * (R+33 : ℝ) * A.card * (2*N / (2:ℝ)^R) := by
+    _ ≤ 8960000 * (128*x+1 : ℝ) * (R+33 : ℝ) * (9659067/10000000 : ℝ)^R * (2*N) +
+        8960000 * (128*x+1 : ℝ) * (R+33 : ℝ) * A.card * (2*N / (2:ℝ)^R) := by
       gcongr <;> norm_num
     _ = base x R A * N := by unfold base; ring
 

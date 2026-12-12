@@ -171,11 +171,11 @@ theorem component_law :
   exact ⟨a,he ▸ hsum,ho ▸ hd 1,hd,
     fun m => ⟨nonempty (hd m), fun h => (hd m).pos (component_pos h.1 h.2)⟩⟩
 
-theorem component_tail (r : ℝ) (hr : 969/1000 < r) :
+theorem component_tail (r : ℝ) (hr : 9659067/10000000 < r) :
     ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 8, ∀ a : ℕ → ℝ,
     (∀ m, HasDensity (Component m) (a m)) →
     1 - (∑ m ∈ range (2^R+1), a m) ∈ Set.Icc (0:ℝ) (K*r^R) := by
-  let c := r / (969/1000)
+  let c := r / (9659067/10000000)
   have hc : 1 < c := by dsimp [c]; linarith
   obtain ⟨K,hK,h⟩ := limiting_landing c hc
   refine ⟨K,hK,?_⟩
@@ -201,7 +201,7 @@ theorem component_tail (r : ℝ) (hr : 969/1000 < r) :
     exact (hm hl').elim
   have hu := h R hR _ l hl
   simp only [card_empty,Nat.cast_zero,zero_div,add_zero,mul_assoc,← mul_pow] at hu
-  rw [show c*(969/1000) = r by dsimp [c]; ring] at hu
+  rw [show c*(9659067/10000000) = r by dsimp [c]; ring] at hu
   linarith
 
 end Collatz.Branch

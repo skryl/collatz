@@ -19,7 +19,7 @@ theorem mem_powers {R n : ℕ} (hn : n ≤ 2^R) (hp : Power n) : n ∈ powers R 
   exact Nat.lt_succ_of_le ((pow_le_pow_iff_right₀ (by decide : (1:ℕ) < 2)).mp hn)
 
 private theorem linear_bound (R : ℕ) (hR : 1 ≤ R) :
-    (R:ℝ)+1 ≤ 2*(2*(969/1000:ℝ))^R := by
+    (R:ℝ)+1 ≤ 2*(2*(9659067/10000000:ℝ))^R := by
   induction R, hR using Nat.le_induction with
   | base => norm_num
   | succ R hR ih =>
@@ -28,9 +28,9 @@ private theorem linear_bound (R : ℕ) (hR : 1 ≤ R) :
     linarith
 
 theorem powers_bound (R : ℕ) (hR : 1 ≤ R) :
-    ((powers R).card:ℝ) / 2^R ≤ 2*(969/1000:ℝ)^R := by
+    ((powers R).card:ℝ) / 2^R ≤ 2*(9659067/10000000:ℝ)^R := by
   have hs : (powers R).card ≤ R+1 := card_image_le.trans (card_range _).le
-  rw [div_le_iff₀ (by positivity),mul_assoc,← mul_pow,mul_comm (969/1000:ℝ)]
+  rw [div_le_iff₀ (by positivity),mul_assoc,← mul_pow,mul_comm (9659067/10000000:ℝ)]
   exact le_trans (by exact_mod_cast hs) (linear_bound R hR)
 
 noncomputable def tag (n : ℕ) : ℕ :=
@@ -63,11 +63,11 @@ theorem cover (R n : ℕ) (hn : 0 < n) (hr : Reaches n) :
   · exact mem_powers hk.1 ha
   exact (h ⟨j,mem_image.mpr ⟨_,mem_Icc.mpr ⟨hp,hk.1⟩,tag_eq hj⟩,member_iterate hj⟩).elim
 
-theorem mass_tail (r : ℝ) (hr : 969/1000 < r) :
+theorem mass_tail (r : ℝ) (hr : 9659067/10000000 < r) :
     ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 8, ∀ a : ℕ → ℝ, ∀ b : ℝ,
       (∀ j, HasDensity (Member j) (a j)) → HasDensity Reaches b →
       b - (∑ j ∈ tags (2^R), a j) ∈ Set.Icc (0:ℝ) (K*r^R) := by
-  let c := r / (969/1000)
+  let c := r / (9659067/10000000)
   have hc : 1 < c := by dsimp [c]; linarith
   obtain ⟨K,hK,h⟩ := limiting_landing c hc
   refine ⟨3*K,by positivity,?_⟩
@@ -77,7 +77,7 @@ theorem mass_tail (r : ℝ) (hr : 969/1000 < r) :
   refine ⟨sub_nonneg.mpr (density_mono ht hb (fun _ _ ⟨_,_,hm⟩ => member_reaches hm)),?_⟩
   have he := density_cover hb ht hl (cover R)
   have hp := h R hR _ l hl
-  have hmul : c * (969/1000) = r := by dsimp [c]; ring
+  have hmul : c * (9659067/10000000) = r := by dsimp [c]; ring
   have hu := mul_le_mul_of_nonneg_left (powers_bound R (by omega)) (show 0 ≤ K*c^R by positivity)
   rw [← hmul,mul_pow]
   linarith only [he,hp,hu]
