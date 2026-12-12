@@ -155,6 +155,12 @@ The [phase proof](../notes/CollatzPhases.md) develops the following steps.
 
 See the [phase counts](../checks/results/phases.txt) and [intersections](../checks/results/intersections.txt) for integer examples.
 
+## Translation of endpoint labels
+
+For $2^k$ inputs and $k$ shortcut steps, [CutLabels](Collatz/CutLabels.lean) proves the translation identity, including restrictions on the number of odd inputs. [CutBlocks](Collatz/CutBlocks.lean) excludes three relative crossing positions and [CutPacking](Collatz/CutPacking.lean) gives the bound $\lfloor k(k+1)/6\rfloor$ for arbitrary nonnegative shifts.
+
+At ternary cuts [CutReduction](Collatz/CutReduction.lean) proves both linear bounds and reduces shared labels to orbits on a finite initial interval. [CutLaunch](Collatz/CutLaunch.lean) and [CutBinary](Collatz/CutBinary.lean) produce shared labels from starts in this interval. [CutEquivalence](Collatz/CutEquivalence.lean) proves the criterion for at least 55 percent odd inputs. [CutProfile](Collatz/CutProfile.lean) gives the maximum and bounded gaps for intermediate counts. See the [translation note](../notes/CollatzTranslationCost.md) for the boundary between these results and the paper proofs.
+
 ## Two independent paths with separate deadlines
 
 [Meetings with two deadlines](../notes/CollatzTimedPairs.md) treats all four choices of shortcut or ordinary clocks. Times may differ even on the same choice of map.

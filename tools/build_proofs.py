@@ -31,6 +31,9 @@ PAPERS = [
     ("Quadratic", "Quadratic coverage and polynomial windows in Lean"),
     ("FiniteTraces", "Finite inverse tests for cycles and divergence"),
     ("Images", "Counting endpoints and odd inputs on every interval"),
+    ("TranslationCost", "The cost of translating a labelled Collatz interval"),
+    ("TernaryCost", "The full translation cost at ternary cuts"),
+    ("RationalCuts", "Rational cuts and sign-changing orbits"),
     ("TerminalBranches", "Terminal branches and the mass of each component"),
     ("NaturalDensity", "Natural density and the subcritical window law"),
     ("FiniteCoverage", "A finite deadline for the coverage test"),
@@ -144,7 +147,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

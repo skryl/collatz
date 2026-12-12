@@ -960,6 +960,23 @@ example :
 #print axioms Collatz.Phase.paired_gap_iff
 #print axioms Collatz.Phase.paired_gap_bounds
 
+#print axioms Collatz.Cut.translated_card_mod
+#print axioms Collatz.Cut.shared_bound
+#print axioms Collatz.Cut.joint_image_bound
+#print axioms Collatz.Cut.excess_eq
+#print axioms Collatz.Cut.excess_zero
+#print axioms Collatz.Cut.grows_above
+#print axioms Collatz.Cut.fixed_cut_iff
+#print axioms Collatz.Cut.criterion
+
+#print axioms Collatz.Cut.translated_sixth
+#print axioms Collatz.Cut.joint_image_sixth
+#print axioms Collatz.Cut.linear_bound
+#print axioms Collatz.Cut.linear_bound_pairs
+#print axioms Collatz.Cut.near_counts
+#print axioms Collatz.Cut.peak_comparison
+#print axioms Collatz.Cut.peak_of_resolution
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

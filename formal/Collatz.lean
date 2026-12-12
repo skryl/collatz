@@ -30,6 +30,7 @@ import Collatz.PhaseExtraCycles
 import Collatz.PhaseAdjacent
 import Collatz.ClockAllWidths
 import Collatz.IntersectionScan
+import Collatz.CutProfile
 
 /-!
 # Collatz research
