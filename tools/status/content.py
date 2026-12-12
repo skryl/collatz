@@ -182,6 +182,15 @@ TRACKS = [
 
 # Keep the most recent substantive result first. Link each to its exact revision.
 UPDATES = [
+    ("2026-12-12", "paper", "106a8bbc31b7a2c49eb47c6f45e483afe957be6d", "The miss bound now beats every fixed inverse power of ln X",
+     "At any fixed positive power width, the exponent on x = log₂ X reaches exp(0.154 √ln ln x). A bound by a negative power of X is still open.",
+     "notes/CollatzOutlierRate.md"),
+    ("2026-12-12", "paper", "106a8bbc31b7a2c49eb47c6f45e483afe957be6d", "Densities and first visits agree at every large location",
+     "For intervals of length X / (ln X)^B the visiting fraction and Gaussian clock law agree with their limits on initial intervals for every fixed B. A second argument allows a growing exponent.",
+     "notes/CollatzLogIntervals.md"),
+    ("2026-12-12", "paper", "106a8bbc31b7a2c49eb47c6f45e483afe957be6d", "Fast visits hold even as the width exponent grows",
+     "Use B = exp(0.155 √ln ln ln X). Every sufficiently large interval of the stated width has a hit within (1 + ε) log₂ X ordinary steps for each fixed ε > 0.",
+     "notes/CollatzTandem.md"),
     ("2026-12-12", "lean", "53018c114e6434b98eb42178e0ce1f4ae791d274", "A fixed fraction of the power list suffices for the reduction",
      "With 2^(m³) anchors, beating a missed fraction of 2⁻ᵐ along a subsequence would prove Collatz. Lean handles a sufficiently small fixed fraction of the m² indices. The estimate remains open.",
      "notes/CollatzPowerCost.md"),

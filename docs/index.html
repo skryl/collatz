@@ -224,7 +224,25 @@ aria-label="The ordinary Collatz orbit of 6171 reaches 1 after 261 steps and pea
         <button data-filter="paper" aria-pressed="false">Paper</button>
       </div>
     </div>
-    <div class="timeline"><article class="update" data-kind="lean">
+    <div class="timeline"><article class="update" data-kind="paper">
+<div class="update-meta"><span class="badge paper"><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Paper proof</span><time datetime="2026-12-12">12 Dec 2026</time></div>
+<div><h3><a href="https://github.com/skryl/collatz/blob/106a8bbc31b7a2c49eb47c6f45e483afe957be6d/notes/CollatzOutlierRate.md">The miss bound now beats every fixed inverse power of ln X <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></h3>
+<p>At any fixed positive power width, the exponent on x = log₂ X reaches exp(0.154 √ln ln x). A bound by a negative power of X is still open.</p></div>
+<a class="commit" href="https://github.com/skryl/collatz/commit/106a8bbc31b7a2c49eb47c6f45e483afe957be6d" aria-label="Commit 106a8bbc31b7a2c49eb47c6f45e483afe957be6d"><svg aria-hidden="true" class="icon"><use href="#i-commit"/></svg>106a8bb</a>
+</article>
+<article class="update" data-kind="paper">
+<div class="update-meta"><span class="badge paper"><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Paper proof</span><time datetime="2026-12-12">12 Dec 2026</time></div>
+<div><h3><a href="https://github.com/skryl/collatz/blob/106a8bbc31b7a2c49eb47c6f45e483afe957be6d/notes/CollatzLogIntervals.md">Densities and first visits agree at every large location <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></h3>
+<p>For intervals of length X / (ln X)^B the visiting fraction and Gaussian clock law agree with their limits on initial intervals for every fixed B. A second argument allows a growing exponent.</p></div>
+<a class="commit" href="https://github.com/skryl/collatz/commit/106a8bbc31b7a2c49eb47c6f45e483afe957be6d" aria-label="Commit 106a8bbc31b7a2c49eb47c6f45e483afe957be6d"><svg aria-hidden="true" class="icon"><use href="#i-commit"/></svg>106a8bb</a>
+</article>
+<article class="update" data-kind="paper">
+<div class="update-meta"><span class="badge paper"><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Paper proof</span><time datetime="2026-12-12">12 Dec 2026</time></div>
+<div><h3><a href="https://github.com/skryl/collatz/blob/106a8bbc31b7a2c49eb47c6f45e483afe957be6d/notes/CollatzTandem.md">Fast visits hold even as the width exponent grows <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></h3>
+<p>Use B = exp(0.155 √ln ln ln X). Every sufficiently large interval of the stated width has a hit within (1 + ε) log₂ X ordinary steps for each fixed ε &gt; 0.</p></div>
+<a class="commit" href="https://github.com/skryl/collatz/commit/106a8bbc31b7a2c49eb47c6f45e483afe957be6d" aria-label="Commit 106a8bbc31b7a2c49eb47c6f45e483afe957be6d"><svg aria-hidden="true" class="icon"><use href="#i-commit"/></svg>106a8bb</a>
+</article>
+<article class="update" data-kind="lean">
 <div class="update-meta"><span class="badge lean"><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg>Lean verified</span><time datetime="2026-12-12">12 Dec 2026</time></div>
 <div><h3><a href="https://github.com/skryl/collatz/blob/53018c114e6434b98eb42178e0ce1f4ae791d274/notes/CollatzPowerCost.md">A fixed fraction of the power list suffices for the reduction <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></h3>
 <p>With 2^(m³) anchors, beating a missed fraction of 2⁻ᵐ along a subsequence would prove Collatz. Lean handles a sufficiently small fixed fraction of the m² indices. The estimate remains open.</p></div>
