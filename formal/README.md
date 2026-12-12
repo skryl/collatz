@@ -59,6 +59,10 @@ See [BlockTailLower](Collatz/BlockTailLower.lean) for the comparison with a pair
 
 The [cycle test](Collatz/TraceCycles.lean) gives a quantitative gap when the recurrence depth doubles. The theorem `optimal_stability_iff` combines stability with small ratios on sparse intervals and removes the need for a verified base. Both conditions remain open.
 
+## First passages
+
+The [descent proof](../notes/CollatzFiniteDescent.md) gives a finite upper bound for the number of starts up to $2^x$ missing $[1,2^R]$ by $128x$ shortcut steps. The [parity count](Collatz/DescentParity.lean), [transport](Collatz/DescentTransport.lean), [preimage bound](Collatz/DescentFiber.lean), [route](Collatz/DescentRoute.lean) and [sum](Collatz/DescentSum.lean) prove [the estimate](Collatz/DescentBound.lean). A [first-landing variant](Collatz/DescentLanding.lean) controls every forward invariant property from its count below the threshold. The [ordinary-clock consequence](Collatz/DescentDensity.lean) proves zero exceptional natural density for a polylogarithmic minimum.
+
 ## Reproduce
 
 With Git and [Elan](https://github.com/leanprover/elan) installed, run from the repository root. The Mathlib cache is optional. The first build compiles over a thousand files from the density project and can take significant time and disk space.

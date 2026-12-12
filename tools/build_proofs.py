@@ -29,6 +29,7 @@ PAPERS = [
     ("Progress", "Results and the open question"),
     ("FormalReduction", "The critical window equivalence in Lean"),
     ("FiniteTraces", "Finite inverse tests for cycles and divergence"),
+    ("FiniteDescent", "Counting late first passages in Lean"),
     ("Rotation", "Finding convergent starts in almost every window"),
     ("Progressions", "Invariant averages on arithmetic progressions"),
     ("RotationOverlap", "Shared binary digits at different rotation lags"),

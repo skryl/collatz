@@ -48,7 +48,7 @@ A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible o
 
 ## What has been verified
 
-The [Lean project](../formal/README.md) integrates AxiomMath's endpoint theorem. The [audit](../formal/Audit.lean) restates both equivalences and checks their axioms. The rotation, arrival-time and minimum-time estimates are paper arguments. [Pair checks](../checks/results/fair.txt) · [Gap checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)
+Lean also proves [descent to at most $\lfloor\log_2 X\rfloor^{23}$](CollatzFiniteDescent.md) in logarithmic time for all but $o(X)$ starts through $X$. The [audit](../formal/Audit.lean) restates both equivalences and checks their axioms. The rotation, arrival-time and minimum-time estimates are paper arguments. [Pair checks](../checks/results/fair.txt) · [Gap checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)
 
 ## Formal milestones
 
@@ -59,6 +59,8 @@ The exact gap identity, odd-budget recurrences, parity lifting, prefix-class cou
 The [upper tail](../formal/Collatz/BlockTail.lean) and [matching lower bound](../formal/Collatz/BlockTailLower.lean) give order $\min(1,(\log D)/\sqrt N)$ for the chance of failing to merge at time $N$ when $D\ge2$. A separate exponential upper bound on merger holds above the critical scale. These results formalize arguments about the fair binary model. See [the probability bounds and credits](../formal/README.md).
 
 The [finite inverse test](CollatzFiniteTraces.md) gives an independent equivalence through an optimal recurrence. A [second version](../formal/Collatz/TraceCycles.lean) removes the finite base by detecting cycles with a depth comparison. The audit checked 14,935 declarations in 1,104 modules. The [finite checks](../checks/results/trace.txt) compare inverse sums and forward paths. At the peak 3,077 on the orbit of 31, the minimum ratio is $4445566500712539/108262312917336064$, larger than $1/\sqrt{3077}$ but less than $3/64$. An [excursion above $2^{68}$](../formal/Collatz/TraceCounterexample.lean) proves the square-root obstruction also occurs far above that cutoff. The constant comparison and the small-ratio intervals remain open.
+
+The [finite descent proof](CollatzFiniteDescent.md) controls both the first crossing and any prescribed set of landings. Its decay factor is $0.969^R$ for the threshold $2^R$, with an explicit loss linear in the bit length of the sample. [Plan 006](../plans/006-binary-blocks-and-uniform-descent.md) targets that loss. The audit reached 15,054 declarations in 1,113 modules. See [the independent enumeration](../checks/results/descent.txt).
 
 ## Guide to the files
 

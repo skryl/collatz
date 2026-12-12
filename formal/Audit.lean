@@ -54,6 +54,29 @@ example :
     (∀ n : ℕ, 0 < n → ∃ k : ℕ, C^[k] n = 1) :=
   Collatz.Trace.optimal_candidate_criterion_iff
 
+open scoped Classical in
+example (d : ℕ) :
+    ∃ X₀ : ℕ, ∀ X ≥ X₀,
+      d * ((Finset.Icc 1 X).filter (fun n =>
+        ∀ t ≤ 256 * (X.log2 + 1), X.log2 ^ 23 <
+          (fun m : ℕ => if m % 2 = 0 then m / 2 else 3 * m + 1)^[t] n)).card < X :=
+  Collatz.Descent.ordinaryMiss_zero_density d
+
+open scoped Classical in
+example (x R : ℕ) :
+    (((Finset.Icc 1 (2^x)).filter (fun n =>
+       ∀ i ≤ 128*x, 2^R < (fun m : ℕ =>
+         if m % 2 = 0 then m / 2 else (3 * m + 1) / 2)^[i] n)).card : ℝ) ≤
+      2112 * (128*x+1 : ℝ) * (R+33 : ℝ) * (969/1000 : ℝ)^R * 2^x := by
+  have he : (Finset.Icc 1 (2^x)).filter (fun n =>
+       ∀ i ≤ 128*x, 2^R < (fun m : ℕ =>
+         if m % 2 = 0 then m / 2 else (3 * m + 1) / 2)^[i] n) = Collatz.Descent.missed x R := by
+    ext
+    rw [Collatz.Descent.missed, Finset.mem_filter, Finset.mem_filter]
+    rfl
+  rw [he]
+  exact Collatz.Descent.missed_card x R
+
 #print axioms positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd
 #print axioms Collatz.failure_positive_density
 #print axioms Collatz.Pair.tailBound
@@ -74,6 +97,12 @@ example :
 #print axioms Collatz.Trace.conjecture_of_capped_bounds
 #print axioms Collatz.Trace.excursionPeak_not_pass
 #print axioms Collatz.Trace.excursionStart_reaches
+
+#print axioms Collatz.Descent.missed_card
+#print axioms Collatz.Descent.rejected_card
+#print axioms Collatz.Descent.count_fails_le
+#print axioms Collatz.Descent.ordinaryMiss_card
+#print axioms Collatz.Descent.ordinaryMiss_zero_density
 
 run_cmd do
   let env ← getEnv

@@ -37,7 +37,7 @@ theorem odd_high (n x : ℕ) (hn : 0 < n) (hx : 2 ^ n ≤ x) (ho : x % 2 = 1) :
 /-! ## Endpoint and parity bounds -/
 
 /-- Keep the intercept by enlarging the initial point by `2^n`. -/
-private theorem endpoint_scaled (n x : ℕ) :
+theorem endpoint_scaled (n x : ℕ) :
     2 ^ n * shortcut^[n] x ≤ 3 ^ oddInputs n x * (x + 2 ^ n) := by
   induction n generalizing x with
   | zero => simp [oddInputs]

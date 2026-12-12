@@ -50,4 +50,4 @@ A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible o
 
 ## What has been verified
 
-The [Lean project](../formal/README.md) integrates AxiomMath's endpoint theorem. The [audit](../formal/Audit.lean) restates both equivalences and checks their axioms. The rotation, arrival-time and minimum-time estimates are paper arguments. [Pair checks](../checks/results/fair.txt) · [Gap checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)
+Lean also proves [descent to at most $\lfloor\log_2 X\rfloor^{23}$](CollatzFiniteDescent.md) in logarithmic time for all but $o(X)$ starts through $X$. The [audit](../formal/Audit.lean) restates both equivalences and checks their axioms. The rotation, arrival-time and minimum-time estimates are paper arguments. [Pair checks](../checks/results/fair.txt) · [Gap checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)

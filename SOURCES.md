@@ -13,6 +13,7 @@ This guide follows the citations in the December 2026 Collatz notes. It identifi
 | [Lean equivalence at the critical width](notes/CollatzFormalReduction.md) | AxiomMath’s pinned implementation supplies the density input. The finite proofs of prefix transfer and block merger use the ideas of the pair and block manuscripts above. All needed estimates for the equivalence have local Lean proofs or checked library dependencies. |
 | [Finite inverse tests](notes/CollatzFiniteTraces.md) | The Lean recurrence equivalences use finite inequalities, parity cylinders and reciprocal sums. The paper refinements use Valbuena, rStation 10, 28 and 176 as specified below. |
 | Coverage criteria | Mazur’s predecessor theorem supplies the consequence of a hypothetical counterexample. The original polynomial-width criterion uses the modular routing theorem in paper 48. The [explicit range through $0.0000157$](notes/CollatzProgressions.md) uses the Subspace Theorem instead. Both criteria require a rate stronger than the available upper bound. |
+| [Finite descent and first landings](notes/CollatzFiniteDescent.md) | The local proofs use the first-passage method of Shaik. Nashida gives an important comparison for fixed thresholds. Neither Lean development is imported. |
 | Earliest descent in a sliding window | Weaver’s paper 191 supplies the individual passage estimate. The positive-density statements for first visits to 1 also use Leen and Mazur. |
 
 A **balanced merger** means a common value at a common shortcut time with equal numbers of odd inputs. A shortcut step at an odd input includes the following halving. The ordinary clock counts these two operations separately. This distinction matters when comparing arrival times across sources.
@@ -27,6 +28,11 @@ See the [window literature review](notes/CollatzWindowLiterature.md) for compari
 - I. V. Bondareva, M. Yu. Luchin and V. Kh. Salikhov (2018), [*Symmetrized polynomials in a problem of estimating of the irrationality measure of number ln 3*](https://doi.org/10.22405/2226-8383-2018-19-1-15-25), *Chebyshevskii Sbornik* **19**(1), 15–25, in Russian. [Article PDF](https://www.chebsbornik.ru/jour/article/download/422/362). Theorem 1 gives the linear-form exponent 4.116201 used to compare successive continued-fraction denominators of log₂ 3. This is the published input behind the interval exponent 0.296 in [CollatzPolynomialRuns.md](notes/CollatzPolynomialRuns.md).
 
 ## Merger probabilities and passage times
+
+### First-passage counts
+
+- Idris Ali Shaik, [*Polylogarithmic Descent for Almost All Collatz Orbits in Natural Density*](https://doi.org/10.5281/zenodo.22525724), version 4.0.0, §§3–4. [Lean archive](https://doi.org/10.5281/zenodo.22525757). The principal comparison for the multistage argument and preimage counts.
+- Hiroyuki Nashida, [*A power-saving bound, uniform in the endpoint, for Collatz orbits that stay above a fixed barrier*](https://doi.org/10.5281/zenodo.22986671), Theorem A and Theorem 1.1. [Lean repository](https://github.com/harappa/collatz-fixed-barrier-power-saving). The first result includes an endpoint loss. The second removes it by a recursion derived from Mazur's work.
 
 ### David Leen’s Zenodo preprints
 
