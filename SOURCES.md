@@ -6,13 +6,16 @@ This guide follows the citations in the December 2026 Collatz notes. It identifi
 
 | Result | Main inputs or comparisons |
 |---|---|
+| Almost-everywhere [window coverage](notes/CollatzRotation.md) | Positive lower density via Mazur or AxiomMath, the [fair-pair estimate](notes/CollatzFairPairProof.md), the elementary [progression transfer, §6](notes/CollatzProgressions.md), [intercept count](notes/CollatzRotationOverlap.md), [four-path calculation](notes/CollatzFourPaths.md) and irrational rotation. The auxiliary [arrival-time results](notes/CollatzRotationClock.md) list the extra passage and routing inputs. |
 | Early balanced mergers and the least time to merge a block | Leen’s pair process, Weaver’s multiplier records and Jivatmanx’s block estimates. The fair-pair appendix derives the estimates needed for the directed construction. |
 | Maximum block length at a fixed odd count | Paper 287 gives the earlier ceiling. The stronger stride argument uses the classical Subspace Theorem. The elementary version uses parity counts and multiplier records. |
 | Fast first-arrival counts and runs | The finite counting certificates use integer inequalities. Garcia-Labiad provides an analytic upper comparison. The short-interval run construction additionally uses Mazur’s logarithmic-time result, paper 48 and bounds on logarithms. |
-| Coverage criteria | Mazur’s predecessor theorem supplies the consequence of a hypothetical counterexample. The absolute polynomial-width criterion also uses the modular routing theorem in paper 48. |
+| Coverage criteria | Mazur’s predecessor theorem supplies the consequence of a hypothetical counterexample. The original polynomial-width criterion uses the modular routing theorem in paper 48. The [explicit range through $0.0000157$](notes/CollatzProgressions.md) uses the Subspace Theorem instead. Both criteria require a rate stronger than the available upper bound. |
 | Earliest descent in a sliding window | Weaver’s paper 191 supplies the individual passage estimate. The positive-density statements for first visits to 1 also use Leen and Mazur. |
 
 A **balanced merger** means a common value at a common shortcut time with equal numbers of odd inputs. A shortcut step at an odd input includes the following halving. The ordinary clock counts these two operations separately. This distinction matters when comparing arrival times across sources.
+
+See the [window literature review](notes/CollatzWindowLiterature.md) for comparisons with positive target densities, block coalescence and uniform passage to growing thresholds. The search is preliminary and makes no priority claim.
 
 ## Published articles and classical tools
 

@@ -27,6 +27,12 @@ TITLE = "Collatz blocks and the coverage problem"
 # Each key completes notes/Collatz<key>.md. Order also sets the bookmarks.
 PAPERS = [
     ("Progress", "Results and the open question"),
+    ("Rotation", "Finding convergent starts in almost every window"),
+    ("Progressions", "Invariant averages on arithmetic progressions"),
+    ("RotationOverlap", "Shared binary digits at different rotation lags"),
+    ("FourPaths", "Joint normal approximation for four paths"),
+    ("RotationClock", "The earliest actual arrival in almost every window"),
+    ("WindowLiterature", "What earlier window theorems establish"),
     ("DirectedMerger", "A faster construction for balanced mergers"),
     ("FourLevels", "Four successive decreases of the odd-count gap"),
     ("StrideBound", "Bounds for every interval and after sparse deletions"),
@@ -50,11 +56,14 @@ PAPERS = [
     ("FastWindowBarrier", "An earlier exclusion of fast starts in short windows"),
 ]
 SECTIONS = {
-    "Progress": "RESULTS AND MERGER BOUNDS",
+    "Progress": "COVERAGE AND THE ROTATION ESTIMATE",
+    "DirectedMerger": "BALANCED MERGERS",
     "UniformCoverage": "COVERAGE, FIRST ARRIVALS AND PROBABILITIES",
     "AdjacentDenominator": "LOCATING THE RUNS",
     "RecordDepth": "EARLIER ESTIMATES AND SUPPORTING ARGUMENTS",
 }
+# A second guide keeps the earlier papers easy to find as the collection grows.
+GUIDE_SPLIT = next(i for i, (k, _) in enumerate(PAPERS) if k == "UniformCoverage")
 TEAL = (0.01, 0.34, 0.34)
 INK = (0.09, 0.16, 0.22)
 MUTED = (0.30, 0.39, 0.44)
@@ -65,7 +74,8 @@ def render(key, work):
     """Retain the typography of the source edition, including compact papers."""
     source = f"Collatz{key}.md"
     margin = "0.90" if key in {"CriticalLaw", "FastWindowBarrier"} else "0.89"
-    size = "10pt" if key in {"CriticalLaw", "FastCountRefinement"} else "11pt"
+    size = "10pt" if key in {"CriticalLaw", "FastCountRefinement", "FourPaths",
+                             "Rotation", "Progressions", "RotationClock"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",
@@ -122,31 +132,40 @@ def heading(page, title, guide):
     jump(page, pdf.Rect(62, 20, 550, 43), guide)
 
 
-def draw_guide(page, starts):
+def draw_guide(page, starts, part):
     page.insert_text((64, 53), "RESEARCH NOTES      /      " + DATE.upper(),
                      fontname="hebo", fontsize=8, color=TEAL)
-    page.insert_text((64, 91), "Guide to the proofs", fontname="tibo", fontsize=26, color=INK)
+    label = "Coverage and mergers" if part == 0 else "First arrivals and earlier results"
+    page.insert_text((64, 91), label, fontname="tibo", fontsize=24, color=INK)
     page.insert_text((64, 113), "Select a title or use the bookmarks. "
                      "The upper page number is for the collection.", fontsize=10, color=MUTED)
     page.insert_text((64, 127), "The lower number is local to each note. "
                      "The repository includes the checkers.", fontsize=10, color=MUTED)
     y = 148
-    for number, ((key, title), dest) in enumerate(zip(PAPERS, starts), 1):
+    lo, hi = (0, GUIDE_SPLIT) if part == 0 else (GUIDE_SPLIT, len(PAPERS))
+    spacing = min(26, (560 - 38 * sum(k in SECTIONS for k, _ in PAPERS[lo:hi])) // (hi - lo))
+    if spacing < 17:
+        raise ValueError("The proof guide needs another page")
+    for i in range(lo, hi):
+        key, title = PAPERS[i]
+        number, dest = i + 1, starts[i]
         if key in SECTIONS:
-            page.insert_text((64, y + 17), SECTIONS[key], fontsize=8.3,
+            page.insert_text((64, y + 26), SECTIONS[key], fontsize=8.3,
                              fontname="hebo", color=TEAL)
-            page.draw_line((64, y + 24), (548, y + 24), width=0.5, color=LIGHT)
-            y += 29
-        y += 19
+            page.draw_line((64, y + 33), (548, y + 33), width=0.5, color=LIGHT)
+            y += 38
+        y += spacing
         page.insert_text((64, y), f"{number:02d}", fontsize=8.5, fontname="hebo", color=MUTED)
         page.insert_text((88, y), title, fontsize=10.6, color=INK)
         text = str(dest + 1)
         width = pdf.get_text_length(text, fontname="hebo", fontsize=9)
         page.insert_text((548 - width, y), text, fontsize=9, fontname="hebo", color=TEAL)
         jump(page, pdf.Rect(62, y - 12, 550, y + 4), dest)
-    page.insert_text((64, 739), "The final section preserves earlier versions. "
-                     "The first two pages give the strongest bounds.",
-                     fontsize=9, fontname="heit", color=MUTED)
+    page.draw_line((64, 716), (548, 716), width=0.5, color=LIGHT)
+    other = "Next     /     First arrivals and earlier results" if not part else \
+        "Back     /     Coverage and mergers"
+    page.insert_text((64, 739), other, fontsize=10, fontname="hebo", color=TEAL)
+    jump(page, pdf.Rect(62, 720, 500, 746), page.number + (1 if not part else -1))
     page.insert_text((535, 739), str(page.number + 1), fontsize=9, color=INK)
 
 
@@ -156,8 +175,10 @@ def verify(path, page_count, toc, guide, starts):
         if len(doc) != page_count or doc.get_toc() != toc:
             raise ValueError(f"Incorrect pagination or bookmarks in {path.name}")
         if guide is not None:
-            if [link.get("page") for link in doc[guide].get_links()] != starts:
-                raise ValueError("The guide does not link to the expected chapter starts")
+            for offset, destinations in enumerate((starts[:GUIDE_SPLIT], starts[GUIDE_SPLIT:])):
+                expected = destinations + [guide + 1 - offset]
+                if [link.get("page") for link in doc[guide + offset].get_links()] != expected:
+                    raise ValueError("Incorrect guide links")
         count = 0
         for page in doc:
             text = page.get_text()
@@ -203,8 +224,9 @@ def assemble(paths, output):
         for (key, title), path in zip(PAPERS, paths):
             if len(starts) == 1:
                 guide = len(doc)
-                doc.new_page(width=612, height=792)
-                toc.append([1, "Guide to the proofs", guide + 1])
+                for title_part in ("Coverage and mergers", "First arrivals and earlier results"):
+                    doc.new_page(width=612, height=792)
+                    toc.append([1, "Guide / " + title_part, len(doc)])
             start = len(doc)
             starts.append(start)
             chapters[NOTES / f"Collatz{key}.md"] = start
@@ -215,11 +237,12 @@ def assemble(paths, output):
                         pending.append((start + page.number, link, start))
                 doc.insert_pdf(src, links=False)
         # All page numbers must be known before inserting cross-paper links.
-        draw_guide(doc[guide], starts)
-        for (_, title), lo, hi in zip(PAPERS, starts, starts[1:] + [len(doc)]):
+        for part in range(2):
+            draw_guide(doc[guide + part], starts, part)
+        for i, ((_, title), lo, hi) in enumerate(zip(PAPERS, starts, starts[1:] + [len(doc)])):
             for index in range(lo, hi):
-                if index != guide:
-                    heading(doc[index], title, guide)
+                if index not in (guide, guide + 1):
+                    heading(doc[index], title, guide + int(i >= GUIDE_SPLIT))
         doc.set_toc(toc)
         for index, link, source_start in pending:
             restore_link(doc[index], link, source_start, chapters)

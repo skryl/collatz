@@ -2,57 +2,49 @@
 
 *Research update, 12 December 2026*
 
-**The minimum time to merge $D$ consecutive Collatz paths with equal odd counts is of order $\log D$.** The bounds obtained here for sufficiently large $D$ are
+**The main new result is a paper proof that almost every sufficiently wide window contains an integer that reaches 1.** The conjecture that every positive integer reaches 1 remains open.
+
+## How wide must a window be?
+
+Let $M_X(D)$ be the fraction of integer anchors $1\le n\le X$ for which none of $n,\ldots,n+D-1$ reaches 1. The right end may exceed $X$. Unless a base is shown, logarithms are natural. The [rotation proof](CollatzRotation.md) gives
 $$
-    8.63768\log_2 D\le t_{\min}(D)\le\lceil62\log D\rceil .
+        \frac{\log D}{\sqrt{\log X}}\longrightarrow\infty
+                  \quad\Longrightarrow\quad M_X(D)\to0.
 $$
-Unmarked logs are natural. [Jivatmanx’s tail estimate](https://github.com/Jivatmanx/open-math-agents/blob/a76eaf13a310a8f18033623894d298d770d085d6/block-fusion/CollatzBlockFusion.pdf) guaranteed an example within $O((\log D)^2)$ steps. For a typical starting block the quadratic scale still matters.
+This covers every fixed power width $\lfloor X^\lambda\rfloor$, $\lambda>0$. It also covers $\lfloor\exp(A_X\sqrt{\log X})\rfloor$ with $A_X\to\infty$ arbitrarily slowly. The witnesses may take a long time to reach 1. The result concerns almost every anchor. It allows individual gaps to remain large.
 
-Here a shortcut halves an even number and takes an odd $n$ to $(3n+1)/2$. In ordinary time the latter takes two steps. A **balanced merger** means the paths reach the same integer at the same shortcut time with the same number of odd inputs. They have then also used the same ordinary time. All following steps are common. The shared path could in principle fail to reach 1.
-
-## How the faster merger works
-
-Reveal the low binary digits of the anchor one at a time. When a path first reaches multiplier $1/D$ or less at step $j$, its endpoint has only $O(j+1)$ possibilities across the block. Keep one representative for each distinct endpoint and count. When all counts differ, choose the bit that brings the two extremes closer whenever possible. Work in groups and insert enough fair bits to control the offsets between paths. When counts tie, a pause with fair bits gives those paths a good chance to merge.
-
-The [directed construction](CollatzDirectedMerger.md) succeeds on at least a $D^{-3.66}$ fraction of binary residues at the stated upper time. It uses a [512-case calculation](CollatzFourLevels.md) for four consecutive decreases of the gap. A two-level estimate gives $63$ in place of $62$. Together with [the probability proof](CollatzFusionProbability.md) and its [elementary appendix](CollatzFairPairProof.md), for $u=(\log D)/\sqrt N$ and $2\le D\le\exp(N/62)$ we get
+The open step is to replace $A_X$ by **one fixed positive constant** along any unbounded sequence of sample sizes. The proof gives
 $$
-             -\log\Pr(\text{balanced merger by }N)\asymp u+u^2 .
+       \limsup_{X\to\infty}M_X(\lfloor e^{A\sqrt{\log X}}\rfloor)
+                     \le C/A\qquad(A\ge1).
 $$
-These proofs include the needed pair estimates, building on Leen, Weaver and Jivatmanx. A [more precise conditional law](CollatzCriticalLaw.md) uses a further theorem of Leen on stationary measures.
+Taking $A$ large makes the upper bound small. It still allows a positive missed fraction for every fixed $A$. A separate sufficient estimate is $M_X(\lfloor X^\lambda\rfloor)=O(X^{-\lambda/100})$ for any one fixed $0<\lambda\le0.0000157$. The [progression proof](CollatzProgressions.md) supplies this explicit range. Showing only that the fraction tends to zero at a polynomial width leaves the rate unresolved.
 
-## Two bounds on the same quantity
+## How the proof finds a witness
 
-Let $D_{\max}(r)$ be the longest block that can merge with exactly $r$ odd steps on every path. The earlier [paper 287, Theorem 2](https://rstation.ai/problems/collatz/papers/287) gives a ceiling $2^{r+1}-1$. Applying Jivatmanx's later tail estimate gives a lower bound $\exp(c\sqrt r)$. The present arguments give, for all sufficiently large $r$,
+Start from the positive lower density of integers that reach 1. Sample a smaller octave $[Y,2Y)$ at angles separated by $\log_2 3$ modulo one. If the number of samples grows faster than $\sqrt{\log Y}$, their average convergence indicator approaches its angular mean in mean square. Almost every initial angle then gives many usable seeds. Applying inverse odd steps and doublings to a seed places a convergent integer inside the original window.
+
+The main difficulty is that the sampled paths share binary digits. A [count of possible affine intercepts](CollatzRotationOverlap.md) controls this dependence. A [four-path normal approximation](CollatzFourPaths.md) then bounds the error from smoothing in the angular variable. The [progression estimate](CollatzProgressions.md) transfers the smoothed average to smaller octaves. Iteration reduces the last comparison to an irrational rotation over a bounded range of scales.
+
+## Why a fixed constant would settle the conjecture
+
+A shortcut step halves an even input and sends an odd $n$ to $(3n+1)/2$. The odd branch takes two ordinary steps. A **balanced merger** occurs when paths reach the same integer after the same number of shortcut steps with the same count of odd inputs. From then on they have a common fate.
+
+[Lean proves](../formal/Collatz/Density.lean) that a single positive counterexample forces positive lower density of failures. The [coverage argument](CollatzUniformCoverage.md) transfers a positive proportion to every short binary prefix. For a fixed $A$, a positive fraction of those prefixes produce a balanced merger over the entire window. If the anchor fails, the whole merged window fails. This would force a positive missed fraction for every sufficiently large $X$, contradicting the desired fixed-$A$ estimate.
+
+## Arrival times and merger bounds
+
+For a width $W$ with $w=\log_2 W$, put $L=\log_2 X$, $m=L-w$ and $\mu=3/(2-\log_2 3)$. If $m\to\infty$ and $w/\sqrt m\to\infty$, the [arrival-time argument](CollatzRotationClock.md) bounds the earliest ordinary first visit to 1 in almost every window starting in $[X,2X)$. Measured from $w+\mu m$, the lower error is $O(\sqrt{m\log m})$. The upper error is $O(J)$ for any prescribed integer $J$ with $\sqrt m=o(J)$ and $20J\le w$. Additional modular routing gives many disjoint runs with common first visits near prescribed times.
+
+For sufficiently large $D$ the minimum shortcut time for a balanced merger of $D$ consecutive starts satisfies
 $$
-                   \lfloor e^{r/33}\rfloor
-                      \le D_{\max}(r)\le 2^{(1-\frac12\log_2 3+o(1))r}.
+       8.63768\log_2 D\le t_{\min}(D)\le\lceil62\log D\rceil .
 $$
-The upper exponent is $0.2075187496\ldots$. The same ceiling holds when each member reaches 1 within $r$ odd steps at its own time. The [proof](CollatzStrideBound.md) selects starts with a long odd prefix and counts parity words at successive decreases of the multiplier. An elementary version gives exponent $0.371974$. The stronger bound uses the classical $p$-adic Subspace Theorem to separate the possible residues. The precise growth rate remains open.
+See the [stride bound](CollatzStrideBound.md) and [directed construction](CollatzDirectedMerger.md). Separately, [polynomial-length runs](CollatzPolynomialRuns.md) reach 1 by $1.1\log_2 X$ in every sufficiently large interval of length $CX/(\log X)^{0.296}$ at location $X$. That much earlier deadline is too restrictive for the new short-window result.
 
+## What has been verified
 
-
-## Blocks that actually reach 1
-
-There are constants $A,\gamma>0$ such that for every sufficiently large $X$ the interval
-$$
-                    \left(X,\ X+\frac{AX}{(\log X)^{0.296}}\right]
-$$
-contains at least $X^{0.178301915}$ pairwise disjoint runs, each of length $\lfloor X^\gamma\rfloor$. All members of all selected runs **first reach 1 at the same ordinary time**, by $1.1\log_2 X$. The preceding construction guaranteed lengths $\exp(b\sqrt{\log X})$ in a wider interval with exponent $0.24$. Here $\gamma$ is very small and depends on a routing constant. The stride bound limits the length at this deadline to $X^{0.008027922}$ for large $X$. No practical numerical onset is known.
-
-The [run construction](CollatzPolynomialRuns.md) combines the merger theorem with inverse paths and a selection of small convergent starting points. It relies on the cited research preprints. Separately, a [finite certificate](CollatzFastCountRefinement.md) shows that the number of starts in $[X,2X)$ arriving by $1.1\log_2 X$ is at least $X^{0.178301915}$ on one common first-arrival time and at most $O(X^{0.1783019193})$ in total. The gap between those two certified exponents is $4.3\cdot10^{-9}$. The certificate uses integer and rational arithmetic. Garcia-Labiad's tilted-tree theorem already implies a slightly sharper upper exponent, as explained in [the original count proof](CollatzFastCount.md).
-
-## What would settle the conjecture
-
-Let $M_X(D)$ be the fraction of starts $1\le n\le X$ for which **no** member of $n,\ldots,n+D-1$ ever reaches 1. The original coverage criterion required a fixed bound on gaps between convergent starts. Either of the following estimates along an unbounded sequence of $X$ would suffice instead.
-
-* At $D=\lfloor e^{A\sqrt{\log X}}\rfloor$ for one fixed $A>0$, show $M_X(D)\to0$.
-* At $D=\lfloor X^\lambda\rfloor$ for one sufficiently small fixed $\lambda>0$, show $M_X(D)=O(X^{-\lambda/100})$. The allowed absolute range for $\lambda$ depends on an unevaluated constant in the routing theorem.
-
-The [coverage proof](CollatzUniformCoverage.md) uses Mazur's positive lower density for the failure set if a counterexample exists. The second criterion also uses a modular inverse routing estimate. **Neither coverage estimate is proved.** Fast runs are too clustered to supply the missing step. At the deadline $1.1\log_2 n$, for every fixed $0\le\beta<0.9839441578\ldots$, almost every window of length $\lfloor X^\beta\rfloor$ in $[X,2X)$ misses every qualifying start. The [window analysis](CollatzWindowFront.md) leaves later arrivals unrestricted.
-
-## Verification and scope
-
-The exact fast-count checker passed 1,010,394 lifted residue comparisons and the accompanying rational inequalities. Separate checkers verified the merger and stride constants, all 512 four-level cases, and all binary residues through 16 shortcut steps. The earlier Lean and finite checks passed again. These checks cover the specified components. The asymptotic arguments are written mathematical proofs. The literature comparison is preliminary and priority has not been established.
+The [Lean project](../formal/README.md) integrates AxiomMath's endpoint theorem and proves the density implication, exact gap and parity identities, finite budget checker and conditional moment inequality. The [conditional theorem](../formal/Collatz/Coverage.lean) still assumes the prefix transfer, merger estimate and fixed-$A$ coverage. The asymptotic results are written mathematical arguments. They have not been verified end to end in Lean. [Finite checks](../checks/results/coverage.txt) · [Literature comparison](CollatzWindowLiterature.md) · [Sources](../SOURCES.md)
 
 ## Formal milestones
 
@@ -62,14 +54,12 @@ The exact gap identity, odd-budget recurrences, parity lifting, prefix-class cou
 
 ## Guide to the files
 
-The [collected proofs](../reports/CollatzCollectedProofs.pdf) start with the faster construction, the four-level calculation and the stride bound. The next two chapters give the general probability argument and its elementary appendix. Later chapters on record depths and capacity document earlier, weaker estimates. The [earlier statements](CollatzCriticalCoverage.md) explain the transition to critical widths. The seed and phase arguments progress through [an initial power bound](CollatzPowerWindows.md), [an explicit gain](CollatzExplicitPowerWindows.md), [the mean-square refinement](CollatzPowerWindowRefinement.md) and [the two-denominator argument](CollatzAdjacentDenominator.md). Their strongest application is in [Polynomial-length runs](CollatzPolynomialRuns.md).
+The [collected proofs](../reports/CollatzCollectedProofs.pdf) open with the summary and a two-page guide. The coverage chapters present the [rotation argument](CollatzRotation.md), [progression bounds](CollatzProgressions.md), [overlap estimate](CollatzRotationOverlap.md), [four-path calculation](CollatzFourPaths.md), [arrival times](CollatzRotationClock.md) and [literature review](CollatzWindowLiterature.md). The merger chapters begin with the faster construction, the four-level calculation and the stride bound. The next two chapters give the general probability argument and its elementary appendix. Later chapters on record depths and capacity document earlier, weaker estimates. The [earlier statements](CollatzCriticalCoverage.md) explain the transition to critical widths. The seed and phase arguments progress through [an initial power bound](CollatzPowerWindows.md), [an explicit gain](CollatzExplicitPowerWindows.md), [the mean-square refinement](CollatzPowerWindowRefinement.md) and [the two-denominator argument](CollatzAdjacentDenominator.md). Their strongest application is in [Polynomial-length runs](CollatzPolynomialRuns.md).
 
 Run the current numerical checks from the repository root using Python 3.
 
 ~~~sh
-python3 checks/verify_fusion_bounds.py
-python3 checks/verify_four_levels.py
-python3 checks/verify_fast_count.py
+make check
 ~~~
 
 ## Earlier benchmarks and checks

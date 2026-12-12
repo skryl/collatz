@@ -2,14 +2,24 @@
 
 This repository collects research on how quickly consecutive Collatz trajectories can merge and how often an interval contains a starting value that reaches 1. The latest research update is dated **12 December 2026**. The conjecture remains open.
 
-[Two-page summary](reports/CollatzProgress.pdf) · [92-page proof collection](reports/CollatzCollectedProofs.pdf) · [Summary as Markdown](notes/CollatzProgress.md) · [Cited sources](SOURCES.md)
+[Two-page summary](reports/CollatzProgress.pdf) · [Collected proofs](reports/CollatzCollectedProofs.pdf) · [Summary as Markdown](notes/CollatzProgress.md) · [Cited sources](SOURCES.md)
 
 ## Results and open question
+
+For each anchor $1\le n\le X$, look for a start that reaches 1 among $n,\ldots,n+D-1$. Let $M_X(D)$ be the fraction of anchors where the search fails, allowing unlimited time. The [rotation argument](notes/CollatzRotation.md) gives the following estimate on paper.
+
+$$
+\frac{\log D}{\sqrt{\log X}}\to\infty\quad\Longrightarrow\quad M_X(D)\to0.
+$$
+
+This includes every positive power of $X$ and even $\lfloor e^{A_X\sqrt{\log X}}\rfloor$ for $A_X$ tending to infinity arbitrarily slowly. With **one fixed** $A\ge1$ the upper limit is at most $C/A$ for a constant $C$ independent of $A$. The missing step is to show that the missed fraction becomes arbitrarily small for one fixed $A$. [Prior work and distinctions](notes/CollatzWindowLiterature.md)
 
 A **balanced merger** occurs when all trajectories reach the same integer after the same number of shortcut steps and with the same number of odd inputs. A shortcut step halves an even integer or takes an odd integer $n$ to $(3n+1)/2$.
 
 | Question | Result in the research notes | Proof |
 | --- | --- | --- |
+| Which windows almost always contain a visitor to 1? | All widths with $\log D/\sqrt{\log X}\to\infty$. The claim concerns almost every anchor and allows exceptional gaps. | [Rotation estimate](notes/CollatzRotation.md) and [arrival times](notes/CollatzRotationClock.md) |
+| Which rate at polynomial widths would suffice? | $M_X(\lfloor X^\lambda\rfloor)=O(X^{-\lambda/100})$ along an unbounded sequence for one fixed $0<\lambda\le 0.0000157$ would imply Collatz. This rate is open. | [Progression estimates, §5](notes/CollatzProgressions.md) |
 | How soon can a block of $D$ consecutive starts merge? | For sufficiently large $D$, the minimum lies between $8.63768\log_2 D$ and $\lceil62\ln D\rceil$ shortcut steps. | [Lower bound](notes/CollatzStrideBound.md) and [construction](notes/CollatzDirectedMerger.md) |
 | How long can a block be if every member uses exactly $r$ odd inputs to merge? | For sufficiently large $r$, the maximum lies between $\lfloor e^{r/33}\rfloor$ and $2^{(1-\frac12\log_2 3+o(1))r}$. | [Construction](notes/CollatzDirectedMerger.md) and [upper bound](notes/CollatzStrideBound.md) |
 | What would imply convergence for every starting value? | For one fixed $A>0$, it suffices that the fraction of windows of length $\lfloor e^{A\sqrt{\ln X}}\rfloor$ containing a start that eventually reaches 1 tends to one along an unbounded sequence of $X$. The anchor is chosen uniformly from $1,\ldots,\lfloor X\rfloor$. Proving this coverage estimate is open. | [Coverage argument and inputs](notes/CollatzUniformCoverage.md) |

@@ -4,8 +4,12 @@ Each approved plan has its own numbered Markdown file. The index records progres
 
 | Plan | Approved | Objective | Status | Results |
 | --- | --- | --- | --- | --- |
-| [001 · Full Collatz conjecture](001-full-collatz-conjecture.md) | 2026-12-12 | Prove universal convergence in Lean, leading with coverage | Density checked in Lean. Coverage open. | [Proof map](../formal/README.md) · [Research record](../notes/CollatzResearchRecord.md) |
+| [001 · Full Collatz conjecture](001-full-collatz-conjecture.md) | 2026-12-12 | Prove universal convergence in Lean, leading with coverage | Density checked in Lean. Almost-everywhere coverage proved on paper for growing multipliers. Fixed multipliers open. | [Proof map](../formal/README.md) · [Research record](../notes/CollatzResearchRecord.md) |
 | [002 · Implementation and archive](002-implementation-and-archive.md) | 2026-12-12 | Archive the plans, integrate formal dependencies and run parallel research | Archive published. Initial Lean and finite checks passed. | [Axiom audit](../formal/Audit.lean) · [Finite checks](../checks/results/coverage.txt) |
+
+## Progress on plan 001
+
+The [new estimate](../notes/CollatzRotation.md) goes beyond the widths in Phase 3C milestones 1–3 for **almost every anchor**. The earlier [uniform result](../notes/CollatzPolynomialRuns.md) still has the stronger quantifier of every sufficiently large location. The power saving at milestone 4 and the fixed multiplier at milestone 5 remain open. See the [explicit sufficient rate](../notes/CollatzProgressions.md) and the [proof collection](../reports/CollatzCollectedProofs.pdf). Phase 3A and 3B have [finite identities in Lean](../formal/README.md). The required cumulative gain bound remains unproved.
 
 ## Maintaining the archive
 
