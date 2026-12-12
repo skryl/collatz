@@ -178,16 +178,16 @@ private theorem choose_middle {k b R m n : ℕ} (hb : b ≤ k-R) (hr : R ≤ 100
 
 /-- No regularity exclusion is required. Both active counts are at most
 631 m, and the shorter active words still supply the needed height. -/
-theorem separated_of_slide {k m G n : ℕ} (hslide : Slide k m G) (hk : 2000*m ≤ k)
-    (hg : G ≤ 70*m) (ht : Tall k m G n) :
+theorem separated_at {k m W G n : ℕ} (hw : W ≤ 11*m/5) (hslide : Slide k m G) (hk : 2000*m ≤ k)
+    (hg : G ≤ 70*m) (ht : TallAt k m W G n) :
     ∃ L b J, L ≤ 1000*m ∧ L ≤ b ∧ J ≤ 1000*m ∧ b+J ≤ k ∧
-      oddInputs L n ≤ 631*m ∧ 2^(1000*m) ≤ 3^oddInputs L n * 2^(11*m/5+G) ∧
+      oddInputs L n ≤ 631*m ∧ 2^(1000*m) ≤ 3^oddInputs L n * 2^(W+G) ∧
       oddInputs (b+J) n - oddInputs b n ≤ 631*m ∧
       (J = 1000*m ∨ 2^(1000*m) ≤ 3^(oddInputs (b+J) n - oddInputs b n)) ∧
       NoSmall (1000*m) (k+1000*m-b) (oddInputs (b+J) n) := by
   obtain ⟨L,hL,hL',hc,hd⟩ := left_length n m
   obtain ⟨R,hr,he,he'⟩ := right_length n k m (by omega)
-  obtain ⟨b,hb,hb',hs⟩ := moving hslide hk hg ht hL hL' hc hr he
+  obtain ⟨b,hb,hb',hs⟩ := moving hslide hk hg (ht.tall hw) hL hL' hc hr he
   obtain ⟨J,hj,hj',h₁,h₂⟩ := choose_middle hb' hr (by omega) he'
   refine ⟨L,b,J,hL',hb,hj,hj',hc,?_,by omega,?_,by rw [h₁]; exact hs⟩
   · rcases hd with h|h
@@ -199,6 +199,15 @@ theorem separated_of_slide {k m G n : ℕ} (hslide : Slide k m G) (hk : 2000*m �
     · right
       rw [h, Nat.add_sub_cancel_left]
       exact budget_lower m
+
+theorem separated_of_slide {k m G n : ℕ} (hslide : Slide k m G) (hk : 2000*m ≤ k)
+    (hg : G ≤ 70*m) (ht : Tall k m G n) :
+    ∃ L b J, L ≤ 1000*m ∧ L ≤ b ∧ J ≤ 1000*m ∧ b+J ≤ k ∧
+      oddInputs L n ≤ 631*m ∧ 2^(1000*m) ≤ 3^oddInputs L n * 2^(11*m/5+G) ∧
+      oddInputs (b+J) n - oddInputs b n ≤ 631*m ∧
+      (J = 1000*m ∨ 2^(1000*m) ≤ 3^(oddInputs (b+J) n - oddInputs b n)) ∧
+      NoSmall (1000*m) (k+1000*m-b) (oddInputs (b+J) n) :=
+  separated_at le_rfl hslide hk hg ht
 
 theorem separated {k m G n : ℕ} (hm : 1000 ≤ m) (hk : 12100*m ≤ k)
     (hg : G ≤ 70*m) (ht : Tall k m G n) :

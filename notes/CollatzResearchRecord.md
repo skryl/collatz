@@ -35,11 +35,11 @@ Given a counterexample, [the rate estimate](CollatzAngularVariance.md) gives $-\
 
 A [counterexample](CollatzFormalReduction.md) forces a positive density of failures. For $X=2^L$, $D=2^{\lfloor\sqrt L\rfloor}$, [testing coverage](CollatzWindowClocks.md) with a budget of $3L$ odd inputs suffices.
 
-The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.929796^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.964898$ by the [tail bound](../formal/Collatz/PacedSymMass.lean). [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
+The [visiting densities](CollatzTerminalBranches.md) $h_j$ of $(4^j-1)/3$ satisfy $h=\sum_{j\ge2} h_j$. Showing that finite sums approach one suffices. Just $O(1.928814^R)$ branches carry all but $K_r r^R$ of $h$ for $r>0.964407$ by the [tail bound](../formal/Collatz/FactorTightMass.lean). [Lean](../formal/Collatz/StrongEmpiricalTerminal.lean) allows a distinct deadline and clock per branch.
 
 With $k=1+\lfloor\log_2 X\rfloor$, the fraction through $X$ exceeding $5k$ odd inputs in $9k$ [shortcut steps](CollatzParityTest.md) tends to $1-h$. All others reach 1 within $9k+70$ steps. A [single parity](CollatzHarmonicParity.md) with harmonic weights also suffices.
 
-With a verified base, two [recurrence bounds](CollatzFiniteTraces.md) at candidate odd maxima suffice. On $[2^k,2^{k+1})$, [Lean](CollatzSymmetricDescent.md) bounds the [test](../formal/Collatz/SymTrace.lean) count and depth by $O(1.929796^k)=o(2^{(H_2(\log_3 2)-1/665)k})$. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) refutes a square-root test even at base $2^{68}$.
+With a verified base, two [recurrence bounds](CollatzFiniteTraces.md) at candidate odd maxima suffice. On $[2^k,2^{k+1})$, [Lean](CollatzFactorialClocks.md) bounds the [test](../formal/Collatz/FactorTightTrace.lean) count and depth by $O(1.928814^k)=o(2^{(H_2(\log_3 2)-1/447)k})$. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) refutes a square-root test even at base $2^{68}$.
 
 [Pair agreement](CollatzPhases.md) with budgets $5k,5k+1$ detects failure. [Separate tests](CollatzPairTests.md) detect cycles and escape. At the [Gaussian centers](CollatzTimedPairs.md), a limiting intersection probability of $1/4$ is equivalent to Collatz.
 
@@ -61,7 +61,7 @@ If $1\ll a=\log_2D=o(\sqrt x)$ with $a\to\infty$ and $h<1$, [both outcomes](Coll
 
 By [Lean's Gaussian law](CollatzGaussianClocks.md), the limiting fraction reaching 1 by $3x/(2d)+t\sqrt x$ ordinary steps is $h$ times the centered normal CDF at $t$ with variance $(1+\alpha)^2/(4d^3)$. At critical or shorter widths, misses vanish iff Collatz holds and $t\to+\infty$. See the [finite-time profile](CollatzWindowProfile.md) and [short-window gain](CollatzShortDeadlines.md), which persists even if $h=1$.
 
-Set $x=1+\lfloor\log_2 X\rfloor$. For all $B,X\ge1$, [Lean](CollatzSymmetricDescent.md) proves that at most $KXB^{-0.05155}$ starts through $X$ miss $[1,B]$ by $\lfloor7535x/84\rfloor$ ordinary steps. On paper the [exponent](CollatzDeadline.md) reaches $0.08103$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$41.677647\ln D$](CollatzForcedPaths.md) and [$\lceil62\ln D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
+Set $x=1+\lfloor\log_2 X\rfloor$. For all $B,X\ge1$, [Lean](CollatzFactorialClocks.md) proves that at most $KXB^{-0.05201}$ starts through $X$ miss $[1,B]$ by $\lfloor7672x/84\rfloor$ ordinary steps. Twice the budget before rounding gives $0.05228$. On paper the [exponent](CollatzDeadline.md) reaches $0.08103$. For large $D$ the minimum shortcut time to merge $D$ consecutive starts with equal odd counts lies between [$41.677647\ln D$](CollatzForcedPaths.md) and [$\lceil62\ln D\rceil$](CollatzDirectedMerger.md). See [first arrivals](CollatzRotationClock.md).
 
 The [Lean audit](../formal/Audit.lean) checks formal statements and dependencies. The critical profile and rate remain paper results. [Research record](CollatzResearchRecord.md) · [Sources](../SOURCES.md)
 
@@ -366,3 +366,11 @@ The [inverse cost argument in Lean](CollatzForcedPaths.md) improves the guarante
 ## A uniform inverse error threshold
 
 For $T^t x=y$ with $j$ odd inputs, put $e=2^t y-3^j x$. The [finite test in Lean](CollatzInverseError.md) finds the least $m=r_j$ guaranteeing an inverse with $e<2^m$ for every unit target $y$ and every $t\ge m$, keeping $x$ a unit. This is also the optimum for any single freely chosen time on sufficiently large unit targets. The ratio $r_j/j$ tends to $\kappa$. More than $N/554$ of the first $N$ depths have $r_j\le w_j+6$ where $w_j$ is the ordinary inverse cost in shortcut steps. The [computed values](../checks/results/inverse_error.txt) coincide at every depth through 18. The [paper argument](CollatzInverseQuantiles.md) gives a uniform lower bound on the number of distinct preimages with the same exponential rate as the average, and a different sharp rate at exceptional targets for $\log_2 3<c<2$. The rate controls the number of choices. It does not control the failure labels on the resulting targets.
+
+## Descent, image sizes and component masses from factorial divisors
+
+The [factorial quotient](CollatzFactorialSlide.md) improves the required separation $K-D$ to $5492m$ and the [Euclidean grid](CollatzEuclideanSlide.md) lowers it to $5000m$ for $m\ge10^7$. The Lean kernel verifies the grid tests. The separate [factorial](../checks/results/factorial_slide.txt) and [Euclidean](../checks/results/euclidean_slide.txt) calculations reproduce the arithmetic checks.
+
+Put $x=1+\lfloor\log_2 X\rfloor$. The [25 schedules](CollatzFactorialClocks.md) give a bound $KXB^{-\eta}$ for the number of starts missing $[1,B]$ by $Ux$ shortcut or $\lfloor137Ux/84\rfloor$ ordinary steps. At $U=55$ the exponent increases from $.05155$ to $.051975$. Increasing $U$ to 56 gives $.05201$, and at 112 the exponent is $.05228$. The first and last deadlines in the table are 33 and 112. The two longest schedules also handle arbitrary prescribed sets at first landing.
+
+For a translated interval of length $2^k$ the number of joint endpoints and counts is $O(1.929178^k)$ for $503t\ge3821k$ and $O(1.928814^k)$ for $503t\ge6333k$. The latter base controls [both finite tests](../formal/Collatz/FactorTightTrace.lean), visits by a simple orbit and the number of periodic points in the interval. For every $r>.964407$, a list of $O(1.928814^R)$ components accounts for all but $O_r(r^R)$ of their total mass, with an analogous bound on terminal branches. This sharpens the summability and collision estimates in [the proof of the schedules](CollatzFactorialClocks.md) §3.1. Neither schedule controls all starts at $B=1$.

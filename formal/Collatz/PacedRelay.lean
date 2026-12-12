@@ -19,7 +19,7 @@ variable {z : ℝ} (s : Cadence z)
 /-- Room for a fixed-drop schedule with the same local estimate. -/
 def Cover : Prop :=
   ∀ R ≥ 10000000, ∀ Q ≤ R+R/s.V,
-    ∃ b, b * (Q+Q/s.c.mode.extra) ≤ 128*R ∧ Q - R ≤ b * (R/s.c.mode.divisor)
+    ∃ b, b * (Q+s.c.mode.scale Q/s.c.mode.extra) ≤ 128*R ∧ Q - R ≤ b * (R/s.c.mode.divisor)
 
 include s in
 private theorem local_upper : z ≤ 9659067/10000000 :=
@@ -30,7 +30,7 @@ noncomputable def relay (h : s.Cover) : Scheme where
   liftRank R := R + R/s.V
   stage R := R
   budget R := 128*R
-  duration q := q + q/s.c.mode.extra
+  duration q := q + s.c.mode.scale q/s.c.mode.extra
   drop q := q/s.c.mode.divisor
   localBase := z
   base := z
@@ -40,11 +40,11 @@ noncomputable def relay (h : s.Cover) : Scheme where
   scales := by intro R; have := Nat.div_le_self R s.V; have := Nat.zero_le (R/s.V); omega
   duration_mono := by
     intro x y hxy
-    exact Nat.add_le_add hxy (Nat.div_le_div_right hxy)
+    exact Nat.add_le_add hxy (Nat.div_le_div_right (s.c.mode.scale_mono hxy))
   drop_mono := by intro x y hxy; exact Nat.div_le_div_right hxy
   room := by
     intro q hq
-    cases s.c.mode <;> simp only [Mode.divisor,Mode.extra] <;> omega
+    cases s.c.mode <;> simp only [Mode.divisor,Mode.extra,Mode.scale] <;> omega
   rounds := h
 
 @[simp] theorem relay_localBase (h : s.Cover) : (s.relay h).localBase = z := rfl

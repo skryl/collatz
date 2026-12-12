@@ -45,6 +45,11 @@ import Collatz.XStage
 import Collatz.YTheorem
 import Collatz.ZSlide
 import Collatz.SymTheorem
+import Collatz.FactorSpeed
+import Collatz.FactorTheorem
+import Collatz.FactorTightLanding
+import Collatz.FactorTightTrace
+import Collatz.FactorTightOrders
 import Collatz.ForcedDelete
 import Collatz.ForcedInterior
 import Collatz.ForcedSix

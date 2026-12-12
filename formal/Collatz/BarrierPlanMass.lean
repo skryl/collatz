@@ -15,11 +15,11 @@ open scoped Classical
 
 variable (P : Scheme)
 
-theorem limiting_landing (hsu : Suitable P) (h : Rate P) (c : ℝ) (hc : 1 < c) :
+theorem limiting_landing_local (hsu : Suitable P) (h : Paced.Local P) (c : ℝ) (hc : 1 < c) :
     ∃ K : ℝ, 0 < K ∧ ∀ R : ℕ, ∀ A : Finset ℕ, ∀ h : ℝ,
     HasDensity (BadLanding R A) h →
       h ≤ K * c^R * (P.localBase^R + A.card / (2:ℝ)^R) := by
-  obtain ⟨K,hK,h⟩ := uniform_prior P hsu h c hc
+  obtain ⟨K,hK,h⟩ := uniform_prior_local P hsu h c hc
   refine ⟨K,hK,?_⟩
   intro R A l hl
   apply le_of_tendsto hl
@@ -29,11 +29,11 @@ theorem limiting_landing (hsu : Suitable P) (h : Rate P) (c : ℝ) (hc : 1 < c) 
   exact (h R N hn A).trans_eq (by unfold cost;ring)
 
 /-- The strengthened forward estimate has no lower restriction on R. -/
-theorem forward (hsu : Suitable P) (h : Rate P) (c : ℝ) (hc : 1 < c) :
+theorem forward_local (hsu : Suitable P) (h : Paced.Local P) (c : ℝ) (hc : 1 < c) :
     ∃ K : ℝ, 0 < K ∧ ∀ R : ℕ, ∀ X ≥ 2^R, ∀ E : ℕ → Prop,
       (∀ n, E n → E (shortcut n)) → (count E X : ℝ) ≤
         K * X * c^R * (P.localBase^R + count E (2^R) / (2:ℝ)^R) := by
-  obtain ⟨K,hK,h⟩ := uniform_prior P hsu h c hc
+  obtain ⟨K,hK,h⟩ := uniform_prior_local P hsu h c hc
   refine ⟨K,hK,?_⟩
   intro R X hX E hp
   apply le_trans _ (h R X hX (anchors E (2^R)))
@@ -66,13 +66,13 @@ theorem powers_bound (hsu : Suitable P) (R : ℕ) (hR : 1 ≤ R) :
   rw [div_le_iff₀ (by positivity),mul_assoc,← mul_pow,mul_comm P.localBase]
   exact le_trans (by exact_mod_cast hs) (linear_bound (by linarith [hsu.lower] : 3/2 ≤ 2*P.localBase) R hR)
 
-theorem mass_tail (hsu : Suitable P) (h : Rate P) (r : ℝ) (hr : P.localBase < r) :
+theorem mass_tail_local (hsu : Suitable P) (h : Paced.Local P) (r : ℝ) (hr : P.localBase < r) :
     ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 8, ∀ a : ℕ → ℝ, ∀ b : ℝ,
       (∀ j, HasDensity (Member j) (a j)) → HasDensity Reaches b →
       b - (∑ j ∈ tags (2^R), a j) ∈ Set.Icc (0:ℝ) (K*r^R) := by
   let c := r / (P.localBase)
   have hc : 1 < c := (one_lt_div P.local_pos).mpr hr
-  obtain ⟨K,hK,h⟩ := limiting_landing P hsu h c hc
+  obtain ⟨K,hK,h⟩ := limiting_landing_local P hsu h c hc
   refine ⟨3*K,by positivity,?_⟩
   intro R hR a b ha hb
   have ht := density_union ha (fun _ _ _ => unique) (tags (2^R))
@@ -93,13 +93,13 @@ private theorem all_components : HasDensity (fun n => ∃ j, Component j n) 1 :=
   filter_upwards [eventually_ge_atTop (1:ℕ)] with N hN
   rw [hc,div_self (by positivity : (N:ℝ) ≠ 0)]
 
-theorem component_tail (hsu : Suitable P) (h : Rate P) (r : ℝ) (hr : P.localBase < r) :
+theorem component_tail_local (hsu : Suitable P) (h : Paced.Local P) (r : ℝ) (hr : P.localBase < r) :
     ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 8, ∀ a : ℕ → ℝ,
     (∀ m, HasDensity (Component m) (a m)) →
     1 - (∑ m ∈ range (2^R+1), a m) ∈ Set.Icc (0:ℝ) (K*r^R) := by
   let c := r / (P.localBase)
   have hc : 1 < c := (one_lt_div P.local_pos).mpr hr
-  obtain ⟨K,hK,h⟩ := limiting_landing P hsu h c hc
+  obtain ⟨K,hK,h⟩ := limiting_landing_local P hsu h c hc
   refine ⟨K,hK,?_⟩
   intro R _hR a ha
   have ht := density_union ha (fun _ _ _ he he' => Eq.trans (Eq.symm he) he') (range (2^R+1))
@@ -125,5 +125,29 @@ theorem component_tail (hsu : Suitable P) (h : Rate P) (r : ℝ) (hr : P.localBa
   simp only [card_empty,Nat.cast_zero,zero_div,add_zero,mul_assoc,← mul_pow] at hu
   rw [show c*(P.localBase) = r from div_mul_cancel₀ _ P.local_pos.ne'] at hu
   linarith
+
+theorem limiting_landing (hsu : Suitable P) (h : Rate P) (c : ℝ) (hc : 1 < c) :
+    ∃ K : ℝ, 0 < K ∧ ∀ R : ℕ, ∀ A : Finset ℕ, ∀ h : ℝ,
+    HasDensity (BadLanding R A) h →
+      h ≤ K * c^R * (P.localBase^R + A.card / (2:ℝ)^R) :=
+  limiting_landing_local P hsu (lowerBad_card P h) c hc
+
+theorem forward (hsu : Suitable P) (h : Rate P) (c : ℝ) (hc : 1 < c) :
+    ∃ K : ℝ, 0 < K ∧ ∀ R : ℕ, ∀ X ≥ 2^R, ∀ E : ℕ → Prop,
+      (∀ n, E n → E (shortcut n)) → (count E X : ℝ) ≤
+        K * X * c^R * (P.localBase^R + count E (2^R) / (2:ℝ)^R) :=
+  forward_local P hsu (lowerBad_card P h) c hc
+
+theorem mass_tail (hsu : Suitable P) (h : Rate P) (r : ℝ) (hr : P.localBase < r) :
+    ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 8, ∀ a : ℕ → ℝ, ∀ b : ℝ,
+      (∀ j, HasDensity (Member j) (a j)) → HasDensity Reaches b →
+      b - (∑ j ∈ tags (2^R), a j) ∈ Set.Icc (0:ℝ) (K*r^R) :=
+  mass_tail_local P hsu (lowerBad_card P h) r hr
+
+theorem component_tail (hsu : Suitable P) (h : Rate P) (r : ℝ) (hr : P.localBase < r) :
+    ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 8, ∀ a : ℕ → ℝ,
+    (∀ m, HasDensity (Component m) (a m)) →
+    1 - (∑ m ∈ range (2^R+1), a m) ∈ Set.Icc (0:ℝ) (K*r^R) :=
+  component_tail_local P hsu (lowerBad_card P h) r hr
 
 end Collatz.Barrier.Plan

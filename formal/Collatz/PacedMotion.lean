@@ -22,46 +22,71 @@ inductive Mode where
   | full
   | short
   | symmetric
+  | factor
+  | tight
 
 def Mode.width : Mode → ℕ
   | .full => 14000
   | .short => 12100
   | .symmetric => 6400
+  | .factor | .tight => 5030
+
+@[simp] def Mode.scale : Mode → ℕ → ℕ
+  | .factor, n | .tight, n => 100*n
+  | _, n => n
+
+theorem Mode.scale_mono (m : Mode) {a b : ℕ} (h : a ≤ b) :
+    m.scale a ≤ m.scale b := by
+  cases m <;> simp only [Mode.scale] <;> omega
 
 def Mode.extra : Mode → ℕ
   | .full => 14
   | .short => 12
   | .symmetric => 6
+  | .factor | .tight => 503
 
 def Mode.divisor : Mode → ℕ
   | .full => 6400
   | .short => 5550
   | .symmetric => 2925
+  | .factor => 2654
+  | .tight => 93000
+
+def Mode.fixed : Mode → ℕ → ℕ
+  | .factor, m => 19*m/10
+  | .tight, m => m/18
+  | _, m => 11*m/5
 
 def Mode.slack : Mode → ℕ
-  | .symmetric => 27
+  | .symmetric | .factor | .tight => 27
   | _ => 70
 
-/-- The symmetric estimate charges only three quarters of the gap. -/
+/-- The symmetric estimates charge only three quarters of the gap. -/
 def Mode.toll : Mode → ℕ → ℕ
-  | .symmetric, g => g-g/4
+  | .symmetric, g | .factor, g | .tight, g => g-g/4
   | _, g => g
 
 @[simp] def Mode.pace : Mode → ℕ
-  | .symmetric => 15
+  | .symmetric | .factor | .tight => 15
   | _ => 20
 
 @[simp] def Mode.bonus : Mode → ℕ → ℕ
-  | .symmetric, v => 4*v/3
+  | .symmetric, v | .factor, v | .tight, v => 4*v/3
   | _, v => v
 
 /-- A translated homogeneous bound with a variable slope allowance. -/
 def Flexible (u : Mode) (z : ℝ) : Prop :=
   ∃ K : ℝ, 0 < K ∧ ∀ k m G lo : ℕ, u.width*m ≤ k → k < u.width*(m+1) → G ≤ u.slack*m →
     (((Ico lo (lo+2^k)).filter fun n => ∀ i ≤ k+1000*m,
-      2^i ≤ 3^oddInputs i n * 2^(11*m/5+G)).card:ℝ) ≤ K*2^k*2^(u.toll G)*z^k
+      2^i ≤ 3^oddInputs i n * 2^(u.fixed m+G)).card:ℝ) ≤ K*2^k*2^(u.toll G)*z^k
 
 def reserve (u : Mode) (w R : ℕ) := u.pace*(R/u.divisor+u.bonus (R/w)-1)
+
+/-- Time left after each rank drop. For the factorial quotient the
+bound sums the actual rank excesses by geometric contraction. -/
+@[simp] def Mode.cost : Mode → ℕ → ℕ → ℕ → ℕ → ℕ
+  | .factor, b, R, q, _ | .tight, b, R, q, _ => 603*(b*R + 15*(q-R))/503
+  | u, b, _, _, Q => b*(Q+Q/u.extra)
 
 /-- The local schedule starts at most 2R/N bits above R. The
 parameter b bounds the number of stages and BR the total time. -/
@@ -75,7 +100,7 @@ structure Budget where
   lift : 30 ≤ N ∧ (w = 0 ∨ 30*w + 320*N ≤ w*N)
   room : 2 ≤ B
   starts : ∀ R ≥ 10000000, (mode.pace-1)^b*(2*R/N+reserve mode w R) ≤ mode.pace^b*reserve mode w R
-  time : ∀ R ≥ 10000000, ∀ Q ≤ R+2*R/N, b*(Q+Q/mode.extra) ≤ B*R
+  time : ∀ R ≥ 10000000, ∀ Q ≤ R+2*R/N, mode.cost b R Q Q ≤ B*R
 
 /-- The one-step rule at a fixed target. Only the duration, the drop
 and the room condition of this auxiliary scheme enter the proof. -/
@@ -83,7 +108,7 @@ noncomputable def motion (c : Budget) (R : ℕ) : Scheme where
   liftRank r := r
   stage r := r
   budget _ := 0
-  duration q := q + q/c.mode.extra
+  duration q := q + c.mode.scale q/c.mode.extra
   drop q := q/c.mode.divisor + (q-R)/c.mode.pace + c.mode.bonus (min q R/c.w)
   localBase := 1
   base := 1
@@ -93,7 +118,7 @@ noncomputable def motion (c : Budget) (R : ℕ) : Scheme where
   scales := by intro r; omega
   duration_mono := by
     intro x y h
-    exact Nat.add_le_add h (Nat.div_le_div_right h)
+    exact Nat.add_le_add h (Nat.div_le_div_right (c.mode.scale_mono h))
   drop_mono := by
     intro x y h
     have := Nat.div_le_div_right (min_le_min h (le_refl R)) (c := c.w)
@@ -107,7 +132,7 @@ noncomputable def motion (c : Budget) (R : ℕ) : Scheme where
       rw [hc, Nat.div_zero]
       omega
     have := Nat.zero_le (min q R/c.w)
-    cases c.mode <;> simp only [Mode.divisor,Mode.extra,Mode.pace,Mode.bonus] <;> omega
+    cases c.mode <;> simp only [Mode.divisor,Mode.extra,Mode.scale,Mode.pace,Mode.bonus] <;> omega
   rounds := by intro r hr Q hQ; exact ⟨0, by simp, by simp [Nat.sub_eq_zero_of_le hQ]⟩
 
 def Budget.floorRank (c : Budget) (R : ℕ) := R + 2*R/c.N
@@ -139,7 +164,7 @@ private theorem allowance (c : Budget) {k R : ℕ} (hl : R < k) (hu : k ≤ c.fl
 private theorem tall (c : Budget) {k m R n : ℕ} (hR : 10000000 ≤ R) (hl : R < k)
     (hu : k ≤ c.floorRank R) (hk : c.mode.width*m ≤ k) (hk' : k < c.mode.width*(m+1))
     (hn : n ∈ blocked (motion c R) k) :
-    ∀ i ≤ k+1000*m, 2^i ≤ 3^oddInputs i n * 2^(11*m/5+((k-R)/c.mode.pace+c.mode.bonus (R/c.w))) := by
+    ∀ i ≤ k+1000*m, 2^i ≤ 3^oddInputs i n * 2^(c.mode.fixed m+((k-R)/c.mode.pace+c.mode.bonus (R/c.w))) := by
   intro i hi
   obtain ⟨hmem, hp⟩ := mem_filter.mp hn
   have hle := (mem_Icc.mp hmem).2
@@ -151,23 +176,23 @@ private theorem tall (c : Budget) {k m R n : ℕ} (hR : 10000000 ≤ R) (hl : R 
       cases e : c.mode <;> simp only [e,Mode.extra,Mode.width] at hk ⊢ <;> omega)
     simpa only [motion, min_eq_right hl.le] using hp
   have h₀ : 8*i ≤ 5*(i+(k-d)-1) ∧ 1 ≤ i+(k-d) ∧
-      k-(11*m/5+((k-R)/c.mode.pace+c.mode.bonus (R/c.w))) + i ≤ i+(k-d)-1 := by
+      k-(c.mode.fixed m+((k-R)/c.mode.pace+c.mode.bonus (R/c.w))) + i ≤ i+(k-d)-1 := by
     dsimp [d]
-    cases hm : c.mode <;> simp only [hm,Mode.width,Mode.divisor,Mode.pace,Mode.bonus] at hk hk' he ⊢ <;> omega
+    cases hm : c.mode <;> simp only [hm,Mode.fixed,Mode.width,Mode.divisor,Mode.pace,Mode.bonus] at hk hk' he ⊢ <;> omega
   let e := i+(k-d)-1
   have ho : offset i n < 2^e :=
     (short_offset i n).trans_le (three_pow (by unfold e; omega))
   have hs : 2^e*2 < 3^oddInputs i n * n + offset i n := by
     rw [offset_eq, ← pow_succ, show e+1 = i+(k-d) by unfold e; omega, pow_add]
     exact Nat.mul_lt_mul_of_pos_left hz (by positivity)
-  apply Nat.le_of_mul_le_mul_right _ (show 0 < 2^(k-(11*m/5+((k-R)/c.mode.pace+c.mode.bonus (R/c.w)))) by positivity)
+  apply Nat.le_of_mul_le_mul_right _ (show 0 < 2^(k-(c.mode.fixed m+((k-R)/c.mode.pace+c.mode.bonus (R/c.w)))) by positivity)
   calc
     _ ≤ 2^e := by
       rw [← pow_add]
       exact Nat.pow_le_pow_right (by decide) (by unfold e; omega)
     _ ≤ 3^oddInputs i n * n := by omega
     _ ≤ 3^oddInputs i n * 2^k := Nat.mul_le_mul_left _ hle
-    _ = _ := by rw [mul_assoc, ← pow_add, Nat.add_sub_cancel' (by cases hm : c.mode <;> simp only [hm,Mode.width,Mode.pace,Mode.bonus] at hk he ⊢ <;> omega)]
+    _ = _ := by rw [mul_assoc, ← pow_add, Nat.add_sub_cancel' (by cases hm : c.mode <;> simp only [hm,Mode.fixed,Mode.width,Mode.pace,Mode.bonus] at hk he ⊢ <;> omega)]
 
 noncomputable def Budget.price (c : Budget) (z : ℝ) := z * (2:ℝ)^(1/(c.w:ℝ))
 

@@ -46,6 +46,12 @@ private theorem tier_card {R Q q : ℕ} (hR : 10000000 ≤ R) (hq : R < q) (hQ :
       have h := pow_le_pow_of_le_one P.local_pos.le P.local_le hq.le
       gcongr
 
+/-- A uniform estimate for the reserve below the lifted rank. The
+choice of stages establishing it may depend on the final target. -/
+def Paced.Local : Prop :=
+  ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 10000000, ∀ Q ≤ P.liftRank R,
+    ((lowerBad P R Q).card : ℝ) ≤ K * (R+1:ℝ)^4 * (2:ℝ)^Q * P.localBase^R
+
 theorem lowerBad_card (h : Rate P) :
     ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 10000000, ∀ Q ≤ P.liftRank R,
       ((lowerBad P R Q).card : ℝ) ≤ K * (R+1:ℝ)^4 * (2:ℝ)^Q * P.localBase^R := by

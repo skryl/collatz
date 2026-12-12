@@ -12,7 +12,7 @@ open scoped Classical
 variable (P : Scheme)
 
 /-- The clock affects only the avoidance term. -/
-theorem landing_of_avoidance (hsu : Suitable P) (h : Rate P) {v : ℝ} (hv : P.localBase ≤ v)
+theorem landing_of_avoidance_local (hsu : Suitable P) (h : Paced.Local P) {v : ℝ} (hv : P.localBase ≤ v)
     (t : ℕ → ℕ) (avoid : ∀ r : ℝ, v < r → ∃ K : ℝ, 0 < K ∧ ∀ R X : ℕ,
       (((Icc 1 X).filter (Descent.Avoids R (t X))).card : ℝ) ≤ K * X * r^R)
     (c : ℝ) (hc : 1 < c) :
@@ -21,7 +21,7 @@ theorem landing_of_avoidance (hsu : Suitable P) (h : Rate P) {v : ℝ} (hv : P.l
         K * X * c^R * (v^R + A.card / (2:ℝ)^R) := by
   have hv' : 0 < v := P.local_pos.trans_le hv
   have hc' : 0 < c := by linarith
-  obtain ⟨K,hK,hp⟩ := uniform_prior P hsu h c hc
+  obtain ⟨K,hK,hp⟩ := uniform_prior_local P hsu h c hc
   obtain ⟨D,hD,he⟩ := avoid (c*v) (lt_mul_of_one_lt_left hv' hc)
   refine ⟨K+D,by positivity,?_⟩
   intro R X hX A
@@ -44,5 +44,14 @@ theorem landing_of_avoidance (hsu : Suitable P) (h : Rate P) {v : ℝ} (hv : P.l
       (add_le_add (pow_le_pow_left₀ P.local_pos.le hv R) le_rfl) (by positivity)
   · rw [← mul_assoc (D*X)]
     exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (by positivity)) (by positivity)
+
+theorem landing_of_avoidance (hsu : Suitable P) (h : Rate P) {v : ℝ} (hv : P.localBase ≤ v)
+    (t : ℕ → ℕ) (avoid : ∀ r : ℝ, v < r → ∃ K : ℝ, 0 < K ∧ ∀ R X : ℕ,
+      (((Icc 1 X).filter (Descent.Avoids R (t X))).card : ℝ) ≤ K * X * r^R)
+    (c : ℝ) (hc : 1 < c) :
+    ∃ K : ℝ, 0 < K ∧ ∀ R : ℕ, ∀ X ≥ 2^R, ∀ A : Finset ℕ,
+      (((Icc 1 X).filter (Rejected R A (t X))).card : ℝ) ≤
+        K * X * c^R * (v^R + A.card / (2:ℝ)^R) :=
+  landing_of_avoidance_local P hsu (lowerBad_card P h) hv t avoid c hc
 
 end Collatz.Barrier.Plan

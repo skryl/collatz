@@ -131,13 +131,13 @@ private theorem powers_of_lists (hr : P.localBase < r)
     rw [add_comm j,pow_add,mul_assoc]
 
 /-- Rényi power sum at order 1−η for the terminal branches. -/
-theorem terminal_power_sum (hsu : Suitable P) (h : Rate P)
+theorem terminal_power_sum_local (hsu : Suitable P) (h : Paced.Local P) (h₁ : OneRate P)
     (hr : P.localBase < r) (hη : 0 < η) (hη' : η < 1) (hg : r * (2:ℝ)^η < 1)
     {a : ℕ → ℝ}
     (hd : ∀ j, HasDensity (Member j) (a j)) :
     Summable (fun j => (a j)^(1-η:ℝ)) := by
-  obtain ⟨C,hC,hc⟩ := tags_card P hsu h
-  obtain ⟨K,hK,ht⟩ := mass_tail P hsu h r hr
+  obtain ⟨C,hC,hc⟩ := tags_card_local P hsu h₁
+  obtain ⟨K,hK,ht⟩ := mass_tail_local P hsu h r hr
   obtain ⟨u,_,_,_,hu,_⟩ := subcritical_coverage
   have hp (j : ℕ) : 0 ≤ a j :=
     ge_of_tendsto (hd j) (Eventually.of_forall fun _ => by positivity)
@@ -147,13 +147,13 @@ theorem terminal_power_sum (hsu : Suitable P) (h : Rate P)
   exact (Nat.cast_le.mpr (card_filter_le _ _)).trans (hc R)
 
 /-- Rényi power sum at order 1−η for the component distribution. -/
-theorem component_power_sum (hsu : Suitable P) (h : Rate P)
+theorem component_power_sum_local (hsu : Suitable P) (h : Paced.Local P) (h₁ : OneRate P)
     (hr : P.localBase < r) (hη : 0 < η) (hη' : η < 1) (hg : r * (2:ℝ)^η < 1)
     {a : ℕ → ℝ}
     (hd : ∀ m, HasDensity (Component m) (a m)) :
     Summable (fun m => (a m)^(1-η:ℝ)) := by
-  obtain ⟨C,hC,hc⟩ := labels_card P hsu h
-  obtain ⟨K,hK,ht⟩ := component_tail P hsu h r hr
+  obtain ⟨C,hC,hc⟩ := labels_card_local P hsu h₁
+  obtain ⟨K,hK,ht⟩ := component_tail_local P hsu h r hr
   obtain ⟨b,hs,_,hb,hpos⟩ := component_law
   have he : b = a := funext fun m => tendsto_nhds_unique (hb m) (hd m)
   subst b
@@ -169,5 +169,19 @@ theorem component_power_sum (hsu : Suitable P) (h : Rate P)
   obtain ⟨hm,hm'⟩ := mem_filter.mp hm
   obtain ⟨hlo,he⟩ := (hpos m).mp hm'
   exact mem_image.mpr ⟨m,mem_Icc.mpr ⟨hlo,Nat.le_of_lt_succ (mem_range.mp hm)⟩,he⟩
+
+theorem terminal_power_sum (hsu : Suitable P) (h : Rate P)
+    (hr : P.localBase < r) (hη : 0 < η) (hη' : η < 1) (hg : r * (2:ℝ)^η < 1)
+    {a : ℕ → ℝ}
+    (hd : ∀ j, HasDensity (Member j) (a j)) :
+    Summable (fun j => (a j)^(1-η:ℝ)) :=
+  terminal_power_sum_local P hsu (lowerBad_card P h) (one_of_rate P h) hr hη hη' hg hd
+
+theorem component_power_sum (hsu : Suitable P) (h : Rate P)
+    (hr : P.localBase < r) (hη : 0 < η) (hη' : η < 1) (hg : r * (2:ℝ)^η < 1)
+    {a : ℕ → ℝ}
+    (hd : ∀ m, HasDensity (Component m) (a m)) :
+    Summable (fun m => (a m)^(1-η:ℝ)) :=
+  component_power_sum_local P hsu (lowerBad_card P h) (one_of_rate P h) hr hη hη' hg hd
 
 end Collatz.Barrier.Plan

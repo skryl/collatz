@@ -85,14 +85,24 @@ private theorem image_step {f : ℕ → ℕ} (hf : Persistent f) {q : ℕ} (hq :
     have := (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp hb'
     exact mem_union_right _ (mem_union_right _ (mem_range.mpr (by omega)))
 
+/-- The schedule used for a single drop may depend on the rank.
+The proof of the label bound needs no control of later drops. -/
+def OneRate : Prop :=
+  ∃ K : ℝ, 0 < K ∧ ∀ q ≥ 10000001, ∃ S : Scheme,
+    ((blocked S q).card : ℝ) ≤ K * 2^q * P.localBase^q
+
+theorem one_of_rate (h : Rate P) : OneRate P := by
+  obtain ⟨K,hK,hb⟩ := h
+  exact ⟨K,hK,fun q _ => ⟨P,hb q⟩⟩
+
 /-- A common constant bounds all such label images. -/
-theorem labels_card (hsu : Suitable P) (h : Rate P) :
+theorem labels_card_local (hsu : Suitable P) (h : OneRate P) :
     ∃ C : ℝ, 0 < C ∧ ∀ q : ℕ, ∀ f : ℕ → ℕ, Persistent f →
       (((Icc 1 (2^q)).image f).card:ℝ) ≤ C * (2*P.localBase:ℝ)^q := by
   have h₀ := P.local_pos
   have h₁ : 3/2 ≤ 2*P.localBase := by linarith [hsu.lower]
   obtain ⟨K,hK,hb⟩ := h
-  let L : ℕ := 10000000
+  let L : ℕ := 10000001
   let C : ℝ := 2^L + 3*(K+6)
   have hC : 0 < C := by unfold C;positivity
   have hD : 3*(K+6) ≤ C := le_add_of_nonneg_left (by positivity)
@@ -109,14 +119,14 @@ theorem labels_card (hsu : Suitable P) (h : Rate P) :
       apply (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) hq.le).trans
       apply le_trans hCL
       exact le_mul_of_one_le_right hC.le (one_le_pow₀ (by linarith))
-    have hq' : 10000000 ≤ q := le_of_not_gt hq
-    have ht := (card_le_card (image_step P hf hq')).trans ((card_union_le _ _).trans
+    have hq' : 10000001 ≤ q := le_of_not_gt hq
+    obtain ⟨S,hm⟩ := hb q hq'
+    have ht := (card_le_card (image_step S hf (by omega : 10000000 ≤ q))).trans ((card_union_le _ _).trans
       (Nat.add_le_add_left ((card_union_le _ _).trans
         (Nat.add_le_add_right card_image_le _)) _))
     rw [card_range] at ht
     apply (Nat.cast_le (α := ℝ) |>.mpr ht).trans
     push_cast
-    have hm := hb q
     rw [mul_assoc, ← mul_pow] at hm
     have hn : (3*q+1:ℝ) ≤ 6*(2*P.localBase:ℝ)^q := by linarith only [linear_bound h₁ q (by omega)]
     apply (add_le_add (ih (q-1) (by omega)) (add_le_add hm hn)).trans
@@ -126,11 +136,21 @@ theorem labels_card (hsu : Suitable P) (h : Rate P) :
     linarith only [mul_le_mul_of_nonneg_right hD (mul_pos hp (by positivity : 0 < 2*P.localBase)).le,
       mul_le_mul_of_nonneg_left h₁ (mul_pos hC hp).le]
 
-theorem tags_card (hsu : Suitable P) (h : Rate P) :
+theorem tags_card_local (hsu : Suitable P) (h : OneRate P) :
     ∃ C : ℝ, 0 < C ∧ ∀ q : ℕ,
       ((tags (2^q)).card:ℝ) ≤ C * (2*P.localBase:ℝ)^q := by
-  obtain ⟨C,hC,hh⟩ := labels_card P hsu h
+  obtain ⟨C,hC,hh⟩ := labels_card_local P hsu h
   exact ⟨C,hC,fun q => hh q tag tag_persistent⟩
+
+theorem labels_card (hsu : Suitable P) (h : Rate P) :
+    ∃ C : ℝ, 0 < C ∧ ∀ q : ℕ, ∀ f : ℕ → ℕ, Persistent f →
+      (((Icc 1 (2^q)).image f).card:ℝ) ≤ C * (2*P.localBase:ℝ)^q :=
+  labels_card_local P hsu (one_of_rate P h)
+
+theorem tags_card (hsu : Suitable P) (h : Rate P) :
+    ∃ C : ℝ, 0 < C ∧ ∀ q : ℕ,
+      ((tags (2^q)).card:ℝ) ≤ C * (2*P.localBase:ℝ)^q :=
+  tags_card_local P hsu (one_of_rate P h)
 
 end Plan
 

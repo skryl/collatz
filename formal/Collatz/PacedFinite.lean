@@ -127,12 +127,6 @@ private theorem finite (hc : Setup P C) {R : ℕ} (hR : 10000000 ≤ R)
 
 open Collatz.Passage
 
-/-- A uniform estimate for the reserve below the lifted rank. The
-choice of stages establishing it may depend on the final target. -/
-def Local : Prop :=
-  ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 10000000, ∀ Q ≤ P.liftRank R,
-    ((lowerBad P R Q).card : ℝ) ≤ K * (R+1:ℝ)^4 * (2:ℝ)^Q * P.localBase^R
-
 /-- Normalization to the original base estimate with an empty landing set. -/
 theorem avg_base (hc : Setup P C) (h : Local P) :
     ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 10000000, ∀ x N : ℕ, 2^R ≤ N → N ≤ 2^x →

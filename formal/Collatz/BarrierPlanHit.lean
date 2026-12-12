@@ -65,12 +65,12 @@ theorem cost_pos (R : ℕ) (A : Finset ℕ) : 0 < cost P R A := by
   unfold cost
   positivity
 
-private theorem charges (hsu : Suitable P) (h : Rate P) (c : ℝ) (hc : 1 < c) :
+private theorem charges (hsu : Suitable P) (h : Paced.Local P) (c : ℝ) (hc : 1 < c) :
     ∃ d C : ℝ, 1 < d ∧ 0 < C ∧ ∀ R ≥ 10000000, ∀ Q : ℕ, R ≤ Q → Q ≤ P.liftRank R →
       ∀ A : Finset ℕ, d^P.liftRank R * ((9659067/10000000:ℝ)^P.liftRank R +
         (pool P 129 R Q A).card / (2:ℝ)^Q) ≤ C * c^R * cost P R A := by
   obtain ⟨d,H,hd,hH,he,hs⟩ := choose c hc
-  obtain ⟨K,hK,hb⟩ := pool_card P 129 le_rfl h
+  obtain ⟨K,hK,hb⟩ := pool_card_local P 129 le_rfl h
   have hd' : 0 < d := by linarith
   refine ⟨d,2+K*H^4,hd,by positivity,?_⟩
   intro R hR Q hr hQ A
@@ -110,7 +110,7 @@ private theorem prior_small (hsu : Suitable P) {R L : ℕ} (h : R ≤ L) {c : �
       hl (by positivity) (by positivity)
 
 /-- Uniform over sets A, including destinations reached arbitrarily late. -/
-theorem uniform_prior (hsu : Suitable P) (h : Rate P) (c : ℝ) (hc : 1 < c) :
+theorem uniform_prior_local (hsu : Suitable P) (h : Paced.Local P) (c : ℝ) (hc : 1 < c) :
     ∃ K : ℝ, 0 < K ∧ ∀ R : ℕ, ∀ X ≥ 2^R, ∀ A : Finset ℕ,
       (((Icc 1 X).filter (BadLanding R A)).card:ℝ) ≤ K * X * c^R * cost P R A := by
   obtain ⟨d,C,hd,hC,hs⟩ := charges P hsu h c hc
@@ -169,5 +169,10 @@ theorem uniform_prior (hsu : Suitable P) (h : Rate P) (c : ℝ) (hc : 1 < c) :
   · apply (prior_small P hsu (le_of_not_ge hR) hc X A).trans
     gcongr
     exact le_add_of_nonneg_left (by positivity)
+
+theorem uniform_prior (hsu : Suitable P) (h : Rate P) (c : ℝ) (hc : 1 < c) :
+    ∃ K : ℝ, 0 < K ∧ ∀ R : ℕ, ∀ X ≥ 2^R, ∀ A : Finset ℕ,
+      (((Icc 1 X).filter (BadLanding R A)).card:ℝ) ≤ K * X * c^R * cost P R A :=
+  uniform_prior_local P hsu (lowerBad_card P h) c hc
 
 end Collatz.Barrier.Plan

@@ -43,6 +43,8 @@ check:
 	$(PYTHON) checks/verify_additive.py
 	$(PYTHON) checks/verify_clock_pairs.py
 	$(PYTHON) checks/verify_records.py
+	$(PYTHON) checks/factorial_slide.py
+	$(PYTHON) checks/euclidean_slide.py
 	$(PYTHON) checks/verify_carries.py
 	@set -eu; binary=$$(mktemp); trap 'rm -f "$$binary"' EXIT; \
 	  $(CXX) -std=c++17 -O2 checks/verify_inverse_error.cpp -o "$$binary"; \

@@ -1472,6 +1472,78 @@ example {N : ℕ} (h : 0 < N) :
 #print axioms Collatz.Carry.Forced.six_of_small
 #print axioms Collatz.Carry.Forced.six_bits
 
+open scoped Classical in
+example : ∃ K : ℝ, 0 < K ∧ ∀ B : ℕ, 0 < B → ∀ X : ℕ,
+    (((Finset.Icc 1 X).filter fun n => ∀ j : ℕ, 84*j ≤ 7672*(X.log2+1) →
+      B < (fun m : ℕ => if m % 2 = 0 then m/2 else 3*m+1)^[j] n).card:ℝ) *
+      (B:ℝ)^(5201/100000:ℝ) ≤ K * X :=
+  Collatz.Barrier.Strong.Factor.descent
+
+example : ∃ K : ℝ, 0 < K ∧ ∀ k s t : ℕ, 3821*k ≤ 503*t →
+    (((Finset.Ico s (s+2^k)).image fun n =>
+      (Collatz.shortcut^[t] n, Collatz.oddInputs t n)).card:ℝ) ≤
+      K*(1929178/1000000:ℝ)^k :=
+  Collatz.Barrier.Strong.Factor.images
+
+open scoped Classical in
+example : ∃ K : ℝ, 0 < K ∧ ∀ B : ℕ, 0 < B → ∀ X : ℕ,
+    (((Finset.Icc 1 X).filter fun n => ∀ j : ℕ, 84*j ≤ 15344*(X.log2+1) →
+      B < (fun m : ℕ => if m % 2 = 0 then m/2 else 3*m+1)^[j] n).card:ℝ) *
+      (B:ℝ)^(5228/100000:ℝ) ≤ K * X :=
+  Collatz.Barrier.Strong.Factor.Tight.descent
+
+example : ∃ K : ℝ, 0 < K ∧ ∀ k s t : ℕ, 6333*k ≤ 503*t →
+    (((Finset.Ico s (s+2^k)).image fun n =>
+      (Collatz.shortcut^[t] n, Collatz.oddInputs t n)).card:ℝ) ≤
+      K*(1928814/1000000:ℝ)^k :=
+  Collatz.Barrier.Strong.Factor.Tight.images
+
+#print axioms Collatz.Barrier.Strong.Factor.row1
+#print axioms Collatz.Barrier.Strong.Factor.row2
+#print axioms Collatz.Barrier.Strong.Factor.row3
+#print axioms Collatz.Barrier.Strong.Factor.row4
+#print axioms Collatz.Barrier.Strong.Factor.Euler.eval_eq
+#print axioms Collatz.Barrier.Strong.Factor.Euler.packLow_eq
+#print axioms Collatz.Barrier.Strong.Factor.Euler.packHigh_eq
+#print axioms Collatz.Barrier.Strong.Factor.Euler.row1
+#print axioms Collatz.Barrier.Strong.Factor.Euler.row2
+#print axioms Collatz.Barrier.Strong.Factor.Euler.row3
+#print axioms Collatz.Barrier.Strong.Factor.Euler.row4
+#print axioms Collatz.Barrier.Strong.Factor.charged_obstruction
+#print axioms Collatz.Barrier.Strong.Factor.full_slide
+#print axioms Collatz.Barrier.Strong.Factor.separate
+#print axioms Collatz.Barrier.Strong.Factor.priced
+#print axioms Collatz.Barrier.Strong.Factor.uniform
+#print axioms Collatz.Barrier.Strong.Factor.avoidance
+#print axioms Collatz.Barrier.Strong.Factor.descent
+#print axioms Collatz.Barrier.Strong.Factor.deadlines
+#print axioms Collatz.Barrier.Strong.Factor.landing
+#print axioms Collatz.Barrier.Strong.Factor.powers
+#print axioms Collatz.Barrier.Strong.Factor.paired_control
+#print axioms Collatz.Barrier.Strong.Factor.flight_control
+#print axioms Collatz.Barrier.Strong.Factor.images
+#print axioms Collatz.Barrier.Strong.Factor.image_gap
+#print axioms Collatz.Barrier.Strong.Factor.traces
+#print axioms Collatz.Barrier.Strong.Factor.visits
+#print axioms Collatz.Barrier.Strong.Factor.periodic
+
+#print axioms Collatz.Barrier.Strong.Factor.Tight.priced
+#print axioms Collatz.Barrier.Strong.Factor.Tight.avoidance
+#print axioms Collatz.Barrier.Strong.Factor.Tight.descent
+#print axioms Collatz.Barrier.Strong.Factor.Tight.landing
+#print axioms Collatz.Barrier.Strong.Factor.Tight.powers
+#print axioms Collatz.Barrier.Strong.Factor.Tight.paired_control
+#print axioms Collatz.Barrier.Strong.Factor.Tight.flight_control
+#print axioms Collatz.Barrier.Strong.Factor.Tight.images
+#print axioms Collatz.Barrier.Strong.Factor.Tight.image_gap
+#print axioms Collatz.Barrier.Strong.Factor.Tight.traces
+#print axioms Collatz.Barrier.Strong.Factor.Tight.visits
+#print axioms Collatz.Barrier.Strong.Factor.Tight.periodic
+
+#print axioms Collatz.Barrier.Strong.Factor.Tight.terminal_compressed
+#print axioms Collatz.Barrier.Strong.Factor.Tight.submass_compressed
+#print axioms Collatz.Barrier.Strong.Factor.Tight.power_sums
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

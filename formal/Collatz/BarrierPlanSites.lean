@@ -99,10 +99,10 @@ private theorem sites_card (hw : w ≤ 129) {R Q : ℕ} (hR : 10000000 ≤ R)
 noncomputable def cost (R : ℕ) (A : Finset ℕ) : ℝ :=
   P.localBase^R + A.card / (2:ℝ)^R
 
-theorem pool_card (hw : w ≤ 129) (h : Rate P) :
+theorem pool_card_local (hw : w ≤ 129) (h : Paced.Local P) :
     ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 10000000, ∀ Q : ℕ, R ≤ Q → Q ≤ P.liftRank R →
       ∀ A : Finset ℕ, ((pool P w R Q A).card : ℝ) ≤ K * (R+1:ℝ)^4 * 2^Q * cost P R A := by
-  obtain ⟨K,hK,hb⟩ := lowerBad_card P h
+  obtain ⟨K,hK,hb⟩ := h
   refine ⟨10^43+K,by positivity,?_⟩
   intro R hR Q hr hQ A
   have hc := Nat.cast_le (α := ℝ) |>.mpr (sites_card P w hw hR hr hQ A)
@@ -122,5 +122,10 @@ theorem pool_card (hw : w ≤ 129) (h : Rate P) :
   calc
     _ = (10:ℝ)^43 * (R+1:ℝ)^4 * 2^Q * (A.card / (2:ℝ)^R) := by ring
     _ ≤ _ := by gcongr; exact le_add_of_nonneg_right hK.le
+
+theorem pool_card (hw : w ≤ 129) (h : Rate P) :
+    ∃ K : ℝ, 0 < K ∧ ∀ R ≥ 10000000, ∀ Q : ℕ, R ≤ Q → Q ≤ P.liftRank R →
+      ∀ A : Finset ℕ, ((pool P w R Q A).card : ℝ) ≤ K * (R+1:ℝ)^4 * 2^Q * cost P R A :=
+  pool_card_local P w hw (lowerBad_card P h)
 
 end Collatz.Barrier.Plan

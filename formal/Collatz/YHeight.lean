@@ -10,8 +10,8 @@ namespace Collatz.Barrier.Strong.Y
 open Finset Function
 
 /-- The lower slope on each prefix yields a second bound for the initial numerator. -/
-theorem Tall.numerator {k m G n : ℕ} (h : Tall k m G n) (u : ℕ) (hu : u ≤ k+1000*m) :
-    offset u n ≤ u * 3^oddInputs u n * 2^(11*m/5+G) := by
+theorem TallAt.numerator {k m W G n : ℕ} (h : TallAt k m W G n) (u : ℕ) (hu : u ≤ k+1000*m) :
+    offset u n ≤ u * 3^oddInputs u n * 2^(W+G) := by
   induction u with
   | zero => simp [offset, oddInputs]
   | succ u ih =>
@@ -26,6 +26,10 @@ theorem Tall.numerator {k m G n : ℕ} (h : Tall k m G n) (u : ℕ) (hu : u ≤ 
     rw [pow_add] at hb
     apply (Nat.add_le_add (Nat.mul_le_mul_left _ (ih (by omega))) (Nat.mul_le_mul hb he)).trans
     exact le_of_eq (by ring)
+
+theorem Tall.numerator {k m G n : ℕ} (h : Tall k m G n) (u : ℕ) (hu : u ≤ k+1000*m) :
+    offset u n ≤ u * 3^oddInputs u n * 2^(11*m/5+G) :=
+  TallAt.numerator h u hu
 
 /-- A split with product at least both the binary span and the ternary
 span. If the original cut misses the latter, use the left endpoint. -/

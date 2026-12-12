@@ -61,54 +61,71 @@ private theorem remove {k t e P D : ℕ} {C M : ℝ}
 /-- The additional allowance costs three quarters of a bit per unit. -/
 def charge (G : ℕ) := G - G/4
 
-private theorem deficit (m G : ℕ) :
-    (((1403/1000:ℝ)^(11*m/5+G))^4 * 2^(11*m/5+G)) ≤ 98^m * (2^(charge G))^4 := by
-  rw [pow_right_comm, ← mul_pow, pow_add]
-  apply mul_le_mul _ _ (by positivity) (by positivity)
-  · apply le_of_pow_le_pow_left₀ (by decide : 5 ≠ (0:ℕ)) (by positivity)
-    rw [← pow_mul, pow_right_comm (98:ℝ)]
-    calc
-      _ ≤ (8:ℝ)^(11*m/5*5) := pow_le_pow_left₀ (by positivity) (by norm_num) _
-      _ ≤ (8:ℝ)^(11*m) := pow_le_pow_right₀ (by norm_num) (by omega)
-      _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
-  · rw [← pow_mul (2:ℝ)]
-    apply (pow_le_pow_left₀ (by positivity)
-      (by norm_num : (1403/1000:ℝ)^4 * 2 ≤ 2^3) G).trans
-    rw [← pow_mul]
-    exact pow_le_pow_right₀ (by norm_num) (by unfold charge; omega)
+/-- Price for any fixed part of the slack. -/
+def Affordable (W m : ℕ) (c : ℝ) : Prop :=
+  ((1403/1000:ℝ)^4 * 2)^W ≤ c^m
 
-/-- A common estimate for the fixed and variable block layouts. -/
-theorem unweight {k t e m G u f : ℕ} {C B : ℝ}
-    (ht : 2^k ≤ 3^t * 2^(11*m/5+G))
-    (he : 2^(k+1000*m) ≤ 3^(t+e) * 2^(11*m/5+G))
-    (hw : (C*odds^(t+e))^4 ≤ B^2 * 2^(11*m/5+G) * (1001/1000:ℝ)^u *
+theorem regular_price (m : ℕ) : Affordable (11*m/5) m 91 := by
+  unfold Affordable
+  apply le_of_pow_le_pow_left₀ (by decide : 5 ≠ (0:ℕ)) (by positivity)
+  rw [← pow_mul, pow_right_comm (91:ℝ)]
+  calc
+    _ ≤ ((1403/1000:ℝ)^4*2)^(11*m) :=
+      pow_le_pow_right₀ (by norm_num) (by omega)
+    _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
+
+theorem coarse_price (m : ℕ) : Affordable (11*m/5) m 98 :=
+  (regular_price m).trans (pow_le_pow_left₀ (by norm_num) (by norm_num) _)
+
+private theorem deficit {W m : ℕ} {c : ℝ} (h : Affordable W m c) (G : ℕ) :
+    (((1403/1000:ℝ)^(W+G))^4 * 2^(W+G)) ≤ c^m * (2^(charge G))^4 := by
+  rw [pow_right_comm, ← mul_pow, pow_add]
+  apply mul_le_mul h _ (by positivity) (le_trans (by positivity) h)
+  rw [← pow_mul (2:ℝ)]
+  apply (pow_le_pow_left₀ (by positivity)
+    (by norm_num : (1403/1000:ℝ)^4 * 2 ≤ 2^3) G).trans
+  rw [← pow_mul]
+  exact pow_le_pow_right₀ (by norm_num) (by unfold charge; omega)
+
+theorem unweight_for {W : ℕ} {c : ℝ} {k t e m G u f : ℕ} {C B : ℝ}
+    (hW : Affordable W m c) (ht : 2^k ≤ 3^t * 2^(W+G))
+    (he : 2^(k+1000*m) ≤ 3^(t+e) * 2^(W+G))
+    (hw : (C*odds^(t+e))^4 ≤ B^2 * 2^(W+G) * (1001/1000:ℝ)^u *
       (103026/100000:ℝ)^f * (1+odds)^(4*k+2*(1000*m)) * (odds^e)^2 / 2^(2*(1000*m))) :
     C^4 ≤ B^2 * (2^(charge G))^4 * (z^k)^4 *
-      (98^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^f * (z/2)^(2*(1000*m))) := by
+      (c^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^f * (z/2)^(2*(1000*m))) := by
   have hz := z_pos
-  have h := remove (M := B^2 * 2^(11*m/5+G) * (1001/1000:ℝ)^u *
+  have h := remove (M := B^2 * 2^(W+G) * (1001/1000:ℝ)^u *
       (103026/100000:ℝ)^f / 2^(2*(1000*m))) ht he (C := C) (by
         rw [div_mul_eq_mul_div, div_mul_eq_mul_div]; exact hw)
   apply h.trans
   rw [pow_add z, Nat.mul_comm 4 k, pow_mul z k]
   let Q := B^2 * (1001/1000:ℝ)^u * (103026/100000:ℝ)^f * (z^k)^4 * (z/2)^(2*(1000*m))
   calc
-    _ = (((1403/1000:ℝ)^(11*m/5+G))^4 * 2^(11*m/5+G)) * Q := by
+    _ = (((1403/1000:ℝ)^(W+G))^4 * 2^(W+G)) * Q := by
       unfold Q
       rw [div_pow z]
       ring
-    _ ≤ (98^m * (2^(charge G))^4) * Q := mul_le_mul_of_nonneg_right (deficit ..) (by unfold Q; positivity)
+    _ ≤ (c^m * (2^(charge G))^4) * Q := mul_le_mul_of_nonneg_right (deficit hW _) (by unfold Q; positivity)
     _ = _ := by unfold Q; ring
 
-/-- Remove the fourth power and retain a polynomial factor for the list size. -/
-theorem cost {k t e m G u f : ℕ} {C R r : ℝ} (hk : 1000*m ≤ k)
-    (hc : 0 ≤ C) (hr : 0 < r) (hR : z*r ≤ 2*R)
+theorem unweight {k t e m G u f : ℕ} {C B : ℝ}
     (ht : 2^k ≤ 3^t * 2^(11*m/5+G))
     (he : 2^(k+1000*m) ≤ 3^(t+e) * 2^(11*m/5+G))
+    (hw : (C*odds^(t+e))^4 ≤ B^2 * 2^(11*m/5+G) * (1001/1000:ℝ)^u *
+      (103026/100000:ℝ)^f * (1+odds)^(4*k+2*(1000*m)) * (odds^e)^2 / 2^(2*(1000*m))) :
+    C^4 ≤ B^2 * (2^(charge G))^4 * (z^k)^4 *
+      (98^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^f * (z/2)^(2*(1000*m))) :=
+  unweight_for (coarse_price m) ht he hw
+
+theorem cost_for {W : ℕ} {c : ℝ} {k t e m G u f : ℕ} {C R r : ℝ} (hW : Affordable W m c) (hk : 1000*m ≤ k)
+    (hc : 0 ≤ C) (hr : 0 < r) (hR : z*r ≤ 2*R)
+    (ht : 2^k ≤ 3^t * 2^(W+G))
+    (he : 2^(k+1000*m) ≤ 3^(t+e) * 2^(W+G))
     (hw : (C*odds^(t+e))^4 ≤
-      (40000*(1000*m:ℕ)*(10:ℝ)^25)^2 * 2^(11*m/5+G) * (1001/1000:ℝ)^u *
+      (40000*(1000*m:ℕ)*(10:ℝ)^25)^2 * 2^(W+G) * (1001/1000:ℝ)^u *
       (103026/100000:ℝ)^f * (1+odds)^(4*k+2*(1000*m)) * (odds^e)^2 / 2^(2*(1000*m)))
-    (h : 98^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^f * (z/2)^(2*(1000*m)) ≤ (r^k)^4) :
+    (h : c^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^f * (z/2)^(2*(1000*m)) ≤ (r^k)^4) :
     C ≤ 10^30 * ((k:ℝ)+1) * (2^k * 2^(charge G) * R^k) := by
   have hz := z_pos
   have hR' : 0 < R := by nlinarith only [hR, mul_pos hz hr]
@@ -121,11 +138,23 @@ theorem cost {k t e m G u f : ℕ} {C R r : ℝ} (hk : 1000*m ≤ k)
       linarith only [hs,Nat.cast_nonneg (α := ℝ) k]
     exact (pow_le_pow_left₀ (by positivity) hb 2).trans (pow_le_pow_right₀ hd (by decide))
   apply (pow_le_pow_iff_left₀ hc (by positivity) (by decide : 4 ≠ (0:ℕ))).mp
-  apply (unweight ht he hw).trans
+  have hp : 0 ≤ c^m := le_trans (by positivity) hW
+  apply (unweight_for hW ht he hw).trans
   calc
     _ ≤ D^4 * (2^(charge G))^4 * (z^k)^4 * (r^k)^4 := by gcongr
     _ = (D * 2^(charge G) * (z*r)^k)^4 := by simp only [mul_pow, mul_assoc]
     _ ≤ (D * 2^(charge G) * (2*R)^k)^4 := by have := hd; gcongr
     _ = _ := by rw [mul_pow (2:ℝ) R]; unfold D; ring
+
+theorem cost {k t e m G u f : ℕ} {C R r : ℝ} (hk : 1000*m ≤ k)
+    (hc : 0 ≤ C) (hr : 0 < r) (hR : z*r ≤ 2*R)
+    (ht : 2^k ≤ 3^t * 2^(11*m/5+G))
+    (he : 2^(k+1000*m) ≤ 3^(t+e) * 2^(11*m/5+G))
+    (hw : (C*odds^(t+e))^4 ≤
+      (40000*(1000*m:ℕ)*(10:ℝ)^25)^2 * 2^(11*m/5+G) * (1001/1000:ℝ)^u *
+      (103026/100000:ℝ)^f * (1+odds)^(4*k+2*(1000*m)) * (odds^e)^2 / 2^(2*(1000*m)))
+    (h : 98^m * (1001/1000:ℝ)^u * (103026/100000:ℝ)^f * (z/2)^(2*(1000*m)) ≤ (r^k)^4) :
+    C ≤ 10^30 * ((k:ℝ)+1) * (2^k * 2^(charge G) * R^k) :=
+  cost_for (coarse_price m) hk hc hr hR ht he hw h
 
 end Collatz.Trit
