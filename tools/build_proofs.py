@@ -81,6 +81,12 @@ PAPERS = [
     ("CapEntropy", "The entropy formula for all exponent caps from six onward"),
     ("InverseWindow", "Integer certificates for inverse slopes"),
     ("StrictGain", "Why every finite inverse window can be improved"),
+    ("Passage", "Simultaneous clocks in translated intervals"),
+    ("Grid", "Matching parity counts on a fixed grid"),
+    ("LandingVariation", "A sharp scale for first landing records"),
+    ("ExactClock", "Exact clocks with a landing constraint"),
+    ("TernaryResidue", "Initial residues after a descent"),
+    ("ParityWindows", "The sharp length of a later parity block"),
     ("RotationProfile", "The Brownian limit of rotated labels"),
     ("CriticalSets", "Critical misses for whole intervals and selected subsets"),
     ("WindowProfile", "Finite deadlines at the critical window width"),
@@ -148,6 +154,8 @@ SECTIONS = {
     "Deadline": "FIRST PASSAGE AND BARRIER ESTIMATES",
     "Overview": "THE CRITICAL PROFILE",
     "EarlyRange": "INVERSE PATHS AND EARLY COUNTS",
+    "Passage": "COUPLING THE COUNTS",
+    "LandingVariation": "LANDING RECORDS AND PARITY WINDOWS",
     "RotationProfile": "SPATIAL LIMIT LAWS",
     "LinearForms": "DILATIONS AND SUMS",
     "Curves": "LOCAL AND CONDITIONAL FREQUENCIES",
@@ -165,6 +173,7 @@ GUIDES = [
     ("Progress", "Criteria and ternary cuts"),
     ("TerminalBranches", "Densities and clocks in Lean"),
     ("Deadline", "Descent and inverse paths"),
+    ("Passage", "Passage and first landings"),
     ("RotationProfile", "Critical windows and their limits"),
     ("LinearForms", "Dilation, addition and frequency tests"),
     ("ShortWindows", "Short windows, rotations and mergers"),
@@ -196,7 +205,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "Additive", "LinearForms", "AffineTests", "Resonance", "Curves", "LocalForms", "PrefixPatterns", "Walsh", "Spectrum", "ClockPairs", "AllShifts", "Dilation", "CountReset", "TranslationPowers", "GroupedClocks", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "Phases", "PairTests", "TimedPairs", "TranslationCost", "TernaryCost", "RationalCuts", "SingleClock", "CutGrid", "MovingCuts", "ResidualEndpoints", "CleanRuns", "SimpleCorrection", "ResidualBounds", "FirstDrops", "InverseEnvelope", "ResidualWalk", "ResidualRange", "ResidualSurvival", "ResidualLimit", "BarrierShifts", "Modulation", "Compression", "ResidualCoding", "ElementaryBarrier", "NegativeGaps", "AngularConcentration", "AngularLayers", "AngularVariance", "TranslatedBarrier", "Additive", "LinearForms", "AffineTests", "Resonance", "Curves", "LocalForms", "PrefixPatterns", "Walsh", "Spectrum", "ClockPairs", "AllShifts", "Dilation", "CountReset", "TranslationPowers", "GroupedClocks", "Passage", "Grid", "LandingVariation", "ExactClock", "TernaryResidue", "ParityWindows", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",

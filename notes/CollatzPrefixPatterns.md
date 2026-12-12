@@ -98,7 +98,7 @@ $$
 $$
 All heights are $2^{O(x)}$ and $t\gg x$. The $p$-adic Subspace Theorem in the form used in [Stride bound](CollatzStrideBound.md), §3, forces along any infinite sequence a fixed ratio on a subsequence. Since that ratio tends to one it must equal one, impossible as $D$ is odd and $a<2^N$. Now apply Erdős–Turán through $2^{3t}$. By (3) and geometric summation the discrepancy is $O(2^{-3t}+t2^{5t}/H)=o(2^{-2t})$.
 
-The discrepancy estimate couples to a uniform real by inverse distribution functions, even after rescaling to $[0,2^t)$, with error $o(2^{-t})$. The claim follows. This calculation works also for moduli with an extra odd factor $2^{o(x)}$, since the product bound only acquires that loss.
+See also [the residue estimate](CollatzTernaryResidue.md) §2 for the related progression argument. The discrepancy estimate couples to a uniform real by inverse distribution functions, even after rescaling to $[0,2^t)$, with error $o(2^{-t})$. The claim follows. This calculation works also for moduli with an extra odd factor $2^{o(x)}$, since the product bound only acquires that loss.
 
 ## 4. A common angular normalization
 

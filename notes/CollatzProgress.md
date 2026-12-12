@@ -53,7 +53,7 @@ At [ternary cuts](CollatzCleanRuns.md) of depth $1\le a\le A$ and odd count $a+u
 
 ## What a local search can detect
 
-At $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, almost every interval has [sharp agreement bounds](CollatzTranslationPowers.md) for all shifts up to $D$ at once. The [variance](CollatzLocalFractions.md) of its success fraction tends to
+At $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, almost every interval has [sharp agreement bounds](CollatzTranslationPowers.md) for all shifts up to $D$ at once. Neighboring windows have similar [first landing records](CollatzLandingVariation.md) at threshold $R$ exactly when $RD=o(X)$. The [variance](CollatzLocalFractions.md) of the success fraction tends to
 $$
                 h(1-h)\frac2\pi\arcsin\sqrt{1-\lambda}.
 $$

@@ -49,7 +49,7 @@ At [ternary cuts](CollatzCleanRuns.md) of depth $1\le a\le A$ and odd count $a+u
 
 ## What a local search can detect
 
-At $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, almost every interval has [sharp agreement bounds](CollatzTranslationPowers.md) for all shifts up to $D$ at once. The [variance](CollatzLocalFractions.md) of its success fraction tends to
+At $D=\lfloor X^\lambda\rfloor$ for fixed $0<\lambda<1$, almost every interval has [sharp agreement bounds](CollatzTranslationPowers.md) for all shifts up to $D$ at once. Neighboring windows have similar [first landing records](CollatzLandingVariation.md) at threshold $R$ exactly when $RD=o(X)$. The [variance](CollatzLocalFractions.md) of the success fraction tends to
 $$
                 h(1-h)\frac2\pi\arcsin\sqrt{1-\lambda}.
 $$
@@ -291,3 +291,11 @@ For $H=X^{\lambda+o(1)}$ consider the interval of length $H$ at a random anchor 
 For nonresonant slopes the [grouped comparison](CollatzGroupedClocks.md) treats a whole translated list as one variable. The product error is uniform over choices of a separate test for each list. For a growing alphabet this controls product events. It leaves the total variation distance of the joint laws on that product alphabet unresolved.
 
 In particular the maximum disagreement formula in the preceding section holds for every fixed $\lambda<1$. Under a counterexample both the success and failure classes would contain all fixed-length patterns of prescribed offsets in almost every power interval. The argument gives a lower bound for each monochromatic configuration of fixed size. The upper bound on the frequency of fully missed critical windows remains open.
+
+## When the exact landing identifies the interval
+
+Take a start in a window of length $H$ at a uniform anchor in $[X,2X)$. Keep the landing point on its first visit to $[1,R]$, together with the elapsed shortcut time and odd count. The [sharp scale](CollatzLandingVariation.md) for the stability of the entire empirical record distribution over neighboring windows is $RH=o(X)$, for $H\to\infty$ with $H=o(X)$. The bound in mean total variation for shifts $O(H)$ is $O(1/\sqrt{\log(X/(RH))})$, even for bounded $H$. For $RH/X\to\infty$, the record distinguishes the two intervals up to vanishing error compared with the original start. The transition scale itself is open beyond the lower bound.
+
+The proof of the upper estimate uses the [fixed grid](CollatzGrid.md) to couple the counts, then the [fair block bound](CollatzFairPairProof.md) at the last new depth before the first failed comparison. For the converse, the record $(y,t,q)$ estimates the start by $y2^t/3^q$ to within a tight multiple of $X/R$. The affine intercept stays tight at first entry by the occupation estimate for a fair walk of positive drift.
+
+The [simultaneous passage theorem](CollatzPassage.md) covers every translated interval. The [exact clock bound](CollatzExactClock.md) controls every single atom of a first-visit clock, uniformly in the target. The [parity window law](CollatzParityWindows.md) gives the Gaussian transition for the length of a later block that looks fair, including its joint version with initial data via the [residue estimate](CollatzTernaryResidue.md). All are paper proofs.
