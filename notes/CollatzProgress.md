@@ -2,7 +2,7 @@
 
 *Research update, 12 December 2026*
 
-**Lean verifies two routes to Collatz through window coverage and finite inverse tests.** A separate paper argument proves coverage for almost every anchor at slightly larger widths. Whether every positive integer reaches 1 remains open.
+**Lean verifies criteria for Collatz through window coverage, terminal branches and finite inverse tests.** A separate paper argument proves coverage for almost every anchor at slightly larger widths. Whether every positive integer reaches 1 remains open.
 
 ## How wide must a window be?
 
@@ -44,7 +44,9 @@ $$
 $$
 See the [stride bound](CollatzStrideBound.md) and [directed construction](CollatzDirectedMerger.md). Separately, [polynomial-length runs](CollatzPolynomialRuns.md) reach 1 by $1.1\log_2 X$ in every sufficiently large interval of length $CX/(\log X)^{0.296}$ at location $X$. That much earlier deadline is too restrictive for the new short-window result.
 
-## A second route through possible maxima
+## Testing the density and possible maxima
+
+For $j\ge2$ let $h_j$ be the density of visits to $(4^j-1)/3$. The [terminal branch theorem](CollatzTerminalBranches.md) gives $h=\sum_{j\ge2}h_j$. Showing that finite partial sums approach one would settle Collatz. The proof controls how much of $h$ is captured by branches accessible from a low starting value.
 
 A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible odd maximum $M$. Lean proves that two upper bounds on these ratios, with a verified finite base, are equivalent to Collatz. At most $12(1.932)^k$ targets in $[2^k,2^{k+1})$ need testing. The upper bounds are open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test for bases as large as $2^{68}$.
 

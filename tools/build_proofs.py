@@ -29,6 +29,7 @@ PAPERS = [
     ("Progress", "Results and the open question"),
     ("FormalReduction", "The critical window equivalence in Lean"),
     ("FiniteTraces", "Finite inverse tests for cycles and divergence"),
+    ("TerminalBranches", "Terminal branches and the mass of each component"),
     ("NaturalDensity", "Natural density and the subcritical window law"),
     ("UniformPassage", "Uniform descent and the first landing distribution"),
     ("FiniteDescent", "Counting late first passages in Lean"),

@@ -1,0 +1,12 @@
+512 consecutive terminal roots verified.
+Labels through 65536 (0 denotes powers of two): [(0, 17), (2, 61432), (3, 12), (4, 1624), (5, 2407), (6, 6), (7, 12), (8, 26)]
+B=256, 4 tags, 61 omitted starts, 154 landings on powers.
+B=512, 4 tags, 61 omitted starts, 61 landings on powers.
+B=1024, 4 tags, 61 omitted starts, 61 landings on powers.
+B=2048, 5 tags, 55 omitted starts, 55 landings on powers.
+B=4096, 5 tags, 55 omitted starts, 55 landings on powers.
+B=8192, 6 tags, 43 omitted starts, 43 landings on powers.
+B=16384, 7 tags, 17 omitted starts, 21 landings on powers.
+B=32768, 7 tags, 17 omitted starts, 17 landings on powers.
+B=65536, 7 tags, 17 omitted starts, 17 landings on powers.
+Single change at 5461, j=7, unchanged orbits through 4096.

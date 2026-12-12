@@ -80,6 +80,12 @@ The [proof guide](../notes/CollatzNaturalDensity.md) covers the following module
 * [Pairs](Collatz/MeanPairs.lean), [close powers of 2 and 3](Collatz/MeanPowers.lean) and a [finite grid](Collatz/MeanFlat.lean) bound oscillation over one octave. The [maximum principle](Collatz/MeanMaximum.lean) extends this to a [uniform limit](Collatz/MeanLimit.lean) over all later sample sizes.
 * [Miss counts](Collatz/MeanWindows.lean) and [indicator densities](Collatz/MeanApplication.lean) yield the [subcritical coverage theorem](Collatz/MeanCoverage.lean). The target density exists for any fixed ordinary target. The [first-landing distributions](Collatz/MeanLanding.lean) give a uniform approximation to each invariant density.
 
+## Terminal branches and components
+
+[Branch](Collatz/Branch.lean) numbers the roots $(4^{j+2}-1)/3$ from zero. Each convergent start that is not a power of two visits exactly one root. [Finite density sums](Collatz/BranchDensity.lean) and the [landing estimate](Collatz/BranchLanding.lean) prove that the sum over all these disjoint visiting sets equals the density of convergence. [Roots divisible by three](Collatz/BranchRays.lean) have visiting density zero. The [application](Collatz/BranchApplication.lean) characterizes the remaining lower bounds and [the audit](Audit.lean) checks the formula with the ordinary map.
+
+[Components](Collatz/BranchComponents.lean) proves countable additivity for disjoint sets with a common invariance threshold and the distribution over components. [A single altered input](Collatz/BranchDefect.lean) preserves all iterates from a chosen finite sample and creates a second cycle with positive visiting density. See the [proof guide](../notes/CollatzTerminalBranches.md).
+
 ## Reproduce
 
 With Git and [Elan](https://github.com/leanprover/elan) installed, run from the repository root. The Mathlib cache is optional. The first build compiles over a thousand files from the density project and can take significant time and disk space.

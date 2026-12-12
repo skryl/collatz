@@ -9,13 +9,15 @@ import Collatz.TraceCounterexample
 import Collatz.PassageApplication
 import Collatz.MeanCoverage
 import Collatz.MeanLanding
+import Collatz.BranchComponents
+import Collatz.BranchDefect
 
 /-!
 # Collatz research
 
 `Collatz.failure_positive_density` is unconditional. The main application
 `Collatz.conjecture_of_critical_windows` is a conditional implication.
-The two finite inverse criteria and the uniform finite passage bound
+The terminal branch criterion, finite inverse criteria and uniform finite passage bound
 are independent of the critical-window estimates.
 See formal/README.md for definitions, status and reproduction instructions.
 -/

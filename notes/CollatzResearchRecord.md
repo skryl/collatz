@@ -2,7 +2,7 @@
 
 *Research update, 12 December 2026*
 
-**Lean verifies two routes to Collatz through window coverage and finite inverse tests.** A separate paper argument proves coverage for almost every anchor at slightly larger widths. Whether every positive integer reaches 1 remains open.
+**Lean verifies criteria for Collatz through window coverage, terminal branches and finite inverse tests.** A separate paper argument proves coverage for almost every anchor at slightly larger widths. Whether every positive integer reaches 1 remains open.
 
 ## How wide must a window be?
 
@@ -42,7 +42,9 @@ $$
 $$
 See the [stride bound](CollatzStrideBound.md) and [directed construction](CollatzDirectedMerger.md). Separately, [polynomial-length runs](CollatzPolynomialRuns.md) reach 1 by $1.1\log_2 X$ in every sufficiently large interval of length $CX/(\log X)^{0.296}$ at location $X$. That much earlier deadline is too restrictive for the new short-window result.
 
-## A second route through possible maxima
+## Testing the density and possible maxima
+
+For $j\ge2$ let $h_j$ be the density of visits to $(4^j-1)/3$. The [terminal branch theorem](CollatzTerminalBranches.md) gives $h=\sum_{j\ge2}h_j$. Showing that finite partial sums approach one would settle Collatz. The proof controls how much of $h$ is captured by branches accessible from a low starting value.
 
 A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible odd maximum $M$. Lean proves that two upper bounds on these ratios, with a verified finite base, are equivalent to Collatz. At most $12(1.932)^k$ targets in $[2^k,2^{k+1})$ need testing. The upper bounds are open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test for bases as large as $2^{68}$.
 
@@ -65,6 +67,8 @@ The [finite descent proof](CollatzFiniteDescent.md) controls both the first cros
 The [uniform estimate](CollatzUniformPassage.md) removes the bit-length loss. In Lean, $K X B^{-\eta}$ bounds the number still above $B$ after checking all ordinary iterates through $256(\lfloor\log_2 X\rfloor+1)$ for every $\eta>0$ with $2^\eta(969/1000)<1$. The [first-landing estimate](../formal/Collatz/PassageUniform.lean) holds uniformly for all sets of exceptional landing sites. It uses a [finite ternary digit estimate](../formal/Collatz/DigitIteration.lean). The [independent checks](../checks/results/digits.txt) include 194,400 exact progression rows. The audit checked 15,422 declarations in 1,144 modules.
 
 The [natural mean theorem](CollatzNaturalDensity.md) holds uniformly for bounded labels unchanged above a common threshold. For any fully invariant set its density is approximated by the density of first landings in its part below $2^R$, inclusive, within $K_r r^R$ for any $r>0.969$. The limiting miss fraction at subcritical widths is the natural density of failures. The [finite comparisons](../checks/results/means.txt) cover 150 distributions. The audit checked 15,600 declarations in 1,158 modules.
+
+The [terminal branches](CollatzTerminalBranches.md) account for the entire density $h$. At most $2^R$ branches account for all but $K_r r^R$ of $h$ when $r>0.969$. The proof selects those seen by low orbits and gives no bound on their largest index. The component densities sum to one, with every nonempty positive component having positive density. Changing one odd transition above any fixed sample can preserve every orbit in the sample and create a cycle with arbitrarily small positive basin density. The audit checked 15,745 declarations across 1,165 modules. [Independent checks](../checks/results/branches.txt) compare ordinary and shortcut paths through 65,536.
 
 ## Guide to the files
 

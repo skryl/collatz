@@ -142,6 +142,29 @@ example :
     simp only [ha]
     exact hw D hd hs
 
+open Filter Topology in
+open scoped Classical in
+example :
+    let C := fun m : ℕ => if m % 2 = 0 then m / 2 else 3*m+1
+    let H := fun (b : ℕ) (x : ℝ) =>
+      Tendsto (fun X : ℕ =>
+        (((Finset.Icc 1 X).filter (fun n => ∃ k : ℕ, C^[k] n = b)).card : ℝ)/X)
+        atTop (𝓝 x)
+    ∃ (h : ℝ) (a : ℕ → ℝ), H 1 h ∧
+      (∀ j, H ((4^(j+2)-1)/3) (a j)) ∧
+      (∀ j, 0 < a j ↔ ¬ 3 ∣ (j+2)) ∧ HasSum a h ∧
+      ((∀ ε : ℝ, 0 < ε → ∃ J : ℕ, 1-ε < ∑ j ∈ Finset.range J, a j) ↔
+        ∀ n : ℕ, 0 < n → ∃ k : ℕ, C^[k] n = 1) := by
+  intro C H
+  have he (b : ℕ) (x : ℝ) : H b x ↔ Collatz.Mean.HasDensity (Collatz.ReachesTarget b) x := by
+    rfl
+  obtain ⟨h,a,hh,hd,hp,hs,hc⟩ := Collatz.Branch.terminal_mass
+  refine ⟨h,a,(he _ _).mpr hh,?_,hp,hs,hc⟩
+  intro j
+  rw [he, ← Collatz.Branch.root_eq,show (3 * Collatz.Branch.root j + 1 - 1)/3 =
+    Collatz.Branch.root j by omega]
+  exact hd j
+
 #print axioms positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd
 #print axioms Collatz.failure_positive_density
 #print axioms Collatz.Pair.tailBound
@@ -194,6 +217,20 @@ example :
 #print axioms Collatz.Mean.limiting_landing
 #print axioms Collatz.Mean.landsIn_density
 #print axioms Collatz.Mean.limiting_approx
+
+#print axioms Collatz.Branch.root_eq
+#print axioms Collatz.Branch.partition
+#print axioms Collatz.Branch.unique
+#print axioms Collatz.Branch.member_target
+#print axioms Collatz.Branch.triple_zero
+#print axioms Collatz.Branch.mass_tail
+#print axioms Collatz.Branch.branch_sum
+#print axioms Collatz.Branch.terminal_mass
+#print axioms Collatz.Branch.countable
+#print axioms Collatz.Branch.component_law
+#print axioms Collatz.Branch.component_tail
+#print axioms Collatz.Branch.changed_cycle
+#print axioms Collatz.Branch.perturbation
 
 run_cmd do
   let env ← getEnv

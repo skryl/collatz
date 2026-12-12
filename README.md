@@ -1,6 +1,6 @@
 # Collatz Conjecture
 
-This repository collects research on how quickly consecutive Collatz trajectories can merge and how often an interval contains a starting value that reaches 1. The latest research update is dated **12 December 2026**. The conjecture remains open. Lean verifies two equivalent criteria using [critical windows](notes/CollatzFormalReduction.md) and [finite inverse tests](notes/CollatzFiniteTraces.md).
+This repository collects research on how quickly consecutive Collatz trajectories can merge and how often an interval contains a starting value that reaches 1. The latest research update is dated **12 December 2026**. The conjecture remains open. Lean verifies equivalent criteria using [critical windows](notes/CollatzFormalReduction.md), [terminal branch densities](notes/CollatzTerminalBranches.md) and [finite inverse tests](notes/CollatzFiniteTraces.md).
 
 [Two-page summary](reports/CollatzProgress.pdf) · [Collected proofs](reports/CollatzCollectedProofs.pdf) · [Summary as Markdown](notes/CollatzProgress.md) · [Cited sources](SOURCES.md)
 
@@ -24,6 +24,7 @@ A **balanced merger** occurs when all trajectories reach the same integer after 
 | How soon can a block of $D$ consecutive starts merge? | For sufficiently large $D$, the minimum lies between $8.63768\log_2 D$ and $\lceil62\ln D\rceil$ shortcut steps. | [Lower bound](notes/CollatzStrideBound.md) and [construction](notes/CollatzDirectedMerger.md) |
 | How long can a block be if every member uses exactly $r$ odd inputs to merge? | For sufficiently large $r$, the maximum lies between $\lfloor e^{r/33}\rfloor$ and $2^{(1-\frac12\log_2 3+o(1))r}$. | [Construction](notes/CollatzDirectedMerger.md) and [upper bound](notes/CollatzStrideBound.md) |
 | How far do most individual orbits descend? | For all $B,X\ge1$ at most $KXB^{-0.045}$ starts through $X$ miss $[1,B]$ by $256(\lfloor\log_2 X\rfloor+1)$ ordinary steps, with one absolute constant $K$. | [Uniform proof](notes/CollatzUniformPassage.md) · [Lean](formal/Collatz/PassageApplication.lean) |
+| How much of the basin is accounted for by the last odd inputs? | Exactly $h=\sum_{j\ge2}h_j$ where $h_j$ is the visiting density of $(4^j-1)/3$. At most $2^R$ selected branches capture all but $K_r r^R$ of $h$ for $r>0.969$. | [Proof](notes/CollatzTerminalBranches.md) · [Lean](formal/Collatz/BranchApplication.lean) |
 | Which maxima need inverse tests? | At most $12(1.932)^k$ possible targets in $[2^k,2^{k+1})$. Two open bounds on a finite recurrence at those targets, plus a verified finite base, are equivalent to Collatz. | [Recurrence and proof](notes/CollatzFiniteTraces.md) and [checked theorem](formal/Collatz/TraceApplication.lean) |
 | What would imply convergence for every starting value? | For one fixed $A>0$, it suffices that the fraction of windows of length $\lfloor e^{A\sqrt{\ln X}}\rfloor$ containing a start that eventually reaches 1 tends to one along an unbounded sequence of $X$. The anchor is chosen uniformly from $1,\ldots,\lfloor X\rfloor$. Proving this coverage estimate is open. | [Checked equivalence](formal/Collatz/Coverage.lean) |
 

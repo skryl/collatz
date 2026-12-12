@@ -12,6 +12,7 @@ check:
 	$(PYTHON) checks/verify_descent.py
 	$(PYTHON) checks/verify_digits.py
 	$(PYTHON) checks/verify_means.py
+	$(PYTHON) checks/verify_branches.py
 	$(PYTHON) checks/verify_four_levels.py
 	$(PYTHON) checks/verify_fusion_bounds.py
 	$(PYTHON) checks/verify_fast_count.py
