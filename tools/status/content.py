@@ -2,7 +2,7 @@
 
 UPDATED = "2026-12-12"
 # The last successful full axiom audit, as a dated snapshot.
-AUDIT = ("b15b0f57385e0a104f748e490bf2675b0470c0ef", 26502, 1724)
+AUDIT = ("53018c114e6434b98eb42178e0ce1f4ae791d274", 26603, 1730)
 
 STATES = {
     "lean": "Lean verified",
@@ -172,6 +172,15 @@ TRACKS = [
 
 # Keep the most recent substantive result first. Link each to its exact revision.
 UPDATES = [
+    ("2026-12-12", "lean", "53018c114e6434b98eb42178e0ce1f4ae791d274", "A fixed fraction of the power list suffices for the reduction",
+     "With 2^(m³) anchors, beating a missed fraction of 2⁻ᵐ along a subsequence would prove Collatz. Lean handles a sufficiently small fixed fraction of the m² indices. The estimate remains open.",
+     "notes/CollatzPowerCost.md"),
+    ("2026-12-12", "paper", "53018c114e6434b98eb42178e0ce1f4ae791d274", "A logarithmic number of probes saves a power of m",
+     "The paper gives the optimal order of the number of deterministic indices in the stated range if a counterexample exists. The target of 2⁻ᵐ is much smaller.",
+     "notes/CollatzLogProbes.md"),
+    ("2026-12-12", "test", "53018c114e6434b98eb42178e0ce1f4ae791d274", "The first three cubic samples have exact deadlines",
+     "At m = 3 the missed count drops from 17,138,564 at 186 ordinary steps to 16,269,854 at 187, crossing the cutoff of 16,777,216. This tests a single finite sample.",
+     "checks/results/power_cubic.txt"),
     ("2026-12-12", "paper", "9007a0e38be15b1873b7889b54b4e607b06e2135", "Fewer missed windows at growing widths",
      "At every fixed positive power of X, the missed fraction is bounded by a negative power of ln X. For the cubic test this gives a power of 1/m. The target is below 2^{−m}.",
      "notes/CollatzReplicas.md"),
