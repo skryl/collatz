@@ -140,6 +140,10 @@ The [formal proof guide](../notes/CollatzGaussianClocks.md) gives the constants 
 
 [BiasBlock](Collatz/BiasBlock.lean) and [BiasDoubles](Collatz/BiasDoubles.lean) reduce the observation to a block near the typical shortcut visit. [BiasAverage](Collatz/BiasAverage.lean) proves the density bounds and simultaneous decisions for all lengths above a given scale. [BiasScan](Collatz/BiasScan.lean) gives the integer-only comparison using visits to 3 modulo 4. See [§5](../notes/CollatzParityTest.md#5-observing-only-a-short-block).
 
+## Harmonic parity
+
+[HarmonicFlow](Collatz/HarmonicFlow.lean) gives the finite identity for a single weighted parity. [HarmonicPrefix](Collatz/HarmonicPrefix.lean) and [HarmonicSum](Collatz/HarmonicSum.lean) bound the ternary progression error uniformly in the observation time. [HarmonicIdentity](Collatz/HarmonicIdentity.lean) passes to the lower boundary and [HarmonicExact](Collatz/HarmonicExact.lean) identifies it with a mixture over all components. [HarmonicBound](Collatz/HarmonicBound.lean) proves the bounds in terms of the missing density and two equivalences to the ordinary conjecture. See the [proof](../notes/CollatzHarmonicParity.md) and [enclosures](../checks/results/harmonic.txt). The required upper bound remains open.
+
 ## Sharp deadlines across windows
 
 The [window theorem](../notes/CollatzWindowClocks.md) uses the following steps.

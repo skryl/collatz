@@ -20,6 +20,7 @@ import Collatz.Pattern
 import Collatz.DeadlineCheck
 import Collatz.ClockCoverage
 import Collatz.BiasScan
+import Collatz.HarmonicExact
 
 /-!
 # Collatz research

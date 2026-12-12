@@ -35,7 +35,7 @@ A [formal reduction](CollatzFormalReduction.md) starts with the fact that every 
 
 For $j\ge2$ let $h_j$ be the visiting density of $(4^j-1)/3$. The [terminal branch theorem](CollatzTerminalBranches.md) gives $h=\sum_{j\ge2}h_j$. Showing that finite partial sums approach one would suffice. At most $2^R$ selected branches carry all but $K_r r^R$ of $h$ for each $r>0.9659067$. Their indices depend on the orbits of low starting values.
 
-A [parity test](CollatzParityTest.md) uses $k=1+\lfloor\log_2 X\rfloor$. The fraction of starts through $X$ with more than $5k$ odd inputs in $9k$ shortcut steps tends to $1-h$. All other starts reach 1 within $9k+70$ steps. A congruence selects the same words without forward iteration.
+A [parity test](CollatzParityTest.md) uses $k=1+\lfloor\log_2 X\rfloor$. The fraction of starts through $X$ with more than $5k$ odd inputs in $9k$ shortcut steps tends to $1-h$. All other starts reach 1 within $9k+70$ steps. A [single parity](CollatzHarmonicParity.md) with harmonic weights gives another equivalent test.
 
 A [finite recurrence](CollatzFiniteTraces.md) assigns a ratio to each possible odd maximum $M$. Two upper bounds on these ratios, with a verified finite base, are equivalent to Collatz. On $[2^k,2^{k+1})$, both the target count and depth in the [compressed test](../formal/Collatz/TraceCompressed.lean) are [bounded in Lean](CollatzImages.md) by $192\cdot2^{Hk}$ for $H=H_2(\log_3 2)$. Both comparisons remain open. A [convergent excursion](../formal/Collatz/TraceCounterexample.lean) rules out a stronger square-root test even for bases as large as $2^{68}$.
 
@@ -187,3 +187,7 @@ For $2^k$ consecutive starts, [Lean bounds](CollatzImages.md) the number of dist
 ## Short parity observations
 
 Let $s=\lfloor ck\rfloor$ and $m/\sqrt k\to\infty$. In the block starting at time $s$ the average excess of odd over even inputs and the average frequency of visits to 3 modulo 4 both lie between $(1-h)/4-o(1)$ and $1-h+o(1)$ uniformly over all lengths at least $m$. The [integer scan](CollatzParityTest.md#5-observing-only-a-short-block) has length of order $\sqrt k\log k$. Its starting position remains linear in $k$.
+
+## One parity per start
+
+Put $H_m=m^{-1}\sum_{n=1}^{2^m}(2(T^m n\bmod2)-1)/n$ and $c=\ln2-\frac12\ln3$. The [harmonic identity](CollatzHarmonicParity.md) expresses $H_m$ up to $o(1)$ as $c$ times a mixture of time averages on component representatives. Both limits inferior and superior lie between $c(1-h)/4$ and $c(1-h)$. A nonpositive lower limit is therefore equivalent to universal convergence. The [enclosures](../checks/results/harmonic.txt) are negative at every odd index through 25. That finite observation leaves the upper estimate open.

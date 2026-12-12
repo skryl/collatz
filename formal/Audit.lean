@@ -708,6 +708,47 @@ example :
 #print axioms Collatz.Bias.scanStart_eq
 #print axioms Collatz.Bias.scan_iff
 
+open Filter Topology in
+example {h : ℝ} (hd : Collatz.Mean.HasDensity Collatz.Reaches h) (ε : ℝ) (he : 0 < ε) :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    let c := Real.log 2 - Real.log 3 / 2
+    ∀ᶠ m : ℕ in atTop,
+      (∑ n ∈ Finset.Icc 1 (2^m), (2*(↑(T^[m] n%2):ℝ)-1)/n) / m ∈
+        Set.Icc (c*(1-h)/4 - ε) (c*(1-h) + ε) :=
+  Collatz.Harmonic.bounds hd ε he
+
+open Filter Topology in
+example :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    Tendsto (fun m : ℕ =>
+        (∑ n ∈ Finset.Icc 1 (2^m), (2*(↑(T^[m] n%2):ℝ)-1)/n)/m)
+      atTop (𝓝 0) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m%2 = 0 then m/2 else 3*m+1)^[k] n = 1) :=
+  Collatz.Harmonic.zero_iff
+
+example :
+    let T := fun n : ℕ => if n%2=0 then n/2 else (3*n+1)/2
+    (∀ d K : ℕ, ∃ m ≥ K, 0 < m ∧
+      (d:ℝ) * (∑ n ∈ Finset.Icc 1 (2^m), (2*(↑(T^[m] n%2):ℝ)-1)/n) < m) ↔
+    (∀ n : ℕ, 0 < n → ∃ k : ℕ,
+      (fun m : ℕ => if m%2 = 0 then m/2 else 3*m+1)^[k] n = 1) :=
+  Collatz.Harmonic.comparison_iff
+
+#print axioms Collatz.Harmonic.flow
+#print axioms Collatz.Harmonic.prefix_bound
+#print axioms Collatz.Harmonic.summation
+#print axioms Collatz.Harmonic.high
+#print axioms Collatz.Harmonic.flat_boundary
+#print axioms Collatz.Harmonic.fixed_prefix
+#print axioms Collatz.Harmonic.bounds
+#print axioms Collatz.Harmonic.exact_law
+#print axioms Collatz.Harmonic.component_formula
+#print axioms Collatz.Harmonic.positive_of_fails
+#print axioms Collatz.Harmonic.sparse_iff
+#print axioms Collatz.Harmonic.zero_iff
+#print axioms Collatz.Harmonic.comparison_iff
+
 run_cmd do
   let env ← getEnv
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]

@@ -36,6 +36,7 @@ PAPERS = [
     ("FiniteCoverage", "A finite deadline for the coverage test"),
     ("GaussianClocks", "Gaussian first visits and the odd-budget gap test in Lean"),
     ("ParityTest", "Reading the missing density from a binary word"),
+    ("HarmonicParity", "One parity with harmonic weights"),
     ("WindowClocks", "Sharp deadlines across Collatz windows"),
     ("AdaptiveDescent", "Improving the verified descent exponent to 0.050044"),
     ("UniformPassage", "Uniform descent and the first landing distribution"),
@@ -140,7 +141,7 @@ def render(key, work):
                              "Rotation", "Progressions", "RotationClock", "UniformPassage",
                              "DensityClocks", "EarlyRange", "StrictGain", "RotationProfile",
                              "CriticalSets", "Supercritical", "LocalFractions", "SiblingLoss",
-                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "StrongBarrier", "TernaryFourth"} else "11pt"
+                             "SyracuseDigits", "FullEntropy", "CapEntropy", "CarryTransfer", "Deadline", "FiniteSlope", "ParityTest", "LongClocks", "HarmonicParity", "StrongBarrier", "TernaryFourth"} else "11pt"
     target = work / f"{key}.pdf"
     command = [
         "pandoc", source, "-f", "markdown+tex_math_single_backslash",
