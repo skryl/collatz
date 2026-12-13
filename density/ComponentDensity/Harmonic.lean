@@ -47,7 +47,7 @@ private theorem block_bounds (P : ℕ → Prop) (a n : ℕ) :
       linarith [Nat.cast_nonneg (α := ℝ) i]
     · simp
 
-private theorem dyadic_compare (P : ℕ → Prop) (k : ℕ) :
+theorem dyadic_compare (P : ℕ → Prop) (k : ℕ) :
     (dyadicCost P 0 1 k : ℝ) + tally P 0 (2^k) ≤
       2*(2:ℝ)^k*(∑ n ∈ range (2^k), reciprocal P n) ∧
     (2:ℝ)^k*(∑ n ∈ range (2^k), reciprocal P n) ≤

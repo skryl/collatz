@@ -16,6 +16,10 @@ The constant and the threshold for $X$ can depend on $s$. See [the proof](../not
 
 [Clocks and unordered edges](../notes/Clocks.md) uses the same positive density input. For positive even starts, `clock_rate` and `clock_deadline` rule out a fixed improvement beyond $1/2$ when comparing individual labels at any common time. For comparison of unordered edges, `edge_exponent` shows that the improvement is equivalent to Collatz. The form `conjecture_iff_finite_count` uses an executable count. The proof leaves the improved upper bound open.
 
+## Weighted series and iterated logarithms
+
+The [weighted test](../notes/Weighted.md) applies to the even-start count for both unordered edges and odd ranks. With $L=\log_2 X$, an upper bound of $O(X/(\sqrt L\,\log_2 L\,(\log_2\log_2 L)^s))$ for any $s>3/2$ would suffice to prove Collatz. See `conjecture_iff_iterated_edges`, `conjecture_iff_iterated_parity` and `iterated_deadline`. The real series versions are `conjecture_iff_weighted_edges` and `conjecture_iff_weighted_parity`. The stronger upper bound is open.
+
 ## Odd ranks at even starts
 
 For positive $n$, take $r_n$ to be the minimum, over finite supersets of $n,n+1,n+2$, of vertices minus distinct contained three-node edges. The [even-start theorem](../notes/EvenStarts.md), `conjecture_iff_even_rank` in [ComponentDensity](ComponentDensity.lean), gives

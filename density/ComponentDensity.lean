@@ -1,6 +1,7 @@
 import ComponentDensity.Input
 import ComponentDensity.Harmonic
 import ComponentDensity.LogRate
+import ComponentDensity.IteratedRate
 
 /-!
 # Positive density inside the three-node Collatz hypergraph
@@ -272,5 +273,59 @@ theorem conjecture_iff_finite_count {p : ℕ} (hp : 4≤p) :
     Conjecture ↔ ∃ C M : ℕ, ∀ u : ℕ, M≤u → ∀ X, 2^(u^(2*p))≤X →
       ∃ t, u^(p+4)*finiteMiss t X≤C*X :=
   finite_edge_criterion all_components_dense hp
+
+
+/-- Critical weighted series on positive even starts. -/
+theorem conjecture_iff_weighted_edges :
+    Conjecture ↔ Summable (weightedReciprocal EdgeMiss) := by
+  constructor
+  · intro h
+    rw [show weightedReciprocal EdgeMiss=(fun _ => 0) by
+      funext n; simp [weightedReciprocal,reciprocal,edge_empty h]]
+    exact summable_zero
+  · exact fun h => (weighted_edges all_components_dense).mpr (weightedFinite_of_summable h)
+
+theorem conjecture_iff_weighted_parity :
+    Conjecture ↔ Summable (weightedReciprocal ParityTest) := by
+  constructor
+  · intro h
+    rw [show weightedReciprocal ParityTest=(fun _ => 0) by
+      funext n; simp [weightedReciprocal,reciprocal,parity_empty h]]
+    exact summable_zero
+  · exact fun h => (weighted_parity all_components_dense).mpr (weightedFinite_of_summable h)
+
+theorem proper_cut_diverges {S : ℕ → Prop} (hs : Invariant S)
+    {x y : ℕ} (hx : 0<x) (hy : 0<y) (h₁ : S x) (h₂ : ¬ S y) :
+    ¬ Summable (weightedReciprocal (Changes S)) :=
+  fun h => proper_cut_weighted all_components_dense hs hx hy h₁ h₂
+    (weightedFinite_of_summable h)
+
+theorem conjecture_iff_iterated_edges {s : ℝ} (hs : 3/2<s) :
+    Conjecture ↔ IteratedRate EdgeMiss s := by
+  constructor
+  · intro h
+    refine ⟨0,0,fun X _ => ?_⟩
+    simp [tally_zero (P := EdgeMiss) (s := 0) (n := X) (fun _ _ => edge_empty h _)]
+  · exact fun h => (weighted_edges all_components_dense).mpr (h.weighted hs)
+
+theorem conjecture_iff_iterated_parity {s : ℝ} (hs : 3/2<s) :
+    Conjecture ↔ IteratedRate ParityTest s := by
+  constructor
+  · intro h
+    refine ⟨0,0,fun X _ => ?_⟩
+    simp [tally_zero (P := ParityTest) (s := 0) (n := X) (fun _ _ => parity_empty h _)]
+  · exact fun h => (weighted_parity all_components_dense).mpr (h.weighted hs)
+
+theorem conjecture_iff_double_edges {q : ℝ} (hq : 1<q) :
+    Conjecture ↔ DoubleRate EdgeMiss q := by
+  constructor
+  · intro h
+    refine ⟨0,0,fun X _ => ?_⟩
+    simp [tally_zero (P := EdgeMiss) (s := 0) (n := X) (fun _ _ => edge_empty h _)]
+  · exact fun h => (weighted_edges all_components_dense).mpr (h.weighted hq)
+
+theorem iterated_deadline {s : ℝ} (hs : 3/2<s) (deadline : ℕ → ℕ)
+    (h : IteratedRate (fun n => LateFace (deadline n) n) s) : Conjecture :=
+  weighted_deadline all_components_dense deadline (h.weighted hs)
 
 end Collatz

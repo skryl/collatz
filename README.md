@@ -8,7 +8,17 @@ At time $t$, count the even starts $0<n<X$ whose two labels $n,n+1$ have advance
 
 Replacing the edges by individual labels makes that improvement **impossible**, even with unlimited waiting. The edge test removes the disagreements caused by different phases on $\{1,2,4\}$.
 
-## How much improvement would prove connectivity?
+## A smaller sufficient improvement
+
+Write $L=\log_2 X$. The [weighted criterion](notes/Weighted.md) shows that even
+
+$$
+O\!\left(\frac{X}{\sqrt L\,\log_2 L\,(\log_2\log_2 L)^s}\right),\qquad s>3/2,
+$$
+
+would suffice for the edge comparison, including at any prescribed deadline per start. It would also suffice for the odd-rank count below. This bound remains open. The proof allows uneven counts across scales through an equivalent weighted series.
+
+## The critical power of the logarithm
 
 For $n\ge1$ define $r_n$ as the minimum of **vertices minus distinct contained edges** over finite vertex sets containing $n,n+1,n+2$. Let $A(X)$ count even $n<X$ with $r_n$ odd. The [critical exponent theorem](notes/Rate.md) gives
 
@@ -74,6 +84,8 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 | [`odd_rank_square`](Collatz/RankFrequency.lean) | In every interval of length $2^{H^2}$ the fraction of odd ranks is at most $C/H$. |
 | [`clock_rate`](density/ComponentDensity.lean) | Even starts that never meet on labels at equal times have critical logarithmic exponent exactly $1/2$. |
 | [`edge_exponent`](density/ComponentDensity.lean) | The improved count for unordered edge agreement is equivalent to connectivity. |
+| [`weighted_edges` and `weighted_parity`](Collatz/WeightedCriterion.lean) | Under positive component densities, a finite weighted sum over either exceptional set is equivalent to connectivity. |
+| [`conjecture_iff_iterated_edges` and `conjecture_iff_iterated_parity`](density/ComponentDensity.lean) | The density input and real series estimates give the smaller sufficient improvement above. |
 | [`finite_edge_criterion`](Collatz/EdgeTest.lean) | The time can be chosen separately on each prefix in the finite counting test. |
 | [`rate_criterion`](Collatz/RateCriterion.lean) | Under positive component densities, any fixed extra logarithmic power in the even-start count suffices for Collatz. |
 | [`parity_rate`](density/ComponentDensity.lean) | Uses the proved component density input and identifies exactly which real exponents give upper bounds. |
