@@ -72,3 +72,9 @@ For the copy, any sufficiently large center has the needed nonrepetition bound. 
 * Every other component still contains arbitrary fixed-length blocks on any progression in every sufficiently large relative interval. [Safe](../Collatz/Safe.lean) finds a unit target in the component which no deleted vertex reaches. Its entire predecessor set survives. [TailWindows](../Collatz/TailWindows.lean) applies the placement results to this target.
 
 Every sufficiently large rooted ball type of the original graph occurs arbitrarily far out in each component of the second kind. One can even copy a whole list of consecutive ball types with a common translation. Consequently a label constant on surviving components and determined, beyond a finite prefix, by one fixed-radius rooted neighborhood must be constant on all surviving vertices. See [local_cut_constant](../Collatz/Locality.lean).
+
+## How often does each rooted type occur?
+
+For radius $r$, put $p=6^{2r+2}$ and $M=144^{2r+2}$. Count the vertices $y$ in $[M,M+p)$ with the same rooted ball as $x$, and call this integer $a$. [`ball_frequency`](../Collatz/Frequencies.lean) proves that for all $X$ the number of copies in $[0,X)$ differs from $aX/p$ by a bounded amount independent of $X$. The count is eventually periodic at the level of the membership predicate, even when a rooted ball has no copies beyond the threshold.
+
+By [`escapes_iff_positive_frequency`](../Collatz/Frequencies.lean), a positive vertex escapes exactly when $a>0$ at every finite radius. The fraction may shrink as the radius grows. No fixed positive lower bound at all radii is asserted.

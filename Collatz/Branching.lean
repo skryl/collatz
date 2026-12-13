@@ -47,7 +47,7 @@ private theorem Child.reaches {a b : Nat} (h : Child a b) : Reaches b a := by
     simpa [step] using ih
 
 /-- Uniqueness of the odd part of a positive integer. -/
-private theorem odd_part {a b i j : Nat} (ha : a % 2 = 1) (hb : b % 2 = 1)
+theorem odd_part {a b i j : Nat} (ha : a % 2 = 1) (hb : b % 2 = 1)
     (he : 2^i*a = 2^j*b) : a = b := by
   induction i generalizing j <;> cases j <;>
     simp only [Nat.pow_zero, Nat.one_mul, Nat.pow_succ', Nat.mul_assoc] at he

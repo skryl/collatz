@@ -2,3 +2,9 @@ import Collatz.Arity
 import Collatz.Growth
 import Collatz.Deadlines
 import Collatz.LongRays
+import Collatz.Frequencies
+import Collatz.Packing
+import Collatz.Predictions
+import Collatz.RayDensity
+import Collatz.CutCount
+import Collatz.Amenability

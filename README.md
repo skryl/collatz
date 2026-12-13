@@ -2,6 +2,10 @@
 
 **The unordered triples recover the entire directed Collatz map.** Even after discarding all edge indices, orders and multiplicities, the only permutation preserving every triple is the identity. See [the reconstruction and rigidity proof](notes/Triples.md).
 
+**The unit core has sharp vertex expansion $2/5$.** Keep only triples on vertices coprime to three. Every nonempty finite set in this core has at least two exterior neighbors per five vertices, with examples approaching this ratio in every component. In the full hypergraph, arbitrarily small boundary ratios arise exactly on sets containing arbitrarily long segments of doubling multiples of three. See [the weight certificate and the sharpness construction](notes/Expansion.md).
+
+**Deleting $1,\ldots,N$ leaves at least $\lceil N/2\rceil$ pieces.** Add exactly one piece for each original component with no periodic vertex among the deleted labels. Every component has continuum many ends, but at most one of these can be closed under following the Collatz step at all cutoffs. [Cuts and ends](notes/Ends.md) explains how this distinguishes forward escape from inverse branching.
+
 **Finite neighborhoods detect the cycle versus escape alternative.** A vertex is singled out globally by one finite rooted neighborhood exactly when its component contains a directed cycle. Otherwise every finite neighborhood at that vertex occurs arbitrarily far out in every component. Among labels below $2^k$, radius $\lceil5k/3\rceil+11$ suffices for separation. [Neighborhoods](notes/Neighborhoods.md) explains the bounds and how the two results fit together.
 
 **Every component contains consecutive blocks of any fixed length in every sufficiently large relative interval.** The first term may be restricted to any arithmetic progression. For targets coprime to three, all starts in a block reach the target at a common time within a constant of the halving lower bound. See [synchronization and location](notes/Synchronization.md) for the exact quantifiers and proof.
@@ -29,6 +33,11 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 | [`points_iff`](Collatz/Orientation.lean) | The arrow from each vertex is definable using only triple incidence and equality. |
 | [`triple_rigidity`](Collatz/Rigidity.lean) | Every permutation of the vertices preserving the unordered triples in both directions fixes all vertices. |
 | [`optimal_length_iff`](Collatz/Arity.lean) | Three is the unique consecutive window length with distinct entries everywhere and at least two common vertices in consecutive windows. |
+| [`core_expansion`](Collatz/Expansion.lean) and [`core_optimal`](Collatz/Sharpness.lean) | The outer vertex boundary constant on the unit core is exactly $2/5$ in every component. |
+| [`small_boundaries_iff`](Collatz/Amenability.lean) | Characterization of all sets supporting arbitrarily small boundary ratios in the full hypergraph. |
+| [`cut_equation`](Collatz/CutCount.lean) | Exact count after deletion, also within any union of components. |
+| [`component_ends`](Collatz/Splitting.lean) and [`escapes_iff_forward`](Collatz/ForwardEnds.lean) | Uncountably many nonisolated ends per component. A forward end exists exactly in an escaping component. |
+| [`ball_frequency`](Collatz/Frequencies.lean) | Each fixed finite neighborhood type has a rational frequency with bounded counting error. |
 | [`ball_separates`](Collatz/Isolation.lean) | A logarithmic radius distinguishes bounded labels. [A lower bound](Collatz/LongRays.lean) shows this order is necessary. |
 | [`isolated_iff_cyclic`](Collatz/Isolation.lean) | A vertex has a globally unique finite rooted neighborhood exactly when its component contains a directed cycle. |
 | [`escaping_copy`](Collatz/Acyclic.lean) | Every finite neighborhood of an escaping vertex occurs arbitrarily far out in every component. |
@@ -109,6 +118,10 @@ open Collatz
 #check isolated_iff_cyclic
 #check ball_separates
 #check escaping_copy
+#check core_expansion
+#check core_optimal
+#check cut_equation
+#check escapes_iff_forward
 #check uniform_progression
 #check component_growth
 #check located_block
