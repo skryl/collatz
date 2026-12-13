@@ -1,2 +1,2 @@
 import Collatz.Gap
-import Collatz.Split
+import Collatz.Criteria

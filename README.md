@@ -97,3 +97,8 @@ of the added ones uniformly small far out on a nonrepeating trajectory.
 [Split.lean](Collatz/Split.lean) proves that the two remaining tasks are
 to force a deficient prefix from every positive integer and to rule out
 cycles through values greater than two.
+
+[Two word tests](notes/Words.md) give the same targets using just the
+counts and offsets of binary words. The Lean theorem
+[`conjecture_iff_words`](Collatz/Criteria.lean) connects the tests to
+ordinary Collatz. Neither universal condition is assumed in the proof.
