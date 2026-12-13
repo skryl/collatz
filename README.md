@@ -102,3 +102,12 @@ cycles through values greater than two.
 counts and offsets of binary words. The Lean theorem
 [`conjecture_iff_words`](Collatz/Criteria.lean) connects the tests to
 ordinary Collatz. Neither universal condition is assumed in the proof.
+
+## How large is the open channel?
+
+[The width calculation](notes/Width.md) proves a sharp order of growth
+on paper for the rank with $k$ free input bits and $k$ steps. It is
+$2^{Hk}/k^{3/2}$ up to constant factors, with $H=0.9499555\ldots$.
+[Width.lean](Collatz/Width.lean) verifies finite upper and lower bounds
+on the number of distinct live endpoints. The same paper argument yields
+a summability constraint at the exponent $H$ for every escaping trajectory.
