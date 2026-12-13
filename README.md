@@ -120,3 +120,14 @@ computation. Lean separately [verifies two witnesses](Collatz/Records.lean),
 including the 34-bit start 12,235,060,455 whose first descent at step 547
 rules out the cutoff $16L$. Run `python3 checks/check.py` for independent
 small checks and a replay of every listed witness.
+
+## Beyond the last free bit
+
+[The first steps after the input runs out](notes/Overrun.md) gives a
+paper estimate at time $k+\lfloor\epsilon k\rfloor$ for an interval of
+$2^k$ inputs. The worst interval has rank exponent
+$H-(1-H)\epsilon+o(\epsilon)$ as $\epsilon$ decreases to zero. The
+upper bound applies to the interval beginning at zero, while the lower
+bound averages over translations. The argument uses a
+[local parity swap](Collatz/Swap.lean) proved in Lean and the
+Subspace Theorem, which gives no usable finite threshold here.
