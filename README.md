@@ -2,13 +2,25 @@
 
 The vertices are positive integers. Each unordered edge consists of exactly three vertices, a label and its next two ordinary Collatz iterates. **Global connectivity remains open.** The following results describe the structure any counterexample must have.
 
+## How much improvement would prove connectivity?
+
+For $n\ge1$ define $r_n$ as the minimum of **vertices minus distinct contained edges** over finite vertex sets containing $n,n+1,n+2$. Let $A(X)$ count even $n<X$ with $r_n$ odd. The [critical exponent theorem](notes/Rate.md) gives
+
+$$
+A(X)=O\left(\frac{X}{(\log_2 X)^s}\right)
+\quad\Longleftrightarrow\quad
+s\le\tfrac12\ \text{ or Collatz holds}.
+$$
+
+This is checked for every real $s$. The bound at $1/2$ holds unconditionally. An upper bound with $s=0.501$, for example, would prove connectivity. The remaining task is to establish such a saving. The minimum itself need not be decidable by any prescribed finite search.
+
 ## An exact answer to a 2017 inverse problem
 
 At every fork of the Collatz shortcut, the two branches eventually have unequal numbers of preimages. The first unequal counts differ by exactly **one**. The [proof and examples](notes/InverseLevels.md) answer both parts of [Palcoux's MathOverflow question](https://mathoverflow.net/questions/288807), including the conjectured list of record holders $2,20,182,1640,\ldots$. This comparison recovers the original three-node edges from the unlabeled shortcut arrows. The [prior work notes](notes/PriorWork.md) distinguish the proposed formulas, the proof and earlier related results.
 
 ## A one-bit test on three consecutive labels
 
-Given $n,n+1,n+2$, take any finite set containing them. Count its vertices and subtract the number of distinct hyperedges lying entirely inside it. Let $r_n$ be the smallest possible difference. The consecutive labels need not form an edge.
+The three consecutive labels defining $r_n$ need not form an edge. A second criterion uses the reciprocal sum over the same set of starts.
 
 $$
 \text{Collatz}\quad\Longleftrightarrow\quad
@@ -54,6 +66,8 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 | [`pair_square`](Collatz/PairCount.lean) | Uniform square-root bound on pairs still separated at a fixed ordinary deadline. |
 | [`sparse_switches`](Collatz/UniformSparsity.lean) | The boundary of every invariant coloring along the integer line has zero upper Banach density. |
 | [`odd_rank_square`](Collatz/RankFrequency.lean) | In every interval of length $2^{H^2}$ the fraction of odd ranks is at most $C/H$. |
+| [`rate_criterion`](Collatz/RateCriterion.lean) | Under positive component densities, any fixed extra logarithmic power in the even-start count suffices for Collatz. |
+| [`parity_rate`](density/ComponentDensity.lean) | Uses the proved component density input and identifies exactly which real exponents give upper bounds. |
 | [`conjecture_iff_even_rank`](density/ComponentDensity.lean) | The reciprocal sum over even starts of odd rank converges exactly when the hypergraph is connected. |
 | [`harmonic_criterion`](Collatz/Consecutive.lean) | With positive density of three-label blocks, a finite reciprocal sum of consecutive rank exceptions suffices. |
 | [`conjecture_iff_harmonic_rank`](density/ComponentDensity.lean) | The optional project supplies the density theorem and checks the criterion for a real series. |
@@ -157,6 +171,8 @@ open Collatz
 #check sparse_switches
 #check odd_rank_square
 #check parity_criterion
+#check rate_criterion
+#check parity_peaks
 #check core_expansion
 #check core_optimal
 #check cut_equation

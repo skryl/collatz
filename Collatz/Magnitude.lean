@@ -19,14 +19,14 @@ theorem Offset.size_upper (s : Offset) :
     s.delta.natAbs < (s.size+1)*(s.size+1)*3^s.gap :=
   (Nat.div_lt_iff_lt_mul (Nat.pow_pos (by decide))).mp (Nat.lt_succ_sqrt _)
 
-private theorem small_root {x y : Nat} (h : 2*(y*y) ≤ (x+1)*(x+1)+2) :
+theorem small_root {x y : Nat} (h : 2*(y*y) ≤ (x+1)*(x+1)+2) :
     100*y ≤ 71*x+300 := by
   apply Nat.le_of_not_gt
   intro hn
   have he := Nat.mul_le_mul (Nat.le_of_lt hn) (Nat.le_of_lt hn)
   grind
 
-private theorem large_root {x y : Nat} (h : 2*(y*y) ≤ 3*((x+1)*(x+1))+2) :
+theorem large_root {x y : Nat} (h : 2*(y*y) ≤ 3*((x+1)*(x+1))+2) :
     100*y ≤ 123*x+300 := by
   apply Nat.le_of_not_gt
   intro hn

@@ -1,5 +1,6 @@
 import ComponentDensity.Input
 import ComponentDensity.Harmonic
+import ComponentDensity.LogRate
 
 /-!
 # Positive density inside the three-node Collatz hypergraph
@@ -209,5 +210,25 @@ theorem switch_frequency {S : ℕ → Prop} (hs : Invariant S) {x y : ℕ}
     (hx : 0<x) (hy : 0<y) (h₁ : S x) (h₂ : ¬ S y) :
     UniformlySparse (Changes S) ∧ ¬ Summable (reciprocal (Changes S)) :=
   ⟨sparse_switches hs,harmonic_cut hs hx hy h₁ h₂⟩
+
+/-- Exact dichotomy for every real logarithmic exponent. -/
+theorem parity_rate (s : ℝ) : LogRate ParityTest s ↔ s≤1/2 ∨ Conjecture :=
+  logRate_criterion all_components_dense s
+
+theorem conjecture_iff_power_saving {s : ℝ} (hs : 1/2<s) :
+    Conjecture ↔ LogRate ParityTest s := by
+  rw [parity_rate,or_iff_right (not_le_of_gt hs)]
+
+theorem cut_critical_exponent {S : ℕ → Prop} (hs : Invariant S) {x y : ℕ}
+    (hx : 0<x) (hy : 0<y) (h₁ : S x) (h₂ : ¬ S y) (s : ℝ) :
+    LogRate (Changes S) s ↔ s≤1/2 := by
+  constructor
+  · intro h
+    by_contra! hh
+    obtain ⟨_,hp,he⟩ := h.saving hh
+    exact switch_rate all_components_dense hs hx hy h₁ h₂ hp he
+  · intro h
+    obtain ⟨C,hC⟩ := switches_bound
+    exact (half_rate ⟨C,hC S hs⟩).mono h
 
 end Collatz

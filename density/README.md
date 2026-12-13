@@ -2,6 +2,16 @@
 
 The [root project](../README.md) uses only Lean and its standard library. This separate Lake project connects it to the proved [AxiomMath endpoint theorem](https://github.com/AxiomMath/CollatzPositiveDensity/blob/c2e1f71e5ac8f54292d633cda70d23853c4e2c42/CollatzPosDens/Main/EndpointNotThreeDvd.lean) and Mathlib. The hypergraph still has the same unordered three-node edges. All statements below are proved without assuming Collatz.
 
+## The exact logarithmic exponent
+
+Let $A(X)$ count the even positive starts below $X$ with odd rank, as defined below. [ComponentDensity](ComponentDensity.lean) proves `parity_rate` for every real $s$.
+
+$$
+A(X)=O(X/(\log_2 X)^s)\quad\Longleftrightarrow\quad s\le1/2\ \text{or Collatz holds}.
+$$
+
+The constant and the threshold for $X$ can depend on $s$. See [the proof](../notes/Rate.md) and [the real power comparisons](ComponentDensity/LogRate.lean). For any proper invariant coloring, `cut_critical_exponent` says that the number of adjacent changes has such a bound exactly when $s\le1/2$.
+
 ## Odd ranks at even starts
 
 For positive $n$, take $r_n$ to be the minimum, over finite supersets of $n,n+1,n+2$, of vertices minus distinct contained three-node edges. The [even-start theorem](../notes/EvenStarts.md), `conjecture_iff_even_rank` in [ComponentDensity](ComponentDensity.lean), gives
