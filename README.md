@@ -81,3 +81,9 @@ exported proofs and their dependencies with the independent checker.
 compression of the survival matrix across an input cut, a bound on
 collisions in the open channel, and a rigorous lower bound on the time
 needed for $Z$ to vanish. In particular, $k=L$ never suffices.
+
+The [two-column result](notes/Gap.md) strengthens the compression. Every
+positive high part gives exactly the same survival column. Lean checks
+this for $1\le k\le 10^{15}$ and arbitrary inputs. A paper argument
+using Baker–Wüstholz handles larger $k$. The one column where all unread
+bits are zero still contains the unresolved cases.
