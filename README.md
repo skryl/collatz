@@ -2,6 +2,10 @@
 
 **The unordered triples recover the entire directed Collatz map.** Even after discarding all edge indices, orders and multiplicities, the only permutation preserving every triple is the identity. See [the reconstruction and rigidity proof](notes/Triples.md).
 
+**Count vertices minus distinct contained triples.** For any three distinct required vertices, minimize that difference over all finite sets containing them. [The minimum is exactly two for every choice of three vertices if and only if Collatz holds](notes/Rank.md). The minimum has an exact formula even if the hypergraph is disconnected.
+
+**Finite sets detect additional cycles.** In the graph where sharing a triple makes two vertices neighbors, a vertex belongs to a finite set of minimum degree three exactly when it lies on a cycle disjoint from 1. The finite sets of minimum degree four are exactly unions of whole such cycles. See [cliques and finite elimination](notes/Elimination.md).
+
 **The unit core has sharp vertex expansion $2/5$.** Keep only triples on vertices coprime to three. Every nonempty finite set in this core has at least two exterior neighbors per five vertices, with examples approaching this ratio in every component. In the full hypergraph, arbitrarily small boundary ratios arise exactly on sets containing arbitrarily long segments of doubling multiples of three. See [the weight certificate and the sharpness construction](notes/Expansion.md).
 
 **Deleting $1,\ldots,N$ leaves at least $\lceil N/2\rceil$ pieces.** Add exactly one piece for each original component with no periodic vertex among the deleted labels. Every component has continuum many ends, but at most one of these can be closed under following the Collatz step at all cutoffs. [Cuts and ends](notes/Ends.md) explains how this distinguishes forward escape from inverse branching.
@@ -33,6 +37,11 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 | [`points_iff`](Collatz/Orientation.lean) | The arrow from each vertex is definable using only triple incidence and equality. |
 | [`triple_rigidity`](Collatz/Rigidity.lean) | Every permutation of the vertices preserving the unordered triples in both directions fixes all vertices. |
 | [`optimal_length_iff`](Collatz/Arity.lean) | Three is the unique consecutive window length with distinct entries everywhere and at least two common vertices in consecutive windows. |
+| [`triple_iff_triangle`](Collatz/Cliques.lean) | Every three pairwise co-occurring vertices form a triple. No four vertices occur pairwise. |
+| [`conjecture_iff_elimination`](Collatz/Elimination.lean) | Collatz is equivalent to finite vertex elimination together with isolation of each rooted type. |
+| [`degree_four_iff`](Collatz/FiniteCore.lean) | Finite sets of minimum degree four consist of whole cycles disjoint from 1. |
+| [`rank_formula`](Collatz/Rank.lean) | The minimum deficit is the maximum number of required vertices selectable subject to the component constraints. |
+| [`rank_trichotomy`](Collatz/Losses.lean) | Two counts distinguish the known component, the basin of a different cycle, and escape. |
 | [`core_expansion`](Collatz/Expansion.lean) and [`core_optimal`](Collatz/Sharpness.lean) | The outer vertex boundary constant on the unit core is exactly $2/5$ in every component. |
 | [`small_boundaries_iff`](Collatz/Amenability.lean) | Characterization of all sets supporting arbitrarily small boundary ratios in the full hypergraph. |
 | [`cut_equation`](Collatz/CutCount.lean) | Exact count after deletion, also within any union of components. |
@@ -118,6 +127,10 @@ open Collatz
 #check isolated_iff_cyclic
 #check ball_separates
 #check escaping_copy
+#check triple_iff_triangle
+#check degree_four_iff
+#check rank_formula
+#check conjecture_iff_rank_two
 #check core_expansion
 #check core_optimal
 #check cut_equation
