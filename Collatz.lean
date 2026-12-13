@@ -15,3 +15,4 @@ import Collatz.Resonance
 import Collatz.Wide
 import Collatz.Sums
 import Collatz.Backward
+import Collatz.Hankel

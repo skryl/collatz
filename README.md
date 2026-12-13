@@ -137,6 +137,23 @@ counts and offsets of binary words. The Lean theorem
 [`conjecture_iff_words`](Collatz/Criteria.lean) connects the tests to
 ordinary Collatz. Neither universal condition is assumed in the proof.
 
+## A rank test for a single orbit
+
+[The Hankel criterion](notes/Hankel.md) uses just the sequence
+$Y_j=3^{j-s_j}$, where $s_j$ is the number of odd inputs by time $j$.
+If an orbit escapes, the matrix with entries $Y_{i+j}$ for
+$0\le i\le R$ and $0\le j\le N-R$ has rank $R+1$ whenever
+
+$$
+            N-R\ge R(R+1)/2,\qquad 2^N>10^R x_0.
+$$
+
+The symmetric square of a short linear recurrence forces a periodic
+prediction of the parity bits. [Hankel.lean](Collatz/Hankel.lean)
+checks the arithmetic step that makes the prediction agree with the
+actual orbit. Showing that every orbit eventually has a rank defect
+under these conditions would rule out escape.
+
 ## How long can a path stay between two heights?
 
 [The two-wall bound](notes/Corridor.md) uses the order of actual
@@ -146,6 +163,13 @@ at or below $3n$ for one window of that length with $2n<2^k$, it
 has descended by the end of the window. Lean verifies this
 [alternative criterion](Collatz/Exit.lean). Finding such a window
 for every start is still open.
+
+[The longer-window result](notes/LongWindows.md) uses the Hankel
+criterion and the binary wire. For example, a trajectory can stay
+in $[M,10M/3]$ for at most $O(M^{0.0037})$ steps. For an upper wall
+slightly greater than $3M$, with the excess ratio tending slowly
+to zero as specified in the note, the bound is $O((\log M)^2)$.
+These are paper proofs for arbitrary starting points inside the band.
 
 ## A restriction on the cycle diagonal
 

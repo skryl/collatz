@@ -240,3 +240,12 @@ the binary collision bound and the final rational brackets. The
 weights were found by linear programming, but neither verification
 nor the proof assumes optimality. The Lean run also verifies the
 upper wall $1024n/243$ through 35 bits and the backward carry rule.
+
+## A single orbit and its Hankel matrix
+
+Run `python3 checks/hankel.py` to check [the recurrence test](../notes/Hankel.md)
+on all 512 starts and orders one through nine. The script checks the
+scaling identity on each trajectory and computes rational ranks by
+integer row operations. It also exhausts all binary patterns at the
+symmetric-square threshold through order four and checks the spacing
+and collision constants of the [finite path bounds](../notes/LongWindows.md).
