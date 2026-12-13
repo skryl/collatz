@@ -4,6 +4,8 @@
 
 A consequence is [finite-state rigidity](Collatz/Automata.lean). No finite digit automaton can distinguish the two sides of a proper invariant cut, even when restricted to one arithmetic progression, in any integral base greater than one and with finitely many initial errors allowed.
 
+**Selecting the indices.** A digit rule accepting a positive upper density of indices still allows whole blocks in every component. Collatz is equivalent to having at least one convergent term in each sufficiently late selected block. The [sampling theorem](notes/AutomaticSampling.md) also classifies when a fixed deadline synchronizes a positive fraction of selected affine families.
+
 **Counting individual vertices.** Fix a positive vertex $x$ and a progression $r+mk$ with $m>0$ and $r,k\ge 0$. There is a constant $C$ depending on $x,m,r$ such that, for every integer $d\ge 0$, at least $2^d$ distinct positive terms at most $C\cdot 22^d$ lie in the component of $x$.
 
 This is [`component_growth`](Collatz/Growth.lean). The proof uses congruences and the two local Collatz rules. It requires no trajectory search or assumption of convergence.
@@ -29,6 +31,8 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 | [`family_supply_iff`](Collatz/Windows.lean) | Compatible slopes for simultaneous affine families are exactly those whose ratios are integer powers of six. |
 | [`located_block`](Collatz/Windows.lean) | A block of a fixed length can be placed in any sufficiently distant relative interval with simultaneous arrival at a prescribed target coprime to three. |
 | [`conjecture_iff_automatic`](Collatz/Automata.lean) | Collatz is equivalent to eventual finite-state recognition of the convergent indices on a chosen progression. |
+| [`automatic_sync_iff`](Collatz/Deadlines.lean) | Exact criterion for positive-density synchronization at one fixed deadline under a digit restriction. |
+| [`conjecture_iff_automatic_blocks`](Collatz/Deadlines.lean) | It suffices to have one convergence witness per sufficiently late selected block. |
 
 ## How the counting bound works
 

@@ -19,7 +19,7 @@ def EventuallyAutomatic (b : Nat) (P : Nat → Prop) : Prop :=
     (∀ n, N ≤ n → (P n ↔ accept (state n)))
 
 /-- Every state realized by a positive prefix has a bounded representative. -/
-private theorem bounded_states {q : Nat} (state : Nat → Fin q) :
+theorem bounded_states {q : Nat} (state : Nat → Fin q) :
     ∃ K, ∀ n, 0 < n → ∃ j, 0 < j ∧ j ≤ K ∧ state j = state n := by
   have bound (u : Nat) : ∃ K, ∀ n, 0 < n → (state n).val < u →
       ∃ j, 0 < j ∧ j ≤ K ∧ state j = state n := by
@@ -42,7 +42,7 @@ private theorem bounded_states {q : Nat} (state : Nat → Fin q) :
   obtain ⟨K,hK⟩ := bound q
   exact ⟨K,fun n hn => hK n hn (state n).isLt⟩
 
-private theorem same_suffix {q b : Nat} {state : Nat → Fin q} {next : Fin q → Nat → Fin q}
+theorem same_suffix {q b : Nat} {state : Nat → Fin q} {next : Fin q → Nat → Fin q}
     (hb : 1 < b) (h : ∀ n, 0 < n → ∀ a, a < b → state (n*b+a) = next (state n) a)
     {i j : Nat} (hi : 0 < i) (hj : 0 < j) (he : state i = state j)
     (t s : Nat) (hs : s < b^t) : state (i*b^t+s) = state (j*b^t+s) := by

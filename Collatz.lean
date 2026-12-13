@@ -1,3 +1,3 @@
 import Collatz.Overlap
 import Collatz.Growth
-import Collatz.Automata
+import Collatz.Deadlines
