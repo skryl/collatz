@@ -87,3 +87,13 @@ positive high part gives exactly the same survival column. Lean checks
 this for $1\le k\le 10^{15}$ and arbitrary inputs. A paper argument
 using Baker–Wüstholz handles larger $k$. The one column where all unread
 bits are zero still contains the unresolved cases.
+
+## A criterion for escape
+
+[The parity-only test](notes/Escape.md) proves that a start tends to
+infinity exactly when some suffix has $3^{s_j}\ge2^j$ at every prefix.
+A weighted contraction and an injection bound make the cumulative effect
+of the added ones uniformly small far out on a nonrepeating trajectory.
+[Split.lean](Collatz/Split.lean) proves that the two remaining tasks are
+to force a deficient prefix from every positive integer and to rule out
+cycles through values greater than two.
