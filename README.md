@@ -2,6 +2,8 @@
 
 **The unordered triples recover the entire directed Collatz map.** Even after discarding all edge indices, orders and multiplicities, the only permutation preserving every triple is the identity. See [the reconstruction and rigidity proof](notes/Triples.md).
 
+**Finite neighborhoods detect the cycle versus escape alternative.** A vertex is singled out globally by one finite rooted neighborhood exactly when its component contains a directed cycle. Otherwise every finite neighborhood at that vertex occurs arbitrarily far out in every component. Among labels below $2^k$, radius $\lceil5k/3\rceil+11$ suffices for separation. [Neighborhoods](notes/Neighborhoods.md) explains the bounds and how the two results fit together.
+
 **Every component contains consecutive blocks of any fixed length in every sufficiently large relative interval.** The first term may be restricted to any arithmetic progression. For targets coprime to three, all starts in a block reach the target at a common time within a constant of the halving lower bound. See [synchronization and location](notes/Synchronization.md) for the exact quantifiers and proof.
 
 A consequence is [finite-state rigidity](Collatz/Automata.lean). No finite digit automaton can distinguish the two sides of a proper invariant cut, even when restricted to one arithmetic progression, in any integral base greater than one and with finitely many initial errors allowed.
@@ -12,7 +14,7 @@ A consequence is [finite-state rigidity](Collatz/Automata.lean). No finite digit
 
 This is [`component_growth`](Collatz/Growth.lean). The proof uses congruences and the two local Collatz rules. It requires no trajectory search or assumption of convergence.
 
-**Connectivity remains open.** If two components exist, each must satisfy the bound in every progression. Two disjoint sets can both meet every residue class. Congruence coverage alone therefore cannot prove that they intersect.
+**Connectivity remains open.** To prove Collatz via the neighborhood theorem one would need to prove isolation at every vertex and exclude cycles disjoint from 1. The [exact reduction](Collatz/Isolation.lean) is `conjecture_iff_isolation`.
 
 ## Model and exact reductions
 
@@ -27,6 +29,11 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 | [`points_iff`](Collatz/Orientation.lean) | The arrow from each vertex is definable using only triple incidence and equality. |
 | [`triple_rigidity`](Collatz/Rigidity.lean) | Every permutation of the vertices preserving the unordered triples in both directions fixes all vertices. |
 | [`optimal_length_iff`](Collatz/Arity.lean) | Three is the unique consecutive window length with distinct entries everywhere and at least two common vertices in consecutive windows. |
+| [`ball_separates`](Collatz/Isolation.lean) | A logarithmic radius distinguishes bounded labels. [A lower bound](Collatz/LongRays.lean) shows this order is necessary. |
+| [`isolated_iff_cyclic`](Collatz/Isolation.lean) | A vertex has a globally unique finite rooted neighborhood exactly when its component contains a directed cycle. |
+| [`escaping_copy`](Collatz/Acyclic.lean) | Every finite neighborhood of an escaping vertex occurs arbitrarily far out in every component. |
+| [`tail_dichotomy`](Collatz/TailWindows.lean) | After deleting the first $N$ vertices, each component is either a single ray of doublings or still contains whole blocks in every sufficiently large relative interval. |
+| [`local_cut_constant`](Collatz/Locality.lean) | A fixed-radius neighborhood rule cannot separate surviving components, even with finitely many exceptional labels. |
 | [`linked_iff_meet`](Collatz/Connectivity.lean) | Vertices are connected exactly when their paths share a vertex, possibly at different times. |
 | [`chain_iff_linked`](Collatz/Overlap.lean) | A chain of triples sharing at least two vertices per link induces the same partition as ordinary vertex connectivity. |
 | [`connected_iff_conjecture`](Collatz/Connectivity.lean) | Global connectivity is equivalent to every positive integer reaching 1. |
@@ -99,6 +106,9 @@ open Collatz
 #print Many
 #check points_iff
 #check triple_rigidity
+#check isolated_iff_cyclic
+#check ball_separates
+#check escaping_copy
 #check uniform_progression
 #check component_growth
 #check located_block
