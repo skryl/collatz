@@ -157,6 +157,10 @@ explicit integral estimate separating powers of two and three.
 $1<n<2^{64}$ leaves $[n,13n/4]$ in at most 73 shortcut steps.
 [Integer certificates](checks/cycle_gap.py) check the numerical
 inequalities in the argument for larger inputs.
+The [occupation estimate](notes/HighVisits.md) goes further. More
+than one step in 10,000 of a hypothetical nontrivial cycle must
+be spent strictly above $13/4$ times its minimum, no matter how
+large the excursions are.
 
 ## How large is the open channel?
 

@@ -211,3 +211,9 @@ approximations. All comparisons use integers or exact fractions.
 The independent [Lean certificate](../Collatz/Wide.lean) prunes
 the tree of input residues through 64 bits and checks the remaining
 nine steps by iteration. Run `./verify.sh` to check the Lean part.
+
+Run `python3 checks/visit_gap.py` for the stronger [frequency
+bound](../notes/HighVisits.md). This checks the extra bits needed
+to specify the exceptional positions, a second rotation grid for
+smaller heights and six rational approximation bounds. It reuses
+the logarithm enclosures from the range certificate at higher precision.
