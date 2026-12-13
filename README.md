@@ -149,6 +149,22 @@ for every start is still open.
 
 ## A restriction on the cycle diagonal
 
+[The sumset argument](notes/Sumset.md) gives the strongest range
+bound here. If a nontrivial positive shortcut cycle has minimum
+$m$ and maximum $b$, then
+
+$$
+                  b>4m-m^{1-1/1024}/1000>3.999m.
+$$
+
+A narrower cycle would supply too many distinct sums of thirteen
+of its states. The proof uses the order of time to isolate blocks
+of local parity changes and the order of logarithmic phase to
+rule out collisions between sums. [Sums.lean](Collatz/Sums.lean)
+checks the signed block arithmetic and [Wide.lean](Collatz/Wide.lean)
+verifies every $1<n<2^{35}$ leaves $[n,4n]$ within 53 steps.
+The general argument is on paper with [integer checks](checks/sumset.py).
+
 [The cycle range proof](notes/CycleRange.md) rules out a nontrivial
 positive shortcut cycle with maximum at most $13/4$ times its minimum.
 It uses a count of the bits left undetermined by the height and an

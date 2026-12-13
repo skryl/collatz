@@ -217,3 +217,10 @@ bound](../notes/HighVisits.md). This checks the extra bits needed
 to specify the exceptional positions, a second rotation grid for
 smaller heights and six rational approximation bounds. It reuses
 the logarithm enclosures from the range certificate at higher precision.
+
+Run `python3 checks/sumset.py` for [the sumset bound](../notes/Sumset.md).
+It checks the degree 34 polynomial on 200 subintervals, all possible
+signed differences in a block and sixteen rational separation steps.
+The script uses the least-common-multiple result checked separately by
+`python3 checks/cycle_gap.py`. The Lean run verifies the three block
+lemmas and the 35-bit tree for the upper wall $4n$.
