@@ -200,3 +200,14 @@ least exact input for words beginning with 1. The phase computations use
 integer residues and cleared denominators. They do not test asymptotic
 decay by fitting a curve. See [the analytic argument](../notes/Spread.md)
 and the Lean modules it links.
+
+## Range of a cycle
+
+Run `python3 checks/cycle_gap.py` to verify the finite inequalities
+in the [cycle range proof](../notes/CycleRange.md). This includes
+an interval substitution for the signed integral, the elementary
+least-common-multiple bound, the rotation grid and the four rational
+approximations. All comparisons use integers or exact fractions.
+The independent [Lean certificate](../Collatz/Wide.lean) prunes
+the tree of input residues through 64 bits and checks the remaining
+nine steps by iteration. Run `./verify.sh` to check the Lean part.

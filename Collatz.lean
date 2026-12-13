@@ -12,3 +12,4 @@ import Collatz.StripWord
 import Collatz.ExactLift
 import Collatz.Continuation
 import Collatz.Resonance
+import Collatz.Wide

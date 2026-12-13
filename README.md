@@ -147,6 +147,17 @@ has descended by the end of the window. Lean verifies this
 [alternative criterion](Collatz/Exit.lean). Finding such a window
 for every start is still open.
 
+## A restriction on the cycle diagonal
+
+[The cycle range proof](notes/CycleRange.md) rules out a nontrivial
+positive shortcut cycle with maximum at most $13/4$ times its minimum.
+It uses a count of the bits left undetermined by the height and an
+explicit integral estimate separating powers of two and three.
+[Wide.lean](Collatz/Wide.lean) checks the final finite range. Every
+$1<n<2^{64}$ leaves $[n,13n/4]$ in at most 73 shortcut steps.
+[Integer certificates](checks/cycle_gap.py) check the numerical
+inequalities in the argument for larger inputs.
+
 ## How large is the open channel?
 
 [The width calculation](notes/Width.md) proves a sharp order of growth
