@@ -112,3 +112,20 @@ tests orders 2, 4 and 6 of the moment bound on all 275 resulting shapes.
 These checks exercise the finite ingredients, including the two modular
 projections. They cannot verify an asymptotic application of the
 Subspace Theorem.
+
+## Steering trits
+
+Run `python3 checks/steering.py` for the finite tests of
+[Uniform](../notes/Uniform.md). These use integer arithmetic throughout.
+
+* Check 12,381 choices of a prefix and suffix, through ten bits before
+  padding, including every split whose prefix has at least two ones.
+* Check 480,876 admissible sparse correction schedules at lengths 16,
+  32, 48 and 64, with budgets up to eight and correction costs one or two.
+* Plant 84 admissible edit vectors, construct translated targets from
+  them and recover the vectors using only the target and the words.
+  Lift the residue into the chosen interval and check every step directly.
+
+The last test deliberately constructs solvable targets. It tests the
+implementation of the edit rule and the shift. The proof that many
+words work at each fixed target is the entropy argument in the note.

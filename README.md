@@ -137,3 +137,20 @@ exponent to $O(\epsilon e^{-c/\epsilon})$ for some $c>0$. The key
 [integer split](Collatz/Fragment.lean) projects an equality of sums
 onto independent binary and ternary constraints with matching scales.
 This result concerns a fixed small proportion of extra steps.
+
+[Many surviving rows in every interval](notes/Uniform.md) gives the
+two-sided rate for **each** interval, including the bit-length blocks
+in $Z$. For all sufficiently small fixed $\epsilon>0$ and all large $k$,
+write $r=\lfloor\epsilon k\rfloor$. Then
+
+$$
+ \log_2 Z(k+1,k+r)=Hk-(1-H)r+O(r e^{-c/\epsilon}).
+$$
+
+The same estimate holds for the rank of the live channel on those
+inputs. The paper proof couples two ternary labels and moves groups
+of odd steps to correct the mismatching digits. Lean checks the
+[local edit](Collatz/Steering.lean), the [budget and safety bounds](Collatz/Shift.lean)
+and the [transfer to an arbitrary interval](Collatz/Window.lean).
+The asymptotic counting argument is on paper and its threshold is
+ineffective. These lower bounds still allow every row to vanish later.
