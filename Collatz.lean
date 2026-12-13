@@ -9,3 +9,6 @@ import Collatz.Decay
 import Collatz.Projection
 import Collatz.Exit
 import Collatz.StripWord
+import Collatz.ExactLift
+import Collatz.Continuation
+import Collatz.Resonance

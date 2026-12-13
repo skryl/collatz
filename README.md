@@ -20,6 +20,24 @@ The Lean modules and the [integer checks](checks/README.md) verify
 specific ingredients. The rate calculation uses the Subspace Theorem
 and has no practical threshold for a given input.
 
+**Latest analytic result.** The [relative count](notes/Relative.md)
+recovers the leading factor at a smaller, unspecified positive delay.
+For $N$ steps and an interval of $2^{N-d}$ starts with $0\le d\le cN$,
+the number still at or above their own starting height is
+$(1+o(1))2^{-d} f_N$, where $f_N$ is the exact number of safe
+length-$N$ parity words. The argument also controls every short
+[continuation](notes/Relative.md#4-the-next-bits-on-actual-surviving-trajectories)
+of this ensemble. It uses an ineffective analytic estimate.
+
+The [same Fourier argument](notes/Spread.md) gives a proposed
+[solution of Rees's first uniformity question](notes/Rees.md)
+for geometric division counts. The statement concerns a random
+finite input. [Raw](Collatz/Raw.lean), [ExactLift](Collatz/ExactLift.lean),
+[Continuation](Collatz/Continuation.lean) and
+[Resonance](Collatz/Resonance.lean) verify integer identities.
+The full probability arguments have not been formalized or independently
+reviewed.
+
 The ordinary map sends an odd positive integer $n$ to $3n+1$. The shortcut
 map $T$ folds the next halving into that step. Both maps halve even inputs.
 [Orbit.lean](Collatz/Orbit.lean) proves the two clocks agree on reaching 1

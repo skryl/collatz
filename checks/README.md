@@ -178,3 +178,25 @@ step. The checks also iterate every start below $2^{21}$ directly
 and test the capacity bound for every integer wall $2\le M\le1024$.
 The million-bit result uses the Python calculation and the Lean
 reduction. The record table itself has no Lean certificate.
+
+## Identities behind the relative count
+
+Run `python3 checks/spread.py`. It uses only the Python standard library.
+The default checks cover the following.
+
+| Exact test | Cases |
+| --- | ---: |
+| Word and digit precision pairs | 16,376 |
+| Fragments at all cuts of words through length 11 | 229,374 |
+| Good tests of the raw carry phase in the two directions combined | 194,462 |
+| Survival and source displacement under the four-bit swap | 4,097 |
+| Modular and continuous terms of the crossing phase, seeded trials | 120,000 |
+| Residue classes represented by circular intervals | 1,530 |
+| Consecutive small phases, with a possibly decreasing modulus | 56,226 |
+| Prescribed prefix and continuation words | 32,130 |
+
+The script also checks the divisions at every odd-to-odd step of the
+least exact input for words beginning with 1. The phase computations use
+integer residues and cleared denominators. They do not test asymptotic
+decay by fitting a curve. See [the analytic argument](../notes/Spread.md)
+and the Lean modules it links.
