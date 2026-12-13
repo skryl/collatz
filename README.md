@@ -1,0 +1,95 @@
+# Collatz hypergraph in Lean
+
+**Every connected component meets every arithmetic progression, with a quantitative lower bound.** Fix a positive vertex $x$ and a progression $r+mk$ with $m>0$ and $r,k\ge 0$. There is a constant $C$ depending on $x,m,r$ such that, for every integer $d\ge 0$, at least $2^d$ distinct positive terms at most $C\cdot 22^d$ lie in the component of $x$.
+
+This is [`component_growth`](Collatz/Growth.lean). The proof uses congruences and the two local Collatz rules. It requires no trajectory search or assumption of convergence.
+
+**Connectivity remains open.** If two components exist, each must satisfy the bound in every progression. Two disjoint sets can both meet every residue class. Congruence coverage alone therefore cannot prove that they intersect.
+
+## Model and exact reductions
+
+On the positive integers let $T(n)=n/2$ for even $n$ and $T(n)=3n+1$ for odd $n$. Give each $n$ the unordered hyperedge
+
+$$E_n=\{n,T(n),T^2(n)\}.$$
+
+All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. They coincide precisely for $n\in\{1,2,4\}$. Indices may thus label the same edge. [Basic](Collatz/Basic.lean) and [Overlap](Collatz/Overlap.lean) formalize these facts and the two connectivity relations.
+
+| Lean theorem | What it proves |
+| --- | --- |
+| [`linked_iff_meet`](Collatz/Connectivity.lean) | Vertices are connected exactly when their paths share a vertex, possibly at different times. |
+| [`chain_iff_linked`](Collatz/Overlap.lean) | A chain of triples sharing at least two vertices per link induces the same partition as ordinary vertex connectivity. |
+| [`connected_iff_conjecture`](Collatz/Connectivity.lean) | Global connectivity is equivalent to every positive integer reaching 1. |
+| [`connected_iff_noProperCut`](Collatz/Connectivity.lean) | Connectivity is equivalent to constancy of every predicate satisfying $S(n)\iff S(T(n))$ on positive integers. |
+| [`conjecture_iff_progression`](Collatz/Coverage.lean) | It suffices to prove convergence for all terms after any fixed cutoff in a single progression. |
+| [`conjecture_iff_sparse`](Collatz/Growth.lean) | It suffices to rule out the stated lower bound for nonconverging terms in a single progression. |
+
+## How the bound works
+
+### 1. A uniform supply of predecessors
+
+Fix $m,r$ and a cutoff $K$. [`uniform_progression`](Collatz/Coverage.lean) proves
+
+$$\exists B\;\forall x\ge 1,\quad 3\nmid x\ \Longrightarrow\ \exists k>K,\;\exists j\le B,\quad T^j(r+mk)=x.$$
+
+The same $B$ works for all those targets. The theorem gives no numerical value for $B$. The restriction on $x$ matters. Every predecessor of a multiple of three is itself a multiple of three, so a progression such as $1+3k$ could never reach such a target.
+
+For a fixed residue class, let $P(b,n)$ mean that no positive start in that class reaches $n$ within $b$ steps. [Barrier](Collatz/Barrier.lean) records two properties. A failure persists for smaller budgets, and a failure at $T(n)$ for $b+1$ steps implies a failure at $n$ for $b$ steps.
+
+Suppose there were failures for arbitrarily large budgets at targets coprime to three. [`Barrier.every_residue`](Collatz/Progressions.lean) would put failures in every residue class, even at budget zero. This contradicts the choice of starting class. A narrower class excludes the first $K+1$ terms.
+
+### 2. Why failures would spread
+
+* For odd $m$, choose $d>0$ with $2^d\equiv1\pmod{3m}$ and write $q=2^d-1$. Some class modulo $q$ coprime to three carries failures for arbitrarily large budgets.
+* [Lifting](Collatz/Lifting.lean) shows the same for every refinement modulo $q3^k$. Cubing the multiplier adds one base-three digit of precision. Zero, one or two applications of the new multiplier select any value of the next digit.
+* [Transport](Collatz/Transport.lean) shows how doubling and taking an odd predecessor move these classes. Dropping a factor of three from $q$ costs one digit. Extra doublings let us keep the next seed coprime to three.
+* Once the modulus is coprime to six, $D(a)=2a$ and $A(a)=3a+1$ are permutations. Closure in one direction around each finite cycle gives closure in both. Since $D(A(a))=6a+2$ and $A(D(a))=6a+1$, the classes are closed under adding one. [Permutation](Collatz/Permutation.lean) proves this gives every residue.
+* [Dyadic](Collatz/Dyadic.lean) restores factors of two. For an even target residue modulo $2m$, double a representative modulo $m$. For an odd residue $r$, double a representative of $(3r+1)/2$ modulo $3m$ and undo the odd rule.
+
+### 3. Counting distinct vertices
+
+Choose a vertex $a\equiv 1\pmod 6$ in the component. [Branching](Collatz/Branching.lean) gives every odd parent $u$ coprime to three two odd children $v$ with $3v+1=2^j u$, $1\le j\le6$. The two children have residues 1 and 2 modulo three. Each is at most $22u$. The odd part of $3v+1$ determines its parent, so distinct parents cannot share a child. Counts are within a single level, since different levels may overlap.
+
+Level $B+d$ supplies $2^{B+d}$ targets up to $22^{B+d}a$. Transfer them into the progression using the uniform bound. A start is at most $2^B$ times its target, and [one start can cover at most $B+1$ targets](Collatz/Count.lean). Since $B+1\le2^B$, there are at least $2^d$ distinct starts. One admissible constant is $C=2^B22^B a$.
+
+## The unresolved estimate
+
+By [`cut_growth`](Collatz/Growth.lean), both sides of any proper invariant cut must satisfy the lower bound, with possibly different constants. In particular, if even one positive integer fails to reach 1, the set of all such integers satisfies the bound in **every** progression.
+
+For a chosen progression, the exact remaining condition in `conjecture_iff_sparse` is that **for every** $C$ there exists a depth $d$ with **fewer than** $2^d$ nonconverging terms up to $C\cdot22^d$. A zero-density estimate alone would allow the lower bound. Checking that a value has not reached 1 by a finite deadline does not establish nonconvergence.
+
+## Build and verify
+
+This standalone branch uses Lean 4.35.0-rc2, matching the toolchain on `main` at `6f250a4`. It imports only Lean's standard library and its own modules. With [Elan](https://github.com/leanprover/elan) installed, run
+
+```sh
+lake --wfail build
+lake env leanchecker Collatz
+```
+
+On Linux with Bash, Bubblewrap and user namespaces available, [`./verify.sh`](verify.sh) runs both checks above, exports the public theorems with their dependencies and runs `lake check --paranoid --from-export` on that file. This checks the proofs with six kernels and rejects nonstandard axioms. The script identifies public theorem declarations at the start of a line in the `Collatz` namespace.
+
+If a minimal Linux image lacks the `/run/user` mount point required by Lake, a temporary mount namespace can provide it for the check.
+
+```sh
+bwrap --bind / / --tmpfs /run --dir /run/user --dev /dev --proc /proc --die-with-parent ./verify.sh
+```
+
+To inspect specific statements and dependencies, run
+
+```sh
+lake env lean --stdin <<'LEAN'
+import Collatz
+open Collatz
+#print Many
+#check uniform_progression
+#check component_growth
+#check conjecture_iff_sparse
+#print axioms chains_iff_conjecture
+#print axioms cut_growth
+#print axioms conjecture_iff_sparse
+LEAN
+```
+
+## Prior work
+
+Arithmetic progression sufficiency is a known result. See Kenneth M. Monks, *The sufficiency of arithmetic progressions for the 3x+1 conjecture*, Proc. Amer. Math. Soc. **134** (2006), 2861–2872. For affine permutations and uniform inverse bounds, see K. Monks, K. G. Monks, K. M. Monks and M. Monks, [*Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph*](https://arxiv.org/abs/1204.3904), §§3–4. Their map combines the odd step with one halving, and their sequence length counts inverse odd steps. Here the bound counts all ordinary steps. No optimality or novelty claim is made for the growth exponent.
