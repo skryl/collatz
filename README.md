@@ -18,3 +18,59 @@ eliminate every trajectory that stays above its starting height forever.
 
 Build with `lake --wfail build` using the version in [lean-toolchain](lean-toolchain).
 Only the Lean standard library is required.
+
+## The arithmetic network
+
+[Cells.lean](Collatz/Cells.lean) implements a tensor with four wires. The two
+binary wires carry $d,p$ and the two ternary wires carry $a,h$. An entry is
+1 exactly when
+
+$$3d+a=2h+p.$$
+
+Each of the six input pairs has one output pair and vice versa. The
+deterministic representation keeps just that entry. Feed the input bits
+from low to high. Each bit passes through the current string of ternary
+digits, high trit first. It emits a parity bit. If that bit is 1, append a 2
+to the low end of the new ternary string. For instance, at the first three
+cuts for input 11 the labels are
+
+| Bits read | Next input bit | Parities so far | Ternary carry | Unread quotient | Actual height |
+| ---: | ---: | --- | --- | ---: | ---: |
+| 0 | 1 | empty | empty | 11 | 11 |
+| 1 | 1 | 1 | 2 | 5 | 17 |
+| 2 | 0 | 11 | 22 | 2 | 26 |
+| 3 | 1 | 110 | 11 | 1 | 13 |
+
+The parity string is in time order. The carry is written in base 3.
+[Boundary.lean](Collatz/Boundary.lean) proves that when $n=r+2^k q$ with
+$0\le r<2^k$, the first $k$ parities depend only on $r$. Every word occurs
+exactly once among these residues. If the word contains $s$ ones then
+
+$$T^k(n)=b+3^s q,\qquad b=T^k(r)<3^s.$$
+
+The proofs `scan_exact` and `output_exact` connect the local cells to this
+identity with no cutoff on $n$ or $k$.
+
+## Which contraction would prove Collatz?
+
+[Survival.lean](Collatz/Survival.lean) adds a comparison with the original
+input at every cut. Define
+
+$$W_k(n)=\prod_{j=1}^k [T^j(n)\ge n],\qquad
+Z(L,k)=\sum_{2^{L-1}\le n<2^L}W_k(n).$$
+
+The open channel also keeps the terminal height, with entries
+$W_k(n)[T^k(n)=m]$. All terms are nonnegative. Thus a zero contraction
+excludes every survivor. The theorem `conjecture_iff_Z` proves exactly
+
+$$\text{Collatz}\quad\Longleftrightarrow\quad
+\forall L\ge 2,\ \exists k,\ Z(L,k)=0.$$
+
+For example, 11 drops to 10 on step 5, so its row is zero from then on.
+There is no assumption that the first $L$ steps suffice. After all the
+input bits are consumed, every additional bit fed to the network is zero.
+This boundary condition matters because unrestricted parity words admit
+arbitrarily long growing paths.
+
+Run `./verify.sh` to build, replay the Lean declarations and check the
+exported proofs and their dependencies with the independent checker.
