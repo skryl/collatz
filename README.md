@@ -1,6 +1,10 @@
 # Collatz hypergraph in Lean
 
-**Every connected component meets every arithmetic progression, with a quantitative lower bound.** Fix a positive vertex $x$ and a progression $r+mk$ with $m>0$ and $r,k\ge 0$. There is a constant $C$ depending on $x,m,r$ such that, for every integer $d\ge 0$, at least $2^d$ distinct positive terms at most $C\cdot 22^d$ lie in the component of $x$.
+**Every component contains consecutive blocks of any fixed length in every sufficiently large relative interval.** The first term may be restricted to any arithmetic progression. For targets coprime to three, all starts in a block reach the target at a common time within a constant of the halving lower bound. See [synchronization and location](notes/Synchronization.md) for the exact quantifiers and proof.
+
+A consequence is [finite-state rigidity](Collatz/Automata.lean). No finite digit automaton can distinguish the two sides of a proper invariant cut, even when restricted to one arithmetic progression, in any integral base greater than one and with finitely many initial errors allowed.
+
+**Counting individual vertices.** Fix a positive vertex $x$ and a progression $r+mk$ with $m>0$ and $r,k\ge 0$. There is a constant $C$ depending on $x,m,r$ such that, for every integer $d\ge 0$, at least $2^d$ distinct positive terms at most $C\cdot 22^d$ lie in the component of $x$.
 
 This is [`component_growth`](Collatz/Growth.lean). The proof uses congruences and the two local Collatz rules. It requires no trajectory search or assumption of convergence.
 
@@ -22,8 +26,11 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 | [`connected_iff_noProperCut`](Collatz/Connectivity.lean) | Connectivity is equivalent to constancy of every predicate satisfying $S(n)\iff S(T(n))$ on positive integers. |
 | [`conjecture_iff_progression`](Collatz/Coverage.lean) | It suffices to prove convergence for all terms after any fixed cutoff in a single progression. |
 | [`conjecture_iff_sparse`](Collatz/Growth.lean) | It suffices to rule out the stated lower bound for nonconverging terms in a single progression. |
+| [`family_supply_iff`](Collatz/Windows.lean) | Compatible slopes for simultaneous affine families are exactly those whose ratios are integer powers of six. |
+| [`located_block`](Collatz/Windows.lean) | A block of a fixed length can be placed in any sufficiently distant relative interval with simultaneous arrival at a prescribed target coprime to three. |
+| [`conjecture_iff_automatic`](Collatz/Automata.lean) | Collatz is equivalent to eventual finite-state recognition of the convergent indices on a chosen progression. |
 
-## How the bound works
+## How the counting bound works
 
 ### 1. A uniform supply of predecessors
 
@@ -83,6 +90,8 @@ open Collatz
 #print Many
 #check uniform_progression
 #check component_growth
+#check located_block
+#check conjecture_iff_automatic
 #check conjecture_iff_sparse
 #print axioms chains_iff_conjecture
 #print axioms cut_growth
@@ -92,4 +101,4 @@ LEAN
 
 ## Prior work
 
-Arithmetic progression sufficiency is a known result. See Kenneth M. Monks, *The sufficiency of arithmetic progressions for the 3x+1 conjecture*, Proc. Amer. Math. Soc. **134** (2006), 2861–2872. For affine permutations and uniform inverse bounds, see K. Monks, K. G. Monks, K. M. Monks and M. Monks, [*Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph*](https://arxiv.org/abs/1204.3904), §§3–4. Their map combines the odd step with one halving, and their sequence length counts inverse odd steps. Here the bound counts all ordinary steps. No optimality or novelty claim is made for the growth exponent.
+Arithmetic progression sufficiency is a known result. See Kenneth M. Monks, *The sufficiency of arithmetic progressions for the 3x+1 conjecture*, Proc. Amer. Math. Soc. **134** (2006), 2861–2872. For affine permutations and uniform inverse bounds, see K. Monks, K. G. Monks, K. M. Monks and M. Monks, [*Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph*](https://arxiv.org/abs/1204.3904), §§3–4. Their map combines the odd step with one halving, and their sequence length counts inverse odd steps. Here the bound counts all ordinary steps. For comparison with work on the main branch, see [the window literature review](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzWindowLiterature.md) and the [close-powers argument](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/formal/Collatz/MeanPowers.lean). The proof here uses integer arithmetic throughout, with a prescribed exponent period and one-sided approximation. No optimality or priority claim is made.

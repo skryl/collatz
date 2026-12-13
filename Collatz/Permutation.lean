@@ -12,7 +12,7 @@ namespace Collatz
 
 /-- An infinite sequence in a finite interval repeats a value. If the top
 value occurs only once, apply induction to the tail beyond that occurrence. -/
-private theorem repeats (q : Nat) (f : Nat → Nat) (h : ∀ n, f n < q) :
+theorem finite_repeat (q : Nat) (f : Nat → Nat) (h : ∀ n, f n < q) :
     ∃ i j, i < j ∧ f i = f j := by
   induction q generalizing f with
   | zero => exact False.elim (Nat.not_lt_zero _ (h 0))
@@ -44,7 +44,7 @@ private theorem period {q : Nat} (hq : 0 < q) (f : Nat → Nat)
     (inj : ∀ a b, f a % q = f b % q → a % q = b % q) (a : Nat) :
     ∃ n, iterate f a (n+1) % q = a % q := by
   obtain ⟨i, j, hij, he⟩ :=
-    repeats q (fun n => iterate f a n % q) (fun _ => Nat.mod_lt _ hq)
+    finite_repeat q (fun n => iterate f a n % q) (fun _ => Nat.mod_lt _ hq)
   induction i generalizing j with
   | zero =>
     cases j with
