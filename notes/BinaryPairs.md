@@ -9,7 +9,7 @@ $$
 
 Here $T$ is the ordinary Collatz step. Agreement at the deadline puts positive labels in the same component of the three-node hypergraph. Missing the deadline says nothing conclusive about connectivity. A tiling argument gives [`sparse_separation`](../Collatz/UniformSparsity.lean), zero upper Banach density of pairs in different components at each fixed offset.
 
-The proof adapts David Leen's [*Exact rates in Collatz synchronization*](https://doi.org/10.5281/zenodo.23268751), `2, and the [finite-tree proof on the main branch](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzFormalReduction.md#2-a-two-path-estimate-for-the-prefix-argument). This implementation uses only the Lean standard library. All inequalities below are checked with natural numbers or integers. Divisions in the exposition normalize the integer weights.
+The proof adapts David Leen's [*Exact rates in Collatz synchronization*](https://doi.org/10.5281/zenodo.23268751), Section 2, and the [finite-tree proof on the main branch](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzFormalReduction.md#2-a-two-path-estimate-for-the-prefix-argument). This implementation uses only the Lean standard library. All inequalities below are checked with natural numbers or integers. Divisions in the exposition normalize the integer weights.
 
 ## Counting low bits
 

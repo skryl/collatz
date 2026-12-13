@@ -2,6 +2,10 @@
 
 The vertices are positive integers. Each unordered edge consists of exactly three vertices, a label and its next two ordinary Collatz iterates. **Global connectivity remains open.** The following results describe the structure any counterexample must have.
 
+## An exact answer to a 2017 inverse problem
+
+At every fork of the Collatz shortcut, the two branches eventually have unequal numbers of preimages. The first unequal counts differ by exactly **one**. The [proof and examples](notes/InverseLevels.md) answer both parts of [Palcoux's MathOverflow question](https://mathoverflow.net/questions/288807), including the conjectured list of record holders $2,20,182,1640,\ldots$. This comparison recovers the original three-node edges from the unlabeled shortcut arrows. The [prior work notes](notes/PriorWork.md) distinguish the proposed formulas, the proof and earlier related results.
+
 ## A one-bit test on three consecutive labels
 
 Given $n,n+1,n+2$, take any finite set containing them. Count its vertices and subtract the number of distinct hyperedges lying entirely inside it. Let $r_n$ be the smallest possible difference. The consecutive labels need not form an edge.
@@ -36,6 +40,9 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 
 | Lean theorem | What it proves |
 | --- | --- |
+| [`first_split`](Collatz/FirstSplit.lean) | Exact first unequal inverse count, its sign and its size at every shortcut fork. |
+| [`champion_iff`](Collatz/Champions.lean) | The strict records from 2 onward are precisely $(9^r-1)/4$ for $r\ge1$, with scores $2r+2$. |
+| [`shortcut_rigidity`](Collatz/Restore.lean) | Every permutation commuting with the shortcut is the identity. |
 | [`points_iff`](Collatz/Orientation.lean) | The arrow from each vertex is definable using only triple incidence and equality. |
 | [`triple_rigidity`](Collatz/Rigidity.lean) | Every permutation of the vertices preserving the unordered triples in both directions fixes all vertices. |
 | [`optimal_length_iff`](Collatz/Arity.lean) | Three is the unique consecutive window length with distinct entries everywhere and at least two common vertices in consecutive windows. |
@@ -132,6 +139,9 @@ lake env lean --stdin <<'LEAN'
 import Collatz
 open Collatz
 #print Many
+#check first_split
+#check champion_iff
+#check shortcut_rigidity
 #check points_iff
 #check triple_rigidity
 #check isolated_iff_cyclic
