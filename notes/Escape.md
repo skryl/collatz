@@ -1,5 +1,10 @@
 # A parity-only test for escape
 
+The equivalence below is also proved and formalized by
+[Omar Javier Said Duran](https://doi.org/10.5281/zenodo.25071970).
+Here we use the carry bound and the sparsity of families of
+nonmerging trajectories.
+
 The main result of [Split.lean](../Collatz/Split.lean) is an equivalence
 for **each** start $n$. Write $s_j(m)$ for the number of odd steps among
 the first $j$ shortcut steps from $m$. Then

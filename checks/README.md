@@ -150,3 +150,31 @@ period and works on products of cyclic groups. For orders 2, 4 and 8
 it tests the lift, fine and coarse projections and final recurrence on
 72 small instances, in both bases. This tests the analytic derivation
 independently of any numerical Fourier transform.
+
+## A different finite question with two walls
+
+[`corridor.py`](corridor.py) asks for the first time a trajectory
+leaves $[n,3n]$, through either wall. Run
+
+```sh
+python3 checks/corridor.py --bits 1000000 --direct 21 --wall 1024
+```
+
+The output is [corridor.csv](data/corridor.csv). Each line is a new
+record for the first exit step minus the input bit length. Among
+**all** starts from 2 through $2^{1000000}-1$, this difference was
+at most 21. The first such record was at width 692,500 and exited
+through the lower wall. This computation certifies no claim that the
+difference stays bounded as the width tends to infinity.
+
+The [candidate theorem](../notes/Corridor.md) leaves only one
+possible start per bit length $L$ which may stay inside through
+$k=L-1$ steps. Maintain its low residue $r$, its carry $y=T^k(r)$
+and the scale $a=3^{s_k}$. The height for the candidate
+$2^k+r$ is $y+a$. For the next residue, choose the unique $e=0,1$
+for which $y+ea$ has the critical parity $[a<2^{k+1}]$, and update
+$r$ to $r+e2^k$ and $y$ to $T(y+ea)$. The scale triples on an odd
+step. The checks also iterate every start below $2^{21}$ directly
+and test the capacity bound for every integer wall $2\le M\le1024$.
+The million-bit result uses the Python calculation and the Lean
+reduction. The record table itself has no Lean certificate.

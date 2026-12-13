@@ -119,6 +119,16 @@ counts and offsets of binary words. The Lean theorem
 [`conjecture_iff_words`](Collatz/Criteria.lean) connects the tests to
 ordinary Collatz. Neither universal condition is assumed in the proof.
 
+## How long can a path stay between two heights?
+
+[The two-wall bound](notes/Corridor.md) uses the order of actual
+trajectory heights. For $M>1$ and $2M<2^k$, no path can stay inside
+$[M,3M]$ for $2k+1$ steps. Thus if an orbit from $n>1$ ever stays
+at or below $3n$ for one window of that length with $2n<2^k$, it
+has descended by the end of the window. Lean verifies this
+[alternative criterion](Collatz/Exit.lean). Finding such a window
+for every start is still open.
+
 ## How large is the open channel?
 
 [The width calculation](notes/Width.md) proves a sharp order of growth

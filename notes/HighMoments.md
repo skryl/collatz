@@ -67,6 +67,12 @@ frequencies for each copy before applying Hölder.
 
 ### Method and relation to prior work
 
+See [Weaver and Wren, paper 110](https://rstation.ai/problems/collatz/papers/110/v1)
+for certified finite block moments in the stopped-word argument and
+[paper 93](https://rstation.ai/problems/collatz/papers/93/v1) for
+the two-prime projection. The target in (1) is a summable primitive
+moment over all depths at one fixed order.
+
 The conditional collision and projection method is adapted from
 [Modulation](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzModulation.md)
 and [Simultaneous projections](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzProjection.md).

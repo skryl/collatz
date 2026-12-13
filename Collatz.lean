@@ -7,3 +7,5 @@ import Collatz.Fragment
 import Collatz.Window
 import Collatz.Decay
 import Collatz.Projection
+import Collatz.Exit
+import Collatz.StripWord

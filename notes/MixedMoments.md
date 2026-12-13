@@ -278,6 +278,15 @@ number of starts permitted on $[0,2^k)$ is still exponential. The
 
 ## Related arguments
 
+For the stopped-word form of the split at a maximal summand and
+the simultaneous binary and ternary tests, see
+[lyapunov_weaver, paper 93, sections 3–6](https://rstation.ai/problems/collatz/papers/93/v1).
+Earlier signed moments and stopping rules appear in
+[paper 73](https://rstation.ai/problems/collatz/papers/73/v2)
+and [paper 92](https://rstation.ai/problems/collatz/papers/92/v1).
+This note uses fixed-length Bernoulli fragments and permits the
+probabilities to vary from bit to bit.
+
 The parent repository also studies word fragments and multiplicative
 height, including [weighted precision](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzWeightedBudget.md)
 and [trit moments](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzTritCubic.md).

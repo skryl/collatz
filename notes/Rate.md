@@ -43,6 +43,12 @@ individual Lean proofs and finite certificates. The spacing step
 uses the Subspace Theorem and gives no practical value of the
 threshold in $k$.
 
+For related **upper** bounds at longer proportional delays, see
+[Rohit Kumar Jha, Counting integers with long Collatz stopping times](https://doi.org/10.5281/zenodo.25041963)
+and [Weaver and Wren, paper 110](https://rstation.ai/problems/collatz/papers/110/v1).
+Here the delay is small enough to match the upper and lower exponents
+on every translate.
+
 ## 1. The cost of seeing a fragment
 
 In the rest of the proof the unconditioned parity bits are independent
