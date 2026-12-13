@@ -231,4 +231,46 @@ theorem cut_critical_exponent {S : ℕ → Prop} (hs : Invariant S) {x y : ℕ}
     obtain ⟨C,hC⟩ := switches_bound
     exact (half_rate ⟨C,hC S hs⟩).mono h
 
+
+/-- Even with arbitrarily long waiting times, simultaneous agreement of
+the individual labels has a sharp logarithmic obstruction. -/
+theorem clock_rate (s : ℝ) : LogRate EvenNever s ↔ s≤1/2 := by
+  constructor
+  · intro h
+    by_contra! hh
+    obtain ⟨_,hp,he⟩ := h.saving hh
+    exact even_clock_obstruction (component_positive (by decide)) hp he
+  · intro hs
+    obtain ⟨C,hC⟩ := never_upper
+    have hu : ∃ C : ℕ, ∀ H : ℕ, 0<H → CountBound EvenNever H C (2^(H*H)) :=
+      ⟨C,fun H hH => (hC H hH).mono (fun _ h => h.2.2)⟩
+    exact (half_rate hu).mono hs
+
+theorem clock_deadline {s : ℝ} (hs : 1/2<s) (deadline : ℕ → ℕ) :
+    ¬ LogRate (fun n => 0<n ∧ n%2=0 ∧ Separate (deadline n) 1 n) s := by
+  intro h
+  obtain ⟨_,hp,he⟩ := h.saving hs
+  exact even_deadline_obstruction (component_positive (by decide)) hp deadline he
+
+/-- The unordered edges identify all three phases of the known cycle. -/
+theorem edge_exponent (s : ℝ) : LogRate EdgeMiss s ↔ s≤1/2 ∨ Conjecture := by
+  constructor
+  · intro h
+    by_cases hs : s≤1/2
+    · exact .inl hs
+    obtain ⟨_,hp,he⟩ := h.saving (lt_of_not_ge hs)
+    exact .inr ((edge_rate all_components_dense hp).mpr he)
+  · rintro (hs|h)
+    · exact (half_rate edge_upper).mono hs
+    · exact logRate_empty (edge_empty h) _
+
+theorem conjecture_iff_harmonic_edges :
+    Conjecture ↔ Summable (reciprocal EdgeMiss) :=
+  (edge_harmonic all_components_dense).trans (harmonicFinite_iff _)
+
+theorem conjecture_iff_finite_count {p : ℕ} (hp : 4≤p) :
+    Conjecture ↔ ∃ C M : ℕ, ∀ u : ℕ, M≤u → ∀ X, 2^(u^(2*p))≤X →
+      ∃ t, u^(p+4)*finiteMiss t X≤C*X :=
+  finite_edge_criterion all_components_dense hp
+
 end Collatz

@@ -106,16 +106,11 @@ private theorem close_either {d p : Nat} (hd : 0 < d) (hp : 0 < p) :
 
 /-- A ratio 2^A / 3^D strictly above one, within 1/d of one.
 The extra doublings A-D preserve residues of period p. -/
-theorem upper_grid {d p : Nat} (hd : 0 < d) (hp : 0 < p) :
-    ∃ A D : Nat, p ∣ A-D ∧ D ≤ A ∧ 3^D < 2^A ∧ d*2^A ≤ (d+1)*3^D := by
-  have done (A D : Nat) (ha : p ∣ A) (hb : p ∣ D) (h : 3^D < 2^A)
-      (hg : d*2^A ≤ (d+1)*3^D) :
-      p ∣ A-D ∧ D ≤ A ∧ 3^D < 2^A ∧ d*2^A ≤ (d+1)*3^D := by
-    have h' : 2^D < 2^A := Nat.lt_of_le_of_lt (Nat.pow_le_pow_left (by decide) D) h
-    exact ⟨Nat.dvd_sub ha hb,Nat.le_of_lt ((Nat.pow_lt_pow_iff_right (by decide)).mp h'),h,hg⟩
+theorem upper_grid_periodic {d p : Nat} (hd : 0 < d) (hp : 0 < p) :
+    ∃ A D : Nat, p ∣ A ∧ p ∣ D ∧ 3^D < 2^A ∧ d*2^A ≤ (d+1)*3^D := by
   obtain ⟨A,D,ha,hb,hD,hg,hf⟩ := close_either hd hp
   by_cases h : 3^D < 2^A
-  · exact ⟨A,D,done A D ha hb h hg⟩
+  · exact ⟨A,D,ha,hb,h,hg⟩
   have hne : 2^A ≠ 3^D := by
     cases A with
     | zero => exact Nat.ne_of_lt (Nat.one_lt_pow (by omega) (by decide))
@@ -132,8 +127,8 @@ theorem upper_grid {d p : Nat} (hd : 0 < d) (hp : 0 < p) :
     crossing h₀ (N := 2^p*2^A) (Nat.le_of_lt (ratio_power (Nat.two_pow_pos A) hlt (2^p)))
   unfold P at hprev hnext
   rw [Nat.pow_succ, Nat.pow_succ, ← Nat.mul_assoc] at hnext
-  refine ⟨p+A*i,D*i,done _ _ (Nat.dvd_add (Nat.dvd_refl p) (Nat.dvd_mul_right_of_dvd ha i))
-    (Nat.dvd_mul_right_of_dvd hb i) ?_ ?_⟩
+  refine ⟨p+A*i,D*i,Nat.dvd_add (Nat.dvd_refl p) (Nat.dvd_mul_right_of_dvd ha i),
+    Nat.dvd_mul_right_of_dvd hb i,?_,?_⟩
   · rw [Nat.pow_add, Nat.pow_mul, Nat.pow_mul]
     exact Nat.lt_of_not_ge hprev
   · rw [Nat.pow_add, Nat.pow_mul, Nat.pow_mul]
@@ -144,5 +139,11 @@ theorem upper_grid {d p : Nat} (hd : 0 < d) (hp : 0 < p) :
       _ = d*3^D*(3^D)^i := by ac_rfl
       _ ≤ (d+1)*2^A*(3^D)^i := Nat.mul_le_mul_right _ hf
       _ = _ := by ac_rfl
+
+theorem upper_grid {d p : Nat} (hd : 0 < d) (hp : 0 < p) :
+    ∃ A D : Nat, p ∣ A-D ∧ D ≤ A ∧ 3^D < 2^A ∧ d*2^A ≤ (d+1)*3^D := by
+  obtain ⟨A,D,ha,hb,h,hg⟩ := upper_grid_periodic hd hp
+  have h' : 2^D < 2^A := Nat.lt_of_le_of_lt (Nat.pow_le_pow_left (by decide) D) h
+  exact ⟨A,D,Nat.dvd_sub ha hb,Nat.le_of_lt ((Nat.pow_lt_pow_iff_right (by decide)).mp h'),h,hg⟩
 
 end Collatz

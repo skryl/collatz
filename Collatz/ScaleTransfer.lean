@@ -11,9 +11,11 @@ assumption between the prefix digits and the exceptional set.
 -/
 namespace Collatz
 
-def BandFault (P E : Nat → Prop) (u v n : Nat) : Prop :=
+def BandVisit (F : Nat → Prop) (u v n : Nat) : Prop :=
   ∃ j, 8*(v*v)-u*v≤j ∧ j≤8*(v*v)+u*v ∧
-    Nearby (Fault P E) (u*u+12) (scaled (2^(16*(v*v))) n j)
+    Nearby F (u*u+12) (scaled (2^(16*(v*v))) n j)
+
+def BandFault (P E : Nat → Prop) (u v n : Nat) : Prop := BandVisit (Fault P E) u v n
 
 def Discard (S P E : Nat → Prop) (u v n : Nat) : Prop :=
   Atypical u v n ∨ Changes S n ∨ BandFault P E u v n
@@ -64,14 +66,14 @@ theorem CopiedColor.compare {S P E : Nat → Prop} (hc : CopiedColor S P E)
   obtain ⟨hl,hu⟩ := align_grid (Nat.pow_pos (by decide)) hab hy hx hi
   exact hc.transfer he hl hu
 
-theorem band_bound {P E : Nat → Prop} {W C L X u v : Nat}
-    (h : CountBound (Fault P E) W C L) (hv : u≤v)
+theorem band_bound {F : Nat → Prop} {W C L X u v : Nat}
+    (h : CountBound F W C L) (hv : u≤v)
     (hr : u*u+12≤L) (hb : 3^(8*(v*v)+u*v)≤2^(16*(v*v)))
     (hx : L*2^(16*(v*v)) ≤ X*3^(8*(v*v)-u*v)) :
-    W*tally (BandFault P E u v) 0 X ≤ (2*(u*v)+1)*(8*(u*u+12)*C*X) := by
+    W*tally (BandVisit F u v) 0 X ≤ (2*(u*v)+1)*(8*(u*u+12)*C*X) := by
   have h₀ := Nat.mul_le_mul_right v hv
   have he : 8*(v*v)+u*v=8*(v*v)-u*v+2*(u*v) := by omega
-  unfold BandFault
+  unfold BandVisit
   rw [he]
   apply tally_band
   intro j hj hj'

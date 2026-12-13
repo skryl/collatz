@@ -26,7 +26,7 @@ theorem bit_room {k j : Nat} (hj : j≤9*k) :
       exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by decide) _)
     _ = _ := by rw [← Nat.pow_add,show k+15*k=16*k by omega]
 
-private theorem growth_bounds {v u Y X : Nat} (hv : u≤v) (hy : 2^(32*(v*v))≤Y)
+theorem growth_bounds {v u Y X : Nat} (hv : u≤v) (hy : 2^(32*(v*v))≤Y)
     (hx : X=Y*2^(16*(v*v))/3^(8*(v*v)+u*v)) :
     3^(8*(v*v)+u*v)≤2^(16*(v*v)) ∧ Y*2^(v*v)≤X ∧
     2^(16*(v*v))≤X ∧ (2^(v*v)*2^(v*v))*2^(16*(v*v))≤X*3^(8*(v*v)-u*v) := by
@@ -42,7 +42,7 @@ private theorem growth_bounds {v u Y X : Nat} (hv : u≤v) (hy : 2^(32*(v*v))≤
   exact Nat.le_trans (Nat.pow_le_pow_right (by decide) (by omega))
     (Nat.le_trans hy (Nat.le_trans hY (Nat.le_mul_of_pos_right _ (Nat.pow_pos (by decide)))))
 
-private theorem size_bounds {u p v : Nat} (hu : 4≤u) (hp : 4≤p) (he : v=u^p) :
+theorem size_bounds {u p v : Nat} (hu : 4≤u) (hp : 4≤p) (he : v=u^p) :
     u≤v ∧ 4≤2^(v*v) ∧ u^(p+4)≤2^(v*v) ∧ u*u+12≤2^(v*v)*2^(v*v) := by
   have hv : u≤v := by
     rw [he]

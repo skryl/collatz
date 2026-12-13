@@ -67,9 +67,10 @@ private theorem cost_halves {n m C : Nat} (hn : 4≤n) (hm : 2*m≤n+1) :
   have g := Nat.mul_le_mul_left C hn
   grind
 
-theorem CopiesExcept.bound_aux {P E : Nat → Prop} {W C L : Nat}
-    (h : CopiesExcept P E) (he : CountBound E W C L) (hl : 4≤L) (n : Nat) :
-    W*tally (Changes P) 0 n ≤ W*L+18*C*n := by
+theorem variation_bound {V E : Nat → Prop} {W C L : Nat}
+    (h : ∀ n, tally V 0 (2*n) ≤ tally V 0 n + 3*tally E 0 (2*n+2))
+    (he : CountBound E W C L) (hl : 4≤L) (n : Nat) :
+    W*tally V 0 n ≤ W*L+18*C*n := by
   induction n using Nat.strongRecOn with
   | ind n ih =>
     by_cases hn : n<L
@@ -81,9 +82,14 @@ theorem CopiesExcept.bound_aux {P E : Nat → Prop} {W C L : Nat}
     have hg := he (2*m+2) (by omega)
     have hw := cost_halves (C := C) (by omega : 4≤n) hm.2
     have hq := Nat.mul_le_mul_left W
-      (Nat.le_trans (tally_mono (Changes P) 0 hm.1) (h.variation m))
+      (Nat.le_trans (tally_mono V 0 hm.1) (h m))
     rw [Nat.mul_add,Nat.mul_left_comm W 3] at hq
     omega
+
+theorem CopiesExcept.bound_aux {P E : Nat → Prop} {W C L : Nat}
+    (h : CopiesExcept P E) (he : CountBound E W C L) (hl : 4≤L) (n : Nat) :
+    W*tally (Changes P) 0 n ≤ W*L+18*C*n :=
+  variation_bound h.variation he hl n
 
 def Fault (P E : Nat → Prop) (n : Nat) : Prop := Changes P n ∨ E (2*n)
 

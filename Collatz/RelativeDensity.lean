@@ -10,9 +10,9 @@ L is allowed to depend on a.
 -/
 namespace Collatz
 
-private theorem scale_pair {a : Nat} (ha : 0<a) :
-    ∃ i j, a*2^i ≤ (a+1)*6^j ∧ (2*a+1)*6^j ≤ 2*a*2^i := by
-  obtain ⟨A,D,_,_,h₁,h₂⟩ := upper_grid (d := 2*a+1) (by omega) (by decide : 0<1)
+theorem scale_pair {a p : Nat} (ha : 0<a) (hp : 0<p) :
+    ∃ i j, p ∣ i ∧ a*2^i ≤ (a+1)*6^j ∧ (2*a+1)*6^j ≤ 2*a*2^i := by
+  obtain ⟨A,D,hA,hD,h₁,h₂⟩ := upper_grid_periodic (d := 2*a+1) (by omega) hp
   let u := 2^(A+D)
   let v := 6^D
   have hv : 0<v := Nat.pow_pos (by decide)
@@ -31,7 +31,7 @@ private theorem scale_pair {a : Nat} (ha : 0<a) :
   obtain ⟨k,_,hl,hh⟩ := crossing p₀ p₁
   unfold P at hl hh
   rw [Nat.pow_succ,Nat.pow_succ,← Nat.mul_assoc,← Nat.mul_assoc] at hh
-  refine ⟨(A+D)*k,D*k,?_⟩
+  refine ⟨(A+D)*k,D*k,Nat.dvd_mul_right_of_dvd (Nat.dvd_add hA hD) k,?_⟩
   rw [Nat.pow_mul,Nat.pow_mul]
   refine ⟨Nat.le_of_not_gt hl,?_⟩
   apply Nat.le_of_mul_le_mul_right _ (Nat.mul_pos (by omega : 0<a+1) hv)
@@ -83,15 +83,17 @@ private theorem amplify {A B d a F G E L : Nat} (ha : 0<a) (hb : 0<B)
 
 /-- For each fixed positive a the interval [aL,(a+1)L) has a
 uniform positive fraction of S. The same fraction works for all a. -/
-theorem uniform_intervals {S : Nat → Prop} (hs : Invariant S)
-    (hc : ¬ UpperDensity (Changes S)) (hd : LowerDensity S) :
+theorem uniform_intervals_with {S V : Nat → Prop} {p : Nat} (hp : 0<p)
+    (h₂ : ∀ i, p ∣ i → ∃ C, ∀ n, 2^i*tally S 0 n ≤ tally S 0 (2^i*n)+C*tally V 0 (2^i*n))
+    (h₆ : ∀ j, ∃ C, ∀ n, tally S 0 (6^j*n) ≤ 6^j*tally S 0 n+C*tally V 0 (6^j*n))
+    (hc : ¬ UpperDensity V) (hd : LowerDensity S) :
     ∃ d, 0<d ∧ ∀ a, 0<a → ∃ N, ∀ L, N≤L → L ≤ d*tally S (a*L) L := by
   obtain ⟨d,M,hpos,hf⟩ := hd
   refine ⟨4*d,by omega,?_⟩
   intro a ha
-  obtain ⟨i,j,hl,hu⟩ := scale_pair ha
-  obtain ⟨C,hC⟩ := lower_twos hs i
-  obtain ⟨E,hE⟩ := upper_sixes hs j
+  obtain ⟨i,j,hp',hl,hu⟩ := scale_pair ha hp
+  obtain ⟨C,hC⟩ := h₂ i hp'
+  obtain ⟨E,hE⟩ := h₆ j
   have hb : 0<6^j := Nat.pow_pos (by decide)
   obtain ⟨N,hN⟩ := sparse_dilate hc (4*d*(C+E)) (Nat.mul_pos hb (by omega : 0<a+1))
   refine ⟨N+M,?_⟩
@@ -99,18 +101,24 @@ theorem uniform_intervals {S : Nat → Prop} (hs : Invariant S)
   have le : 2^i*(a*L) ≤ 6^j*((a+1)*L) := by
     rw [← Nat.mul_assoc,← Nat.mul_assoc,Nat.mul_comm _ a,Nat.mul_comm _ (a+1)]
     exact Nat.mul_le_mul_right _ hl
-  have he : 4*d*((C+E)*tally (Changes S) 0 (6^j*((a+1)*L))) ≤ L := by
+  have he : 4*d*((C+E)*tally V 0 (6^j*((a+1)*L))) ≤ L := by
     rw [← Nat.mul_assoc,← Nat.mul_assoc (6^j)]
     exact Nat.le_of_lt (hN L (by omega))
   have h₁ := hC (a*L)
   have h₂ := hE ((a+1)*L)
   have h₃ := tally_mono S 0 le
-  have h₄ := Nat.mul_le_mul_left C (tally_mono (Changes S) 0 le)
+  have h₄ := Nat.mul_le_mul_left C (tally_mono V 0 le)
   have hx := hf (a*L) (Nat.le_trans (by omega : M≤L) (Nat.le_mul_of_pos_left _ ha))
   apply amplify ha hb hu _ hx he
   have hy : tally S 0 ((a+1)*L)=tally S 0 (a*L)+tally S (a*L) L := by
     rw [Nat.succ_mul,tally_add,Nat.zero_add]
   rw [← hy,Nat.add_mul C E]
   omega
+
+theorem uniform_intervals {S : Nat → Prop} (hs : Invariant S)
+    (hc : ¬ UpperDensity (Changes S)) (hd : LowerDensity S) :
+    ∃ d, 0<d ∧ ∀ a, 0<a → ∃ N, ∀ L, N≤L → L ≤ d*tally S (a*L) L :=
+  uniform_intervals_with (by decide : 0<1) (fun i _ => lower_twos hs i)
+    (upper_sixes hs) hc hd
 
 end Collatz

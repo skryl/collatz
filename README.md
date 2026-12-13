@@ -2,6 +2,12 @@
 
 The vertices are positive integers. Each unordered edge consists of exactly three vertices, a label and its next two ordinary Collatz iterates. **Global connectivity remains open.** The following results describe the structure any counterexample must have.
 
+## A finite test on unordered edges
+
+At time $t$, count the even starts $0<n<X$ whose two labels $n,n+1$ have advanced to different unordered edges. [The comparison theorem](notes/Clocks.md) gives a uniform $O(X/\sqrt{\log X})$ bound once $t\ge 2\log_2 X$. Proving a bound with any fixed extra logarithmic power, even with $t$ chosen separately for each sufficiently large $X$, would prove connectivity. The count is executable in Lean as `finiteMiss t X`.
+
+Replacing the edges by individual labels makes that improvement **impossible**, even with unlimited waiting. The edge test removes the disagreements caused by different phases on $\{1,2,4\}$.
+
 ## How much improvement would prove connectivity?
 
 For $n\ge1$ define $r_n$ as the minimum of **vertices minus distinct contained edges** over finite vertex sets containing $n,n+1,n+2$. Let $A(X)$ count even $n<X$ with $r_n$ odd. The [critical exponent theorem](notes/Rate.md) gives
@@ -66,6 +72,9 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 | [`pair_square`](Collatz/PairCount.lean) | Uniform square-root bound on pairs still separated at a fixed ordinary deadline. |
 | [`sparse_switches`](Collatz/UniformSparsity.lean) | The boundary of every invariant coloring along the integer line has zero upper Banach density. |
 | [`odd_rank_square`](Collatz/RankFrequency.lean) | In every interval of length $2^{H^2}$ the fraction of odd ranks is at most $C/H$. |
+| [`clock_rate`](density/ComponentDensity.lean) | Even starts that never meet on labels at equal times have critical logarithmic exponent exactly $1/2$. |
+| [`edge_exponent`](density/ComponentDensity.lean) | The improved count for unordered edge agreement is equivalent to connectivity. |
+| [`finite_edge_criterion`](Collatz/EdgeTest.lean) | The time can be chosen separately on each prefix in the finite counting test. |
 | [`rate_criterion`](Collatz/RateCriterion.lean) | Under positive component densities, any fixed extra logarithmic power in the even-start count suffices for Collatz. |
 | [`parity_rate`](density/ComponentDensity.lean) | Uses the proved component density input and identifies exactly which real exponents give upper bounds. |
 | [`conjecture_iff_even_rank`](density/ComponentDensity.lean) | The reciprocal sum over even starts of odd rank converges exactly when the hypergraph is connected. |
@@ -173,6 +182,10 @@ open Collatz
 #check parity_criterion
 #check rate_criterion
 #check parity_peaks
+#check even_clock_obstruction
+#check phase_or_face
+#check late_upper
+#check finite_edge_criterion
 #check core_expansion
 #check core_optimal
 #check cut_equation

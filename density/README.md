@@ -12,6 +12,10 @@ $$
 
 The constant and the threshold for $X$ can depend on $s$. See [the proof](../notes/Rate.md) and [the real power comparisons](ComponentDensity/LogRate.lean). For any proper invariant coloring, `cut_critical_exponent` says that the number of adjacent changes has such a bound exactly when $s\le1/2$.
 
+## Equal-time tests
+
+[Clocks and unordered edges](../notes/Clocks.md) uses the same positive density input. For positive even starts, `clock_rate` and `clock_deadline` rule out a fixed improvement beyond $1/2$ when comparing individual labels at any common time. For comparison of unordered edges, `edge_exponent` shows that the improvement is equivalent to Collatz. The form `conjecture_iff_finite_count` uses an executable count. The proof leaves the improved upper bound open.
+
 ## Odd ranks at even starts
 
 For positive $n$, take $r_n$ to be the minimum, over finite supersets of $n,n+1,n+2$, of vertices minus distinct contained three-node edges. The [even-start theorem](../notes/EvenStarts.md), `conjecture_iff_even_rank` in [ComponentDensity](ComponentDensity.lean), gives
