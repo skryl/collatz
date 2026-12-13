@@ -1,28 +1,28 @@
 # Collatz hypergraph in Lean
 
-**The unordered triples recover the entire directed Collatz map.** Even after discarding all edge indices, orders and multiplicities, the only permutation preserving every triple is the identity. See [the reconstruction and rigidity proof](notes/Triples.md).
+The vertices are positive integers. Each unordered edge consists of exactly three vertices, a label and its next two ordinary Collatz iterates. **Global connectivity remains open.** The following results describe the structure any counterexample must have.
 
-**Count vertices minus distinct contained triples.** For any three distinct required vertices, minimize that difference over all finite sets containing them. [The minimum is exactly two for every choice of three vertices if and only if Collatz holds](notes/Rank.md). The minimum has an exact formula even if the hypergraph is disconnected.
+## A test using three consecutive labels
 
-**Finite sets detect additional cycles.** In the graph where sharing a triple makes two vertices neighbors, a vertex belongs to a finite set of minimum degree three exactly when it lies on a cycle disjoint from 1. The finite sets of minimum degree four are exactly unions of whole such cycles. See [cliques and finite elimination](notes/Elimination.md).
+Given $n,n+1,n+2$, take any finite set containing them. Count its vertices and subtract the number of distinct hyperedges lying entirely inside it. Let $r_n$ be the smallest possible difference. The consecutive labels need not form an edge.
 
-**The unit core has sharp vertex expansion $2/5$.** Keep only triples on vertices coprime to three. Every nonempty finite set in this core has at least two exterior neighbors per five vertices, with examples approaching this ratio in every component. In the full hypergraph, arbitrarily small boundary ratios arise exactly on sets containing arbitrarily long segments of doubling multiples of three. See [the weight certificate and the sharpness construction](notes/Expansion.md).
+$$
+\text{Collatz}\quad\Longleftrightarrow\quad
+\sum_{\{n\ge 1:\ r_n\ne 2\}}\frac{1}{n+1}<\infty .
+$$
 
-**Deleting $1,\ldots,N$ leaves at least $\lceil N/2\rceil$ pieces.** Add exactly one piece for each original component with no periodic vertex among the deleted labels. Every component has continuum many ends, but at most one of these can be closed under following the Collatz step at all cutoffs. [Cuts and ends](notes/Ends.md) explains how this distinguishes forward escape from inverse branching.
+The [rank formula](notes/Rank.md) computes the minimum in terms of components. The [consecutive-label argument](notes/Consecutive.md) proves the equivalence using positive lower density of three-label blocks in each component. The [density project](density/README.md) proves this input using AxiomMath's endpoint theorem and checks the equivalence for the real series. Proving that the sum converges is still open.
 
-**Finite neighborhoods detect the cycle versus escape alternative.** A vertex is singled out globally by one finite rooted neighborhood exactly when its component contains a directed cycle. Otherwise every finite neighborhood at that vertex occurs arbitrarily far out in every component. Among labels below $2^k$, radius $\lceil5k/3\rceil+11$ suffices for separation. [Neighborhoods](notes/Neighborhoods.md) explains the bounds and how the two results fit together.
+## Structural results
 
-**Every component contains consecutive blocks of any fixed length in every sufficiently large relative interval.** The first term may be restricted to any arithmetic progression. For targets coprime to three, all starts in a block reach the target at a common time within a constant of the halving lower bound. See [synchronization and location](notes/Synchronization.md) for the exact quantifiers and proof.
-
-A consequence is [finite-state rigidity](Collatz/Automata.lean). No finite digit automaton can distinguish the two sides of a proper invariant cut, even when restricted to one arithmetic progression, in any integral base greater than one and with finitely many initial errors allowed.
-
-**Selecting the indices.** A digit rule accepting a positive upper density of indices still allows whole blocks in every component. Collatz is equivalent to having at least one convergent term in each sufficiently late selected block. The [sampling theorem](notes/AutomaticSampling.md) also classifies when a fixed deadline synchronizes a positive fraction of selected affine families.
-
-**Counting individual vertices.** Fix a positive vertex $x$ and a progression $r+mk$ with $m>0$ and $r,k\ge 0$. There is a constant $C$ depending on $x,m,r$ such that, for every integer $d\ge 0$, at least $2^d$ distinct positive terms at most $C\cdot 22^d$ lie in the component of $x$.
-
-This is [`component_growth`](Collatz/Growth.lean). The proof uses congruences and the two local Collatz rules. It requires no trajectory search or assumption of convergence.
-
-**Connectivity remains open.** To prove Collatz via the neighborhood theorem one would need to prove isolation at every vertex and exclude cycles disjoint from 1. The [exact reduction](Collatz/Isolation.lean) is `conjecture_iff_isolation`.
+* [Reconstruction and rigidity](notes/Triples.md). The unordered triples determine every directed arrow. The only incidence-preserving permutation is the identity.
+* [Cliques and elimination](notes/Elimination.md). Finite sets of minimum degree three in the adjacency graph detect exactly the vertices on cycles disjoint from 1. Minimum degree four characterizes unions of whole such cycles.
+* [Sharp expansion](notes/Expansion.md). Keep only triples on vertices coprime to three. Every nonempty finite set in this core has at least two exterior neighbors per five vertices, with examples approaching this ratio in every component. In the full hypergraph, arbitrarily small boundary ratios characterize sets containing arbitrarily long segments of doubling multiples of three.
+* [Cuts and ends](notes/Ends.md). Deleting $1,\ldots,N$ leaves $\lceil N/2\rceil$ pieces plus one for every component with no periodic vertex among the deleted labels. Every component has continuum many ends, at most one of which can be closed under following the Collatz step at every cutoff.
+* [Finite neighborhoods](notes/Neighborhoods.md). A vertex is singled out globally by one finite rooted neighborhood exactly when its component contains a directed cycle. Otherwise every finite neighborhood at that vertex occurs arbitrarily far out in every component. For labels below $2^k$, radius $\lceil5k/3\rceil+11$ suffices for separation.
+* [Synchronization](notes/Synchronization.md). Every component contains consecutive blocks of any fixed length in every sufficiently large relative interval, with first term in any fixed arithmetic progression. For targets coprime to three all members can arrive together within a constant of the halving lower bound.
+* [Automatic sampling](notes/AutomaticSampling.md). A digit rule accepting a positive upper density of indices still allows whole blocks in every component. No finite automaton can distinguish both sides of a proper invariant cut, even on one arithmetic progression with finitely many initial errors allowed.
+* [Positive density](density/README.md). The optional project strengthens existence to linearly many disjoint blocks in every sufficiently large relative interval. It also gives a logarithmic common arrival bound and positive lower density of errors for any finite-state prediction of a proper invariant cut.
 
 ## Model and exact reductions
 
@@ -42,6 +42,8 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 | [`degree_four_iff`](Collatz/FiniteCore.lean) | Finite sets of minimum degree four consist of whole cycles disjoint from 1. |
 | [`rank_formula`](Collatz/Rank.lean) | The minimum deficit is the maximum number of required vertices selectable subject to the component constraints. |
 | [`rank_trichotomy`](Collatz/Losses.lean) | Two counts distinguish the known component, the basin of a different cycle, and escape. |
+| [`harmonic_criterion`](Collatz/Consecutive.lean) | With positive density of three-label blocks, a finite reciprocal sum of consecutive rank exceptions suffices. |
+| [`conjecture_iff_harmonic_rank`](density/ComponentDensity.lean) | The optional project supplies the density theorem and checks the criterion for a real series. |
 | [`core_expansion`](Collatz/Expansion.lean) and [`core_optimal`](Collatz/Sharpness.lean) | The outer vertex boundary constant on the unit core is exactly $2/5$ in every component. |
 | [`small_boundaries_iff`](Collatz/Amenability.lean) | Characterization of all sets supporting arbitrarily small boundary ratios in the full hypergraph. |
 | [`cut_equation`](Collatz/CutCount.lean) | Exact count after deletion, also within any union of components. |
@@ -64,7 +66,9 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 | [`automatic_sync_iff`](Collatz/Deadlines.lean) | Exact criterion for positive-density synchronization at one fixed deadline under a digit restriction. |
 | [`conjecture_iff_automatic_blocks`](Collatz/Deadlines.lean) | It suffices to have one convergence witness per sufficiently late selected block. |
 
-## How the counting bound works
+## Counting with only the standard library
+
+Fix a positive vertex $x$ and a progression $r+mk$ with $m>0$ and $r,k\ge0$. [`component_growth`](Collatz/Growth.lean) gives a constant $C$ depending on $x,m,r$ such that, for every integer $d\ge0$, at least $2^d$ distinct positive terms at most $C\cdot22^d$ lie in the component of $x$.
 
 ### 1. A uniform supply of predecessors
 
@@ -92,15 +96,15 @@ Choose a vertex $a\equiv 1\pmod 6$ in the component. [Branching](Collatz/Branchi
 
 Level $B+d$ supplies $2^{B+d}$ targets up to $22^{B+d}a$. Transfer them into the progression using the uniform bound. A start is at most $2^B$ times its target, and [one start can cover at most $B+1$ targets](Collatz/Count.lean). Since $B+1\le2^B$, there are at least $2^d$ distinct starts. One admissible constant is $C=2^B22^B a$.
 
-## The unresolved estimate
+### 4. What remains for this bound
 
 By [`cut_growth`](Collatz/Growth.lean), both sides of any proper invariant cut must satisfy the lower bound, with possibly different constants. In particular, if even one positive integer fails to reach 1, the set of all such integers satisfies the bound in **every** progression.
 
-For a chosen progression, the exact remaining condition in `conjecture_iff_sparse` is that **for every** $C$ there exists a depth $d$ with **fewer than** $2^d$ nonconverging terms up to $C\cdot22^d$. A zero-density estimate alone would allow the lower bound. Checking that a value has not reached 1 by a finite deadline does not establish nonconvergence.
+For a chosen progression, the exact remaining condition in `conjecture_iff_sparse` is that **for every** $C$ there exists a depth $d$ with **fewer than** $2^d$ nonconverging terms up to $C\cdot22^d$. This elementary bound alone is compatible with zero density. The [optional project](density/README.md) strengthens the lower bound to positive lower density. Checking that a value has not reached 1 by a finite deadline does not establish nonconvergence.
 
 ## Build and verify
 
-This standalone branch uses Lean 4.35.0-rc2, matching the toolchain on `main` at `6f250a4`. It imports only Lean's standard library and its own modules. With [Elan](https://github.com/leanprover/elan) installed, run
+The root project uses Lean 4.35.0-rc2, matching the toolchain on `main` at `6f250a4`. It imports only Lean's standard library and its own modules. The [separate density extension](density/README.md) pins Mathlib and the external endpoint proof. With [Elan](https://github.com/leanprover/elan) installed, run
 
 ```sh
 lake --wfail build
@@ -131,6 +135,8 @@ open Collatz
 #check degree_four_iff
 #check rank_formula
 #check conjecture_iff_rank_two
+#check harmonic_changes
+#check harmonic_criterion
 #check core_expansion
 #check core_optimal
 #check cut_equation
@@ -148,4 +154,4 @@ LEAN
 
 ## Prior work
 
-Arithmetic progression sufficiency is a known result. See Kenneth M. Monks, *The sufficiency of arithmetic progressions for the 3x+1 conjecture*, Proc. Amer. Math. Soc. **134** (2006), 2861–2872. For affine permutations and uniform inverse bounds, see K. Monks, K. G. Monks, K. M. Monks and M. Monks, [*Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph*](https://arxiv.org/abs/1204.3904), §§3–4. Their map combines the odd step with one halving, and their sequence length counts inverse odd steps. Here the bound counts all ordinary steps. For comparison with work on the main branch, see [the window literature review](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzWindowLiterature.md) and the [close-powers argument](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/formal/Collatz/MeanPowers.lean). The proof here uses integer arithmetic throughout, with a prescribed exponent period and one-sided approximation. No optimality or priority claim is made.
+Arithmetic progression sufficiency is a known result. See Kenneth M. Monks, *The sufficiency of arithmetic progressions for the 3x+1 conjecture*, Proc. Amer. Math. Soc. **134** (2006), 2861–2872. For affine permutations and uniform inverse bounds, see K. Monks, K. G. Monks, K. M. Monks and M. Monks, [*Strongly sufficient sets and the distribution of arithmetic sequences in the 3x+1 graph*](https://arxiv.org/abs/1204.3904), §§3–4. Their map combines the odd step with one halving, and their sequence length counts inverse odd steps. Here the bound counts all ordinary steps. For comparison with work on the main branch, see [the window literature review](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzWindowLiterature.md) and the [close-powers argument](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/formal/Collatz/MeanPowers.lean). The root project uses integer arithmetic throughout, with a prescribed exponent period and one-sided approximation. No optimality or priority claim is made.
