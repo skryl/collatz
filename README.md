@@ -4,6 +4,22 @@ This is an independent Lean project on the `tensor` branch. Its goal is to
 study how carries and boundary conditions restrict long Collatz trajectories.
 The conjecture remains open.
 
+**Main results.** The [two word tests](notes/Words.md) are equivalent
+to ordinary Collatz in Lean. The [rate theorem](notes/Rate.md) gives
+an obstruction to making the survival contraction vanish early. On
+every interval of $2^k$ starts, at $k+r$ shortcut steps with
+$r=\lfloor\epsilon k\rfloor$ and $0<\epsilon<1/256$, the rank of
+the live channel has base-two logarithm
+
+$$
+ Hk-(1-H)r+o(k), \qquad H=h_2(\log_3 2)=0.9499555\ldots .
+$$
+
+This paper proof uses [bounded high moments](notes/HighMoments.md).
+The Lean modules and the [integer checks](checks/README.md) verify
+specific ingredients. The rate calculation uses the Subspace Theorem
+and has no practical threshold for a given input.
+
 The ordinary map sends an odd positive integer $n$ to $3n+1$. The shortcut
 map $T$ folds the next halving into that step. Both maps halve even inputs.
 [Orbit.lean](Collatz/Orbit.lean) proves the two clocks agree on reaching 1
@@ -154,3 +170,17 @@ of odd steps to correct the mismatching digits. Lean checks the
 and the [transfer to an arbitrary interval](Collatz/Window.lean).
 The asymptotic counting argument is on paper and its threshold is
 ineffective. These lower bounds still allow every row to vanish later.
+
+
+[The exact asymptotic rate](notes/Rate.md) removes the error in the
+exponent for every fixed $0<\epsilon<1/256$. It uses the
+[256th moment](notes/HighMoments.md) of the two tilted distributions.
+[Projection.lean](Collatz/Projection.lean) checks the inequality
+relating fine to coarse residues. [Decay.lean](Collatz/Decay.lean)
+verifies the induction once the moment recurrence is supplied. The
+Fourier argument giving the recurrence is on paper. In particular,
+
+$$
+ \lim_{k\to\infty}\frac{\log_2 Z(k+1,k+\lfloor\epsilon k\rfloor)}{k}
+ = H-(1-H)\epsilon .
+$$

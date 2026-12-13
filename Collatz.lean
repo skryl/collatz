@@ -5,3 +5,5 @@ import Collatz.Records
 import Collatz.Swap
 import Collatz.Fragment
 import Collatz.Window
+import Collatz.Decay
+import Collatz.Projection

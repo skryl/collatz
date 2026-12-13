@@ -129,3 +129,24 @@ Run `python3 checks/steering.py` for the finite tests of
 The last test deliberately constructs solvable targets. It tests the
 implementation of the edit rule and the shift. The proof that many
 words work at each fixed target is the entropy argument in the note.
+
+## High moments
+
+The [high-moment proof](../notes/HighMoments.md) uses the first command
+as a finite certificate. The second is an independent small-case test.
+
+```sh
+python3 checks/high_moments.py
+python3 checks/rotations.py
+```
+
+The certificate bounds the ternary gap probabilities with integer
+intervals. It checks the collision bounds at depths one through six and
+the primitive eighth norm at depth eight. Cyclic convolution uses
+carry-free integer multiplication. No floating-point decisions enter.
+
+The second program folds the geometric gap distribution into an exact
+period and works on products of cyclic groups. For orders 2, 4 and 8
+it tests the lift, fine and coarse projections and final recurrence on
+72 small instances, in both bases. This tests the analytic derivation
+independently of any numerical Fourier transform.
