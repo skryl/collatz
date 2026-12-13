@@ -131,3 +131,9 @@ upper bound applies to the interval beginning at zero, while the lower
 bound averages over translations. The argument uses a
 [local parity swap](Collatz/Swap.lean) proved in Lean and the
 Subspace Theorem, which gives no usable finite threshold here.
+
+[A sharper estimate](notes/MixedMoments.md) reduces the error in that
+exponent to $O(\epsilon e^{-c/\epsilon})$ for some $c>0$. The key
+[integer split](Collatz/Fragment.lean) projects an equality of sums
+onto independent binary and ternary constraints with matching scales.
+This result concerns a fixed small proportion of extra steps.

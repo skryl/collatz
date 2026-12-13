@@ -101,3 +101,14 @@ diff -u checks/data/frontier.csv /tmp/frontier.csv
 
 Substitute 20 for 40 for a quick check. The 40-bit scan took about ten
 minutes with three CPU threads in the test environment.
+
+## Mixed projections
+
+Run `python3 checks/projections.py` to test the arithmetic identities in
+[MixedMoments](../notes/MixedMoments.md). It uses exact rational weights
+with alternating bit probabilities $2/5$ and $3/5$. For every word through
+length 10 it checks the cut, reverse gaps and adjacent swaps. It then
+tests orders 2, 4 and 6 of the moment bound on all 275 resulting shapes.
+These checks exercise the finite ingredients, including the two modular
+projections. They cannot verify an asymptotic application of the
+Subspace Theorem.
