@@ -111,3 +111,12 @@ $2^{Hk}/k^{3/2}$ up to constant factors, with $H=0.9499555\ldots$.
 [Width.lean](Collatz/Width.lean) verifies finite upper and lower bounds
 on the number of distinct live endpoints. The same paper argument yields
 a summability constraint at the exponent $H$ for every escaping trajectory.
+
+## Finite checks
+
+The [40-bit scan](checks/README.md) found a first descent within 550
+shortcut steps for every $2\le n<2^{40}$. This upper bound is a C++
+computation. Lean separately [verifies two witnesses](Collatz/Records.lean),
+including the 34-bit start 12,235,060,455 whose first descent at step 547
+rules out the cutoff $16L$. Run `python3 checks/check.py` for independent
+small checks and a replay of every listed witness.

@@ -1,3 +1,4 @@
 import Collatz.Gap
 import Collatz.Criteria
 import Collatz.Width
+import Collatz.Records
