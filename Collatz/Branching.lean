@@ -106,4 +106,23 @@ theorem tree_growth {a : Nat} (ha : a % 2 = 1) (h3 : a % 3 ≠ 0) (d : Nat) :
     rw [Nat.pow_succ', Nat.mul_assoc]
     exact Nat.le_trans hxb.bound (Nat.mul_le_mul_left 22 hbound)
 
+theorem scale_unit {a : Nat} (ha : a%3 ≠ 0) (i : Nat) : (2^i*a)%3 ≠ 0 := by
+  induction i with
+  | zero => simpa using ha
+  | succ i ih => rw [Nat.pow_succ', Nat.mul_assoc]; omega
+
+/-- Odd predecessors with prescribed nonzero residue, as far out as
+desired. The path back to a consists of an odd step and halvings. -/
+theorem far_child {a r : Nat} (ha : a%3 ≠ 0) (hr : r=1 ∨ r=2) (M : Nat) :
+    ∃ b, M < b ∧ b%2 = 1 ∧ b%3 = r ∧ ∃ j, 3*b+1 = 2^j*a := by
+  let u := 3*M+1
+  obtain ⟨b,hb,he⟩ := child_exists (scale_unit ha u) hr
+  obtain ⟨j,hj⟩ := hb.path
+  refine ⟨b,?_,hb.odd,he,j+u,by rw [Nat.pow_add,Nat.mul_assoc,hj]⟩
+  have h1 : u < 2^u := Nat.lt_two_pow_self
+  have h2 := Nat.le_mul_of_pos_right (2^u) (by omega : 0<a)
+  have h3 := Nat.le_mul_of_pos_left (2^u*a) (Nat.two_pow_pos j)
+  unfold u at *
+  omega
+
 end Collatz

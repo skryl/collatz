@@ -1,5 +1,7 @@
 # Collatz hypergraph in Lean
 
+**The unordered triples recover the entire directed Collatz map.** Even after discarding all edge indices, orders and multiplicities, the only permutation preserving every triple is the identity. See [the reconstruction and rigidity proof](notes/Triples.md).
+
 **Every component contains consecutive blocks of any fixed length in every sufficiently large relative interval.** The first term may be restricted to any arithmetic progression. For targets coprime to three, all starts in a block reach the target at a common time within a constant of the halving lower bound. See [synchronization and location](notes/Synchronization.md) for the exact quantifiers and proof.
 
 A consequence is [finite-state rigidity](Collatz/Automata.lean). No finite digit automaton can distinguish the two sides of a proper invariant cut, even when restricted to one arithmetic progression, in any integral base greater than one and with finitely many initial errors allowed.
@@ -22,6 +24,9 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 
 | Lean theorem | What it proves |
 | --- | --- |
+| [`points_iff`](Collatz/Orientation.lean) | The arrow from each vertex is definable using only triple incidence and equality. |
+| [`triple_rigidity`](Collatz/Rigidity.lean) | Every permutation of the vertices preserving the unordered triples in both directions fixes all vertices. |
+| [`optimal_length_iff`](Collatz/Arity.lean) | Three is the unique consecutive window length with distinct entries everywhere and at least two common vertices in consecutive windows. |
 | [`linked_iff_meet`](Collatz/Connectivity.lean) | Vertices are connected exactly when their paths share a vertex, possibly at different times. |
 | [`chain_iff_linked`](Collatz/Overlap.lean) | A chain of triples sharing at least two vertices per link induces the same partition as ordinary vertex connectivity. |
 | [`connected_iff_conjecture`](Collatz/Connectivity.lean) | Global connectivity is equivalent to every positive integer reaching 1. |
@@ -92,6 +97,8 @@ lake env lean --stdin <<'LEAN'
 import Collatz
 open Collatz
 #print Many
+#check points_iff
+#check triple_rigidity
 #check uniform_progression
 #check component_growth
 #check located_block

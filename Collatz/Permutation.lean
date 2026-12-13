@@ -67,7 +67,7 @@ private theorem cancel_affine {m q : Nat} (h : Nat.Coprime q m) (c a b : Nat)
   · exact (cancel b a hab he.symm).symm
   · exact cancel a b hba he
 
-private theorem cancel_double {q : Nat} (h2 : q % 2 = 1) (a b : Nat)
+theorem cancel_double {q : Nat} (h2 : q % 2 = 1) (a b : Nat)
     (he : (2*a) % q = (2*b) % q) : a % q = b % q := by
   have h : Nat.Coprime q 2 := by
     rw [Nat.coprime_iff_gcd_eq_one, Nat.gcd_comm, Nat.gcd_rec, h2]
