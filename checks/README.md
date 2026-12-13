@@ -224,3 +224,19 @@ signed differences in a block and sixteen rational separation steps.
 The script uses the least-common-multiple result checked separately by
 `python3 checks/cycle_gap.py`. The Lean run verifies the three block
 lemmas and the 35-bit tree for the upper wall $4n$.
+
+For [the eight-term proof](../notes/Eight.md) run all four scripts.
+
+```sh
+python3 checks/cycle_gap.py
+python3 checks/sumset.py
+python3 checks/floor_lcm.py
+python3 checks/eight.py
+```
+
+The last two check the [integer weights](data/floor_weights.txt)
+for the tighter lcm estimate, every prime power through 262,144,
+the binary collision bound and the final rational brackets. The
+weights were found by linear programming, but neither verification
+nor the proof assumes optimality. The Lean run also verifies the
+upper wall $1024n/243$ through 35 bits and the backward carry rule.

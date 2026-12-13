@@ -105,20 +105,24 @@ theorem wide_exit {n : Nat} (hn : 1 < n) (hl : n < 2^64) :
   unfold InRange
   omega
 
-theorem four_certificate : bandCheck 4 1 18 35 0 1 0 1 = true := by
+theorem large_certificate : bandCheck 1024 243 18 35 0 1 0 1 = true := by
   decide +kernel
 
-theorem four_exit {n : Nat} (hn : 1 < n) (hl : n < 2^35) :
-    ∃ j ≤ 53, orbit n j < n ∨ 4*n < orbit n j := by
+theorem large_exit {n : Nat} (hn : 1 < n) (hl : n < 2^35) :
+    ∃ j ≤ 53, orbit n j < n ∨ 1024*n < 243*orbit n j := by
   apply Classical.byContradiction
   intro bad
-  have a := bandCheck_sound four_certificate hl (by simpa using hn)
+  have a := bandCheck_sound large_certificate hl (by simpa using hn)
   simp only [Nat.one_mul, Nat.zero_add] at a
   apply a
   intro j hj
-  have b : ¬(orbit n j < n ∨ 4*n < orbit n j) := fun e => bad ⟨j,hj,e⟩
+  have b : ¬(orbit n j < n ∨ 1024*n < 243*orbit n j) := fun e => bad ⟨j,hj,e⟩
   unfold InRange
-  rw [Nat.one_mul]
   omega
+
+theorem four_exit {n : Nat} (hn : 1 < n) (hl : n < 2^35) :
+    ∃ j ≤ 53, orbit n j < n ∨ 4*n < orbit n j := by
+  obtain ⟨j,hj,h⟩ := large_exit hn hl
+  exact ⟨j,hj,by omega⟩
 
 end Collatz

@@ -149,21 +149,26 @@ for every start is still open.
 
 ## A restriction on the cycle diagonal
 
-[The sumset argument](notes/Sumset.md) gives the strongest range
-bound here. If a nontrivial positive shortcut cycle has minimum
-$m$ and maximum $b$, then
+[The eight-term argument](notes/Eight.md) gives the strongest
+range bound here. If a nontrivial positive shortcut cycle has
+minimum $m$ and maximum $b$, then
 
 $$
-                  b>4m-m^{1-1/1024}/1000>3.999m.
+          b>\frac{1024}{243}m-\frac{m^{1-1/1024}}{1000}>4.212m.
 $$
 
-A narrower cycle would supply too many distinct sums of thirteen
-of its states. The proof uses the order of time to isolate blocks
-of local parity changes and the order of logarithmic phase to
-rule out collisions between sums. [Sums.lean](Collatz/Sums.lean)
-checks the signed block arithmetic and [Wide.lean](Collatz/Wide.lean)
-verifies every $1<n<2^{35}$ leaves $[n,4n]$ within 53 steps.
-The general argument is on paper with [integer checks](checks/sumset.py).
+In a narrower cycle, a ternary carry read backward would force
+all sums of eight states in a short phase interval to be distinct
+up to order. The binary wire has too few variable bits to encode
+that many distinct sums. [Backward.lean](Collatz/Backward.lean)
+checks the carry bound and [Wide.lean](Collatz/Wide.lean) verifies
+that every $1<n<2^{35}$ leaves $[n,1024n/243]$ within 53 steps.
+The general argument is on paper with [integer certificates](checks/README.md#range-of-a-cycle).
+
+[The thirteen-term argument](notes/Sumset.md) first got the ratio
+above 3.999. It uses the order of time to isolate blocks of local
+parity changes and the order of logarithmic phase to rule out
+collisions. [Sums.lean](Collatz/Sums.lean) checks its block arithmetic.
 
 [The cycle range proof](notes/CycleRange.md) rules out a nontrivial
 positive shortcut cycle with maximum at most $13/4$ times its minimum.
