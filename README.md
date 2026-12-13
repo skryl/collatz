@@ -74,3 +74,10 @@ arbitrarily long growing paths.
 
 Run `./verify.sh` to build, replay the Lean declarations and check the
 exported proofs and their dependencies with the independent checker.
+
+## Results about cuts
+
+[Which information can a cut forget?](notes/Cuts.md) derives an exact
+compression of the survival matrix across an input cut, a bound on
+collisions in the open channel, and a rigorous lower bound on the time
+needed for $Z$ to vanish. In particular, $k=L$ never suffices.
