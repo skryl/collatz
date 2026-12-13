@@ -2,6 +2,17 @@
 
 The [root project](../README.md) uses only Lean and its standard library. This separate Lake project connects it to the proved [AxiomMath endpoint theorem](https://github.com/AxiomMath/CollatzPositiveDensity/blob/c2e1f71e5ac8f54292d633cda70d23853c4e2c42/CollatzPosDens/Main/EndpointNotThreeDvd.lean) and Mathlib. The hypergraph still has the same unordered three-node edges. All statements below are proved without assuming Collatz.
 
+## Odd ranks at even starts
+
+For positive $n$, take $r_n$ to be the minimum, over finite supersets of $n,n+1,n+2$, of vertices minus distinct contained three-node edges. The [even-start theorem](../notes/EvenStarts.md), `conjecture_iff_even_rank` in [ComponentDensity](ComponentDensity.lean), gives
+
+$$
+\text{Collatz}\quad\Longleftrightarrow\quad
+\sum_{\substack{n\ge 1,\ 2\mid n\\ r_n\text{ odd}}}\frac1{n+1}<\infty .
+$$
+
+The root project proves that even the larger set of all odd ranks has zero upper Banach density. Here `no_other_iff_one_summable` proves that the rank-one part of this sum converges exactly when there is no other cycle. In the absence of other cycles, any escaping vertex would force divergence of the rank-three part. Existence of a different cycle is also equivalent to positive lower density of $r_n\ne2$ by `exceptional_frequency` and `no_other_iff_exceptional_sparse`.
+
 ## Consecutive terminals
 
 Let $r_n$ be the minimum of vertices minus distinct contained edges over finite supersets of $n,n+1,n+2$. [`conjecture_iff_harmonic_rank`](ComponentDensity.lean) proves

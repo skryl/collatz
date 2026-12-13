@@ -173,4 +173,41 @@ theorem conjecture_iff_harmonic_switches :
     exact Classical.byContradiction fun hn => harmonic_cut reaches_one_invariant
       (by decide : 0<1) hx .refl hn h
 
+theorem all_components_dense : DenseComponents := fun _ hx => component_positive hx
+
+/-- The exceptional set of this test has zero upper Banach density
+unconditionally. It uses only odd ranks computed at even starts. -/
+theorem conjecture_iff_even_rank :
+    Conjecture ↔ Summable (reciprocal ParityTest) :=
+  (parity_criterion all_components_dense).trans (harmonicFinite_iff _)
+
+theorem conjecture_iff_odd_rank :
+    Conjecture ↔ Summable (reciprocal OddRank) := by
+  rw [← harmonicFinite_iff]
+  constructor
+  · intro h
+    apply harmonic_at_zero
+    rintro n hn ⟨r,hr,ho⟩
+    have he := hr.unique (conjecture_iff_rank_two.mp h n (n+1) (n+2) hn
+      (by omega) (by omega) (by omega) (by omega) (by omega))
+    omega
+  · exact fun h => (parity_criterion all_components_dense).mpr (h.subset (fun _ e => e.2))
+
+theorem no_other_iff_one_summable :
+    (∀ x, ¬ OtherBasin x) ↔ Summable (reciprocal (EvenStart 1)) :=
+  (no_other_iff_rank_one all_components_dense).trans (harmonicFinite_iff _)
+
+theorem no_other_iff_exceptional_sparse :
+    (∀ x, ¬ OtherBasin x) ↔ UniformlySparse Exceptional :=
+  no_other_iff_sparse three_block_density
+
+theorem exceptional_frequency :
+    UniformlySparse Exceptional ∨ LowerDensity Exceptional :=
+  rank_frequency_alternative three_block_density
+
+theorem switch_frequency {S : ℕ → Prop} (hs : Invariant S) {x y : ℕ}
+    (hx : 0<x) (hy : 0<y) (h₁ : S x) (h₂ : ¬ S y) :
+    UniformlySparse (Changes S) ∧ ¬ Summable (reciprocal (Changes S)) :=
+  ⟨sparse_switches hs,harmonic_cut hs hx hy h₁ h₂⟩
+
 end Collatz

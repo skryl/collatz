@@ -2,16 +2,18 @@
 
 The vertices are positive integers. Each unordered edge consists of exactly three vertices, a label and its next two ordinary Collatz iterates. **Global connectivity remains open.** The following results describe the structure any counterexample must have.
 
-## A test using three consecutive labels
+## A one-bit test on three consecutive labels
 
 Given $n,n+1,n+2$, take any finite set containing them. Count its vertices and subtract the number of distinct hyperedges lying entirely inside it. Let $r_n$ be the smallest possible difference. The consecutive labels need not form an edge.
 
 $$
 \text{Collatz}\quad\Longleftrightarrow\quad
-\sum_{\{n\ge 1:\ r_n\ne 2\}}\frac{1}{n+1}<\infty .
+\sum_{\substack{n\ge 1,\ 2\mid n\\ r_n\text{ odd}}}\frac{1}{n+1}<\infty .
 $$
 
-The [rank formula](notes/Rank.md) computes the minimum in terms of components. The [consecutive-label argument](notes/Consecutive.md) proves the equivalence using positive lower density of three-label blocks in each component. The [density project](density/README.md) proves this input using AxiomMath's endpoint theorem and checks the equivalence for the real series. Proving that the sum converges is still open.
+[Even starts](notes/EvenStarts.md) explains why the parity of the minimum suffices. Any other cycle would force divergence from rank one alone. In the absence of other cycles, escape would force divergence from rank three. The [rank formula](notes/Rank.md) computes the minimum in terms of components. The [density project](density/README.md) supplies positive lower density of every component using AxiomMath's endpoint theorem and checks the equivalence for the real series.
+
+**The set in the sum has zero upper Banach density unconditionally.** In fact, for every positive integer $H$ the number of odd ranks in any interval of $2^{H^2}$ labels is at most $C2^{H^2}/H$. The [binary counting proof](notes/BinaryPairs.md) works with integers in the root project. Proving convergence of the sum remains open. The [earlier criterion](notes/Consecutive.md) uses all starts with $r_n\ne2$.
 
 ## Structural results
 
@@ -42,6 +44,10 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 | [`degree_four_iff`](Collatz/FiniteCore.lean) | Finite sets of minimum degree four consist of whole cycles disjoint from 1. |
 | [`rank_formula`](Collatz/Rank.lean) | The minimum deficit is the maximum number of required vertices selectable subject to the component constraints. |
 | [`rank_trichotomy`](Collatz/Losses.lean) | Two counts distinguish the known component, the basin of a different cycle, and escape. |
+| [`pair_square`](Collatz/PairCount.lean) | Uniform square-root bound on pairs still separated at a fixed ordinary deadline. |
+| [`sparse_switches`](Collatz/UniformSparsity.lean) | The boundary of every invariant coloring along the integer line has zero upper Banach density. |
+| [`odd_rank_square`](Collatz/RankFrequency.lean) | In every interval of length $2^{H^2}$ the fraction of odd ranks is at most $C/H$. |
+| [`conjecture_iff_even_rank`](density/ComponentDensity.lean) | The reciprocal sum over even starts of odd rank converges exactly when the hypergraph is connected. |
 | [`harmonic_criterion`](Collatz/Consecutive.lean) | With positive density of three-label blocks, a finite reciprocal sum of consecutive rank exceptions suffices. |
 | [`conjecture_iff_harmonic_rank`](density/ComponentDensity.lean) | The optional project supplies the density theorem and checks the criterion for a real series. |
 | [`core_expansion`](Collatz/Expansion.lean) and [`core_optimal`](Collatz/Sharpness.lean) | The outer vertex boundary constant on the unit core is exactly $2/5$ in every component. |
@@ -137,6 +143,10 @@ open Collatz
 #check conjecture_iff_rank_two
 #check harmonic_changes
 #check harmonic_criterion
+#check pair_square
+#check sparse_switches
+#check odd_rank_square
+#check parity_criterion
 #check core_expansion
 #check core_optimal
 #check cut_equation

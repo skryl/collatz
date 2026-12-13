@@ -19,7 +19,7 @@ theorem opposite_cost {S : Nat → Prop} (hs : Invariant S) {a : Nat} (ha : ¬ S
     rw [dyadicCost,Nat.mul_one,Nat.pow_succ',Nat.mul_assoc]
     omega
 
-private theorem all_cells {S : Nat → Prop} (hs : Invariant S)
+theorem invariant_cells {S : Nat → Prop} (hs : Invariant S)
     (hc : ¬ UpperDensity (Changes S)) (hd : LowerDensity S) :
     ∃ d, 0<d ∧ ∀ a, ∃ N, ∀ k, N≤k → 2^k ≤ d*tally S (2^k*a) (2^k) := by
   obtain ⟨D,hD,H⟩ := uniform_intervals hs hc hd
@@ -40,7 +40,7 @@ private theorem all_cells {S : Nat → Prop} (hs : Invariant S)
     exact Nat.le_trans (hN _ (Nat.le_trans hk (Nat.le_of_lt Nat.lt_two_pow_self)))
       (Nat.mul_le_mul_right _ (Nat.le_add_right _ _))
 
-private theorem cell_sum {P : Nat → Prop} {d : Nat}
+theorem dyadic_cell_sum {P : Nat → Prop} {d : Nat}
     (h : ∀ a, ∃ N, ∀ k, N≤k → 2^k ≤ d*dyadicCost P a 1 k) (m : Nat) :
     ∃ N, ∀ k, N≤k → 2^k*m ≤ d*dyadicCost P 0 m k := by
   induction m with
@@ -57,8 +57,8 @@ theorem harmonic_changes {S : Nat → Prop} (hs : Invariant S)
     (hd : LowerDensity S) (he : LowerDensity (fun x => ¬ S x)) :
     ¬ HarmonicFinite (Changes S) := by
   intro h
-  obtain ⟨D,_,H⟩ := all_cells hs h.sparse hd
-  obtain ⟨E,_,G⟩ := all_cells hs.compl (by rw [changes_compl]; exact h.sparse) he
+  obtain ⟨D,_,H⟩ := invariant_cells hs h.sparse hd
+  obtain ⟨E,_,G⟩ := invariant_cells hs.compl (by rw [changes_compl]; exact h.sparse) he
   have cell (a : Nat) : ∃ N, ∀ k, N≤k → 2^k ≤ (D+E)*dyadicCost (Changes S) a 1 k := by
     by_cases ha : S a
     · obtain ⟨N,hN⟩ := G a
@@ -73,7 +73,7 @@ theorem harmonic_changes {S : Nat → Prop} (hs : Invariant S)
       exact Nat.le_trans (hN k hk)
         (Nat.mul_le_mul (Nat.le_add_right _ _) (opposite_cost hs ha k))
   obtain ⟨m,_,hm⟩ := h.tails (D+E)
-  obtain ⟨N,hN⟩ := cell_sum cell m
+  obtain ⟨N,hN⟩ := dyadic_cell_sum cell m
   exact Nat.not_lt_of_ge (hN N (Nat.le_refl N)) (hm N)
 
 end Collatz

@@ -8,4 +8,4 @@ import Collatz.Predictions
 import Collatz.RayDensity
 import Collatz.CutCount
 import Collatz.Amenability
-import Collatz.Consecutive
+import Collatz.RankFrequency
