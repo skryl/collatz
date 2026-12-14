@@ -2,6 +2,10 @@
 
 The [root project](../README.md) uses only Lean and its standard library. This separate Lake project connects it to the proved [AxiomMath endpoint theorem](https://github.com/AxiomMath/CollatzPositiveDensity/blob/c2e1f71e5ac8f54292d633cda70d23853c4e2c42/CollatzPosDens/Main/EndpointNotThreeDvd.lean) and Mathlib. The hypergraph still has the same unordered three-node edges. All statements below are proved without assuming Collatz.
 
+## First agreement and two remaining labels
+
+The [first agreement argument](../notes/FirstMerge.md) gives three unconditional convergent reciprocal series in [ComponentDensity](ComponentDensity.lean). `three_outcomes_summable` concerns any fixed length of window with at least three labels left after two steps per bit of its left endpoint. `three_phases_summable` and `three_components_summable` concern three fixed offsets with distinct equal-time classes or distinct components. `conjecture_iff_excursions` and `conjecture_iff_iterated_excursions` reduce connectivity to controlling a specific two-label configuration.
+
 ## The exact logarithmic exponent
 
 Let $A(X)$ count the even positive starts below $X$ with odd rank, as defined below. [ComponentDensity](ComponentDensity.lean) proves `parity_rate` for every real $s$.

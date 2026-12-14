@@ -2,6 +2,12 @@
 
 The vertices are positive integers. Each unordered edge consists of exactly three vertices, a label and its next two ordinary Collatz iterates. **Global connectivity remains open.** The following results describe the structure any counterexample must have.
 
+## First agreement among three starts
+
+For any fixed offsets $d,e$ and any interval of $2^k$ labels, the number of $n$ for which $n,n+d,n+e$ still give three distinct unordered edges after $2k$ steps is $O_{d,e}(2^k/(k+1))$. The [first agreement proof](notes/FirstMerge.md) gives more. Fix any window length $w+1$ and advance every label from $n$ through $n+w$ by two ordinary steps per binary digit of $n$. The starts leaving at least three distinct labels have **finite reciprocal sum**. These bounds are unconditional.
+
+If there is a counterexample, then for every fixed $w\ge2$ the [weighted series](notes/Weighted.md) must diverge already over positive even starts with these properties. The two exterior labels $n,n+2$ have merged by the deadline, $n+1$ is in a different component, and the entire window has exactly two labels left. The missing step is to rule out that frequency of two-label windows.
+
 ## A finite test on unordered edges
 
 At time $t$, count the even starts $0<n<X$ whose two labels $n,n+1$ have advanced to different unordered edges. [The comparison theorem](notes/Clocks.md) gives a uniform $O(X/\sqrt{\log X})$ bound once $t\ge 2\log_2 X$. Proving a bound with any fixed extra logarithmic power, even with $t$ chosen separately for each sufficiently large $X$, would prove connectivity. The count is executable in Lean as `finiteMiss t X`.
@@ -79,6 +85,9 @@ All three vertices are distinct. Consecutive triples share $T(n)$ and $T^2(n)$. 
 | [`degree_four_iff`](Collatz/FiniteCore.lean) | Finite sets of minimum degree four consist of whole cycles disjoint from 1. |
 | [`rank_formula`](Collatz/Rank.lean) | The minimum deficit is the maximum number of required vertices selectable subject to the component constraints. |
 | [`rank_trichotomy`](Collatz/Losses.lean) | Two counts distinguish the known component, the basin of a different cycle, and escape. |
+| [`Trio.first_merge`](Collatz/FirstMerge.lean) | For three affine labels driven by one binary input, the sum of the proportions still pairwise unmerged is bounded independently of the horizon. |
+| [`three_edges_bound` and `wide_harmonic`](Collatz/ThreeClocks.lean) | An inverse-logarithmic bound for three distinct edges and a finite harmonic sum for windows with three surviving labels. |
+| [`conjecture_iff_excursions`](density/ComponentDensity.lean) | It suffices to prove convergence of the weighted series on the two-label windows above. |
 | [`pair_square`](Collatz/PairCount.lean) | Uniform square-root bound on pairs still separated at a fixed ordinary deadline. |
 | [`sparse_switches`](Collatz/UniformSparsity.lean) | The boundary of every invariant coloring along the integer line has zero upper Banach density. |
 | [`odd_rank_square`](Collatz/RankFrequency.lean) | In every interval of length $2^{H^2}$ the fraction of odd ranks is at most $C/H$. |

@@ -10,3 +10,4 @@ import Collatz.CutCount
 import Collatz.Amenability
 import Collatz.WeightedCriterion
 import Collatz.Restore
+import Collatz.Excursions

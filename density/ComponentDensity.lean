@@ -328,4 +328,40 @@ theorem iterated_deadline {s : ℝ} (hs : 3/2<s) (deadline : ℕ → ℕ)
     (h : IteratedRate (fun n => LateFace (deadline n) n) s) : Conjecture :=
   weighted_deadline all_components_dense deadline (h.weighted hs)
 
+
+/-- The finite test allows the same fixed width at every label.
+The only deadline used is twice the bit length of the left endpoint. -/
+theorem three_outcomes_summable (w : ℕ) : Summable (reciprocal (Wide w)) :=
+  (harmonicFinite_iff _).mp (wide_harmonic w)
+
+theorem three_phases_summable (d e : ℕ) : Summable (reciprocal (ThreeClocks d e)) :=
+  (harmonicFinite_iff _).mp (three_clocks_harmonic d e)
+
+theorem three_components_summable (d e : ℕ) : Summable (reciprocal (ThreeComponents d e)) :=
+  (harmonicFinite_iff _).mp (three_components_harmonic d e)
+
+theorem fast_excursion_empty (hc : Conjecture) (w n : ℕ) : ¬ FastExcursion w n := by
+  rintro ⟨hn,_,he,_⟩
+  exact he (((linked_one_iff hn).mpr (hc _ hn)).trans
+    ((linked_one_iff (by omega : 0<n+1)).mpr (hc _ (by omega))).symm)
+
+theorem conjecture_iff_excursions {w : ℕ} (hw : 2≤w) :
+    Conjecture ↔ Summable (weightedReciprocal (FastExcursion w)) := by
+  constructor
+  · intro hc
+    rw [show weightedReciprocal (FastExcursion w)=(fun _ => 0) by
+      funext n; simp [weightedReciprocal,reciprocal,fast_excursion_empty hc]]
+    exact summable_zero
+  · exact fun h => (fast_excursion_criterion all_components_dense hw).mpr
+      (weightedFinite_of_summable h)
+
+theorem conjecture_iff_iterated_excursions {w : ℕ} (hw : 2≤w) {s : ℝ} (hs : 3/2<s) :
+    Conjecture ↔ IteratedRate (FastExcursion w) s := by
+  constructor
+  · intro h
+    refine ⟨0,0,fun X _ => ?_⟩
+    simp [tally_zero (P := FastExcursion w) (s := 0) (n := X)
+      (fun _ _ => fast_excursion_empty h _ _)]
+  · exact fun h => (fast_excursion_criterion all_components_dense hw).mpr (h.weighted hs)
+
 end Collatz

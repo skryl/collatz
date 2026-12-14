@@ -86,6 +86,18 @@ theorem order_double {k : Nat} (hk : 0<k) : gapOrder (2*k) ≤ gapOrder k+2 := b
     omega
   · exact Nat.le_of_eq (order_mul (i := 2) (a := (3^k+1)/8) hk (by rw [show 2^2=4 by rfl]; omega))
 
+theorem order_double_even {k : Nat} (hk : 0<k) (he : k%2=0) :
+    gapOrder (2*k) = gapOrder k+1 := by
+  have hp : 3^k%8=1 := by
+    have h (n : Nat) : 3^(2*n)%8=1 := by
+      rw [Nat.pow_mul,show 3^2=9 by rfl]
+      induction n with
+      | zero => rfl
+      | succ n ih => rw [Nat.pow_succ]; omega
+    rw [show k=2*(k/2) by omega]
+    exact h _
+  exact order_mul (i := 1) (a := (3^k+1)/4) hk (by rw [Nat.pow_one]; omega)
+
 noncomputable def waitingCost (k : Nat) : Nat := if k=0 then 0 else gapOrder k+1
 
 noncomputable def totalCost : Nat → Nat
