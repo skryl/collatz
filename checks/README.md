@@ -249,3 +249,20 @@ scaling identity on each trajectory and computes rational ranks by
 integer row operations. It also exhausts all binary patterns at the
 symmetric-square threshold through order four and checks the spacing
 and collision constants of the [finite path bounds](../notes/LongWindows.md).
+
+## Fourth moments at the longer delay
+
+The [parallel set bound](../notes/Parallel.md) uses two finite
+primitive fourth moments at parameter $5/8$. Run with a 64-bit C++20
+compiler supporting `__uint128_t`, GMP and about 2 GB of free memory.
+
+```sh
+g++ -std=c++20 -O3 -Wall -Wextra -Werror checks/fourth.cpp -lgmpxx -lgmp -o /tmp/fourth
+/tmp/fourth
+```
+
+The printed numbers have denominator $2^{220}$. The program checks
+the bound $D_{12}<1/20000$ in base two and $D_{15}<43/10000$ in
+base three. All convolutions use integer multiplication, with
+outward rounding of the ternary masses. The [paper proof](../notes/Parallel.md#1-two-finite-fourth-moments)
+describes the recurrence, the traversal and the packing bound.

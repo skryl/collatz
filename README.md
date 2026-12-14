@@ -20,7 +20,16 @@ The Lean modules and the [integer checks](checks/README.md) verify
 specific ingredients. The rate calculation uses the Subspace Theorem
 and has no practical threshold for a given input.
 
-**Latest analytic result.** The [relative count](notes/Relative.md)
+**Counting visits.** The [fourth-moment estimate](notes/Parallel.md)
+limits how often a nonrepeating trajectory can visit $[1,X]$, even
+when its excursions are unrestricted. The bound $O(X^{0.9349})$
+also holds for the union of all periodic points. For either set the
+sum of the $-187/200$ powers of its members is bounded by an absolute
+constant. [Visits.lean](Collatz/Visits.lean) verifies the height
+reduction and numerical exponents. The paper argument uses an exact
+[convolution check](checks/fourth.cpp) and the Subspace Theorem.
+
+**Relative survival.** The [relative count](notes/Relative.md)
 recovers the leading factor at a smaller, unspecified positive delay.
 For $N$ steps and an interval of $2^{N-d}$ starts with $0\le d\le cN$,
 the number still at or above their own starting height is
