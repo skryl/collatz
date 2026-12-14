@@ -266,3 +266,10 @@ the bound $D_{12}<1/20000$ in base two and $D_{15}<43/10000$ in
 base three. All convolutions use integer multiplication, with
 outward rounding of the ternary masses. The [paper proof](../notes/Parallel.md#1-two-finite-fourth-moments)
 describes the recurrence, the traversal and the packing bound.
+
+## Repeated patterns and changes of reference
+
+Run `python3 checks/defects.py` to test [the cut argument](../notes/Defects.md).
+It checks the rational references for every pattern through length 10,
+all possible 12-bit inputs split into three blocks, and both greedy
+bases on 2,619 systems with dependent rows and nonzero initial sums.

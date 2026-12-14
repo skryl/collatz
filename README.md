@@ -163,6 +163,15 @@ checks the arithmetic step that makes the prediction agree with the
 actual orbit. Showing that every orbit eventually has a rank defect
 under these conditions would rule out escape.
 
+The [sparse error estimate](notes/Defects.md) treats a fixed
+number of changes between periodic patterns. Following such blocks
+for $N$ steps, with total pattern length $o(N)$, needs at least
+$N-o(N)$ input bits on a nonrepeating trajectory. For any fixed
+shift $p$, the number of places where the parity differs from the
+parity $p$ steps later must grow faster than $\log N$ on an escape.
+[Defects.lean](Collatz/Defects.lean) checks the integer identities
+and the summation over cuts. The paper proof uses the Subspace Theorem.
+
 ## How long can a path stay between two heights?
 
 [The two-wall bound](notes/Corridor.md) uses the order of actual
